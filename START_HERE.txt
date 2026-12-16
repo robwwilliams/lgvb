@@ -1,0 +1,80 @@
+LOCUS & GENOME VARIANT BROWSER (LGVB): MOUSE UM-HET3 AND BXD FAMILIES, version 23.46 (13 December 2026)
+From Rob Williams. Written by Fable 5.2 and Opus 5.5 for Rob. Please treat the data here as claims to validate before
+publication: README_v23.46.md describes checks you can run yourself.
+
+WHAT IT IS
+A page that shows which of the four founders of UM-HET3 mice (BALB/cByJ, C57BL/6J, C3H/HeJ, DBA/2J) carry which
+DNA variants at the Vita and Soma loci of Arends et al. 2026 (Nature 654:437). A second view shows what differs
+between C57BL/6J and DBA/2J, the parents of the BXD family.
+
+Structural variants (50 bp or more) come from Ferraj et al. 2023, Christine Beck's lab (Cell Genomics 3:100291;
+Zenodo record 7644286, CC BY 4.0), with thanks. Notes marked CN are Curator's Notes, kept in the database.
+
+There are two ways to run it. Way A takes one minute. Way B adds the whole genome.
+
+
+A. THE QUICK WAY: nothing to install
+
+  1. Unzip the package.
+  2. Double-click  LGVB_Mouse_UMHET3_BXD.html
+
+That is all. The page opens in your browser and covers 94 loci. Nothing leaves your computer.
+Tested in Firefox and in Chrome-type browsers; not yet in Safari.
+
+
+B. THE FULL WAY: every variant of any gene or region
+
+This needs one more file, the database, which is too large for e-mail. Rob sends a link to it:
+    UMHET3_founder_variants_sqlite_12Dec2026_v5.5_mm10.zip    (589 MB; 2.3 GB once unzipped)
+It also needs Python 3 (see the notes below).
+The page gives positions on mm10 (GRCm38), and so does this file: its name ends in mm10. A second file, ending in
+v5.5_mm39, holds the same database on GRCm39 for work in SQL. The page does not use it.
+
+  1. Unzip the database. You get one file:  UMHET3_founder_variants_v5.12_mm10.sqlite
+  2. Move that file into the package's folder, beside LGVB_Mouse_UMHET3_BXD.html
+  3. Open Terminal. (On a Mac: Applications, then Utilities, then Terminal.)
+  4. Type  cd  and a space, drag the package's folder onto the Terminal window, and press Return.
+  5. Type this and press Return:
+
+         python3 code/5_serve.py
+
+     After a few seconds it prints four lines. The last one reads:
+         open:      http://127.0.0.1:8765/      (this computer only; stop with Ctrl-C)
+  6. Open  http://127.0.0.1:8765/  in your browser.
+     The line under the page's title should end: "The database is behind this page ..."
+  7. To stop: click the Terminal window and press Ctrl-C, or close the window.
+     To start again later, repeat steps 3 to 6.
+
+Notes for way B
+  - Keep the Terminal window open while you use the page. If the program stops, the page can no longer
+    fetch genes or regions; a red box under the controls then says so. Start it again (steps 3 to 5)
+    and click Go.
+  - Python 3 on a Mac: the first time you type python3, macOS may offer to install its "command line developer
+    tools". Accept, wait for it to finish, and repeat step 5.
+  - Python 3 on Linux: it is already there.
+  - Python 3 on Windows: install it from python.org, then in step 5 type   py code\5_serve.py
+    This has not been tested on Windows.
+  - If step 5 says the database was not found, check step 2.
+  - If step 5 says it could not listen, the Variant Browser is already running: go to step 6.
+  - The program only reads the database, listens on your own computer only, and records nothing.
+    It is not meant to be put on the internet.
+
+
+USING THE PAGE
+  - Family (top left): the UM-HET3 family, with all four founders, or the BXD family, with B6 and D2 only.
+  - Locus: the Vita and Soma loci of the paper, and 35 draft loci of the BXD family (new in version 23;
+    exploratory), each with its genome-wide P value at its strongest T-age, the Cauchy caution, and whether
+    UM-HET3 mice appear to replicate it. Choosing one loads it.
+  - Gene or region: type a gene symbol and press Enter (or click Go). The gene's own rows are marked in yellow.
+    With way A the gene must lie in one of the 94 loci. With way B any gene works, and so does a region
+    typed as  4:148.3-148.7  (chromosome, then Mb) or  4:148,348,611..148,358,611  (bp).
+  - MIT microsatellite markers (version 23.7): type a name such as D3Mit189 in the gene box.
+  - Mb, from and to: the window the table lists. Type Mb or bp, then press Enter or Go. A detail strip
+    of the window appears under the strip, down to single bases. Drag across either strip to zoom.
+  - Messages, such as a gene that was not found, appear in a box just under the controls.
+  - Reset puts every filter back. Export to CSV saves the rows listed. The Notes column is yours to type in.
+
+README_v23.46.md, in this folder, explains every column, where the data come from, checks you can run yourself,
+and the limits. Please read its Limits before leaning on any single variant.
+
+Questions: Rob Williams
