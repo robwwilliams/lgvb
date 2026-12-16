@@ -6,6 +6,20 @@ The page needs no network and no install. The whole genome needs Python 3 and on
 
 Written by Claude (Fable 5.2 and Opus 5.5) for Rob Williams at the University of Tennessee Health Science, Memphis. Treat everything it shows as a claim to validate before publication: `MANUAL.md` has a section, *Checks you can run yourself*, that says how.
 
+## What it looks like
+
+One locus of the UM-HET3 family. The strip under the controls is the genome of the interval, one row per founder, colored by which founders share a haplotype in each 100 kb bin.
+
+![A Vita locus in the UM-HET3 family](images/lgvb_umhet3_locus.jpg)
+
+Every variant of the interval, with the allele each founder carries, its consequence for the protein, and phyloP and SIFT scores.
+
+![The variant table](images/lgvb_variant_table.jpg)
+
+The same locus in the BXD family, where only two founders segregate and the question becomes which 100 kb bins differ at all.
+
+![The BXD view](images/lgvb_bxd_view.jpg)
+
 ## The instance in this repository
 
 The code here is configured for two mouse families:
@@ -52,6 +66,16 @@ Large inputs and outputs live in `data/local/`, which git ignores: the founder V
 - Short tandem repeats in the BXD family: Maksimov et al. 2023, *Genome Research* 33:689.
 - Gene models: Ensembl 102.
 - Conservation and consequence: UCSC phyloP 60-way, and Ensembl VEP.
+
+## Where this is going
+
+The two mouse databases here will stay as they are, since UM-HET3 and BXD work depends on them. What we would like to add, and would welcome help with:
+
+- **More populations.** Collaborative Cross and Diversity Outbred mice; the HXB/BXH and heterogeneous stock rat families. Each needs its own founders and its own locus table, and nothing else about the design changes.
+- **Human synteny.** A track that carries each locus to its human interval, with links out to the resources a reader will want next. Most people will work with one model organism and one human view, and will want to see either or both.
+- **A modular interface.** The page is currently one generated HTML file. Splitting the strip, the table and the tracks into parts that can be replaced one at a time would let other groups, and coding agents, change one piece without touching the rest.
+
+Keeping the interface clean while it carries two species at once is the real design problem, and it is not solved yet.
 
 ## License
 
