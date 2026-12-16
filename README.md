@@ -38,7 +38,7 @@ The code is a working instance, not yet a framework. Nothing is hidden, though: 
 1. **Your founders.** `FOUNDERS`, `ASSEMBLY`, `CHROMOSOMES`, `GENE_MODELS` and `CODING_SEQUENCES` at the top of `2_build_database.py`. Step 1 filters a VCF of your founders; step 2 turns it into the SQLite database and annotates every variant against the gene models.
 2. **Your loci.** A table like `loci_mm10.txt`: chromosome, interval, peak position, name. `curator_notes.tsv` is where you write what is known about particular variants, and those notes travel with the database.
 3. **Your page.** Labels, founder colors and the LOD bands in `3_export_for_browser.py`.
-4. **Whatever else you have.** Steps 2b to 2o each add one layer and each is optional: structural variants, phyloP and SIFT scores, copy number and segmental duplications, haplotype blocks, transposon insertions, inversions, variant identifiers, microsatellites, aging genes, tandem repeats. They are written for mouse and for particular published sources, so take the ones that fit and leave the rest.
+4. **Whatever else you have.** Steps 2b to 2p each add one layer and each is optional: structural variants, phyloP and SIFT scores, copy number and segmental duplications, haplotype blocks, transposon insertions, inversions, variant identifiers, microsatellites, aging genes, tandem repeats. They are written for mouse and for particular published sources, so take the ones that fit and leave the rest.
 
 Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the one you rerun as your loci change.
 
@@ -49,6 +49,7 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `1_filter_vcf.sh` | Filter a founder VCF to confident calls, one file per chromosome |
 | `2_build_database.py` | Build the SQLite database and annotate every variant against the gene models |
 | `2b` to `2o` | Add one layer each: structural variants, impact scores, copy number, haplotype blocks, transposons, inversions, variant IDs, B6J-private sites, microsatellites, colony variants, aging genes, tandem repeats, BXD short tandem repeats |
+| `2p_add_bin_readability.py` | Say whether each 100 kb bin could be read at all, so that founders who look alike are not mistaken for identical by descent. Run it last |
 | `3_export_for_browser.py` | Write the self-contained page and one data file per locus |
 | `3b_cut_locus_figures.py` | Cut the figure of each locus from the paper's maps |
 | `4_package_for_sharing.py` | Build the ZIP that gets sent out |
