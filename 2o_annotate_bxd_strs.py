@@ -99,62 +99,71 @@ def regionIn(t, s, e):                                                          
     return None
 
 
-# ---- Step 2: each repeat on the gene models
-database = sqlite3.connect("file:" + FROM["mm10"] + "?mode=ro", uri=True)
-repeats = database.execute("SELECT id, chromosome, start, end, period, c57bl6j_copies, dba2j_copies FROM bxd_str").fetchall()
-database.close()
-updates, counts = [], collections.Counter()
-for sid, chrom, s, e, period, b6, d2 in repeats:
-    found = []                                                                         # (region index, support index, transcript id)
-    for b in range(s // BIN, e // BIN + 1):
-        for tid in index.get((chrom, b), []):
-            t = transcripts[tid]; region = regionIn(t, s, e)
-            if region: found.append((REGIONS.index(region), support(t) if t["biotype"] == "protein_coding" else 3, tid))
-    if not found:
-        updates.append((None, None, "Intergenic", None, None, None, sid)); counts["Intergenic"] += 1; continue
-    best = min(found); region = REGIONS[best[0]]; t = transcripts[best[2]]
-    effect = exon_support = shared = None
-    if region == "Coding":
-        coding_hits = {tid for r, _, tid in found if r == 0}
-        exon_support = SUPPORT[min(sp for r, sp, _ in found if r == 0)]
-        same_gene = [tid for tid in coding_hits if transcripts[tid]["gene_id"] == t["gene_id"]]
-        shared = "%d of %d" % (len(same_gene), coding_of_gene[t["gene_id"]])
-        if b6 is not None and d2 is not None:
-            change = (d2 - b6) * period
-            effect = "Frameshift" if change % 3 else ("In-frame insertion" if change > 0 else "In-frame deletion")
-    updates.append((t["gene"], best[2], region, effect, exon_support, shared, sid)); counts[region] += 1
+# ---- Step 2: each repeat on the gene models. A function, so that step 2q can annotate again after it corrects the repeats' ends.
+def annotate(repeats):                                                                 # rows of (id, chromosome, start, end, period, C57BL/6J copies, DBA/2J copies)
+    updates, counts = [], collections.Counter()
+    for sid, chrom, s, e, period, b6, d2 in repeats:
+        found = []                                                                         # (region index, support index, transcript id)
+        for b in range(s // BIN, e // BIN + 1):
+            for tid in index.get((chrom, b), []):
+                t = transcripts[tid]; region = regionIn(t, s, e)
+                if region: found.append((REGIONS.index(region), support(t) if t["biotype"] == "protein_coding" else 3, tid))
+        if not found:
+            updates.append((None, None, "Intergenic", None, None, None, sid)); counts["Intergenic"] += 1; continue
+        best = min(found); region = REGIONS[best[0]]; t = transcripts[best[2]]
+        effect = exon_support = shared = None
+        if region == "Coding":
+            coding_hits = {tid for r, _, tid in found if r == 0}
+            exon_support = SUPPORT[min(sp for r, sp, _ in found if r == 0)]
+            same_gene = [tid for tid in coding_hits if transcripts[tid]["gene_id"] == t["gene_id"]]
+            shared = "%d of %d" % (len(same_gene), coding_of_gene[t["gene_id"]])
+            if b6 is not None and d2 is not None:
+                change = (d2 - b6) * period
+                effect = "Frameshift" if change % 3 else ("In-frame insertion" if change > 0 else "In-frame deletion")
+        updates.append((t["gene"], best[2], region, effect, exon_support, shared, sid)); counts[region] += 1
+    return updates, counts
 
-# ---- Step 3: the database, version 5.12
-for assembly in ("mm10", "mm39"):
-    shutil.copyfile(FROM[assembly], TO[assembly])
-    database = sqlite3.connect(TO[assembly])
-    assert dict(database.execute("SELECT item, value FROM source"))["database version"] == "5.11", FROM[assembly]
-    for column in ("symbol", "transcript", "region", "effect", "exon_support", "coding_transcripts"):
-        database.execute("ALTER TABLE bxd_str ADD COLUMN %s TEXT" % column)
-    database.executemany("UPDATE bxd_str SET symbol = ?, transcript = ?, region = ?, effect = ?, exon_support = ?, coding_transcripts = ? WHERE id = ?", updates)
-    database.execute("UPDATE source SET value = '5.12' WHERE item = 'database version'")
-    database.execute("UPDATE source SET value = ? WHERE item = 'database name'", ("v5.12_" + assembly,))
-    database.execute("INSERT OR REPLACE INTO source (item, value) VALUES (?, ?)", ("BXD STR annotation (step 2o)",
-                     "bxd_str.symbol, transcript, region (Ensembl 102; promoter %d bp upstream of a basic transcript; splice %d bp of intron), effect, "
-                     "exon_support (CCDS, TSL1, TSL2, weak), coding_transcripts; built %s" % (PROMOTER, SPLICE, started.strftime("%d %B %Y"))))
-    database.commit()
-    if assembly == "mm10": summary = database.execute(
-        "SELECT region, COUNT(*), SUM(c57bl6j_copies <> dba2j_copies), "
-        "SUM(c57bl6j_copies <> dba2j_copies AND id NOT IN (SELECT bxd_str_id FROM variant WHERE bxd_str_id IS NOT NULL)) FROM bxd_str GROUP BY region").fetchall()
-    if assembly == "mm10": coding = database.execute(
-        "SELECT exon_support, effect, COUNT(*) FROM bxd_str WHERE region = 'Coding' AND c57bl6j_copies <> dba2j_copies "
-        "AND id NOT IN (SELECT bxd_str_id FROM variant WHERE bxd_str_id IS NOT NULL) GROUP BY exon_support, effect").fetchall()
+
+def build():
+    database = sqlite3.connect("file:" + FROM["mm10"] + "?mode=ro", uri=True)
+    repeats = database.execute("SELECT id, chromosome, start, end, period, c57bl6j_copies, dba2j_copies FROM bxd_str").fetchall()
     database.close()
+    updates, counts = annotate(repeats)
 
-# ---- Step 4: the run record
-lines = ["Step 2o of the LGVB: BXD STRs on the Ensembl 102 gene models, database 5.12. " + started.strftime("%d %B %Y %H:%M") + ", Python " + platform.python_version(),
-         "gene models: " + GENE_MODELS + "; promoter: %d bp upstream of a basic transcript; splice region: %d bp of intron beside an internal exon boundary" % (PROMOTER, SPLICE), "",
-         "%-16s %10s %16s %38s" % ("region", "repeats", "founders differ", "founders differ, new to the database")]
-for region in REGIONS:
-    row = [r for r in summary if r[0] == region]
-    if row: lines.append("%-16s %10d %16d %38d" % (region, row[0][1], row[0][2] or 0, row[0][3] or 0))
-lines += ["", "coding repeats where the founders differ, new to the database, by exon support and effect:"]
-lines += ["  %-6s %-20s %5d" % (support_, effect or "founder not called", n) for support_, effect, n in coding]
-lines += ["", "seconds: %d" % round(time.time() - clock)]
-open(RECORD, "w").write("\n".join(lines) + "\n")
-print("\n".join(lines))
+    # ---- Step 3: the database, version 5.12
+    for assembly in ("mm10", "mm39"):
+        shutil.copyfile(FROM[assembly], TO[assembly])
+        database = sqlite3.connect(TO[assembly])
+        assert dict(database.execute("SELECT item, value FROM source"))["database version"] == "5.11", FROM[assembly]
+        for column in ("symbol", "transcript", "region", "effect", "exon_support", "coding_transcripts"):
+            database.execute("ALTER TABLE bxd_str ADD COLUMN %s TEXT" % column)
+        database.executemany("UPDATE bxd_str SET symbol = ?, transcript = ?, region = ?, effect = ?, exon_support = ?, coding_transcripts = ? WHERE id = ?", updates)
+        database.execute("UPDATE source SET value = '5.12' WHERE item = 'database version'")
+        database.execute("UPDATE source SET value = ? WHERE item = 'database name'", ("v5.12_" + assembly,))
+        database.execute("INSERT OR REPLACE INTO source (item, value) VALUES (?, ?)", ("BXD STR annotation (step 2o)",
+                         "bxd_str.symbol, transcript, region (Ensembl 102; promoter %d bp upstream of a basic transcript; splice %d bp of intron), effect, "
+                         "exon_support (CCDS, TSL1, TSL2, weak), coding_transcripts; built %s" % (PROMOTER, SPLICE, started.strftime("%d %B %Y"))))
+        database.commit()
+        if assembly == "mm10": summary = database.execute(
+            "SELECT region, COUNT(*), SUM(c57bl6j_copies <> dba2j_copies), "
+            "SUM(c57bl6j_copies <> dba2j_copies AND id NOT IN (SELECT bxd_str_id FROM variant WHERE bxd_str_id IS NOT NULL)) FROM bxd_str GROUP BY region").fetchall()
+        if assembly == "mm10": coding = database.execute(
+            "SELECT exon_support, effect, COUNT(*) FROM bxd_str WHERE region = 'Coding' AND c57bl6j_copies <> dba2j_copies "
+            "AND id NOT IN (SELECT bxd_str_id FROM variant WHERE bxd_str_id IS NOT NULL) GROUP BY exon_support, effect").fetchall()
+        database.close()
+
+    # ---- Step 4: the run record
+    lines = ["Step 2o of the LGVB: BXD STRs on the Ensembl 102 gene models, database 5.12. " + started.strftime("%d %B %Y %H:%M") + ", Python " + platform.python_version(),
+             "gene models: " + GENE_MODELS + "; promoter: %d bp upstream of a basic transcript; splice region: %d bp of intron beside an internal exon boundary" % (PROMOTER, SPLICE), "",
+             "%-16s %10s %16s %38s" % ("region", "repeats", "founders differ", "founders differ, new to the database")]
+    for region in REGIONS:
+        row = [r for r in summary if r[0] == region]
+        if row: lines.append("%-16s %10d %16d %38d" % (region, row[0][1], row[0][2] or 0, row[0][3] or 0))
+    lines += ["", "coding repeats where the founders differ, new to the database, by exon support and effect:"]
+    lines += ["  %-6s %-20s %5d" % (support_, effect or "founder not called", n) for support_, effect, n in coding]
+    lines += ["", "seconds: %d" % round(time.time() - clock)]
+    open(RECORD, "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__": build()                                                     # so that step 2q can borrow annotate() without running the build

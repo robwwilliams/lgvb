@@ -1,0 +1,48 @@
+Step 2q of the LGVB: the true unit of each BXD tandem repeat, database 5.14. 19 December 2026 08:05, Python 3.9.6
+calls: data/local/maksimov_2023/BXD_variants_MM_strs_highQ_calls_reformat.vcf.gz
+
+repeats: 76867
+how each repeat's unit was settled (unit_basis):
+  two or more alleles            76797
+  one allele: as built              58
+  one allele: motif's unit          12
+unit length changed: 9757 repeats (12.7%); of them the founders differ at 3931
+  the period as first built was this many times the true unit:
+       2 times     6788
+       3 times     1786
+       4 times      688
+       5 times      265
+       6 times      115
+       7 times       45
+       8 times       23
+       9 times       11
+      10 times       13
+      11 times       10
+      12 times        3
+      13 times        1
+      14 times        3
+      16 times        2
+      17 times        1
+      18 times        1
+      22 times        2
+  end moved: 9557 repeats; bases removed from their tracts: 278402
+motif a whole number of copies of a shorter unit: 9757 as first built, 0 now
+
+gene models (step 2o's rule) with the corrected ends: region changed at 48 repeats, effect at 19, gene or transcript at 17
+
+on GRCm39 (grcm39_lift):
+  lifted                                                         76364
+  no tract: C57BL/6J not called                                    475
+  not lifted: does not map back to its mm10 place                   26
+  not lifted: its length changes more than twofold                   2
+the check from the genome sequence: is the GRCm39 sequence at the repeat an unbroken run of its motif?
+  unit corrected    9665 repeats lifted: clean run as first built    110 (1.1%), as corrected   9665 (100.0%)
+  unit unchanged   66699 repeats lifted: clean run as first built  66602 (99.9%), as corrected  66602 (99.9%)
+
+founder indels (mm10) inside a BXD repeat: 55087 as first built, 53568 with the corrected ends
+
+sha256 d703f872ef2e29ae961f1f0a476bdbf4bc938d22c8f9d3cf300da2ef42c2aa1a  UMHET3_founder_variants_v5.14_mm10.sqlite
+sha256 6e3d9505e782a985019f4fe516aebd6e1c9819d717cc7cbec8c02a88906254d6  UMHET3_founder_variants_v5.14_mm39.sqlite
+sha256 dac5b0f9095446689d48afab48da55670a222c34ee1ad09fd4afc357b2bdb0e9  BXD_STRs_Maksimov2023_19Dec2026_v3.zip
+
+minutes: 1.4

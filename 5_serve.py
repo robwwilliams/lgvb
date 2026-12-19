@@ -33,7 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE_PLACES = [(HERE, "index.html"),                                                   # the repository
                (os.path.dirname(HERE), "LGVB_Mouse_UMHET3_BXD.html"),                # the package, where this file is in code/ (version 23.38 on)
                (os.path.dirname(HERE), "UMHET3_BXD_Variant_Browser.html")]          # packages before version 23.38
-DATABASE_NAMES = ["UMHET3_founder_variants_v5.13_mm10.sqlite",                        # the page is on mm10, so it reads the database on mm10
+DATABASE_NAMES = ["UMHET3_founder_variants_v5.14_mm10.sqlite",                        # the page is on mm10, so it reads the database on mm10
+                  "UMHET3_founder_variants_v5.13_mm10.sqlite",                        # version 5.13, whose BXD repeats have a wrong unit length at 12.7% of rows (step 2q)
                   "UMHET3_founder_variants_v5.12_mm10.sqlite",                        # version 5.12, without the readability of each bin (step 2p)
                   "UMHET3_founder_variants_v5.11_mm10.sqlite",                        # version 5.11, without the BXD STRs on the gene models
                   "UMHET3_founder_variants_v5.10_mm10.sqlite",                        # version 5.10, whose bxd_str column bxd_specific was named neither_parent
@@ -47,7 +48,7 @@ DATABASE_NAMES = ["UMHET3_founder_variants_v5.13_mm10.sqlite",                  
                   "UMHET3_founder_variants_v5.2_mm10.sqlite",                         # version 5.2, without the C57BL/6J-private and GRCm39 flags
                   "UMHET3_founder_variants_v5.1_mm10.sqlite",                         # version 5.1, without rs numbers and inversions
                   "UMHET3_founder_variants_mm10.sqlite"]                               # the same file under the name it had before 9 December 2026
-OTHER_ASSEMBLY = "UMHET3_founder_variants_v5.13_mm39.sqlite"                            # the same database on GRCm39 (step 6): for SQL, not for this page
+OTHER_ASSEMBLY = "UMHET3_founder_variants_v5.14_mm39.sqlite"                            # the same database on GRCm39 (step 6): for SQL, not for this page
 DATABASE_PLACES = [os.path.join(HERE, "data", "local", "founder_db"),       # the repository
                    os.path.dirname(HERE), HERE, os.path.dirname(os.path.dirname(HERE))]  # the package's folder, code/, and the folder above the package
 ADDRESS, PORT = "127.0.0.1", 8765

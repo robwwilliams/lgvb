@@ -12,6 +12,9 @@
 #   - Kept: each repeat of the accessioned list. A sample's call counts only if its call-level FILTER is PASS. The paper counted homozygous
 #     calls only, since the BXD strains are inbred and heterozygous calls are enriched for genotyping errors; both kinds are kept here, written
 #     "12" (homozygous) or "12/14", and the summaries use the homozygous calls alone.
+#   - CORRECTED BY STEP 2q (19 December 2026, database 5.14): the unit length inferred in the next point is a multiple of the true unit at
+#     9,757 of the 76,867 repeats (all alleles there differ by two or more units), with the motif and end to match. The copy numbers are
+#     right. Step 2q takes the unit from the calls, (difference in allele length) / (difference in REPCN), and must follow this step.
 #   - The file's INFO column is empty, so each repeat's unit length is the greatest common divisor of the length differences between its
 #     alleles, its unit the first bases after VCF's anchor base in its longest allele (the reference allele is often the anchor base alone),
 #     and its end the start plus the longer of the reference allele (less its anchor) and C57BL/6J's copies times the unit length.

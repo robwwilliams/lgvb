@@ -49,12 +49,15 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `1_filter_vcf.sh` | Filter a founder VCF to confident calls, one file per chromosome |
 | `2_build_database.py` | Build the SQLite database and annotate every variant against the gene models |
 | `2b` to `2o` | Add one layer each: structural variants, impact scores, copy number, haplotype blocks, transposons, inversions, variant IDs, B6J-private sites, microsatellites, colony variants, aging genes, tandem repeats, BXD short tandem repeats |
-| `2p_add_bin_readability.py` | Say whether each 100 kb bin could be read at all, so that founders who look alike are not mistaken for identical by descent. Run it last |
+| `2p_add_bin_readability.py` | Say whether each 100 kb bin could be read at all, so that founders who look alike are not mistaken for identical by descent |
+| `2q_correct_bxd_str_units.py` | Give each BXD tandem repeat its true unit length, motif and end, taken from the calls themselves, and its place on GRCm39. Corrects step `2n`, whose inferred unit was a multiple of the true one at 12.7% of repeats. Run it last |
 | `3_export_for_browser.py` | Write the self-contained page and one data file per locus |
 | `3b_cut_locus_figures.py` | Cut the figure of each locus from the paper's maps |
 | `4_package_for_sharing.py` | Build the ZIP that gets sent out |
 | `5_serve.py` | Serve the page with the whole database behind it, on 127.0.0.1 |
 | `6_lift_to_grcm39.py` | Lift the database to GRCm39, with checks |
+| `7_bxd_strs_on_grcm39.py` | Write the BXD repeats at which the two founders differ as a table on GRCm39, for work with genome assemblies |
+| `8_compare_with_founder_assemblies.py` | Compare the database with variants called from long-read assemblies of two founders (exploratory) |
 | `browser_rows.py` | The row rendering shared by the export and the server |
 
 Large inputs and outputs live in `data/local/`, which git ignores: the founder VCF, the gene models, the published annotation sets and the SQLite database itself.

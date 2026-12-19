@@ -1,0 +1,14 @@
+Run record of 7_bxd_strs_on_grcm39.py
+written: 2026-12-19 08:08
+python: 3.9.6 on darwin
+database: UMHET3_founder_variants_v5.14_mm10.sqlite
+repeats in the catalog: 76867
+founder-different repeats: 26161
+
+ 26161  lifted
+ 26112  lifted, a clean run of the motif on GRCm39
+  3931  unit length corrected since versions 1 and 2
+   277  lifted to the opposite strand
+     0  lifted, length changed between mm10 and GRCm39
+
+1a683fbd161a80f979328c4b50f2483e92e7258947eba4d5db03393bcca56c9d  BXD_STRs_founder_different_GRCm39_19Dec2026_v3.tsv

@@ -1,0 +1,63 @@
+Run record of 8_compare_with_founder_assemblies.py (exploratory)
+written: 2026-12-19 00:15
+python: 3.9.6 on darwin
+database: UMHET3_founder_variants_v5.13_mm39.sqlite
+assemblies: Andrea Guarracino, C57BL_6J_vs_DBA_2J_GRCm39_20261218 (Keane C57BL/6J T2T; his DBA/2J hifiasm 0.24.0), as received 18 December 2026
+
+his file: 5,082,866 SNVs, 1,296,646 other variants; both assemblies called over 2,323,209,448 bp
+
+WHAT THE ASSEMBLIES COVER (both_called.bed against the length of each GRCm39 sequence)
+     autosomes 1 to 19               2,322,805,884 of  2,462,482,285 bp called   94.33%    6,379,388 variant rows
+     Chr X                                  15,110 of    169,476,592 bp called    0.01%           76 variant rows
+     Chr Y                                  10,068 of     91,455,967 bp called    0.01%           17 variant rows
+     mitochondrion                               0 of         16,299 bp called    0.00%            0 variant rows
+     unplaced and other sequences          378,386 of      4,791,308 bp called    7.90%           31 variant rows
+     among the autosomes: least Chr 12 91.0%, most Chr 9 96.1%
+     the database itself holds chromosomes: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, X
+
+QUESTION 1. Our B6-against-D2 SNPs, looked up in the assemblies (database 5.13)
+  confident in all three founders (the column confident): 4,544,649 SNPs, 4,157,953 inside the called regions
+     called there, the same two alleles                              4,139,385   99.55%
+     called there, and no SNV: the assemblies say the same base         18,157    0.44%
+     called there, other alleles                                           411    0.01%
+  DBA/2J alone called, depth 5 or more (the BXD rule): 5,102,721 SNPs, 4,536,287 inside the called regions
+     called there, the same two alleles                              4,497,823   99.15%
+     called there, and no SNV: the assemblies say the same base         37,574    0.83%
+     called there, other alleles                                           890    0.02%
+
+QUESTION 2. His SNVs: 4,645,549 are at a place where we hold a SNP row; 437,317 are not
+     in a bin we call readable                    350,058   80.0%
+     in a bin we call unreadable                   80,644   18.4%
+     in a bin we call sparse                        5,055    1.2%
+     in a bin we call no bin in the database        1,560    0.4%
+
+QUESTION 3. Bins where B6 and D2 look alike in the database (20 or fewer SNPs differ), by what the assemblies say
+   Chr X is apart because the assemblies' files do not cover it: there, 'not called' means not attempted.
+   autosomes
+     readability   the same     partly called, none seen  different  not called     bins
+     readable          4512                            9        294           2     4817
+     sparse            5697                           21         50          19     5787
+     unreadable         359                           21        113         209      702
+     all              10568                           51        457         230    11306
+   Chr X
+     readability   the same     partly called, none seen  different  not called     bins
+     readable             0                            0          0         385      385
+     sparse               0                            0          0         811      811
+     unreadable           0                            0          0         176      176
+     all                  0                            0          0        1372     1372
+   and the bins where the database says they differ (more than 20 SNPs):
+   autosomes
+     readable             5                            1      12267          37    12310
+     sparse               0                            0         12           0       12
+     unreadable           1                            0        240          94      335
+   Chr X
+     readable             0                            0          0         227      227
+     sparse               0                            0          0           2        2
+     unreadable           0                            0          0           5        5
+
+THREE REGIONS (given on mm10; found on GRCm39 by their variants)
+  the Chr 5 marker gap (Sandy Via): mm10 93.74-96.31 Mb = GRCm39 93.89-96.45 Mb; 54% called in both assemblies; 1,017 SNVs there; bins: 12 not called, 9 different, 4 the same, 2 partly called, no difference seen
+  the megabase at the BXD Vita9b peak: mm10 106.60-107.60 Mb = GRCm39 106.48-107.48 Mb; 100% called in both assemblies; 442 SNVs there; bins: 10 the same, 1 different
+  the marker gap that holds Tyrp1: mm10 79.05-81.30 Mb = GRCm39 78.97-81.22 Mb; 97% called in both assemblies; 8,560 SNVs there; bins: 24 different
+
+minutes: 0.3
