@@ -31,6 +31,20 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
+## Database 5.17: DBA/2J's alleles settled by the sequenced BXD strains
+
+Until version 5.16 every DBA/2J allele in the database rested on one DBA/2J sample, and 1.52 million of the 7.14 million variants at which DBA/2J seemed to differ from C57BL/6J were in doubt. Version 5.17 (28 December 2026) settles them another way. The idea is Rob Williams's: every BXD strain carries the B or the D haplotype at any place, so a variant that DBA/2J carried when the family was founded is homozygous in the strains with D there and absent from the strains with B. Noise does not follow the haplotypes.
+
+- **The data:** the joint calls of 153 BXD samples from Sasani et al. 2022 (ENA analysis ERZ2440686). Step `2u` fetches and checks them, step `2v` gives every allele a verdict, and step `2w` writes database 5.17.
+- **Controls:** of the SNPs the database was already sure of, 92.0% come out on D and 0.05% are refuted. Of the SNPs at which DBA/2J is surely the reference, 0.01% come out on D.
+- **DBA/2J's call made sure in 300,153 rows:** 43,325 SNPs and 256,828 short indels.
+- **A new table, `bxd_variant`:** 109,255 SNPs and 112,306 short indels on D that the founders' callset lacks, annotated as the rest of the database is. Only C57BL/6J and DBA/2J are known for them.
+- **Confident variants between C57BL/6J and DBA/2J** rise from 5.63 to 6.15 million.
+- **What the doubtful calls were:** nine in ten doubtful SNPs are never seen in the strains, so they are not real. A third of the doubtful indels are real.
+- **Limits:** tandem repeats often come out "unclear"; nothing can be said where B and D share a haplotype for more than 10 Mb; mutations that arose within the family after its founding are not found this way.
+
+`MANUAL.md` gives the method, the verdicts, the controls and the limits in full, under *DBA/2J's alleles, settled by the BXD strains*. The tables are in `bxd_strains_judge_d_calls_run_info.txt` and `bxd_strain_evidence_run_info.txt`.
+
 ## Database 5.16: the founder calls checked in UM-HET3 animals
 
 Version 5.16 of the database (28 December 2026) adds evidence from UM-HET3 animals themselves: short reads of UM-HET3 mice, with a marker set tested on 132 of them, and Nanopore long reads of 36 animals.
@@ -42,7 +56,7 @@ Version 5.16 of the database (28 December 2026) adds evidence from UM-HET3 anima
 - **The founders' mitochondrial variants,** a new table. All 36 Nanopore animals carry BALB/cByJ mitochondria.
 - **Haplotype bins counted again** from the filled calls (step `2s` on GRCm39). The groups of founders change in 152 of 25,589 bins, each time toward more genotypes told apart.
 
-The page in this repository still reads an earlier database. The current page, version 23.53, reads database 5.16 and says all this row by row in its Flags column; Rob shares it with the database.
+The page in this repository still reads an earlier database. The current page, version 23.57, reads database 5.17 and says all this row by row in its Flags column; Rob shares it with the database.
 
 These data come from a collaboration of Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
 
@@ -68,6 +82,9 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `2q_correct_bxd_str_units.py` | Give each BXD tandem repeat its true unit length, motif and end, taken from the calls themselves, and its place on GRCm39. Corrects step `2n`, whose inferred unit was a multiple of the true one at 12.7% of repeats. Run it last |
 | `2s_recount_haplotype_bins.py` | Count the haplotype bins again after founder calls were filled, on GRCm39; step 3 does it on mm10, and steps `2p` and `2e` are then run again |
 | `2t_public_wording.py` | Make database 5.16 from 5.15: the same data, with the rows that describe its UM-HET3 evidence reworded. The step that wrote that evidence into 5.15 is not in this repository |
+| `2u_fetch_sasani_bxd_calls.py` | Fetch the joint calls of the sequenced BXD strains (Sasani et al. 2022) from ENA, 33 GB, and check every compressed block and the MD5. |
+| `2v_bxd_strains_judge_d_calls.py` | Give every allele of those calls a verdict by how it follows the strains' B and D haplotypes, and every SNP and short indel of the database the verdict of DBA/2J's allele. |
+| `2w_add_bxd_strain_evidence.py` | Make database 5.17 from 5.16: the verdicts, DBA/2J's call made sure where the verdict is strict, and the table `bxd_variant`. Its annotation code must first give back what the database holds for 2,800 rows already in it. |
 | `3_export_for_browser.py` | Write the self-contained page and one data file per locus |
 | `3b_cut_locus_figures.py` | Cut the figure of each locus from the paper's maps |
 | `4_package_for_sharing.py` | Build the ZIP that gets sent out |

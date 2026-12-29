@@ -27,15 +27,15 @@
 # Inputs (not in git):  the databases listed in DATABASES, written by steps 2 to 2o and 6
 # Run it last, on copies named for the new version: steps 3 and 6 check haplotype_bin row for row against what they
 #                       would write, and they expect its original 11 columns.
-# Writes:               the new columns of haplotype_bin, in place, and bin_readability_run_info.txt
-# Run from the top of the repository:   .venv/bin/python -I 2p_add_bin_readability.py
+# Writes:               the new columns of haplotype_bin, in place, and UMHET3/variant_browser/bin_readability_run_info.txt
+# Run from the top of the repository:   .venv/bin/python -I UMHET3/variant_browser/2p_add_bin_readability.py
 #
 import datetime, hashlib, os, sqlite3, sys, time
 
-DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.15_mm10.sqlite",   # 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
-             "data/local/founder_db/UMHET3_founder_variants_v5.15_mm39.sqlite"]
-RUN_RECORD = "bin_readability_run_info.txt"
-VERSION = "5.15"                    # the database version these columns make
+DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.17_mm10.sqlite",   # 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
+             "data/local/founder_db/UMHET3_founder_variants_v5.17_mm39.sqlite"]   # 5.17 (28 December 2026): again, after step 2w
+RUN_RECORD = "UMHET3/variant_browser/bin_readability_run_info.txt"
+VERSION = "5.17"                    # the database version these columns make
 BIN = 100000                        # bp, the bin of haplotype_bin
 SPARSE_RECORDS = 50                 # a bin with fewer records than this is thinly covered, whatever its calls look like
 UNREADABLE_UNCERTAIN = 0.90         # with SPARSE_RECORDS or more records, a bin at or above this unconfident fraction cannot be read

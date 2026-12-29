@@ -279,6 +279,88 @@ Rob asked for "a pull down at the top" so that the reader can "quickly see what 
   - **They work in both views.** The UM-HET3 view shows how the UM-HET3 family would see a BXD locus.
 - **Checked:** the number of rows at seven loci (*Vita1a* 144, *Vita10a* 1,243, *Soma12a* 245, *VitaXa* 86, and the draft BXD loci on Chr 1 at 5 Mb 187, Chr 9 1,016 and Chr 15 59, with uncertain calls hidden) equals a count made straight from the database.
 
+### DBA/2J's alleles, settled by the BXD strains (steps 2u to 2w, database 5.17)
+
+**The problem.** Until version 5.16 every DBA/2J allele in this database rested on one DBA/2J sample. Where the caller gave that sample two alleles, or too few reads, the call was left in doubt. That was 1.52 million of the 7.14 million variants at which DBA/2J seemed to differ from C57BL/6J: 0.96 million short indels and 0.56 million SNPs. An inbred mouse cannot be heterozygous, so a two-allele call says only that something went wrong. It cannot say what.
+
+**The idea** is Rob Williams's (28 December 2026): "We do NOT need an official DBA/2J to resolve most of these ambiguities. We just need to use the Sasani short read calls for 150 BXD strains at 37x coverage. That equals about 150 times 18x coverage for D haplotypes."
+
+- Every BXD strain is inbred from C57BL/6J and DBA/2J. At any place it carries the B haplotype or the D haplotype, on both chromosomes.
+- So a variant that DBA/2J carried when the family was founded is homozygous in the strains with the D haplotype there, and absent from the strains with B.
+- Noise does not follow the haplotypes. Reads piled up from two copies of a duplicated stretch look heterozygous in strains of both kinds, and a caller's slip in one sample shows up in no strain.
+- One more DBA/2J sample could not tell a real variant from noise. About 75 strains with D and 75 with B can.
+
+**The data.** The joint GATK calls of Sasani et al. 2022 (ENA analysis ERZ2440686, on mm10): 153 BXD samples, and two libraries each of C57BL/6J and DBA/2J. The reads are 10x Genomics linked reads. Step 2u fetches the file (33 GB) and checks it against ENA's MD5. The file is a chain of small compressed blocks that each carry a checksum, so step 2u also checks every block and fetches a damaged one again: our first download had 50 damaged blocks among 2.3 million.
+
+**The method** (step 2v; the plan was committed before the run).
+
+1. **Each sample's haplotype** in each 100 kb bin, read from the anchors: the SNPs at which the database was already sure that D differs from B. Of those 5.11 million, 4.79 million are in the BXD calls. A sample is D in a bin if at least 95% of its anchor calls there are homozygous for D's base, and B if at least 95% are the reference; it needs 10 anchor calls. A bin with fewer anchors, where B and D share a haplotype, takes the haplotype of its neighbors if the nearest judged bins on both sides agree and the gap is 10 Mb or less.
+2. **Each allele's verdict,** from the samples with a known haplotype at that place and a call on 5 or more reads. At least 20 samples of each haplotype are needed.
+
+| Verdict | Rule |
+|---|---|
+| D | homozygous in at least 90% of the samples with D, and the reference in at least 90% of those with B |
+| D, with heterozygous calls | carried (homozygous or heterozygous) by at least 90% of the samples with D, more often homozygous; the reference in at least 90% of those with B |
+| D only, mostly heterozygous calls | the same, but more often heterozygous: on the D haplotype alone, yet not a plain allele |
+| neither | the reference in at least 90% of both groups: a few strains carry it, or none |
+| mixed reads | heterozygous in half or more of all these samples: copies collapsed together |
+| both | homozygous in at least 90% of both groups: not a difference between B and D |
+| B | the reverse of D |
+| unclear | anything else |
+| too few strains | fewer than 20 samples of one haplotype have a call |
+
+3. **Each row of the database** takes the verdict of the allele DBA/2J is called with. Three more words appear only for rows: "not in the BXD file", "another allele here is on D", and "an indel within 10 bp is on D".
+
+The two DBA/2J libraries of the BXD calls take no part in any verdict.
+
+**The controls,** fixed before the run.
+
+- **Positive:** of the 5.11 million SNPs at which the database was sure that D differs from B, 92.0% come out "D" and 6.2% are not in the BXD file, which keeps only the calls that passed GATK's filter. Only 0.05% come out "neither", "mixed reads" or "both".
+- **Negative:** of the 2.64 million SNPs at which the database is sure that D has the reference, 0.01% come out on D.
+
+**What the strains say about the doubtful calls.**
+
+| Rows in version 5.16 | Count | On D | Not in the BXD file | Unclear | Refuted |
+|---|---|---|---|---|---|
+| SNPs with two alleles in DBA/2J | 440,058 | 4% | 90% | 3.5% | 0.8% |
+| SNPs with a thin call (under 5 reads) | 119,059 | 25% | 66% | 5% | 0.1% |
+| Short indels with two alleles in DBA/2J | 949,728 | 32% | 25% | 24% | 1.4% |
+
+"On D" joins the three D verdicts and "another allele here is on D". "Refuted" joins "neither", "mixed reads" and "both". The rest of each row is "too few strains" or, for indels, "an indel within 10 bp is on D". So most of the doubtful SNPs are not real, and a third of the doubtful indels are.
+
+**What version 5.17 holds** (step 2w).
+
+- **A verdict for every SNP and short indel:** `variant.bxd_strains`, with the counts behind it in `bxd_d_samples`, `bxd_d_homozygous`, `bxd_d_heterozygous`, `bxd_b_samples` and `bxd_b_reference`.
+- **DBA/2J's call made sure in 300,153 rows** (43,325 SNPs and 256,828 short indels), where an allele of the row has the strict verdict "D". Such a row has `call_d_source = 'BXD strains'`, D in `filled_founders`, and the old call in `call_before_fill`. No other verdict changes a call.
+  - A sure reference call for DBA/2J was overturned only where the two DBA/2J libraries of the BXD calls carry the allele too: 4,230 rows changed, 229 left as they were. This guards against changes in DBA/2J since the family was founded.
+- **A new table, `bxd_variant`:** 284,003 alleles with the verdict "D" that no row of `variant` holds.
+  - 109,255 SNPs and 112,306 short indels are new. Another 62,442 indels lie within 10 bp of an indel already listed for DBA/2J. They are probably the same change, written as the strains carry it; they are kept, marked (`near_variant_id`) and not counted as new.
+  - Only C57BL/6J and DBA/2J are known at these places. The founders' callset has nothing there, so BALB/cByJ and C3H/HeJ are blank, and the rows count for the BXD family, not for UM-HET3.
+  - Each row has the annotation the rows of `variant` have: effect on the gene, phyloP, SIFT, segmental duplication, rs numbers, tandem repeat, and its place on GRCm39. Among them are 78 missense changes (9 with SIFT 0.05 or less), 136 frameshifts, 50 in-frame indels and 27 splice-site changes. 44% already have an rs number, which is independent support.
+- **The check.** The new rows are annotated by the code of the steps that annotated the database. Before anything is written, that code must give back what the database holds for 2,800 rows already in it, chosen by a fixed seed: among them 500 missense changes, 500 repeat indels and 300 rows where GRCm39 holds mm10 on the opposite strand. It did, on all 21 columns.
+
+**What it does to the counts** of variants at which DBA/2J differs from C57BL/6J with a sure call:
+
+| | Version 5.16 | Version 5.17 |
+|---|---|---|
+| SNPs | 5,110,376 | 5,262,956 |
+| Short indels | 457,594 | 826,728 |
+| With the large variants | 5,626,552 | 6,148,266 |
+
+For UM-HET3 the confident count rises too, by 14,837 SNPs and 94,468 short indels: rows where DBA/2J was the only founder in doubt.
+
+**In the browser** (version 23.57, which Rob shares with the database; the page in this repository is older). A row whose DBA/2J call was set by the strains says so in its Flags, with the counts and the old call. A doubtful row says what the strains found. The new variants are rows of their own, with BALB/cByJ and C3H/HeJ blank; *Type: BXD variants new to the database* lists them.
+
+**Limits.**
+
+- **Tandem repeats.** The rule judges one allele at a time, and in a repeat the strains often carry the change in more than one length. Half of even the sure indels inside tandem repeats come out "unclear", against 5.5% outside them. A rule that asks only whether the strains with D differ from those with B would settle many more; it is not built.
+- **Where B and D share a haplotype for more than 10 Mb,** there are no anchors to say which strains carry D, and the verdict is "too few strains". Much of Chr X is like this: it has 30,000 anchors in 171 Mb.
+- **"Not in the BXD file" is strong evidence but not proof.** 6.2% of the SNPs the database was sure of are absent from it too.
+- **Only variants that were in DBA/2J when the family was founded** are found this way. A mutation that arose later in one strain or one group of strains is carried by few samples and comes out "neither". Those epoch-specific variants need their own rule.
+- **"Within 10 bp" is weak.** 4.2% of the indels at which DBA/2J is surely the reference get that word too. It changes no call.
+- **A sure call the strains do not bear out is left as it is,** with the verdict beside it.
+- **The linked reads' barcodes are not used here.** They could tell two copies of a duplicated stretch apart where a strain looks heterozygous.
+
 ## What is in the package
 
 | File | What it is |
@@ -319,7 +401,7 @@ Rob asked for "a pull down at the top" so that the reader can "quickly see what 
   - **BALB/cByJ:** short reads from Beierle et al. 2022 (Camron Bryant's lab), a reduced complexity cross of BALB/cJ and BALB/cByJ. Arends et al. cite this paper for them.
   - **C57BL/6NJ, C3H/HeJ and DBA/2J:** short reads from the Sanger Mouse Genomes Project (Keane et al. 2011), release REL-1604, which the VCF's header names.
 - **B6 is the reference.** The B6 founder of UM-HET3 is C57BL/6J, and the reference genome is C57BL/6J. So B6's allele is the reference allele at every site. The sequenced C57BL/6NJ is a substrain; it is kept only as a check (`call_6NJ` in the database).
-- **DBA/2J here is the Sanger sample.** The UTHSC sequencing of DBA/2J (Wang et al. 2010 and 2016) and of the BXD family (Sasani et al. 2022) is not used in this version; see *References*, below.
+- **DBA/2J's calls start from the Sanger sample.** From database 5.17 they are checked against the sequenced BXD strains (Sasani et al. 2022), which settle the doubtful ones and add variants the callset lacks: see *DBA/2J's alleles, settled by the BXD strains*. The UTHSC sequencing of DBA/2J (Wang et al. 2010 and 2016) is not used; see *References*, below.
 - **Gene models:** Ensembl release 102, the last for GRCm38.
 - **Structural variants:** Ferraj et al. 2023 (Christine Beck's lab), Zenodo record 7644286, CC BY 4.0, called with PAV (Ebert et al. 2021) on GRCm39 and moved to mm10 with UCSC's chain file `mm39ToMm10.over.chain.gz`; see *Structural variants, from long reads*, above.
 - **Impact scores:** phyloP from UCSC (Pollard et al. 2010) and SIFT from Ensembl release 102 (Vaser et al. 2016); see *Impact scores: phyloP and SIFT*, above.
@@ -566,7 +648,7 @@ Step 6, `6_lift_to_grcm39.py`, makes it from the mm10 file and the GRCm39 genome
 - **"All four alike" needs read depth to confirm.** The VCF holds variants only, so a bin with no variants may be shared by all four founders or may not have been sequenced well.
 - **A causal variant need not follow its bin.** A new mutation or a structural variant can differ between founders that share the haplotype around it.
 - **C57BL/6J against C57BL/6NJ.** At 15,793 sites C57BL/6NJ carries another allele than the reference; those rows are flagged. Where BALB/cByJ, C3H/HeJ and DBA/2J carry that allele too (8,264 confident sites), the variant is private to C57BL/6J or is an error in the reference.
-- **The BXD view uses the founders' file,** not the sequence of the BXD strains. DBA/2J's alleles are those of the Mouse Genomes Project sample, and mutations that arose within the BXD family (Sasani et al. 2022) are not shown. The strip's counts use SNPs that are confident in all the sequenced founders, so they can be a little lower than the table's.
+- **The BXD view starts from the founders' file.** From database 5.17 the sequenced BXD strains settle DBA/2J's doubtful calls and add the variants on D that the file lacks. Mutations that arose within the BXD family after it was founded (Sasani et al. 2022) are still not shown. The strip's counts use SNPs that are confident in all the sequenced founders, so they can be a little lower than the table's.
 - **One transcript is shown per variant:** the one with the most severe effect, then a CCDS transcript, then the longest coding sequence. The `consequence` table has the others.
 - **The database on GRCm39 has limits of its own,** listed under *The database on GRCm39*: gene models made on mm10, and no variants at bases that GRCm39 corrected.
 - **The Index changes** if the database is rebuilt with other filters. Quote chromosome and position with it.
@@ -624,6 +706,7 @@ Step 6, `6_lift_to_grcm39.py`, makes it from the mm10 file and the GRCm39 genome
 
 ## Versions
 
+- **Database 5.17, 28 December 2026** (with page version 23.57, which is not in this repository). The sequenced BXD strains settle DBA/2J's alleles: see *DBA/2J's alleles, settled by the BXD strains*. DBA/2J's call made sure in 300,153 rows; 109,255 SNPs and 112,306 short indels added that the founders' callset lacks; confident variants between C57BL/6J and DBA/2J rise from 5.63 to 6.15 million. The design is Rob Williams's.
 - **Version 23.46, 13 December 2026; database 5.12.** The BXD STRs on the gene models, and the new ones as rows of their own (Rob: "how many will impact coding sequence or splice sites or promoter sequence? Those are the ones to highlight in some different color ... we should probably have some quality metric for Is this Really a Coding Exon?").
   - **Step 2o** places every BXD repeat on Ensembl 102. Its region is coding, splice site (within 8 bp of intron beside an internal exon boundary), 5' or 3' UTR, noncoding exon, promoter (within 1 kb upstream of a basic transcript's start), intron or intergenic. For a coding repeat it adds:
     - **the effect:** in-frame or frameshift, from DBA/2J's length against C57BL/6J's;

@@ -25,7 +25,7 @@
 #
 # Inputs (not in git):  data/local/founder_db/chr<N>.tsv (step 1); data/local/ensembl_102/ (two files from ftp.ensembl.org, release 102)
 # Writes (not in git):  data/local/founder_db/UMHET3_founder_variants_v5.2_mm10.sqlite          and the run record build_run_info.txt (in git)
-# Run from the top of the repository:   .venv/bin/python -I 2_build_database.py        (about 10 minutes, one core)
+# Run from the top of the repository:   .venv/bin/python -I UMHET3/variant_browser/2_build_database.py        (about 10 minutes, one core)
 #
 
 import bisect, datetime, gzip, os, platform, sqlite3, time
@@ -34,7 +34,7 @@ FILTERED_FOLDER = "data/local/founder_db"                                       
 GENE_MODELS = "data/local/ensembl_102/Mus_musculus.GRCm38.102.gtf.gz"
 CODING_SEQUENCES = "data/local/ensembl_102/Mus_musculus.GRCm38.cds.all.fa.gz"
 DATABASE = "data/local/founder_db/UMHET3_founder_variants_v5.2_mm10.sqlite"
-RUN_RECORD = "build_run_info.txt"
+RUN_RECORD = "UMHET3/variant_browser/build_run_info.txt"
 ASSEMBLY = "mm10 (GRCm38)"
 CHROMOSOMES = [str(number) for number in range(1, 20)] + ["X"]
 FOUNDERS = [("C", "BALB/cByJ", "mother's mother", "sequenced for Arends et al. 2026"),
@@ -337,7 +337,7 @@ def buildDatabase():
     facts = [("assembly", ASSEMBLY), ("variants from", "Arends et al. 2026, Nature 654:437, Supplementary Table 17 (bcftools mpileup and call; QUAL >= 30)"),
              ("gene models from", "Ensembl release 102: " + os.path.basename(GENE_MODELS) + " and " + os.path.basename(CODING_SEQUENCES)),
              ("confident call", "homozygous with at least %d reads" % MIN_DEPTH), ("B6", "C57BL/6J, the reference genome; C57BL/6NJ was sequenced and is kept as a check"), ("splice site", "%d intron bases on each side of an intron" % SPLICE_BASES),
-             ("built", made), ("built by", "2_build_database.py")]
+             ("built", made), ("built by", "UMHET3/variant_browser/2_build_database.py")]
     database.executemany("INSERT INTO source VALUES (?, ?)", facts)
     database.commit(); database.close()
 
@@ -349,4 +349,4 @@ def buildDatabase():
     print(open(RUN_RECORD, encoding="utf-8").read())
 
 
-buildDatabase()
+if __name__ == "__main__": buildDatabase()                                           # so that later steps (2w) can use the functions above without building

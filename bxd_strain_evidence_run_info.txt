@@ -1,0 +1,106 @@
+2w_add_bxd_strain_evidence.py: database version 5.17
+Run on 28 December 2026 23:07 on METISM5M, Python 3.9.6, SQLite 3.54.0, numpy 2.0.2
+
+Chr 1 :   29320 calls to make sure,   29009 new alleles (8 s)
+Chr 2 :   23200 calls to make sure,   21720 new alleles (10 s)
+Chr 3 :   19018 calls to make sure,   18384 new alleles (13 s)
+Chr 4 :   19740 calls to make sure,   18696 new alleles (15 s)
+Chr 5 :   15194 calls to make sure,   12863 new alleles (16 s)
+Chr 6 :   15445 calls to make sure,   14239 new alleles (18 s)
+Chr 7 :   21903 calls to make sure,   21722 new alleles (21 s)
+Chr 8 :   19721 calls to make sure,   18293 new alleles (23 s)
+Chr 9 :   13210 calls to make sure,   12363 new alleles (24 s)
+Chr 10:   10458 calls to make sure,   10419 new alleles (25 s)
+Chr 11:   17605 calls to make sure,   17347 new alleles (27 s)
+Chr 12:   14027 calls to make sure,   12944 new alleles (29 s)
+Chr 13:   11489 calls to make sure,    9912 new alleles (31 s)
+Chr 14:   21655 calls to make sure,   21974 new alleles (33 s)
+Chr 15:    9152 calls to make sure,    8550 new alleles (34 s)
+Chr 16:    8255 calls to make sure,    7607 new alleles (35 s)
+Chr 17:   13315 calls to make sure,   12397 new alleles (36 s)
+Chr 18:    6716 calls to make sure,    6051 new alleles (37 s)
+Chr 19:    8892 calls to make sure,    8440 new alleles (38 s)
+Chr X :    1838 calls to make sure,    1073 new alleles (40 s)
+Gene models, chain files and tables read (5 s)
+Annotating 2800 rows already in the database (the check) and 284003 new alleles
+  effect on the gene, duplications and BXD repeats: 286803 rows (1 s)
+  SIFT (12 s)
+  phyloP (33 s)
+  rs numbers (93 s)
+  GRCm39 and tandem repeats (99 s)
+
+THE CHECK: the annotation code against what the database holds for 2800 rows already in it
+  symbol                       the same in all
+  gene_id                      the same in all
+  transcript                   the same in all
+  exon                         the same in all
+  domain                       the same in all
+  function                     the same in all
+  detail                       the same in all
+  residue                      the same in all
+  transcripts_touched          the same in all
+  agrees_with_ensembl          the same in all
+  phylop                       the same in all
+  sift_score                   the same in all
+  sift                         the same in all
+  in_duplication               the same in all
+  rsid                         the same in all
+  bxd_str_id                   the same in all
+  repeat_unit                  the same in all
+  repeat_copies                the same in all
+  repeat_motif                 the same in all
+  repeat_class                 the same in all
+  place and alleles on GRCm39  the same in all
+  rows of the check on GRCm39's opposite strand: 321; not moved to GRCm39: 2; with SIFT: 477; with an rs number: 2377; in a tandem repeat: 602
+mm10: DBA/2J's call made sure in 300153 rows
+mm10: table bxd_variant, 284003 rows
+mm39: DBA/2J's call made sure in 300151 rows; 2 more are rows this database does not hold
+mm39: table bxd_variant, 283997 rows; 6 could not be moved to GRCm39 (table not_lifted)
+
+SNP rows made sure for D, where D was: no call                                                                                                              2807
+SNP rows made sure for D, where D was: sure, same as B                                                                                                       126
+SNP rows made sure for D, where D was: thin, differs from B                                                                                                27018
+SNP rows made sure for D, where D was: thin, same as B                                                                                                       176
+SNP rows made sure for D, where D was: two alleles                                                                                                         13198
+SNP rows where D is surely called with another allele: left as they are                                                                                       13
+SNP rows where D is surely the reference and the DBA/2J libraries of the BXD calls do not both carry the allele: left as they are                             19
+SNP rows whose sure call the strains bear out                                                                                                            4699419
+alleles on D in no row of the database, 50 bp or more: left out (the database keeps large variants in another table)                                        1164
+alleles with the verdict D                                                                                                                               5549208
+alleles with the verdict D left out because step 2v's file may have cut them short                                                                          2739
+indel rows made sure for D, where D was: no call                                                                                                             231
+indel rows made sure for D, where D was: sure, same as B                                                                                                    4104
+indel rows made sure for D, where D was: thin, differs from B                                                                                               1113
+indel rows made sure for D, where D was: thin, same as B                                                                                                     274
+indel rows made sure for D, where D was: two alleles                                                                                                      251106
+indel rows where D is surely called with another allele: left as they are                                                                                    167
+indel rows where D is surely the reference and the DBA/2J libraries of the BXD calls do not both carry the allele: left as they are                          210
+indel rows whose sure call the strains bear out                                                                                                           264060
+
+The BXD family in the mm10 database: rows where DBA/2J differs from C57BL/6J (any call; a sure call), and rows confident for all founders
+  SNP    version 5.16:   5669493   5110376   7194655    version 5.17:   5672602   5153701   7209492    new in bxd_variant:  109255
+  indel  version 5.16:   1413610    457594    546921    version 5.17:   1418219    714422    641389    new in bxd_variant:  112306
+  and 62442 indels of bxd_variant lie within 10 bp of an indel the database already lists for D: kept, marked (near_variant_id), not counted as new
+
+Table bxd_variant, by where the allele lies and what it does
+  Intergenic                                          150437
+  Intron                                              126046
+  Noncoding exon                                        4301
+  3' UTR                                                2576
+  5' UTR                                                 310
+  Coding           Frameshift                            136
+  Coding           Nonsynonymous                          78
+  Coding           Synonymous                             42
+  Coding           In-frame insertion                     28
+  Coding           In-frame deletion                      22
+  Splice site      Splice donor                           17
+  Splice site      Splice acceptor                        10
+  with an rs number                                      124700
+  in a segmental duplication                               7567
+  indels in a tandem repeat                               17541
+  indels inside a BXD repeat of Maksimov et al. 2023       2902
+  missense with SIFT 0.05 or less                             9
+  both DBA/2J libraries homozygous for it                244766
+  GRCm39 has other bases than the reference allele            2
+
+Minutes: 4

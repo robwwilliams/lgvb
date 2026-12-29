@@ -16,6 +16,9 @@
 # Database 5.7 (step 2m) adds a last place to every row: a short-read variant's 21 and a structural variant's 25, its tandem repeat as
 # "motif|unit|copies|class" (e.g. "AC|CA|15|STR"), or "". The motif is the repeat's first spelling in alphabetical order, for searching.
 # The scores come from step 2c; with a database that lacks them (version 3 or older) the two places stay empty.
+# Database 5.17 (step 2w): the alleles that the sequenced BXD strains place on DBA/2J and that the founders' callset lacks (table
+# bxd_variant) are rows of their own, shaped as a short-read variant's, with "BXD" and a number as id and the calls of BALB/cByJ and
+# C3H/HeJ blank. And a row's flags say what the strains found: that they set DBA/2J's call, or that they do not bear a doubtful call out.
 #
 
 BIN = 100000                                                                           # bp
@@ -77,6 +80,24 @@ def rowsOf(database, chromosome, start, end, variant_condition="", condition_val
     variant_columns, sv_columns = scoreColumns(database)
     rows = [pageRow(record) for record in database.execute("SELECT " + variant_columns + " FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ?" +
                                                              (" AND (" + variant_condition + ")" if variant_condition else ""), (chromosome, start, end) + tuple(condition_values))]
+    own_words, in_repeat = {}, {}                                                       # what a row of bxd_variant says of itself (put before its other flags at the end), and the BXD repeat it lies in
+    if database.execute("SELECT 1 FROM sqlite_master WHERE name = 'bxd_variant'").fetchone():        # database 5.17 (step 2w)
+        for (number, position, ref, alt, kind, symbol, transcript, exon, domain, function, detail, phylop, sift, rsid, unit, copies, motif, repeat, d_samples, d_homozygous, b_samples, b_reference,
+             library_1, library_2, near, in_str) in database.execute(
+                "SELECT id, position, ref, alt, kind, symbol, transcript, exon, domain, function, detail, phylop, sift, rsid, repeat_unit, repeat_copies, repeat_motif, repeat_class, d_samples, d_homozygous, "
+                "b_samples, b_reference, dba2j_library_1, dba2j_library_2, near_variant_id, bxd_str_id FROM bxd_variant WHERE chromosome = ? AND position BETWEEN ? AND ?" +
+                (" AND (" + variant_condition + ")" if variant_condition else ""), (chromosome, start, end) + tuple(condition_values)):
+            indel = kind == "indel"
+            row = ["BXD%d" % number, position, shortened(ref), shortened(alt), int(indel), "", "", shownCall(alt, ref, indel), 1, "", symbol or "", int(transcript[7:]) if transcript else 0, exon or 0,
+                   DOMAINS.index(domain), FUNCTIONS.index(function), detail or "", 0, "", None if phylop is None else round(phylop, 2), sift or "", rsid or "",
+                   "%s|%s|%d|%s" % (motif, unit, copies, repeat) if repeat else ""]
+            said = ["found in the sequenced BXD strains, not in the founders' callset: homozygous in %d of %d BXD samples with the D haplotype here, and the reference in %d of %d with the B haplotype "
+                    "(Sasani et al. 2022). Only C57BL/6J and DBA/2J are known, so CBy and C3H are blank" % (d_homozygous, d_samples, b_reference, b_samples),
+                    "the two DBA/2J libraries of that study: %s, %s" % (library_1, library_2)]
+            if near: said.append("within 10 bp of an indel already listed for DBA/2J: probably the same change, written as the strains carry it")
+            if repeat: said.append("changes a tandem repeat of %s, %d copies in GRCm39" % (unit, copies))
+            rows.append(row); own_words[row[0]] = "; ".join(said)
+            if in_str: in_repeat[row[0]] = in_str
     svs = [svRow(record) for record in database.execute("SELECT " + sv_columns + " FROM structural_variant WHERE chromosome = ? AND start <= ? AND end >= ?", (chromosome, end, start))]
     deletions = [(row[1], row[20], row[22], [FOUNDER_SHORT[i] for i, call in enumerate(row[5:8]) if call == "del"]) for row in svs if row[21] == "DEL"]
     for row in rows:
@@ -134,13 +155,15 @@ def rowsOf(database, chromosome, start, end, variant_condition="", condition_val
             row[17] = "; ".join([x for x in [row[17], "tandem repeat of %s, about %d copies: %s" % (motif, copies or 0, words[kind])] if x])
     if "umhet3_marker" in variant_columns_now:                                          # database 5.15 (step 2r): the founder calls against UM-HET3 animals themselves
         names = {"C": "BALB/cByJ", "H": "C3H/HeJ", "D": "DBA/2J"}
-        checked = {variant: (filled, marker, judged, discordant) for variant, filled, marker, judged, discordant in database.execute(
-            "SELECT id, filled_founders, umhet3_marker, umhet3_mice_judged, umhet3_discordant FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? "
-            "AND (filled_founders IS NOT NULL OR umhet3_marker IN ('fails', 'masked region'))", (chromosome, start, end))}
+        from_strains = "call_d_source" if "call_d_source" in variant_columns_now else "NULL"       # database 5.17: a DBA/2J call set by the BXD strains is not one filled from the Mouse Genomes Project
+        checked = {variant: (filled, marker, judged, discordant, source) for variant, filled, marker, judged, discordant, source in database.execute(
+            "SELECT id, filled_founders, umhet3_marker, umhet3_mice_judged, umhet3_discordant, %s FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? "
+            "AND (filled_founders IS NOT NULL OR umhet3_marker IN ('fails', 'masked region'))" % from_strains, (chromosome, start, end))}
         for row in rows:
             if row[0] not in checked: continue
-            filled, marker, judged, discordant = checked[row[0]]
+            filled, marker, judged, discordant, source = checked[row[0]]
             said = []
+            if filled and source == "BXD strains": filled = "+".join(f for f in filled.split("+") if f != "D")
             if filled: said.append("call of %s filled from the Mouse Genomes Project at a marker that fits 132 UM-HET3 mice" % " and ".join(names[f] for f in filled.split("+")))
             if marker == "fails": said.append("fails in UM-HET3 mice: at odds with the neighboring haplotype in %d%% of %d mice" % (round(100 * (discordant or 0)), judged or 0))
             elif marker == "masked region": said.append("in a region where haplotype calls of UM-HET3 mice are unreliable")
@@ -152,6 +175,28 @@ def rowsOf(database, chromosome, start, end, variant_condition="", condition_val
             if row[0] not in long_reads: continue
             status, reads = long_reads[row[0]]
             row[17] = "; ".join([x for x in [row[17], "long reads of UM-HET3 animals: %s (reads with the variant/with the reference, by founder: %s)" % (status, reads)] if x])
+    if "bxd_strains" in variant_columns_now:                                           # database 5.17 (steps 2u to 2w): what the sequenced BXD strains say about DBA/2J's allele
+        counted, words = "homozygous in %d of %d BXD samples with the D haplotype here, and the reference in %d of %d with the B haplotype", {}
+        plain = {"neither": "neither the strains with the D haplotype here nor those with B carry it", "mixed reads": "heterozygous in most strains of both haplotypes, as reads from two copies piled together are",
+                 "both": "the strains with the B haplotype carry it too, so it is not a difference between B and D", "B": "it is the strains with the B haplotype that carry it",
+                 "not in the BXD file": "it is not among the calls of the sequenced BXD strains", "unclear": "it does not follow the haplotypes clearly",
+                 "too few strains": "too few strains have a known haplotype and a call here", "another allele here is on D": "another allele at this place follows the D haplotype",
+                 "an indel within 10 bp is on D": "an indel within 10 bp follows the D haplotype: probably this change, written otherwise",
+                 "D, with heterozygous calls": "it follows the D haplotype, with some heterozygous calls", "D only, mostly heterozygous calls": "only strains with the D haplotype show it, mostly as heterozygous calls"}
+        for variant, verdict, d_samples, d_homozygous, b_samples, b_reference, source, before, call_d, call_b in database.execute(
+                "SELECT id, bxd_strains, bxd_d_samples, bxd_d_homozygous, bxd_b_samples, bxd_b_reference, call_d_source, call_before_fill, call_D, call_B FROM variant "
+                "WHERE chromosome = ? AND position BETWEEN ? AND ? AND bxd_strains IS NOT NULL AND (call_d_source IS NOT NULL OR bxd_strains <> 'D')", (chromosome, start, end)):
+            sure_d = call_d != "" and "?" not in call_d and "/" not in call_d
+            if source == "BXD strains":
+                was = [part[2:] for part in (before or "").split("; ") if part.startswith("D:")]
+                said = "call of DBA/2J set by the sequenced BXD strains (Sasani et al. 2022)%s%s" % (": " + counted % (d_homozygous, d_samples, b_reference, b_samples) if d_samples is not None else "",
+                                                                                                    "; the founders' callset had: %s" % was[0] if was else "")
+            elif sure_d and (call_d == call_b or verdict not in ("neither", "mixed reads", "both", "B")): continue     # a sure call: said only where the strains do not bear a difference out
+            elif call_d == "" and verdict in ("not in the BXD file", "neither"): continue                                # no call, and nothing found: nothing to say
+            else: said = "the sequenced BXD strains (Sasani et al. 2022) on DBA/2J's allele: %s" % plain[verdict]
+            words[variant] = said
+        for row in rows:
+            if row[0] in words: row[17] = "; ".join([x for x in [row[17], words[row[0]]] if x])
     if "bxd_str_id" in variant_columns_now:                                            # database 5.10 (step 2n): the BXD STR genotypes of Maksimov et al. 2023
         linked = {variant: rest for variant, *rest in database.execute(
             "SELECT v.id, s.motif, s.c57bl6j_copies, s.dba2j_copies, s.called, s.lengths, s.bxd_specific, s.eva_ss FROM variant v JOIN bxd_str s ON s.id = v.bxd_str_id "
@@ -186,4 +231,7 @@ def rowsOf(database, chromosome, start, end, variant_condition="", condition_val
                        DOMAINS.index(region), FUNCTIONS.index(effect) if effect else 0, "%s%d to %s%d, %+d bp (DBA/2J against C57BL/6J)" % (unit, b6, unit, d2, change), 0,
                        "; ".join(said), None, "", "", "%s|%s|%d|%s" % (motif, motif, b6, "STR" if period <= 6 else "VNTR")]
             rows.append(str_row)
+            rows = [row for row in rows if in_repeat.get(row[0]) != sid]               # the repeat has its own row, so an allele of bxd_variant inside it is not listed twice (database 5.17)
+    for row in rows:                                                                   # a row of bxd_variant: its own words first
+        if row[0] in own_words: row[17] = "; ".join([x for x in [own_words[row[0]], row[17]] if x])
     return sorted(rows + svs, key=sortKey)

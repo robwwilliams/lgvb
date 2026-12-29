@@ -1,0 +1,195 @@
+kind	d_call_in_database	tandem_repeat	verdict_of_the_bxd_strains	rows
+SNP	sure, differs from B		D	4699419
+SNP	sure, differs from B		D, with heterozygous calls	21030
+SNP	sure, differs from B		D only, mostly heterozygous calls	1556
+SNP	sure, differs from B		another allele here is on D	516
+SNP	sure, differs from B		both	2182
+SNP	sure, differs from B		mixed reads	149
+SNP	sure, differs from B		neither	164
+SNP	sure, differs from B		unclear	29432
+SNP	sure, differs from B		too few strains	39417
+SNP	sure, differs from B		not in the BXD file	316511
+SNP	two alleles		D	13194
+SNP	two alleles		D, with heterozygous calls	4055
+SNP	two alleles		D only, mostly heterozygous calls	670
+SNP	two alleles		another allele here is on D	115
+SNP	two alleles		both	10
+SNP	two alleles		mixed reads	675
+SNP	two alleles		neither	2940
+SNP	two alleles		unclear	15447
+SNP	two alleles		too few strains	8145
+SNP	two alleles		not in the BXD file	394807
+SNP	thin, differs from B		D	27007
+SNP	thin, differs from B		D, with heterozygous calls	1768
+SNP	thin, differs from B		D only, mostly heterozygous calls	68
+SNP	thin, differs from B		another allele here is on D	496
+SNP	thin, differs from B		both	40
+SNP	thin, differs from B		mixed reads	28
+SNP	thin, differs from B		neither	81
+SNP	thin, differs from B		unclear	6197
+SNP	thin, differs from B		too few strains	5032
+SNP	thin, differs from B		not in the BXD file	78342
+SNP	thin, same as B		D	176
+SNP	thin, same as B		D, with heterozygous calls	92
+SNP	thin, same as B		D only, mostly heterozygous calls	5
+SNP	thin, same as B		another allele here is on D	13
+SNP	thin, same as B		mixed reads	16
+SNP	thin, same as B		neither	205
+SNP	thin, same as B		unclear	1111
+SNP	thin, same as B		too few strains	495
+SNP	thin, same as B		not in the BXD file	22588
+SNP	sure, same as B		D	145
+SNP	sure, same as B		D, with heterozygous calls	104
+SNP	sure, same as B		D only, mostly heterozygous calls	16
+SNP	sure, same as B		another allele here is on D	8
+SNP	sure, same as B		B	14
+SNP	sure, same as B		mixed reads	123
+SNP	sure, same as B		neither	7450
+SNP	sure, same as B		unclear	6252
+SNP	sure, same as B		too few strains	3047
+SNP	sure, same as B		not in the BXD file	2627756
+SNP	no call		D	2807
+SNP	no call		D, with heterozygous calls	342
+SNP	no call		D only, mostly heterozygous calls	21
+SNP	no call		another allele here is on D	122
+SNP	no call		both	9
+SNP	no call		mixed reads	12
+SNP	no call		neither	95
+SNP	no call		unclear	2580
+SNP	no call		too few strains	1502
+SNP	no call		not in the BXD file	58214
+indel	sure, differs from B	not in a tandem repeat	D	202877
+indel	sure, differs from B	not in a tandem repeat	D, with heterozygous calls	10938
+indel	sure, differs from B	not in a tandem repeat	D only, mostly heterozygous calls	4932
+indel	sure, differs from B	not in a tandem repeat	another allele here is on D	6031
+indel	sure, differs from B	not in a tandem repeat	an indel within 10 bp is on D	32475
+indel	sure, differs from B	not in a tandem repeat	B	1
+indel	sure, differs from B	not in a tandem repeat	both	1697
+indel	sure, differs from B	not in a tandem repeat	mixed reads	30
+indel	sure, differs from B	not in a tandem repeat	neither	240
+indel	sure, differs from B	not in a tandem repeat	unclear	16273
+indel	sure, differs from B	not in a tandem repeat	too few strains	3321
+indel	sure, differs from B	not in a tandem repeat	not in the BXD file	19450
+indel	sure, differs from B	tandem repeat	D	61183
+indel	sure, differs from B	tandem repeat	D, with heterozygous calls	7381
+indel	sure, differs from B	tandem repeat	D only, mostly heterozygous calls	228
+indel	sure, differs from B	tandem repeat	another allele here is on D	282
+indel	sure, differs from B	tandem repeat	an indel within 10 bp is on D	3589
+indel	sure, differs from B	tandem repeat	B	1
+indel	sure, differs from B	tandem repeat	both	147
+indel	sure, differs from B	tandem repeat	mixed reads	616
+indel	sure, differs from B	tandem repeat	neither	71
+indel	sure, differs from B	tandem repeat	unclear	79166
+indel	sure, differs from B	tandem repeat	too few strains	2134
+indel	sure, differs from B	tandem repeat	not in the BXD file	4531
+indel	two alleles	not in a tandem repeat	D	189419
+indel	two alleles	not in a tandem repeat	D, with heterozygous calls	11782
+indel	two alleles	not in a tandem repeat	D only, mostly heterozygous calls	11465
+indel	two alleles	not in a tandem repeat	another allele here is on D	10403
+indel	two alleles	not in a tandem repeat	an indel within 10 bp is on D	127714
+indel	two alleles	not in a tandem repeat	both	565
+indel	two alleles	not in a tandem repeat	mixed reads	529
+indel	two alleles	not in a tandem repeat	neither	6161
+indel	two alleles	not in a tandem repeat	unclear	38881
+indel	two alleles	not in a tandem repeat	too few strains	8144
+indel	two alleles	not in a tandem repeat	not in the BXD file	207549
+indel	two alleles	tandem repeat	D	61429
+indel	two alleles	tandem repeat	D, with heterozygous calls	20908
+indel	two alleles	tandem repeat	D only, mostly heterozygous calls	1667
+indel	two alleles	tandem repeat	another allele here is on D	993
+indel	two alleles	tandem repeat	an indel within 10 bp is on D	10661
+indel	two alleles	tandem repeat	B	1
+indel	two alleles	tandem repeat	both	131
+indel	two alleles	tandem repeat	mixed reads	3485
+indel	two alleles	tandem repeat	neither	2485
+indel	two alleles	tandem repeat	unclear	188942
+indel	two alleles	tandem repeat	too few strains	16907
+indel	two alleles	tandem repeat	not in the BXD file	29507
+indel	thin, differs from B	not in a tandem repeat	D	797
+indel	thin, differs from B	not in a tandem repeat	D, with heterozygous calls	116
+indel	thin, differs from B	not in a tandem repeat	D only, mostly heterozygous calls	35
+indel	thin, differs from B	not in a tandem repeat	another allele here is on D	91
+indel	thin, differs from B	not in a tandem repeat	an indel within 10 bp is on D	353
+indel	thin, differs from B	not in a tandem repeat	both	11
+indel	thin, differs from B	not in a tandem repeat	mixed reads	2
+indel	thin, differs from B	not in a tandem repeat	neither	34
+indel	thin, differs from B	not in a tandem repeat	unclear	267
+indel	thin, differs from B	not in a tandem repeat	too few strains	322
+indel	thin, differs from B	not in a tandem repeat	not in the BXD file	2680
+indel	thin, differs from B	tandem repeat	D	312
+indel	thin, differs from B	tandem repeat	D, with heterozygous calls	101
+indel	thin, differs from B	tandem repeat	D only, mostly heterozygous calls	2
+indel	thin, differs from B	tandem repeat	another allele here is on D	6
+indel	thin, differs from B	tandem repeat	an indel within 10 bp is on D	40
+indel	thin, differs from B	tandem repeat	mixed reads	2
+indel	thin, differs from B	tandem repeat	neither	13
+indel	thin, differs from B	tandem repeat	unclear	488
+indel	thin, differs from B	tandem repeat	too few strains	247
+indel	thin, differs from B	tandem repeat	not in the BXD file	369
+indel	thin, same as B	not in a tandem repeat	D	208
+indel	thin, same as B	not in a tandem repeat	D, with heterozygous calls	53
+indel	thin, same as B	not in a tandem repeat	D only, mostly heterozygous calls	23
+indel	thin, same as B	not in a tandem repeat	another allele here is on D	134
+indel	thin, same as B	not in a tandem repeat	an indel within 10 bp is on D	749
+indel	thin, same as B	not in a tandem repeat	both	2
+indel	thin, same as B	not in a tandem repeat	mixed reads	1
+indel	thin, same as B	not in a tandem repeat	neither	169
+indel	thin, same as B	not in a tandem repeat	unclear	416
+indel	thin, same as B	not in a tandem repeat	too few strains	267
+indel	thin, same as B	not in a tandem repeat	not in the BXD file	8304
+indel	thin, same as B	tandem repeat	D	66
+indel	thin, same as B	tandem repeat	D, with heterozygous calls	77
+indel	thin, same as B	tandem repeat	D only, mostly heterozygous calls	6
+indel	thin, same as B	tandem repeat	another allele here is on D	47
+indel	thin, same as B	tandem repeat	an indel within 10 bp is on D	290
+indel	thin, same as B	tandem repeat	B	1
+indel	thin, same as B	tandem repeat	mixed reads	22
+indel	thin, same as B	tandem repeat	neither	694
+indel	thin, same as B	tandem repeat	unclear	3468
+indel	thin, same as B	tandem repeat	too few strains	1797
+indel	thin, same as B	tandem repeat	not in the BXD file	3718
+indel	sure, same as B	not in a tandem repeat	D	3625
+indel	sure, same as B	not in a tandem repeat	D, with heterozygous calls	457
+indel	sure, same as B	not in a tandem repeat	D only, mostly heterozygous calls	339
+indel	sure, same as B	not in a tandem repeat	another allele here is on D	2051
+indel	sure, same as B	not in a tandem repeat	an indel within 10 bp is on D	25792
+indel	sure, same as B	not in a tandem repeat	B	9
+indel	sure, same as B	not in a tandem repeat	both	26
+indel	sure, same as B	not in a tandem repeat	mixed reads	34
+indel	sure, same as B	not in a tandem repeat	neither	3976
+indel	sure, same as B	not in a tandem repeat	unclear	4808
+indel	sure, same as B	not in a tandem repeat	too few strains	1492
+indel	sure, same as B	not in a tandem repeat	not in the BXD file	451872
+indel	sure, same as B	tandem repeat	D	689
+indel	sure, same as B	tandem repeat	D, with heterozygous calls	416
+indel	sure, same as B	tandem repeat	D only, mostly heterozygous calls	43
+indel	sure, same as B	tandem repeat	another allele here is on D	964
+indel	sure, same as B	tandem repeat	an indel within 10 bp is on D	6208
+indel	sure, same as B	tandem repeat	B	18
+indel	sure, same as B	tandem repeat	both	5
+indel	sure, same as B	tandem repeat	mixed reads	5792
+indel	sure, same as B	tandem repeat	neither	21872
+indel	sure, same as B	tandem repeat	unclear	62126
+indel	sure, same as B	tandem repeat	too few strains	18186
+indel	sure, same as B	tandem repeat	not in the BXD file	150706
+indel	no call	not in a tandem repeat	D	149
+indel	no call	not in a tandem repeat	D, with heterozygous calls	23
+indel	no call	not in a tandem repeat	D only, mostly heterozygous calls	24
+indel	no call	not in a tandem repeat	another allele here is on D	61
+indel	no call	not in a tandem repeat	an indel within 10 bp is on D	361
+indel	no call	not in a tandem repeat	B	1
+indel	no call	not in a tandem repeat	both	3
+indel	no call	not in a tandem repeat	neither	106
+indel	no call	not in a tandem repeat	unclear	248
+indel	no call	not in a tandem repeat	too few strains	228
+indel	no call	not in a tandem repeat	not in the BXD file	7135
+indel	no call	tandem repeat	D	82
+indel	no call	tandem repeat	D, with heterozygous calls	48
+indel	no call	tandem repeat	D only, mostly heterozygous calls	1
+indel	no call	tandem repeat	another allele here is on D	18
+indel	no call	tandem repeat	an indel within 10 bp is on D	172
+indel	no call	tandem repeat	mixed reads	4
+indel	no call	tandem repeat	neither	182
+indel	no call	tandem repeat	unclear	1233
+indel	no call	tandem repeat	too few strains	1397
+indel	no call	tandem repeat	not in the BXD file	2484

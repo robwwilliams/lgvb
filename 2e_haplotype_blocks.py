@@ -16,15 +16,15 @@
 #   - Per locus: number of blocks, median length, and the three measures' mean and SD weighted by block length, and at the peak block.
 #
 # Inputs:  the database (steps 2, 2b, 2d); loci_mm10.txt and bxd_loci_draft_mm10.txt
-# Writes:  haplotype_blocks.tsv and haplotype_block_summary.tsv (in git)
-# Run from the top of the repository:   .venv/bin/python -I 2e_haplotype_blocks.py        (needs numpy)
+# Writes:  UMHET3/variant_browser/haplotype_blocks.tsv and haplotype_block_summary.tsv (in git)
+# Run from the top of the repository:   .venv/bin/python -I UMHET3/variant_browser/2e_haplotype_blocks.py        (needs numpy)
 #
 
 import csv, math, sqlite3, statistics
 import numpy
 
-DATABASE = "file:data/local/founder_db/UMHET3_founder_variants_v5.15_mm10.sqlite?mode=ro"    # 5.15 (28 December 2026): built again from filled founder calls; first built on 5.2
-FOLDER = ""
+DATABASE = "file:data/local/founder_db/UMHET3_founder_variants_v5.17_mm10.sqlite?mode=ro"    # 5.15 (28 December 2026): built again from the calls filled in step 2r; first built on 5.2
+FOLDER = "UMHET3/variant_browser/"
 CHAINS = {"sensitive": (0.02, 1e-3), "mellow": (0.05, 1e-6)}                          # (MISMATCH, SWITCH)
 
 

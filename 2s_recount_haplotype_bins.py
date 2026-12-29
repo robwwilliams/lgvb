@@ -13,20 +13,23 @@
 #   - Check: the rule here, run on the mm10 database, must give exactly the table step 3 has just written.
 #   - Report: how many bins change against version 5.14, in the groups of founders and in the genotypes told apart.
 #   Run step 2p after this one: writing the table again drops the readability columns of step 2p.
+#   Run again for version 5.17 (28 December 2026), against 5.16: step 2w made DBA/2J's call sure at 43,325 SNPs from the
+#   sequenced BXD strains, and 14,837 of them became confident for all founders. VERSION and PREVIOUS name the two versions.
 #
 # Inputs (not in git):  the two databases of version 5.15 (step 2r; the mm10 one after step 3 with WRITE_TABLES = True),
 #                       and the two of version 5.14, read only, for the comparison
 # Writes (not in git):  the table haplotype_bin of the GRCm39 database, and a row of the table source in both databases
-# Writes (in git):      haplotype_bins_recount_run_info.txt
-# Run from the top of the repository:   .venv/bin/python -I 2s_recount_haplotype_bins.py
+# Writes (in git):      UMHET3/variant_browser/haplotype_bins_recount_run_info.txt
+# Run from the top of the repository:   .venv/bin/python -I UMHET3/variant_browser/2s_recount_haplotype_bins.py
 #
 import collections, datetime, os, pathlib, sqlite3, sys, time
 
-NEW = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v5.15_mm10.sqlite",
-       "mm39": "data/local/founder_db/UMHET3_founder_variants_v5.15_mm39.sqlite"}
-OLD = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v5.14_mm10.sqlite",
-       "mm39": "data/local/founder_db/UMHET3_founder_variants_v5.14_mm39.sqlite"}
-RUN_RECORD = "haplotype_bins_recount_run_info.txt"
+VERSION, PREVIOUS = "5.17", "5.16"                                                     # 5.17 (28 December 2026): run again after step 2w set DBA/2J calls from the BXD strains; first run for 5.15 against 5.14
+NEW = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % VERSION,
+       "mm39": "data/local/founder_db/UMHET3_founder_variants_v%s_mm39.sqlite" % VERSION}
+OLD = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % PREVIOUS,
+       "mm39": "data/local/founder_db/UMHET3_founder_variants_v%s_mm39.sqlite" % PREVIOUS}
+RUN_RECORD = "UMHET3/variant_browser/haplotype_bins_recount_run_info.txt"
 BIN, ALIKE_MAX, MIN_RECORDS, FOUNDERS = 100000, 20, 3, "CBHD"                          # the haplotype bins of step 3 (3_export_for_browser.py)
 PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]                               # CB, CH, CD, BH, BD, HD
 ELEVEN = "chromosome, start, records, differ_CB, differ_CH, differ_CD, differ_BH, differ_BD, differ_HD, groups, genotypes"
@@ -90,7 +93,7 @@ changed_total = {}
 for assembly, rows in (("mm10", mm10_rows), ("mm39", mm39_rows)):
     before = {(row[0], row[1]): row for row in readOnly(OLD[assembly]).execute("SELECT %s FROM haplotype_bin" % ELEVEN)}
     now = {(row[0], row[1]): row for row in rows}
-    assert set(before) == set(now), "the bins of 5.14 and 5.15 are not the same set on " + assembly
+    assert set(before) == set(now), "the bins of %s and %s are not the same set on %s" % (PREVIOUS, VERSION, assembly)
     counts_changed = sum(1 for key in now if now[key][3:9] != before[key][3:9])
     groups_changed = collections.Counter((before[key][9], now[key][9]) for key in now if now[key][9] != before[key][9])
     genotypes_changed = collections.Counter((before[key][10], now[key][10]) for key in now if now[key][10] != before[key][10])
@@ -98,19 +101,19 @@ for assembly, rows in (("mm10", mm10_rows), ("mm39", mm39_rows)):
     lines.append("")
     lines.append("%s: %d bins; counts of differing SNPs changed in %d; groups of founders changed in %d; genotypes told apart changed in %d" % (
         assembly, len(now), counts_changed, sum(groups_changed.values()), sum(genotypes_changed.values())))
-    lines.append("  groups, version 5.14 -> version 5.15, the 12 most common changes:")
+    lines.append("  groups, version %s -> version %s, the 12 most common changes:" % (PREVIOUS, VERSION))
     for (old, new), n in groups_changed.most_common(12): lines.append("    %6d  %-22s -> %s" % (n, old, new))
-    lines.append("  genotypes told apart, version 5.14 -> version 5.15:")
+    lines.append("  genotypes told apart, version %s -> version %s:" % (PREVIOUS, VERSION))
     for (old, new), n in sorted(genotypes_changed.items()): lines.append("    %6d  %d -> %d" % (n, old, new))
-    lines.append("  genotypes told apart, bins of version 5.15: " + ", ".join("%d: %d" % item for item in sorted(collections.Counter(row[10] for row in rows).items())))
+    lines.append("  genotypes told apart, bins of version %s: " % VERSION + ", ".join("%d: %d" % item for item in sorted(collections.Counter(row[10] for row in rows).items())))
 
 # ---- Step 4. Each database says so ---------------------------------------------------------------------------------------------------------------
 for assembly, database in (("mm10", mm10), ("mm39", mm39)):
     n_bins, n_groups, n_genotypes = changed_total[assembly]
     database.execute("DELETE FROM source WHERE item = 'not recomputed in version 5.15'")
-    database.execute("INSERT OR REPLACE INTO source VALUES ('haplotype bins in version 5.15', ?)", (
-        "haplotype_bin counted again from the calls of version 5.15 on %s (mm10: step 3; GRCm39: step 2s). Against version 5.14 the groups of founders change in %d of %d bins "
-        "and the genotypes told apart in %d. The haplotype blocks of step 2e were built again from the same calls." % (datetime.date.today().isoformat(), n_groups, n_bins, n_genotypes),))
+    database.execute("INSERT OR REPLACE INTO source VALUES ('haplotype bins in version %s', ?)" % VERSION, (
+        "haplotype_bin counted again from the calls of version %s on %s (mm10: step 3; GRCm39: step 2s). Against version %s the groups of founders change in %d of %d bins "
+        "and the genotypes told apart in %d. The haplotype blocks of step 2e were built again from the same calls." % (VERSION, datetime.date.today().isoformat(), PREVIOUS, n_groups, n_bins, n_genotypes),))
     database.commit()
     assert database.execute("PRAGMA quick_check").fetchone()[0] == "ok"
     database.close()
