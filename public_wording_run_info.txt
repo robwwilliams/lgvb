@@ -1,0 +1,23 @@
+Run record of 2t_public_wording.py: database version 5.16
+written: 2026-12-28 18:27
+python: 3.9.6 on darwin
+
+mm10: UMHET3_founder_variants_v5.16_mm10.sqlite
+  every table but source has the rows of version 5.15, and the evidence columns the same sums: passed (18 tables)
+  short variants 10614401, of them confident 7741576; founder calls filled at 383265 sites
+  SNPs tested in UM-HET3 mice: passes 4959041, fails 217449, in a masked region 68769
+  large variants by what long reads show: not checked (inversions) 68; contradicted in a founder 983; no read 33791; only non-carriers read 24931; seen in a carrier 31259
+  mitochondrial variants: 4
+  source rows reworded: UM-HET3 family evidence credit; UM-HET3 family evidence from
+mm39: UMHET3_founder_variants_v5.16_mm39.sqlite
+  every table but source has the rows of version 5.15, and the evidence columns the same sums: passed (19 tables)
+  short variants 10612240, of them confident 7741332; founder calls filled at 383265 sites
+  SNPs tested in UM-HET3 mice: passes 4959041, fails 217449, in a masked region 68769
+  large variants by what long reads show: not checked (inversions) 68; contradicted in a founder 983; no read 33791; only non-carriers read 24931; seen in a carrier 31259
+  mitochondrial variants: 4
+  source rows reworded: UM-HET3 family evidence credit; UM-HET3 family evidence from
+
+9d921ad0a94f79230d7e92e848a73c118ff12b7df669d9ebb2fde2b918b5d15d  UMHET3_founder_variants_v5.16_mm10.sqlite
+fb510f835503318933b2e3b957918379ab3d879dc412c7217bf1425553dec9d7  UMHET3_founder_variants_v5.16_mm39.sqlite
+
+seconds: 14

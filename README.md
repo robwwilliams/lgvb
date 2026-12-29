@@ -31,15 +31,20 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
-## Checked in long reads of UM-HET3 animals
+## Database 5.16: the founder calls checked in UM-HET3 animals
 
-The folder `umhet3_family_evidence` checks the database's founder calls in Nanopore reads of 36 UM-HET3 animals.
+Version 5.16 of the database (28 December 2026) adds evidence from UM-HET3 animals themselves: short reads of UM-HET3 mice, with a marker set tested on 132 of them, and Nanopore long reads of 36 animals.
 
-- **90,964 large insertions and deletions checked, founder by founder.** 75,001 founder calls are supported and 993 contradicted. The table `3_large_variants_in_long_reads.tsv.gz` gives the reads and a verdict for each variant.
-- **For the BXD family:** of the large variants where DBA/2J differs from C57BL/6J, reads on the D haplotype show 13,438 and contradict 86.
-- **The mitochondrial genome** of all 36 animals is the published BALB/cByJ genome, as the usual cross predicts.
+- **383,265 founder calls filled** where the database was unsure, nearly all for BALB/cByJ. Confident SNPs rise from 6.81 to 7.19 million.
+- **For the BXD family,** 7,428 SNPs gain a sure DBA/2J call that differs from C57BL/6J. No indel or large variant is new. Of the 58,540 large insertions and deletions DBA/2J carries, long reads on the D haplotype show 13,438 and contradict 86.
+- **5.2 million SNPs marked** as passing or failing in the mice. 130,954 SNPs that the database calls with confidence fail: they keep their calls and carry a flag.
+- **90,964 large insertions and deletions given a long-read status.** 75,001 founder calls are supported and 993 contradicted. The folder `umhet3_family_evidence` holds this analysis and its table, `3_large_variants_in_long_reads.tsv.gz`.
+- **The founders' mitochondrial variants,** a new table. All 36 Nanopore animals carry BALB/cByJ mitochondria.
+- **Haplotype bins counted again** from the filled calls (step `2s` on GRCm39). The groups of founders change in 152 of 25,589 bins, each time toward more genotypes told apart.
 
-These results are not in the database yet. The data come from a collaboration led by Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
+The page in this repository still reads an earlier database. The current page, version 23.53, reads database 5.16 and says all this row by row in its Flags column; Rob shares it with the database.
+
+These data come from a collaboration of Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
 
 ## Making one for your own paper
 
@@ -61,6 +66,8 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `2b` to `2o` | Add one layer each: structural variants, impact scores, copy number, haplotype blocks, transposons, inversions, variant IDs, B6J-private sites, microsatellites, colony variants, aging genes, tandem repeats, BXD short tandem repeats |
 | `2p_add_bin_readability.py` | Say whether each 100 kb bin could be read at all, so that founders who look alike are not mistaken for identical by descent |
 | `2q_correct_bxd_str_units.py` | Give each BXD tandem repeat its true unit length, motif and end, taken from the calls themselves, and its place on GRCm39. Corrects step `2n`, whose inferred unit was a multiple of the true one at 12.7% of repeats. Run it last |
+| `2s_recount_haplotype_bins.py` | Count the haplotype bins again after founder calls were filled, on GRCm39; step 3 does it on mm10, and steps `2p` and `2e` are then run again |
+| `2t_public_wording.py` | Make database 5.16 from 5.15: the same data, with the rows that describe its UM-HET3 evidence reworded. The step that wrote that evidence into 5.15 is not in this repository |
 | `3_export_for_browser.py` | Write the self-contained page and one data file per locus |
 | `3b_cut_locus_figures.py` | Cut the figure of each locus from the paper's maps |
 | `4_package_for_sharing.py` | Build the ZIP that gets sent out |

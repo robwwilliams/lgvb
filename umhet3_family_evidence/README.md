@@ -29,4 +29,4 @@ Each step writes a run record (`*_run_info.txt`) with its settings and full coun
 - **Step 3 reads insertions and deletions from the alignments,** so an insertion is seen only by a read long enough to hold it, and inversions are not checked.
 - **Mitochondrial strain sites** are from GenBank EF108333 (BALB/cByJ), EF108335 (C3H/HeJ) and EF108337 (DBA/2J), of Yu et al. 2009 (Genome Res 19:159): 8889, 9348 and 9461. A run of A near 9821 also differs, but Nanopore reads miscount it.
 - **Step 1b is exploratory:** its same-line rule was set after step 1's rule proved too strict.
-- **These results are not in the database of this repository yet.**
+- **In the database:** version 5.16 carries step 3's verdict for each large variant (`long_read_status` and the columns beside it) and the mitochondrial variants.

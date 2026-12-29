@@ -23,7 +23,7 @@
 import csv, math, sqlite3, statistics
 import numpy
 
-DATABASE = "file:data/local/founder_db/UMHET3_founder_variants_v5.2_mm10.sqlite?mode=ro"
+DATABASE = "file:data/local/founder_db/UMHET3_founder_variants_v5.15_mm10.sqlite?mode=ro"    # 5.15 (28 December 2026): built again from filled founder calls; first built on 5.2
 FOLDER = ""
 CHAINS = {"sensitive": (0.02, 1e-3), "mellow": (0.05, 1e-6)}                          # (MISMATCH, SWITCH)
 

@@ -132,6 +132,26 @@ def rowsOf(database, chromosome, start, end, variant_condition="", condition_val
             motif, copies, kind = sv_repeats[row[0]]
             row[25] = "%s|%s|%d|%s" % (motif, motif, copies or 0, kind)
             row[17] = "; ".join([x for x in [row[17], "tandem repeat of %s, about %d copies: %s" % (motif, copies or 0, words[kind])] if x])
+    if "umhet3_marker" in variant_columns_now:                                          # database 5.15 (step 2r): the founder calls against UM-HET3 animals themselves
+        names = {"C": "BALB/cByJ", "H": "C3H/HeJ", "D": "DBA/2J"}
+        checked = {variant: (filled, marker, judged, discordant) for variant, filled, marker, judged, discordant in database.execute(
+            "SELECT id, filled_founders, umhet3_marker, umhet3_mice_judged, umhet3_discordant FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? "
+            "AND (filled_founders IS NOT NULL OR umhet3_marker IN ('fails', 'masked region'))", (chromosome, start, end))}
+        for row in rows:
+            if row[0] not in checked: continue
+            filled, marker, judged, discordant = checked[row[0]]
+            said = []
+            if filled: said.append("call of %s filled from the Mouse Genomes Project at a marker that fits 132 UM-HET3 mice" % " and ".join(names[f] for f in filled.split("+")))
+            if marker == "fails": said.append("fails in UM-HET3 mice: at odds with the neighboring haplotype in %d%% of %d mice" % (round(100 * (discordant or 0)), judged or 0))
+            elif marker == "masked region": said.append("in a region where haplotype calls of UM-HET3 mice are unreliable")
+            row[17] = "; ".join([x for x in [row[17]] + said if x])
+        long_reads = {"SV%d" % sv: (status, reads) for sv, status, reads in database.execute(
+            "SELECT id, long_read_status, long_reads FROM structural_variant WHERE chromosome = ? AND start <= ? AND end >= ? AND long_read_status IS NOT NULL "
+            "AND long_read_status != 'no read'", (chromosome, end, start))}
+        for row in svs:
+            if row[0] not in long_reads: continue
+            status, reads = long_reads[row[0]]
+            row[17] = "; ".join([x for x in [row[17], "long reads of UM-HET3 animals: %s (reads with the variant/with the reference, by founder: %s)" % (status, reads)] if x])
     if "bxd_str_id" in variant_columns_now:                                            # database 5.10 (step 2n): the BXD STR genotypes of Maksimov et al. 2023
         linked = {variant: rest for variant, *rest in database.execute(
             "SELECT v.id, s.motif, s.c57bl6j_copies, s.dba2j_copies, s.called, s.lengths, s.bxd_specific, s.eva_ss FROM variant v JOIN bxd_str s ON s.id = v.bxd_str_id "

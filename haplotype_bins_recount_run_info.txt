@@ -1,0 +1,53 @@
+Run record of 2s_recount_haplotype_bins.py
+written: 2026-12-28 15:21
+python: 3.9.6 on darwin
+rule: bins of 100000 bp; two founders alike at no more than 20 confident SNPs; under 3 records, no data
+
+the bin rule here, run on mm10, gives the table step 3 wrote (25589 bins)          passed
+GRCm39: bins written                                                                25569
+
+mm10: 25589 bins; counts of differing SNPs changed in 13366; groups of founders changed in 152; genotypes told apart changed in 145
+  groups, version 5.14 -> version 5.15, the 12 most common changes:
+        66  C=B=H=D                -> C=H=D | B
+        17  C=B=H=D                -> C=H | B=D
+        11  C=B=H=D                -> C=H | B | D
+        11  C=H | B=D              -> C=H | B | D
+         7  C=B | H=D              -> C | B | H=D
+         4  C=B=H | D              -> C=H | B | D
+         4  C=H=D | B              -> C=D | B | H
+         4  C=D | B=H              -> C=D | B | H
+         4  C=B=H=D                -> C=B=H | D
+         3  C=B=H=D                -> C=D | B=H
+         3  C=H=D | B              -> C=H | B | D
+         3  C=B=H=D                -> C | B=H=D
+  genotypes told apart, version 5.14 -> version 5.15:
+        82  1 -> 2
+        20  1 -> 3
+        12  1 -> 4
+        15  2 -> 4
+        16  3 -> 4
+  genotypes told apart, bins of version 5.15: 0: 76, 1: 9664, 2: 10249, 3: 2054, 4: 3546
+
+mm39: 25569 bins; counts of differing SNPs changed in 13429; groups of founders changed in 152; genotypes told apart changed in 145
+  groups, version 5.14 -> version 5.15, the 12 most common changes:
+        65  C=B=H=D                -> C=H=D | B
+        16  C=B=H=D                -> C=H | B=D
+        14  C=B=H=D                -> C=H | B | D
+         9  C=H | B=D              -> C=H | B | D
+         8  C=B | H=D              -> C | B | H=D
+         6  C=H=D | B              -> C=H | B | D
+         4  C=D | B=H              -> C=D | B | H
+         4  C=B=H=D                -> C | B=H=D
+         3  C=H=D | B              -> C | B | H=D
+         3  C=B=H=D                -> C=D | B=H
+         3  C=B=H | D              -> C=H | B | D
+         3  C=B=D | H              -> C=D | B | H
+  genotypes told apart, version 5.14 -> version 5.15:
+        83  1 -> 2
+        19  1 -> 3
+        16  1 -> 4
+        13  2 -> 4
+        14  3 -> 4
+  genotypes told apart, bins of version 5.15: 0: 75, 1: 9655, 2: 10244, 3: 2068, 4: 3527
+
+seconds: 15
