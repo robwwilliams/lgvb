@@ -15,6 +15,10 @@
 #   Run step 2p after this one: writing the table again drops the readability columns of step 2p.
 #   Run again for version 5.17 (28 December 2026), against 5.16: step 2w made DBA/2J's call sure at 43,325 SNPs from the
 #   sequenced BXD strains, and 14,837 of them became confident for all founders. VERSION and PREVIOUS name the two versions.
+#   Run again for version 5.18 (29 December 2026), against 5.17: step 2z moved 205,758 DBA/2J variants from the BXD strains
+#   into variant. BALB/cByJ and C3H/HeJ have no call there, so no bin should change; the run is the check of that.
+#   A first run counted the new rows as records, and two bins went from "no data" to "C=B=H=D" for it. Steps 3, 2s and 2p
+#   now count only the rows of the founders' callset (in_callset = 1).
 #
 # Inputs (not in git):  the two databases of version 5.15 (step 2r; the mm10 one after step 3 with WRITE_TABLES = True),
 #                       and the two of version 5.14, read only, for the comparison
@@ -24,7 +28,7 @@
 #
 import collections, datetime, os, pathlib, sqlite3, sys, time
 
-VERSION, PREVIOUS = "5.17", "5.16"                                                     # 5.17 (28 December 2026): run again after step 2w set DBA/2J calls from the BXD strains; first run for 5.15 against 5.14
+VERSION, PREVIOUS = "5.18", "5.17"                                                     # 5.17 (28 December 2026): run again after step 2w set DBA/2J calls from the BXD strains; first run for 5.15 against 5.14
 NEW = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % VERSION,
        "mm39": "data/local/founder_db/UMHET3_founder_variants_v%s_mm39.sqlite" % VERSION}
 OLD = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % PREVIOUS,
@@ -49,7 +53,8 @@ def genotypesToldApart(groups):                                                 
     return len({frozenset((of[mother], of[father])) for mother in (0, 1) for father in (2, 3)})
 
 def haplotypeBins(database):                                                           # rows of the table haplotype_bin, from the table variant
-    records = dict((((chromosome, bin_number), n) for chromosome, bin_number, n in database.execute("SELECT chromosome, position / ?, COUNT(*) FROM variant GROUP BY 1, 2", (BIN,))))
+    of_callset = " WHERE in_callset = 1" if "in_callset" in [row[1] for row in database.execute("PRAGMA table_info(variant)")] else ""      # version 5.18, as in step 3: only the callset's rows are counted
+    records = dict((((chromosome, bin_number), n) for chromosome, bin_number, n in database.execute("SELECT chromosome, position / ?, COUNT(*) FROM variant" + of_callset + " GROUP BY 1, 2", (BIN,))))
     by_pattern = {}
     for chromosome, bin_number, pattern, n in database.execute("SELECT chromosome, position / ?, pattern, COUNT(*) FROM variant WHERE confident = 1 AND kind = 'SNP' GROUP BY 1, 2, 3", (BIN,)):
         by_pattern.setdefault((chromosome, bin_number), {})[pattern] = n
@@ -93,14 +98,17 @@ changed_total = {}
 for assembly, rows in (("mm10", mm10_rows), ("mm39", mm39_rows)):
     before = {(row[0], row[1]): row for row in readOnly(OLD[assembly]).execute("SELECT %s FROM haplotype_bin" % ELEVEN)}
     now = {(row[0], row[1]): row for row in rows}
-    assert set(before) == set(now), "the bins of %s and %s are not the same set on %s" % (PREVIOUS, VERSION, assembly)
-    counts_changed = sum(1 for key in now if now[key][3:9] != before[key][3:9])
-    groups_changed = collections.Counter((before[key][9], now[key][9]) for key in now if now[key][9] != before[key][9])
-    genotypes_changed = collections.Counter((before[key][10], now[key][10]) for key in now if now[key][10] != before[key][10])
+    assert set(before) <= set(now), "bins of %s are missing from %s on %s" % (PREVIOUS, VERSION, assembly)
+    added = sorted(set(now) - set(before))                                             # version 5.18: a bin where the callset had no record at all can gain one from the BXD strains
+    shared = [key for key in now if key in before]
+    counts_changed = sum(1 for key in shared if now[key][3:9] != before[key][3:9])
+    groups_changed = collections.Counter((before[key][9], now[key][9]) for key in shared if now[key][9] != before[key][9])
+    genotypes_changed = collections.Counter((before[key][10], now[key][10]) for key in shared if now[key][10] != before[key][10])
     changed_total[assembly] = (len(now), sum(groups_changed.values()), sum(genotypes_changed.values()))
     lines.append("")
     lines.append("%s: %d bins; counts of differing SNPs changed in %d; groups of founders changed in %d; genotypes told apart changed in %d" % (
         assembly, len(now), counts_changed, sum(groups_changed.values()), sum(genotypes_changed.values())))
+    if added: lines.append("  bins new in version %s (no record in %s): %s" % (VERSION, PREVIOUS, "; ".join("Chr %s at %.1f Mb, groups '%s'" % (key[0], key[1] / 1e6, now[key][9]) for key in added)))
     lines.append("  groups, version %s -> version %s, the 12 most common changes:" % (PREVIOUS, VERSION))
     for (old, new), n in groups_changed.most_common(12): lines.append("    %6d  %-22s -> %s" % (n, old, new))
     lines.append("  genotypes told apart, version %s -> version %s:" % (PREVIOUS, VERSION))

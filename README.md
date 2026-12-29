@@ -31,6 +31,18 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
+## Database 5.18: the variants from the BXD strains join the main table
+
+Version 5.17 kept the DBA/2J variants that the BXD strains added in a table of their own. Version 5.18 (29 December 2026) moves them into the main table. Rob Williams: "Given the evident lack of an epoch effect I think we can merge these 'BXD' variants into the main DBA/2J founder database."
+
+- **They are DBA/2J's own** (step `2x`): among the samples with the D haplotype at a place, the new SNPs are homozygous in 98.30% of those of epochs 1 and 2 and in 98.30% of the later ones. None is missing from the early epochs.
+- **The Sanger DBA/2J mouse has them too** (steps `10` to `10b`): its reads show them, though the aligner had placed most reads at the new indels without the gap. The same steps show why one inbred mouse was called with two alleles at two thirds of its indels: a read with the indel near its end is placed without the gap, and a caller that counts reads where they were placed takes it for a read of the reference.
+- **Sorted by sequence first** (step `2y`): two callers can write one small change in different pieces. 205,758 variants add to the callset or replace a doubtful call, and were merged (step `2z`). 20,491 write a listed change differently, 55,123 contradict a call the callset was sure of, and 2,631 were not compared: these stay in `bxd_variant` and are not counted.
+- **BALB/cByJ and C3H/HeJ have not been read** at the merged places, so their calls are blank there.
+- **Confident variants between C57BL/6J and DBA/2J:** 6.13 million.
+
+`MANUAL.md` has the details under *The strains' variants join the main table*.
+
 ## Database 5.17: DBA/2J's alleles settled by the sequenced BXD strains
 
 Until version 5.16 every DBA/2J allele in the database rested on one DBA/2J sample, and 1.52 million of the 7.14 million variants at which DBA/2J seemed to differ from C57BL/6J were in doubt. Version 5.17 (28 December 2026) settles them another way. The idea is Rob Williams's: every BXD strain carries the B or the D haplotype at any place, so a variant that DBA/2J carried when the family was founded is homozygous in the strains with D there and absent from the strains with B. Noise does not follow the haplotypes.
@@ -56,7 +68,7 @@ Version 5.16 of the database (28 December 2026) adds evidence from UM-HET3 anima
 - **The founders' mitochondrial variants,** a new table. All 36 Nanopore animals carry BALB/cByJ mitochondria.
 - **Haplotype bins counted again** from the filled calls (step `2s` on GRCm39). The groups of founders change in 152 of 25,589 bins, each time toward more genotypes told apart.
 
-The page in this repository still reads an earlier database. The current page, version 23.57, reads database 5.17 and says all this row by row in its Flags column; Rob shares it with the database.
+The page in this repository still reads an earlier database. The current page, version 23.58, reads database 5.18 and says all this row by row in its Flags column; Rob shares it with the database.
 
 These data come from a collaboration of Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
 
@@ -85,6 +97,12 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `2u_fetch_sasani_bxd_calls.py` | Fetch the joint calls of the sequenced BXD strains (Sasani et al. 2022) from ENA, 33 GB, and check every compressed block and the MD5. |
 | `2v_bxd_strains_judge_d_calls.py` | Give every allele of those calls a verdict by how it follows the strains' B and D haplotypes, and every SNP and short indel of the database the verdict of DBA/2J's allele. |
 | `2w_add_bxd_strain_evidence.py` | Make database 5.17 from 5.16: the verdicts, DBA/2J's call made sure where the verdict is strict, and the table `bxd_variant`. Its annotation code must first give back what the database holds for 2,800 rows already in it. |
+| `2x_new_variants_by_epoch.py` | A check: are the variants the strains added carried alike in every epoch of the BXD family? Writes nothing to the database. |
+| `2y_sort_new_variants_by_sequence.py` | Compare the callset's and the strains' descriptions of DBA/2J as sequences, and sort each added variant: adds, replaces a doubtful call, written differently, differs from a sure call. |
+| `2z_merge_bxd_variants.py` | Make database 5.18 from 5.17: the variants that add or replace become rows of `variant`; the rest stay in `bxd_variant` with their class. |
+| `10_reads_at_doubtful_indels.py` | Read the Sanger DBA/2J reads over sampled indels and SNPs of Chr 19 (a slice of the project's alignment file) and class each read: placed with the gap, or without. |
+| `10a_indels_by_length_and_window.py` | Every indel call of DBA/2J on Chr 19 by its length, by how far it can slide, and by the state of its call. |
+| `10b_score_reads_against_both_sequences.py` | Score each of those reads against the reference and against the reference with the indel, and call each indel by one rule from reads counted both ways. |
 | `3_export_for_browser.py` | Write the self-contained page and one data file per locus |
 | `3b_cut_locus_figures.py` | Cut the figure of each locus from the paper's maps |
 | `4_package_for_sharing.py` | Build the ZIP that gets sent out |

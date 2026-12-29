@@ -1,0 +1,74 @@
+2x_new_variants_by_epoch.py, run 29 December 2026 07:35 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6, numpy 2.0.2, pysam 0.24.1), 450 seconds
+The plan was fixed before the run (see the header of the code).
+
+BXD samples by epoch (GeneNetwork's case attribute Epoch): 1: 25, 2: 7, 3a: 11, 3b: 38, 4: 23, 5: 19, 6: 23, none given: 7
+EARLY (epochs 1 and 2): 32 samples. LATER: 121 samples.
+Check: 284003 rows of bxd_variant read; 0 not found again in the BXD file; 0 not given the verdict D again (both should be 0).
+
+Table 1. The pattern of each allele (shares are of the samples with the D haplotype there and a call; SHARE = 0.90; at least 5 early and 15 later samples)
+  class                               alleles             every epoch       later epochs only       early epochs only              in between   too few early samples
+  new SNPs                            109,255        100,125 (91.64%)              0 ( 0.00%)              0 ( 0.00%)          7,074 ( 6.47%)          2,056 ( 1.88%)
+  new short indels                    112,306        101,835 (90.68%)              0 ( 0.00%)              0 ( 0.00%)          9,355 ( 8.33%)          1,116 ( 0.99%)
+  indels beside a listed indel         62,442         57,653 (92.33%)              0 ( 0.00%)              0 ( 0.00%)          4,524 ( 7.25%)            265 ( 0.42%)
+  control SNPs                      4,699,419      4,657,028 (99.10%)              0 ( 0.00%)              0 ( 0.00%)         32,851 ( 0.70%)          9,540 ( 0.20%)
+  control indels                      264,060        250,215 (94.76%)              0 ( 0.00%)              0 ( 0.00%)         13,296 ( 5.04%)            549 ( 0.21%)
+
+Table 2. Support by epoch, pooled over the alleles of a class: of the samples with the D haplotype and a call, the share homozygous for the allele
+  class                                    1           2          3a          3b           4           5           6  none given       early       later
+  new SNPs                            98.29%      98.33%      98.38%      98.30%      98.38%      98.23%      98.26%      98.29%      98.30%      98.30%
+  new short indels                    97.89%      97.89%      98.02%      97.88%      97.99%      97.80%      97.87%      97.87%      97.89%      97.90%
+  indels beside a listed indel        98.05%      98.03%      98.13%      98.03%      98.13%      97.94%      98.00%      98.12%      98.05%      98.05%
+  control SNPs                        99.56%      99.51%      99.57%      99.51%      99.58%      99.45%      99.49%      99.52%      99.55%      99.52%
+  control indels                      98.58%      98.52%      98.61%      98.47%      98.62%      98.42%      98.48%      98.55%      98.56%      98.51%
+  the same, heterozygous:
+  new SNPs                             1.51%       1.47%       1.43%       1.51%       1.45%       1.57%       1.55%       1.54%       1.50%       1.51%
+  new short indels                     1.48%       1.47%       1.39%       1.51%       1.43%       1.59%       1.54%       1.53%       1.48%       1.50%
+  indels beside a listed indel         1.44%       1.48%       1.37%       1.48%       1.40%       1.57%       1.51%       1.45%       1.45%       1.47%
+  control SNPs                         0.41%       0.45%       0.39%       0.45%       0.38%       0.51%       0.47%       0.44%       0.42%       0.44%
+  control indels                       1.02%       1.08%       1.00%       1.11%       0.99%       1.15%       1.11%       1.05%       1.03%       1.08%
+  and of the samples with the B haplotype and a call, the share that are reference:
+  new SNPs                            99.70%      99.72%      99.70%      99.71%      99.72%      99.69%      99.72%      99.71%      99.70%      99.71%
+  new short indels                    99.59%      99.60%      99.62%      99.61%      99.63%      99.58%      99.62%      99.63%      99.59%      99.61%
+  indels beside a listed indel        99.74%      99.76%      99.76%      99.77%      99.77%      99.75%      99.77%      99.78%      99.74%      99.77%
+  control SNPs                        99.93%      99.95%      99.93%      99.95%      99.95%      99.92%      99.94%      99.95%      99.93%      99.94%
+  control indels                      99.42%      99.42%      99.44%      99.42%      99.47%      99.40%      99.43%      99.41%      99.42%      99.43%
+
+Table 3. What was left behind: all alleles of the BXD file on the D haplotype of some epochs only, with the B-haplotype samples reference (a count; no call is made)
+  later epochs only  SNP          205   DBA/2J in database 5.16: sure, differs from B 205
+  later epochs only  indel         36   DBA/2J in database 5.16: sure, differs from B 10; two alleles 14; not in the database 12
+  early epochs only  SNP            5   DBA/2J in database 5.16: sure, differs from B 1; sure, same as B 4
+  early epochs only  indel         12   DBA/2J in database 5.16: sure, same as B 4; not in the database 8
+
+Table 4 (added after the trial on Chr 19). Alleles by the share of early samples and of later samples that are homozygous (D haplotype, with a call; at least 5 early and 15 later samples)
+  new SNPs: 107,199 alleles
+    early / later                     under 10%           10% to 50%           50% to 90%          90% or more
+    under 10%                       0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    10% to 50%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    50% to 90%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)      5,630 ( 5.252%)
+    90% or more                     0 ( 0.000%)          0 ( 0.000%)      1,444 ( 1.347%)    100,125 (93.401%)
+  new short indels: 111,190 alleles
+    early / later                     under 10%           10% to 50%           50% to 90%          90% or more
+    under 10%                       0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    10% to 50%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    50% to 90%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)      7,409 ( 6.663%)
+    90% or more                     0 ( 0.000%)          0 ( 0.000%)      1,946 ( 1.750%)    101,835 (91.586%)
+  indels beside a listed indel: 62,177 alleles
+    early / later                     under 10%           10% to 50%           50% to 90%          90% or more
+    under 10%                       0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    10% to 50%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    50% to 90%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)      3,580 ( 5.758%)
+    90% or more                     0 ( 0.000%)          0 ( 0.000%)        944 ( 1.518%)     57,653 (92.724%)
+  control SNPs: 4,689,879 alleles
+    early / later                     under 10%           10% to 50%           50% to 90%          90% or more
+    under 10%                       0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    10% to 50%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)         29 ( 0.001%)
+    50% to 90%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)     29,672 ( 0.633%)
+    90% or more                     0 ( 0.000%)          0 ( 0.000%)      3,150 ( 0.067%)  4,657,028 (99.300%)
+  control indels: 263,511 alleles
+    early / later                     under 10%           10% to 50%           50% to 90%          90% or more
+    under 10%                       0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)
+    10% to 50%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)          1 ( 0.000%)
+    50% to 90%                      0 ( 0.000%)          0 ( 0.000%)          0 ( 0.000%)     10,585 ( 4.017%)
+    90% or more                     0 ( 0.000%)          0 ( 0.000%)      2,710 ( 1.028%)    250,215 (94.954%)
+
+Chromosomes: 1 (2,596,626 alleles, 191 s), 2 (2,315,733 alleles, 155 s), 3 (1,948,954 alleles, 128 s), 4 (1,924,816 alleles, 129 s), 5 (1,846,637 alleles, 122 s), 6 (1,775,614 alleles, 116 s), 7 (1,851,368 alleles, 122 s), 8 (1,737,805 alleles, 114 s), 9 (1,559,690 alleles, 105 s), 10 (1,499,667 alleles, 107 s), 11 (1,695,496 alleles, 121 s), 12 (1,435,757 alleles, 104 s), 13 (1,367,259 alleles, 94 s), 14 (1,642,536 alleles, 114 s), 15 (1,222,617 alleles, 83 s), 16 (1,117,511 alleles, 72 s), 17 (1,243,082 alleles, 73 s), 18 (1,020,565 alleles, 61 s), 19 (802,046 alleles, 49 s), X (3,912,806 alleles, 223 s)

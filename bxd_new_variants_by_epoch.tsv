@@ -1,0 +1,354 @@
+table	class	row	column	value
+pattern	new SNPs	every epoch	alleles	100125
+pattern	new SNPs	later epochs only	alleles	0
+pattern	new SNPs	early epochs only	alleles	0
+pattern	new SNPs	in between	alleles	7074
+pattern	new SNPs	too few early samples	alleles	2056
+pattern	new short indels	every epoch	alleles	101835
+pattern	new short indels	later epochs only	alleles	0
+pattern	new short indels	early epochs only	alleles	0
+pattern	new short indels	in between	alleles	9355
+pattern	new short indels	too few early samples	alleles	1116
+pattern	indels beside a listed indel	every epoch	alleles	57653
+pattern	indels beside a listed indel	later epochs only	alleles	0
+pattern	indels beside a listed indel	early epochs only	alleles	0
+pattern	indels beside a listed indel	in between	alleles	4524
+pattern	indels beside a listed indel	too few early samples	alleles	265
+pattern	control SNPs	every epoch	alleles	4657028
+pattern	control SNPs	later epochs only	alleles	0
+pattern	control SNPs	early epochs only	alleles	0
+pattern	control SNPs	in between	alleles	32851
+pattern	control SNPs	too few early samples	alleles	9540
+pattern	control indels	every epoch	alleles	250215
+pattern	control indels	later epochs only	alleles	0
+pattern	control indels	early epochs only	alleles	0
+pattern	control indels	in between	alleles	13296
+pattern	control indels	too few early samples	alleles	549
+epoch	new SNPs	1	D samples	1227485
+epoch	new SNPs	1	D homozygous	1206472
+epoch	new SNPs	1	D heterozygous	18546
+epoch	new SNPs	1	D reference	591
+epoch	new SNPs	1	B samples	1368394
+epoch	new SNPs	1	B reference	1364244
+epoch	new SNPs	2	D samples	349758
+epoch	new SNPs	2	D homozygous	343903
+epoch	new SNPs	2	D heterozygous	5146
+epoch	new SNPs	2	D reference	194
+epoch	new SNPs	2	B samples	376495
+epoch	new SNPs	2	B reference	375443
+epoch	new SNPs	3a	D samples	480982
+epoch	new SNPs	3a	D homozygous	473191
+epoch	new SNPs	3a	D heterozygous	6900
+epoch	new SNPs	3a	D reference	210
+epoch	new SNPs	3a	B samples	671598
+epoch	new SNPs	3a	B reference	669587
+epoch	new SNPs	3b	D samples	1841171
+epoch	new SNPs	3b	D homozygous	1809861
+epoch	new SNPs	3b	D heterozygous	27711
+epoch	new SNPs	3b	D reference	804
+epoch	new SNPs	3b	B samples	2112659
+epoch	new SNPs	3b	B reference	2106496
+epoch	new SNPs	4	D samples	1128209
+epoch	new SNPs	4	D homozygous	1109880
+epoch	new SNPs	4	D heterozygous	16310
+epoch	new SNPs	4	D reference	414
+epoch	new SNPs	4	B samples	1230123
+epoch	new SNPs	4	B reference	1226696
+epoch	new SNPs	5	D samples	849893
+epoch	new SNPs	5	D homozygous	834848
+epoch	new SNPs	5	D heterozygous	13382
+epoch	new SNPs	5	D reference	341
+epoch	new SNPs	5	B samples	1080462
+epoch	new SNPs	5	B reference	1077064
+epoch	new SNPs	6	D samples	1091507
+epoch	new SNPs	6	D homozygous	1072554
+epoch	new SNPs	6	D heterozygous	16869
+epoch	new SNPs	6	D reference	455
+epoch	new SNPs	6	B samples	1196608
+epoch	new SNPs	6	B reference	1193236
+epoch	new SNPs	none given	D samples	245418
+epoch	new SNPs	none given	D homozygous	241220
+epoch	new SNPs	none given	D heterozygous	3778
+epoch	new SNPs	none given	D reference	75
+epoch	new SNPs	none given	B samples	288414
+epoch	new SNPs	none given	B reference	287573
+epoch	new short indels	1	D samples	1294316
+epoch	new short indels	1	D homozygous	1266965
+epoch	new short indels	1	D heterozygous	19185
+epoch	new short indels	1	D reference	2956
+epoch	new short indels	1	B samples	1405617
+epoch	new short indels	1	B reference	1399838
+epoch	new short indels	2	D samples	369159
+epoch	new short indels	2	D homozygous	361373
+epoch	new short indels	2	D heterozygous	5410
+epoch	new short indels	2	D reference	969
+epoch	new short indels	2	B samples	386469
+epoch	new short indels	2	B reference	384906
+epoch	new short indels	3a	D samples	502861
+epoch	new short indels	3a	D homozygous	492917
+epoch	new short indels	3a	D heterozygous	7009
+epoch	new short indels	3a	D reference	997
+epoch	new short indels	3a	B samples	694656
+epoch	new short indels	3a	B reference	692041
+epoch	new short indels	3b	D samples	1937154
+epoch	new short indels	3b	D homozygous	1896107
+epoch	new short indels	3b	D heterozygous	29155
+epoch	new short indels	3b	D reference	4049
+epoch	new short indels	3b	B samples	2180412
+epoch	new short indels	3b	B reference	2171831
+epoch	new short indels	4	D samples	1184712
+epoch	new short indels	4	D homozygous	1160936
+epoch	new short indels	4	D heterozygous	16948
+epoch	new short indels	4	D reference	2439
+epoch	new short indels	4	B samples	1265964
+epoch	new short indels	4	B reference	1261302
+epoch	new short indels	5	D samples	892141
+epoch	new short indels	5	D homozygous	872510
+epoch	new short indels	5	D heterozygous	14218
+epoch	new short indels	5	D reference	1875
+epoch	new short indels	5	B samples	1112235
+epoch	new short indels	5	B reference	1107528
+epoch	new short indels	6	D samples	1145457
+epoch	new short indels	6	D homozygous	1121011
+epoch	new short indels	6	D heterozygous	17613
+epoch	new short indels	6	D reference	2541
+epoch	new short indels	6	B samples	1232785
+epoch	new short indels	6	B reference	1228064
+epoch	new short indels	none given	D samples	256858
+epoch	new short indels	none given	D homozygous	251378
+epoch	new short indels	none given	D heterozygous	3929
+epoch	new short indels	none given	D reference	556
+epoch	new short indels	none given	B samples	298293
+epoch	new short indels	none given	B reference	297184
+epoch	indels beside a listed indel	1	D samples	743289
+epoch	indels beside a listed indel	1	D homozygous	728812
+epoch	indels beside a listed indel	1	D heterozygous	10736
+epoch	indels beside a listed indel	1	D reference	1066
+epoch	indels beside a listed indel	1	B samples	781962
+epoch	indels beside a listed indel	1	B reference	779928
+epoch	indels beside a listed indel	2	D samples	212248
+epoch	indels beside a listed indel	2	D homozygous	208068
+epoch	indels beside a listed indel	2	D heterozygous	3132
+epoch	indels beside a listed indel	2	D reference	298
+epoch	indels beside a listed indel	2	B samples	214848
+epoch	indels beside a listed indel	2	B reference	214323
+epoch	indels beside a listed indel	3a	D samples	288649
+epoch	indels beside a listed indel	3a	D homozygous	283255
+epoch	indels beside a listed indel	3a	D heterozygous	3963
+epoch	indels beside a listed indel	3a	D reference	407
+epoch	indels beside a listed indel	3a	B samples	386296
+epoch	indels beside a listed indel	3a	B reference	385376
+epoch	indels beside a listed indel	3b	D samples	1106046
+epoch	indels beside a listed indel	3b	D homozygous	1084269
+epoch	indels beside a listed indel	3b	D heterozygous	16352
+epoch	indels beside a listed indel	3b	D reference	1436
+epoch	indels beside a listed indel	3b	B samples	1219665
+epoch	indels beside a listed indel	3b	B reference	1216866
+epoch	indels beside a listed indel	4	D samples	675486
+epoch	indels beside a listed indel	4	D homozygous	662858
+epoch	indels beside a listed indel	4	D heterozygous	9478
+epoch	indels beside a listed indel	4	D reference	869
+epoch	indels beside a listed indel	4	B samples	706545
+epoch	indels beside a listed indel	4	B reference	704943
+epoch	indels beside a listed indel	5	D samples	511343
+epoch	indels beside a listed indel	5	D homozygous	500827
+epoch	indels beside a listed indel	5	D heterozygous	8019
+epoch	indels beside a listed indel	5	D reference	683
+epoch	indels beside a listed indel	5	B samples	619082
+epoch	indels beside a listed indel	5	B reference	617535
+epoch	indels beside a listed indel	6	D samples	655551
+epoch	indels beside a listed indel	6	D homozygous	642469
+epoch	indels beside a listed indel	6	D heterozygous	9895
+epoch	indels beside a listed indel	6	D reference	954
+epoch	indels beside a listed indel	6	B samples	687784
+epoch	indels beside a listed indel	6	B reference	686207
+epoch	indels beside a listed indel	none given	D samples	147483
+epoch	indels beside a listed indel	none given	D homozygous	144712
+epoch	indels beside a listed indel	none given	D heterozygous	2134
+epoch	indels beside a listed indel	none given	D reference	171
+epoch	indels beside a listed indel	none given	B samples	165663
+epoch	indels beside a listed indel	none given	B reference	165298
+epoch	control SNPs	1	D samples	56557646
+epoch	control SNPs	1	D homozygous	56306051
+epoch	control SNPs	1	D heterozygous	231622
+epoch	control SNPs	1	D reference	1644
+epoch	control SNPs	1	B samples	59050558
+epoch	control SNPs	1	B reference	59007892
+epoch	control SNPs	2	D samples	16189671
+epoch	control SNPs	2	D homozygous	16110352
+epoch	control SNPs	2	D heterozygous	73504
+epoch	control SNPs	2	D reference	235
+epoch	control SNPs	2	B samples	16234083
+epoch	control SNPs	2	B reference	16225178
+epoch	control SNPs	3a	D samples	22112216
+epoch	control SNPs	3a	D homozygous	22017664
+epoch	control SNPs	3a	D heterozygous	86579
+epoch	control SNPs	3a	D reference	785
+epoch	control SNPs	3a	B samples	29009578
+epoch	control SNPs	3a	B reference	28990550
+epoch	control SNPs	3b	D samples	84592283
+epoch	control SNPs	3b	D homozygous	84179454
+epoch	control SNPs	3b	D heterozygous	377883
+epoch	control SNPs	3b	D reference	2255
+epoch	control SNPs	3b	B samples	91783475
+epoch	control SNPs	3b	B reference	91733463
+epoch	control SNPs	4	D samples	51659210
+epoch	control SNPs	4	D homozygous	51443793
+epoch	control SNPs	4	D heterozygous	197597
+epoch	control SNPs	4	D reference	769
+epoch	control SNPs	4	B samples	53089257
+epoch	control SNPs	4	B reference	53063532
+epoch	control SNPs	5	D samples	39328906
+epoch	control SNPs	5	D homozygous	39113188
+epoch	control SNPs	5	D heterozygous	199377
+epoch	control SNPs	5	D reference	964
+epoch	control SNPs	5	B samples	46457031
+epoch	control SNPs	5	B reference	46418781
+epoch	control SNPs	6	D samples	50267705
+epoch	control SNPs	6	D homozygous	50013107
+epoch	control SNPs	6	D heterozygous	235441
+epoch	control SNPs	6	D reference	656
+epoch	control SNPs	6	B samples	51799166
+epoch	control SNPs	6	B reference	51769611
+epoch	control SNPs	none given	D samples	11223161
+epoch	control SNPs	none given	D homozygous	11169436
+epoch	control SNPs	none given	D heterozygous	49909
+epoch	control SNPs	none given	D reference	117
+epoch	control SNPs	none given	B samples	12432717
+epoch	control SNPs	none given	B reference	12425932
+epoch	control indels	1	D samples	3179457
+epoch	control indels	1	D homozygous	3134238
+epoch	control indels	1	D heterozygous	32323
+epoch	control indels	1	D reference	207
+epoch	control indels	1	B samples	3323738
+epoch	control indels	1	B reference	3304470
+epoch	control indels	2	D samples	909594
+epoch	control indels	2	D homozygous	896095
+epoch	control indels	2	D heterozygous	9836
+epoch	control indels	2	D reference	37
+epoch	control indels	2	B samples	912822
+epoch	control indels	2	B reference	907502
+epoch	control indels	3a	D samples	1249870
+epoch	control indels	3a	D homozygous	1232520
+epoch	control indels	3a	D heterozygous	12518
+epoch	control indels	3a	D reference	98
+epoch	control indels	3a	B samples	1625360
+epoch	control indels	3a	B reference	1616247
+epoch	control indels	3b	D samples	4772752
+epoch	control indels	3b	D homozygous	4699776
+epoch	control indels	3b	D heterozygous	52994
+epoch	control indels	3b	D reference	270
+epoch	control indels	3b	B samples	5144526
+epoch	control indels	3b	B reference	5114481
+epoch	control indels	4	D samples	2901406
+epoch	control indels	4	D homozygous	2861408
+epoch	control indels	4	D heterozygous	28586
+epoch	control indels	4	D reference	95
+epoch	control indels	4	B samples	2989403
+epoch	control indels	4	B reference	2973567
+epoch	control indels	5	D samples	2215049
+epoch	control indels	5	D homozygous	2180037
+epoch	control indels	5	D heterozygous	25556
+epoch	control indels	5	D reference	118
+epoch	control indels	5	B samples	2607816
+epoch	control indels	5	B reference	2592136
+epoch	control indels	6	D samples	2834331
+epoch	control indels	6	D homozygous	2791342
+epoch	control indels	6	D heterozygous	31397
+epoch	control indels	6	D reference	96
+epoch	control indels	6	B samples	2908748
+epoch	control indels	6	B reference	2892074
+epoch	control indels	none given	D samples	635601
+epoch	control indels	none given	D homozygous	626361
+epoch	control indels	none given	D heterozygous	6698
+epoch	control indels	none given	D reference	18
+epoch	control indels	none given	B samples	693401
+epoch	control indels	none given	B reference	689344
+bands	new SNPs	early under 10%	later under 10%	0
+bands	new SNPs	early under 10%	later 10% to 50%	0
+bands	new SNPs	early under 10%	later 50% to 90%	0
+bands	new SNPs	early under 10%	later 90% or more	0
+bands	new SNPs	early 10% to 50%	later under 10%	0
+bands	new SNPs	early 10% to 50%	later 10% to 50%	0
+bands	new SNPs	early 10% to 50%	later 50% to 90%	0
+bands	new SNPs	early 10% to 50%	later 90% or more	0
+bands	new SNPs	early 50% to 90%	later under 10%	0
+bands	new SNPs	early 50% to 90%	later 10% to 50%	0
+bands	new SNPs	early 50% to 90%	later 50% to 90%	0
+bands	new SNPs	early 50% to 90%	later 90% or more	5630
+bands	new SNPs	early 90% or more	later under 10%	0
+bands	new SNPs	early 90% or more	later 10% to 50%	0
+bands	new SNPs	early 90% or more	later 50% to 90%	1444
+bands	new SNPs	early 90% or more	later 90% or more	100125
+bands	new short indels	early under 10%	later under 10%	0
+bands	new short indels	early under 10%	later 10% to 50%	0
+bands	new short indels	early under 10%	later 50% to 90%	0
+bands	new short indels	early under 10%	later 90% or more	0
+bands	new short indels	early 10% to 50%	later under 10%	0
+bands	new short indels	early 10% to 50%	later 10% to 50%	0
+bands	new short indels	early 10% to 50%	later 50% to 90%	0
+bands	new short indels	early 10% to 50%	later 90% or more	0
+bands	new short indels	early 50% to 90%	later under 10%	0
+bands	new short indels	early 50% to 90%	later 10% to 50%	0
+bands	new short indels	early 50% to 90%	later 50% to 90%	0
+bands	new short indels	early 50% to 90%	later 90% or more	7409
+bands	new short indels	early 90% or more	later under 10%	0
+bands	new short indels	early 90% or more	later 10% to 50%	0
+bands	new short indels	early 90% or more	later 50% to 90%	1946
+bands	new short indels	early 90% or more	later 90% or more	101835
+bands	indels beside a listed indel	early under 10%	later under 10%	0
+bands	indels beside a listed indel	early under 10%	later 10% to 50%	0
+bands	indels beside a listed indel	early under 10%	later 50% to 90%	0
+bands	indels beside a listed indel	early under 10%	later 90% or more	0
+bands	indels beside a listed indel	early 10% to 50%	later under 10%	0
+bands	indels beside a listed indel	early 10% to 50%	later 10% to 50%	0
+bands	indels beside a listed indel	early 10% to 50%	later 50% to 90%	0
+bands	indels beside a listed indel	early 10% to 50%	later 90% or more	0
+bands	indels beside a listed indel	early 50% to 90%	later under 10%	0
+bands	indels beside a listed indel	early 50% to 90%	later 10% to 50%	0
+bands	indels beside a listed indel	early 50% to 90%	later 50% to 90%	0
+bands	indels beside a listed indel	early 50% to 90%	later 90% or more	3580
+bands	indels beside a listed indel	early 90% or more	later under 10%	0
+bands	indels beside a listed indel	early 90% or more	later 10% to 50%	0
+bands	indels beside a listed indel	early 90% or more	later 50% to 90%	944
+bands	indels beside a listed indel	early 90% or more	later 90% or more	57653
+bands	control SNPs	early under 10%	later under 10%	0
+bands	control SNPs	early under 10%	later 10% to 50%	0
+bands	control SNPs	early under 10%	later 50% to 90%	0
+bands	control SNPs	early under 10%	later 90% or more	0
+bands	control SNPs	early 10% to 50%	later under 10%	0
+bands	control SNPs	early 10% to 50%	later 10% to 50%	0
+bands	control SNPs	early 10% to 50%	later 50% to 90%	0
+bands	control SNPs	early 10% to 50%	later 90% or more	29
+bands	control SNPs	early 50% to 90%	later under 10%	0
+bands	control SNPs	early 50% to 90%	later 10% to 50%	0
+bands	control SNPs	early 50% to 90%	later 50% to 90%	0
+bands	control SNPs	early 50% to 90%	later 90% or more	29672
+bands	control SNPs	early 90% or more	later under 10%	0
+bands	control SNPs	early 90% or more	later 10% to 50%	0
+bands	control SNPs	early 90% or more	later 50% to 90%	3150
+bands	control SNPs	early 90% or more	later 90% or more	4657028
+bands	control indels	early under 10%	later under 10%	0
+bands	control indels	early under 10%	later 10% to 50%	0
+bands	control indels	early under 10%	later 50% to 90%	0
+bands	control indels	early under 10%	later 90% or more	0
+bands	control indels	early 10% to 50%	later under 10%	0
+bands	control indels	early 10% to 50%	later 10% to 50%	0
+bands	control indels	early 10% to 50%	later 50% to 90%	0
+bands	control indels	early 10% to 50%	later 90% or more	1
+bands	control indels	early 50% to 90%	later under 10%	0
+bands	control indels	early 50% to 90%	later 10% to 50%	0
+bands	control indels	early 50% to 90%	later 50% to 90%	0
+bands	control indels	early 50% to 90%	later 90% or more	10585
+bands	control indels	early 90% or more	later under 10%	0
+bands	control indels	early 90% or more	later 10% to 50%	0
+bands	control indels	early 90% or more	later 50% to 90%	2710
+bands	control indels	early 90% or more	later 90% or more	250215
+left behind	SNP	early epochs only	sure, differs from B	1
+left behind	SNP	early epochs only	sure, same as B	4
+left behind	indel	early epochs only	not in the database	8
+left behind	indel	early epochs only	sure, same as B	4
+left behind	SNP	later epochs only	sure, differs from B	205
+left behind	indel	later epochs only	not in the database	12
+left behind	indel	later epochs only	sure, differs from B	10
+left behind	indel	later epochs only	two alleles	14

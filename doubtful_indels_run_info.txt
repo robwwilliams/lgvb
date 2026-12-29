@@ -1,0 +1,27 @@
+10_reads_at_doubtful_indels.py, run 29 December 2026 08:38 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6, pysam 0.24.1), 706 seconds
+Descriptive and exploratory. What was expected is in the header of the code, written before the reads were looked at; three sets were added after a trial (see there).
+
+The reads: Chr 19 up to 25,000,000: bytes 36,910,825,149 to 37,590,325,337 of the remote file (0.68 GB, 21 pieces), with its header (4,434 bytes) and end marker.
+The check: 15 places inside the stretch had been fetched one by one from the remote file; the local file gives exactly the same reads at 15 of them.
+
+Chr 19: 42,312 indels at which DBA/2J is called with one allele that differs from the reference (sure, or beside the reference as a second allele).
+Places in each pool (Chr 19 up to 24,800,000; strains' verdict D; depth 15 or more in the callset, where it lists the place) and sampled (seed 20261229):
+  two alleles, not in a repeat     pool   2,712   sampled  400
+  two alleles, in a repeat         pool     749   sampled  400
+  sure, not in a repeat            pool   2,704   sampled  200
+  sure, in a repeat                pool     755   sampled  200
+  indel, not in the callset        pool   1,800   sampled  200
+  SNP, not in the callset          pool   1,669   sampled  200
+  SNP, sure                        pool  65,393   sampled  200
+
+Sanger DBA/2J reads over the sampled places (covering the base before the indel, or the SNP). Shares are of the reads with mapping quality 30 or more:
+  set                                 reads   show the variant   another gap/base   no gap, or reference   quality < 30 of those, show it places with <= 10 reads
+  two alleles, not in a repeat       17,840    14,516 ( 81.4%)       129 (  0.7%)         3,195 ( 17.9%)    252 ( 1.4%)              125                      0
+  two alleles, in a repeat           16,193    11,471 ( 70.8%)       103 (  0.6%)         4,619 ( 28.5%)    706 ( 4.2%)              484                      0
+  sure, not in a repeat               9,490     8,941 ( 94.2%)        11 (  0.1%)           538 (  5.7%)     82 ( 0.9%)               45                      0
+  sure, in a repeat                   8,759     7,902 ( 90.2%)        10 (  0.1%)           847 (  9.7%)     62 ( 0.7%)               48                      0
+  indel, not in the callset           5,379     2,135 ( 39.7%)       187 (  3.5%)         3,057 ( 56.8%)    239 ( 4.3%)               71                     49
+  SNP, not in the callset             5,054     4,635 ( 91.7%)       226 (  4.5%)           193 (  3.8%)    259 ( 4.9%)              108                     56
+  SNP, sure                           9,710     9,670 ( 99.6%)        26 (  0.3%)            14 (  0.1%)     77 ( 0.8%)               46                      0
+
+Reads left out: flag 17,689, mapping quality under 30 (kept in the read table, marked) 1,677

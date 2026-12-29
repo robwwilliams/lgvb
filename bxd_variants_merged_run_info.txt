@@ -1,0 +1,14 @@
+2z_merge_bxd_variants.py, run 29 December 2026 10:15 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6, SQLite 3.54.0)
+The plan was fixed before the run (see the header of the code).
+
+Step 2y's classes of the 284,003 rows of bxd_variant: adds 153,939; differs from a sure call 55,123; replaces a doubtful call 51,819; written differently 20,491; not compared 2,631
+
+mm10: variant 10,614,401 -> 10,820,159 rows (205,758 new: SNP 88,964, indel 116,794; ids 10614402 to 10820159); bxd_variant 284,003 -> 78,245 rows (differs from a sure call 55,123; written differently 20,491; not compared 2,631); quick check ok
+  SNP    DBA/2J surely differs from C57BL/6J: 5,242,665 rows (of the callset 5,153,701, from the strains alone 88,964)
+  indel  DBA/2J surely differs from C57BL/6J: 831,216 rows (of the callset 714,422, from the strains alone 116,794)
+
+mm39: variant 10,612,240 -> 10,817,993 rows (205,753 new: SNP 88,961, indel 116,792; ids 10614402 to 10820159); bxd_variant 283,997 -> 78,244 rows (differs from a sure call 55,122; written differently 20,491; not compared 2,631); quick check ok
+  SNP    DBA/2J surely differs from C57BL/6J: 5,242,435 rows (of the callset 5,153,474, from the strains alone 88,961)
+  indel  DBA/2J surely differs from C57BL/6J: 830,920 rows (of the callset 714,128, from the strains alone 116,792)
+
+66 seconds

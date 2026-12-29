@@ -1,0 +1,58 @@
+10b_score_reads_against_both_sequences.py, run 29 December 2026 08:38 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6, numpy 2.0.2), 28 seconds
+Descriptive and exploratory. The model, the genotype rule (ERROR = 0.01) and what was expected are in the header of the code, written before the run.
+
+1400 indels of step 10's site table, with 59,002 reads over them (every mapping quality).
+
+Table 1. Reads with mapping quality 30 or more over the sampled indels: what each shows as placed, by what it fits when scored against both sequences
+  two alleles, not in a repeat
+    as placed                 reads       fits the variant      fits both equally     fits the reference
+    shows the indel          14,516        14,464 ( 99.6%)            37 (  0.3%)            15 (  0.1%)
+    no gap                    3,195         2,311 ( 72.3%)           857 ( 26.8%)            27 (  0.8%)
+    another gap here            129           128 ( 99.2%)             1 (  0.8%)             0 (  0.0%)
+  two alleles, in a repeat
+    as placed                 reads       fits the variant      fits both equally     fits the reference
+    shows the indel          11,471        11,423 ( 99.6%)            44 (  0.4%)             4 (  0.0%)
+    no gap                    4,619         1,470 ( 31.8%)         3,113 ( 67.4%)            36 (  0.8%)
+    another gap here            103            88 ( 85.4%)             7 (  6.8%)             8 (  7.8%)
+  sure, not in a repeat
+    as placed                 reads       fits the variant      fits both equally     fits the reference
+    shows the indel           8,941         8,896 ( 99.5%)            45 (  0.5%)             0 (  0.0%)
+    no gap                      538           299 ( 55.6%)           228 ( 42.4%)            11 (  2.0%)
+    another gap here             11            10 ( 90.9%)             1 (  9.1%)             0 (  0.0%)
+  sure, in a repeat
+    as placed                 reads       fits the variant      fits both equally     fits the reference
+    shows the indel           7,902         7,858 ( 99.4%)            44 (  0.6%)             0 (  0.0%)
+    no gap                      847           174 ( 20.5%)           653 ( 77.1%)            20 (  2.4%)
+    another gap here             10             7 ( 70.0%)             1 ( 10.0%)             2 ( 20.0%)
+  indel, not in the callset
+    as placed                 reads       fits the variant      fits both equally     fits the reference
+    shows the indel           2,135         2,032 ( 95.2%)            74 (  3.5%)            29 (  1.4%)
+    no gap                    3,057         2,322 ( 76.0%)           627 ( 20.5%)           108 (  3.5%)
+    another gap here            187           177 ( 94.7%)             9 (  4.8%)             1 (  0.5%)
+
+Table 2. The genotype of each indel by the same rule, with reads counted as placed and with reads scored; and GATK's calls for the two DBA/2J libraries of Sasani et al. 2022
+  two alleles, not in a repeat: 400 indels
+    reads as placed    homozygous variant 219 (54.8%); heterozygous 178 (44.5%); homozygous reference 3 (0.8%)
+    reads scored       homozygous variant 399 (99.8%); heterozygous 1 (0.2%)
+    GATK, library 1    1/1 394 (98.5%); ./. 3 (0.8%); 0/1 2 (0.5%); not in the BXD file 1 (0.2%)
+    GATK, library 2    1/1 387 (96.8%); ./. 9 (2.2%); 0/1 3 (0.8%); not in the BXD file 1 (0.2%)
+  two alleles, in a repeat: 400 indels
+    reads as placed    homozygous variant 79 (19.8%); heterozygous 316 (79.0%); homozygous reference 5 (1.2%)
+    reads scored       homozygous variant 399 (99.8%); heterozygous 1 (0.2%)
+    GATK, library 1    1/1 368 (92.0%); 0/1 12 (3.0%); 2/2 10 (2.5%); ./. 4 (1.0%); 1/2 3 (0.8%); 2/3 1 (0.2%); 0/2 1 (0.2%); 3/3 1 (0.2%)
+    GATK, library 2    1/1 373 (93.2%); 2/2 10 (2.5%); 0/1 7 (1.8%); ./. 5 (1.2%); 0/2 2 (0.5%); 3/3 2 (0.5%); 1/2 1 (0.2%)
+  sure, not in a repeat: 200 indels
+    reads as placed    homozygous variant 191 (95.5%); heterozygous 9 (4.5%)
+    reads scored       homozygous variant 200 (100.0%)
+    GATK, library 1    1/1 198 (99.0%); 1/2 2 (1.0%)
+    GATK, library 2    1/1 198 (99.0%); ./. 2 (1.0%)
+  sure, in a repeat: 200 indels
+    reads as placed    homozygous variant 171 (85.5%); heterozygous 29 (14.5%)
+    reads scored       homozygous variant 200 (100.0%)
+    GATK, library 1    1/1 179 (89.5%); 2/2 8 (4.0%); 0/1 5 (2.5%); ./. 4 (2.0%); 1/2 4 (2.0%)
+    GATK, library 2    1/1 189 (94.5%); 2/2 8 (4.0%); ./. 3 (1.5%)
+  indel, not in the callset: 200 indels
+    reads as placed    homozygous variant 44 (22.0%); heterozygous 43 (21.5%); homozygous reference 98 (49.0%); no reads 15 (7.5%)
+    reads scored       homozygous variant 167 (83.5%); heterozygous 10 (5.0%); homozygous reference 8 (4.0%); no reads 15 (7.5%)
+    GATK, library 1    1/1 183 (91.5%); ./. 11 (5.5%); 1/2 3 (1.5%); 0/1 2 (1.0%); 0/0 1 (0.5%)
+    GATK, library 2    1/1 183 (91.5%); ./. 12 (6.0%); 0/1 3 (1.5%); 1/2 2 (1.0%)

@@ -1,0 +1,20 @@
+10a_indels_by_length_and_window.py, run 29 December 2026 08:17 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6), 0 seconds
+Descriptive and exploratory; added after results of step 10 were seen (see the header of the code).
+
+Chr 19: 42,312 indels at which the callset called DBA/2J with one allele that differs from the reference; 28,695 of them (67.8%) with two alleles.
+Read depth of DBA/2J in the callset: sure, differs from B: median 44, quartiles 34 and 53; two alleles: median 40, quartiles 29 and 49
+
+Share of indels with two alleles in the callset, by the indel's length (rows) and its window (columns), in bp
+  length                    0           1 to 2           3 to 5          6 to 10         11 to 20         21 to 40          over 40       any window
+  1           35.2% of  2,073  37.1% of  2,643  30.3% of  2,197  16.5% of  3,644  17.7% of    203                -                -  28.0% of 10,760
+  2           52.2% of  1,078  72.3% of  2,382  62.4% of    695  58.2% of  1,242  83.1% of  1,019  99.5% of    628  99.4% of    331  71.1% of  7,375
+  3 to 5      66.6% of  2,063  73.5% of  2,771  83.8% of  3,400  84.1% of  1,192  91.1% of  1,129  97.5% of    929  99.2% of    511  80.9% of 11,995
+  6 to 10     71.9% of  1,202  82.0% of  1,690  88.6% of  1,585  92.9% of  1,078  95.5% of    660  97.1% of    995  97.9% of    390  87.3% of  7,600
+  11 to 20    73.3% of    599  84.2% of    836  88.5% of    667  94.2% of    345  95.4% of    591  97.8% of    683 100.0% of    122  88.8% of  3,843
+  21 to 60    88.3% of     94  88.6% of    202  90.1% of    142  97.1% of     70  98.3% of    121  99.0% of    105 100.0% of      5  92.8% of    739
+  any length  57.0% of  7,109  66.6% of 10,524  69.9% of  8,686  49.2% of  7,571  86.6% of  3,723  97.9% of  3,340  99.0% of  1,359  67.8% of 42,312
+
+The same for deletions and for insertions, any window: deletion 65.2% of 20,053; insertion 70.2% of 22,259
+
+GATK's calls in the BXD samples with the D haplotype, at indels whose verdict is D or D with heterozygous calls: share called heterozygous, by window
+  0 bp: 2.63% of 176,086 calls; 1 to 2 bp: 1.75% of 304,052 calls; 3 to 5 bp: 1.59% of 279,216 calls; 6 to 10 bp: 2.95% of 174,957 calls; 11 to 20 bp: 5.30% of 65,817 calls; 21 to 40 bp: 7.25% of 47,855 calls; over 40 bp: 14.45% of 8,994 calls

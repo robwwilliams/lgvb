@@ -1,0 +1,47 @@
+2y_sort_new_variants_by_sequence.py, run 29 December 2026 10:14 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6), 8 seconds
+The plan was fixed before the run (see the header of the code).
+
+The reference sequence: the chromosome files of an earlier run were used.
+Check: 498 indels of the callset in tandem repeats. Moved one repeat unit to the right, found to be the same change: 498. Made one base longer, found to differ: 498. (Both should be 498.)
+
+Alleles: the callset's description of DBA/2J 7,104,488; GATK's description from the BXD strains 5,677,733 (3,210 more were cut at 60 letters and left out); written alike in both 5,333,620.
+Rows of bxd_variant sorted: 284,003 of 284,003.
+
+The class of each row of bxd_variant, by kind and by how database 5.17 counted it
+  kind     in database 5.17               rows                        adds         written differently    replaces a doubtful call    differs from a sure call                not compared
+  SNP      new                         109,255            72,271 ( 66.1%)               495 (  0.5%)            16,693 ( 15.3%)            18,202 ( 16.7%)             1,594 (  1.5%)
+  indel    new                         112,306            78,316 ( 69.7%)            12,585 ( 11.2%)             8,569 (  7.6%)            12,054 ( 10.7%)               782 (  0.7%)
+  indel    beside a listed indel        62,442             3,352 (  5.4%)             7,411 ( 11.9%)            26,557 ( 42.5%)            24,867 ( 39.8%)               255 (  0.4%)
+  all                                  284,003           153,939 ( 54.2%)            20,491 (  7.2%)            51,819 ( 18.2%)            55,123 ( 19.4%)             2,631 (  0.9%)
+
+Examples (the row of bxd_variant, then the unmatched callset alleles of its cluster)
+  written differently
+    chr1:3064306 A>ATCT  |  callset: 3064307 A>T; 3064308 A>C (sure); 3064311 T>A; 3064317 G>T
+    chr1:3064308 A>AC  |  callset: 3064307 A>T; 3064308 A>C (sure); 3064311 T>A; 3064317 G>T
+    chr1:3064317 GATCT>G  |  callset: 3064307 A>T; 3064308 A>C (sure); 3064311 T>A; 3064317 G>T
+    chr1:3064473 ATG>A  |  callset: 3064455 TTATGTATG>T; 3064483 G>A (sure)
+    chr2:18544017 G>GT  |  callset: 18544025 A>T; 18544026 T>A; 18544029 G>T (sure)
+    chr2:18544028 TG>T  |  callset: 18544025 A>T; 18544026 T>A; 18544029 G>T (sure)
+  replaces a doubtful call
+    chr1:3017667 TGG>T  |  callset: 3017668 G>GTTTTT
+    chr1:3257484 T>C  |  callset: 3257481 T>TGAC
+    chr1:3272426 G>GC  |  callset: 3272427 G>C
+    chr1:3272428 G>A  |  callset: 3272427 G>C
+    chr2:5659540 CTG>C  |  callset: 5659580 C>CTGTCTG
+    chr2:5659546 C>G  |  callset: 5659580 C>CTGTCTG
+  differs from a sure call
+    chr1:3050730 T>TTA  |  callset: 3050739 ATTTATTTATT>A (sure)
+    chr1:3050737 ATATTTATTTATT>A  |  callset: 3050739 ATTTATTTATT>A (sure)
+    chr1:3062835 C>T  |  callset: 3062828 ACCCCCC>A (sure); 3062835 CCCCCCA>C (sure)
+    chr1:3092850 T>TG  |  callset: 3092849 T>TTG (sure)
+    chr2:5931818 G>C  |  callset: 5931814 G>C (sure)
+    chr2:6085606 A>AT  |  callset: 6085607 A>T (sure)
+  not compared
+    chr1:4769736 T>TG  |  callset: 4769724 G>T
+    chr1:4769739 T>G  |  callset: 4769724 G>T
+    chr1:4769744 T>TG  |  callset: 4769724 G>T
+    chr1:4769747 T>G  |  callset: 4769724 G>T
+    chr2:20840766 A>ACAGCC  |  callset: 20840767 T>C (sure); 20840772 A>T (sure); 20840773 G>A (sure); 20840778 T>G (sure)
+    chr2:20840767 T>TATGGAGAGATGGCAGAACA  |  callset: 20840767 T>C (sure); 20840772 A>T (sure); 20840773 G>A (sure); 20840778 T>G (sure)
+
+Chromosomes: 1 (5 s), 2 (4 s), 3 (3 s), 4 (3 s), 5 (3 s), 6 (3 s), 7 (3 s), 8 (3 s), 9 (2 s), 10 (2 s), 11 (3 s), 12 (3 s), 13 (2 s), 14 (3 s), 15 (2 s), 16 (1 s), 17 (2 s), 18 (1 s), 19 (1 s), X (1 s)

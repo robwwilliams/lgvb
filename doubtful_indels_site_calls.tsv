@@ -1,0 +1,1401 @@
+set	id	position	kind	length_bp	window_bp	reads	placed_show_indel	placed_no_gap	placed_another_gap	scored_fit_variant	scored_fit_reference	scored_fit_both	genotype_as_placed	genotype_scored	gatk_library_1_call	gatk_library_2_call
+sure, in a repeat	10120682	3231608	deletion	1	6	48	43	5	0	43	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10120938	3342605	insertion	1	0	48	47	1	0	47	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121242	3427643	deletion	4	35	62	36	26	0	40	0	22	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10121272	3442309	deletion	2	0	65	62	3	0	64	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121276	3442505	insertion	2	7	51	44	7	0	46	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121280	3442787	insertion	1	2	58	50	8	0	52	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121282	3443460	deletion	20	34	39	9	30	0	23	0	16	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121374	3501182	deletion	4	7	38	31	7	0	35	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121375	3501385	deletion	3	20	43	33	10	0	34	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121504	3569964	insertion	5	23	52	34	13	5	43	0	9	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274508	3576557	deletion	2	0	47	47	0	0	47	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121636	3601463	deletion	5	21	49	41	8	0	43	0	6	heterozygous	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10121713	3609674	insertion	3	4	52	46	6	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121758	3614550	deletion	4	6	42	29	13	0	33	1	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10121825	3623611	deletion	3	10	45	36	9	0	37	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10121851	3624735	insertion	3	0	55	52	2	1	55	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121856	3625486	deletion	1	2	45	39	6	0	42	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10121960	3636053	deletion	6	0	34	30	4	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122092	3867376	insertion	4	15	45	36	9	0	36	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122094	3867669	deletion	4	22	36	23	13	0	23	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10122165	4041290	deletion	6	4	28	24	4	0	27	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122247	4190167	deletion	4	29	53	37	16	0	40	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10122262	4218453	insertion	4	2	54	46	8	0	53	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122290	4273319	deletion	5	19	30	20	10	0	23	0	7	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274531	4299312	deletion	10	4	41	0	41	0	1	36	4	homozygous reference	homozygous reference	1/1	1/1
+two alleles, in a repeat	10122387	4310478	deletion	5	12	20	11	7	2	18	0	2	heterozygous	homozygous variant	1/1	0/1
+sure, not in a repeat	10122443	4326105	deletion	1	1	72	70	2	0	70	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122518	4345242	insertion	2	9	35	32	3	0	35	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10122768	4423634	insertion	5	26	63	39	24	0	47	0	16	heterozygous	homozygous variant	1/1	0/1
+two alleles, in a repeat	10122877	4439817	deletion	4	25	43	27	16	0	30	0	13	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10122929	4469285	insertion	1	5	49	43	6	0	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123068	4494058	insertion	14	1	24	9	14	1	24	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10123088	4494647	insertion	2	3	60	55	5	0	56	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123113	4500378	deletion	3	4	44	38	6	0	40	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123116	4500457	deletion	1	6	43	40	3	0	34	0	9	homozygous variant	homozygous variant	2/2	2/2
+indel, not in the callset	-274557	4500649	insertion	36	1	44	0	44	0	42	0	2	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123125	4501148	insertion	20	6	52	38	6	8	48	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123144	4507021	deletion	8	21	42	18	24	0	21	0	21	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10123151	4509960	insertion	1	1	50	48	2	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10123164	4512789	insertion	1	9	59	46	13	0	47	2	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123211	4538119	deletion	4	24	42	28	14	0	29	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123313	4574313	insertion	5	30	63	35	28	0	39	0	24	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123355	4586270	deletion	8	26	48	27	21	0	32	0	16	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10123422	4627940	deletion	1	6	63	57	6	0	57	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123487	4636762	deletion	5	4	54	48	6	0	51	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10123518	4638762	deletion	9	0	58	53	5	0	57	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10123581	4644789	deletion	1	6	33	33	0	0	33	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123622	4654376	insertion	3	1	37	34	3	0	34	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123646	4655179	insertion	15	0	34	8	25	1	33	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123667	4656057	insertion	3	12	54	44	10	0	46	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10123773	4686230	insertion	13	37	58	36	22	0	36	0	22	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274579	4716674	deletion	2	0	0	0	0	0	0	0	0	no reads	no reads	./.	1/1
+two alleles, not in a repeat	10123881	4720469	insertion	6	10	67	33	34	0	56	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10123888	4722640	insertion	3	1	57	51	6	0	55	1	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10123985	4779429	deletion	1	5	72	67	5	0	66	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10124060	4822899	deletion	3	3	61	55	6	0	61	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10124107	4836453	insertion	1	1	66	65	1	0	65	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10124159	4847754	insertion	1	0	56	56	0	0	56	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10124191	4853659	deletion	4	26	21	8	13	0	9	0	12	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274598	4893341	insertion	1	0	20	0	19	1	20	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10124345	4895275	insertion	1	0	56	49	6	1	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10124389	4898184	insertion	1	0	47	43	4	0	46	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10124609	4959446	deletion	1	7	25	25	0	0	25	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10124636	4965187	deletion	25	1	55	29	26	0	54	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10124640	4966426	insertion	5	24	57	29	28	0	39	0	18	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274615	4969884	deletion	1	9	23	21	2	0	21	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10124655	4970788	deletion	4	24	50	37	13	0	43	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10124658	4971164	insertion	1	6	33	27	6	0	28	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274618	4973472	insertion	2	0	3	0	3	0	3	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-274620	4973977	deletion	1	5	31	29	2	0	30	0	1	homozygous variant	homozygous variant	./.	1/1
+two alleles, in a repeat	10125084	5163469	deletion	4	37	17	6	11	0	6	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125213	5206575	deletion	4	25	55	40	15	0	46	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125313	5244235	insertion	5	26	51	34	17	0	35	0	16	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125391	5270825	insertion	2	13	38	32	6	0	32	1	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125468	5305849	deletion	4	8	61	48	13	0	52	0	9	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274628	5351288	deletion	2	5	3	0	3	0	3	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-274630	5351297	deletion	23	0	10	3	0	7	10	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125681	5399832	insertion	8	14	26	18	8	0	22	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125708	5406291	deletion	6	19	54	39	15	0	45	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125739	5409877	deletion	5	21	22	20	2	0	21	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10125813	5439059	deletion	10	12	27	17	10	0	23	0	4	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10126037	5521569	deletion	1	6	74	67	7	0	67	0	7	homozygous variant	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10126545	5693980	deletion	11	3	57	42	15	0	53	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10126555	5695057	deletion	15	3	47	32	15	0	41	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10126975	6006246	deletion	8	13	24	12	12	0	15	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10127009	6017770	deletion	4	3	55	47	8	0	51	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274652	6022597	insertion	5	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+indel, not in the callset	-274664	6029742	insertion	1	4	40	1	36	3	33	0	7	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10127203	6040102	deletion	1	7	16	15	1	0	16	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10127242	6050770	insertion	12	3	47	31	14	2	47	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10127307	6064887	insertion	4	16	38	19	19	0	26	0	12	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10127521	6222177	deletion	1	4	77	72	5	0	72	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10127575	6237470	deletion	4	33	52	39	13	0	41	0	11	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10127703	6259268	insertion	1	7	53	46	7	0	45	0	8	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274675	6259862	deletion	3	0	26	22	4	0	25	0	1	heterozygous	homozygous variant	./.	1/1
+two alleles, in a repeat	10127739	6266035	deletion	4	11	40	30	10	0	35	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10127811	6285926	deletion	1	2	49	46	3	0	46	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10127912	6299919	deletion	1	5	48	38	10	0	38	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128076	6341451	insertion	7	3	43	32	10	1	43	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128181	6379458	deletion	3	3	57	48	9	0	54	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128198	6381303	deletion	3	3	42	37	5	0	39	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128199	6381349	insertion	1	2	36	32	3	1	34	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128220	6383511	deletion	6	10	46	41	5	0	43	0	3	homozygous variant	homozygous variant	2/2	2/2
+two alleles, in a repeat	10128274	6431815	deletion	4	27	22	12	10	0	13	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128301	6499016	deletion	8	9	43	28	15	0	33	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128315	6501074	insertion	6	2	50	41	7	2	46	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274705	6505536	deletion	32	0	1	0	1	0	0	1	0	homozygous reference	homozygous reference	1/1	1/1
+sure, not in a repeat	10128360	6508079	deletion	2	0	48	47	1	0	46	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128534	6552264	insertion	5	19	68	42	25	1	54	0	14	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128537	6552472	deletion	6	15	48	39	9	0	42	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128579	6555517	deletion	4	10	49	40	9	0	42	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128705	6563951	deletion	4	7	47	41	6	0	27	13	7	homozygous variant	heterozygous	1/1	1/1
+two alleles, in a repeat	10128718	6564379	insertion	3	17	19	13	5	1	16	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10128726	6564780	deletion	1	5	48	41	7	0	42	1	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128823	6595149	deletion	5	21	43	27	16	0	29	0	14	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10128849	6628913	deletion	9	2	25	25	0	0	25	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128891	6633155	deletion	2	0	40	37	3	0	40	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10128990	6637352	insertion	1	1	29	26	3	0	27	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10129019	6640324	insertion	1	6	59	54	5	0	54	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10129061	6643536	insertion	1	7	52	44	8	0	47	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10129368	6817254	insertion	1	4	58	55	3	0	55	1	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10129371	6817641	deletion	1	0	65	58	7	0	63	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10129459	6832593	deletion	1	4	46	44	2	0	44	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10129469	6832871	deletion	3	9	49	42	7	0	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10129567	6852316	insertion	1	1	61	52	9	0	58	1	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10129605	6858707	insertion	1	4	53	46	7	0	47	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10129665	6884270	insertion	4	3	56	50	6	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274753	6936747	deletion	1	9	29	24	5	0	26	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10129785	6947500	deletion	8	16	43	31	12	0	35	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10129904	7250771	insertion	4	16	21	16	5	0	16	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10129925	7254278	insertion	4	20	41	27	14	0	30	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10129936	7255789	insertion	2	2	51	46	5	0	51	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130068	7308146	deletion	3	18	46	32	14	0	32	0	14	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10130155	7344386	insertion	1	6	36	31	5	0	34	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130179	7365897	deletion	2	12	19	11	8	0	14	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10130208	7403635	insertion	5	7	46	37	9	0	43	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130214	7404389	deletion	9	16	52	35	17	0	41	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130239	7409340	deletion	3	17	58	44	14	0	45	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130253	7412204	insertion	3	13	41	28	13	0	31	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130298	7432206	deletion	11	17	47	30	17	0	36	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10130319	7445904	insertion	19	22	55	25	30	0	41	1	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10130366	7473713	deletion	36	3	29	25	3	1	29	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130404	7490952	deletion	6	17	29	23	6	0	23	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10130414	7497469	deletion	1	4	21	19	2	0	20	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130456	7506816	deletion	4	17	39	31	8	0	32	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130529	7532459	deletion	6	41	28	10	18	0	13	0	15	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130572	7546012	insertion	15	24	28	8	20	0	15	1	12	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10130578	7547306	deletion	2	8	41	35	5	1	39	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10130621	7557224	insertion	1	6	55	51	4	0	51	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10130676	7561274	insertion	3	3	46	41	5	0	46	0	0	homozygous variant	homozygous variant	0/1	0/1
+two alleles, not in a repeat	10130777	7569611	deletion	1	2	45	41	4	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130851	7581692	deletion	1	6	52	43	9	0	48	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130854	7581740	insertion	1	6	53	49	4	0	51	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10130901	7585033	deletion	12	29	26	16	10	0	18	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10130966	7893642	insertion	1	7	37	36	1	0	36	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10131234	8054358	deletion	8	20	78	43	35	0	49	0	29	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274809	8067821	insertion	2	2	49	1	48	0	46	1	2	homozygous reference	homozygous variant	0/1	1/1
+two alleles, in a repeat	10131645	8104317	deletion	3	6	44	34	5	5	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10131695	8112721	deletion	1	1	26	23	3	0	25	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10131990	8152790	insertion	1	2	31	30	1	0	31	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10132021	8155894	insertion	1	6	38	36	2	0	35	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10132065	8163601	deletion	1	5	33	30	3	0	28	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10132098	8170222	deletion	1	4	41	36	5	0	36	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10132162	8182221	insertion	1	7	44	37	7	0	38	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10132189	8187997	deletion	1	6	62	56	6	0	56	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10132271	8209900	insertion	7	12	27	20	7	0	24	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10132318	8219361	insertion	6	19	38	24	14	0	33	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10132468	8251989	deletion	2	0	25	22	0	3	25	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10132581	8265957	deletion	2	7	31	19	12	0	22	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10133046	8332712	deletion	1	2	50	50	0	0	50	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10133250	8360250	insertion	1	0	23	21	2	0	23	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10133271	8363190	insertion	1	6	55	52	3	0	53	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10133394	8386922	deletion	1	6	16	13	3	0	13	0	3	heterozygous	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10133508	8396716	insertion	3	4	16	12	4	0	15	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10133528	8403685	insertion	1	7	29	23	6	0	26	0	3	heterozygous	homozygous variant	1/2	1/1
+sure, in a repeat	10133758	8481903	deletion	1	8	47	41	6	0	43	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274855	8527306	insertion	2	1	3	0	1	2	2	0	1	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-274856	8527310	insertion	20	0	2	2	0	0	2	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274857	8544535	deletion	1	7	24	21	3	0	22	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10133876	8560850	insertion	4	26	48	31	17	0	35	0	13	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274859	8687584	insertion	2	0	56	0	55	1	52	0	4	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10134027	8698020	deletion	2	0	54	54	0	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134167	8724131	deletion	2	3	64	57	7	0	59	1	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134194	8726378	insertion	1	1	35	34	1	0	34	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134224	8727955	deletion	20	2	44	27	17	0	42	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134242	8728727	deletion	3	1	40	40	0	0	40	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134255	8729339	insertion	7	10	57	40	17	0	49	1	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10134273	8730284	insertion	3	4	68	60	8	0	63	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10134282	8732068	insertion	12	20	43	16	27	0	34	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10134294	8738074	insertion	1	2	64	61	3	0	60	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10134342	8771992	insertion	6	18	31	17	14	0	27	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10134377	8811973	deletion	8	30	19	9	10	0	10	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138228	10073675	insertion	6	8	47	29	18	0	41	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10138479	10100717	deletion	1	1	59	55	4	0	57	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138483	10103218	deletion	4	23	56	40	16	0	43	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138491	10109779	deletion	12	25	42	25	17	0	29	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138535	10143427	deletion	2	13	48	41	7	0	41	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138616	10159628	deletion	9	14	40	32	8	0	34	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138623	10161612	insertion	7	41	46	15	31	0	21	0	25	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138682	10172592	deletion	3	17	42	32	9	1	35	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10138688	10175728	deletion	5	18	54	38	16	0	39	0	15	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10138771	10208779	deletion	11	2	58	44	14	0	55	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10138830	10306092	insertion	6	3	64	48	15	1	58	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10139005	10361652	insertion	16	18	35	20	15	0	31	0	4	heterozygous	homozygous variant	1/2	1/2
+two alleles, in a repeat	10139164	10397403	deletion	2	8	63	52	11	0	53	1	9	heterozygous	homozygous variant	0/1	1/1
+two alleles, in a repeat	10139169	10398064	deletion	2	7	67	59	8	0	60	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10139205	10403580	insertion	15	6	37	21	15	1	33	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10139374	10459160	deletion	1	7	37	32	5	0	32	0	5	homozygous variant	homozygous variant	1/1	0/1
+sure, in a repeat	10139768	10520189	insertion	1	8	19	19	0	0	19	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140039	10661926	insertion	12	25	21	7	14	0	9	0	12	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140053	10665842	insertion	3	2	54	44	10	0	51	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274932	10699402	deletion	41	45	39	0	39	0	10	0	29	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140125	10705776	insertion	7	1	65	58	7	0	65	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10140128	10706809	insertion	1	1	42	40	2	0	40	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140130	10707241	insertion	12	2	56	38	18	0	54	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10140198	10717292	deletion	5	2	51	45	6	0	51	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274936	10724571	deletion	1	0	56	53	3	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140279	10724702	deletion	18	0	62	34	28	0	61	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140300	10726127	insertion	6	4	55	44	11	0	52	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140309	10727310	deletion	8	4	43	37	6	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10140379	10733464	insertion	1	0	43	41	2	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140408	10735637	deletion	2	14	62	47	15	0	50	0	12	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140427	10739854	deletion	8	40	33	16	17	0	17	0	16	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274941	10743856	insertion	36	13	81	0	81	0	71	0	10	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-274942	10744365	insertion	4	0	45	31	14	0	42	1	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10140496	10745725	deletion	1	8	46	36	9	1	43	0	3	heterozygous	homozygous variant	./.	1/1
+two alleles, not in a repeat	10140513	10746627	insertion	1	2	21	17	4	0	18	0	3	heterozygous	homozygous variant	1/1	./.
+two alleles, not in a repeat	10140531	10748466	deletion	1	3	41	35	6	0	39	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140555	10749431	insertion	5	5	40	28	12	0	38	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140617	10751925	deletion	2	0	45	40	5	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274958	10753654	deletion	3	4	17	6	11	0	17	0	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-274959	10753662	insertion	1	0	6	6	0	0	6	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10140689	10756039	deletion	1	7	46	42	4	0	42	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140694	10756282	insertion	2	11	39	35	4	0	37	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140761	10765032	insertion	2	6	18	12	6	0	13	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10140792	10768534	insertion	1	0	18	18	0	0	18	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274968	10775364	insertion	2	0	13	3	10	0	13	0	0	heterozygous	homozygous variant	1/2	1/2
+two alleles, not in a repeat	10140908	10776551	insertion	4	5	46	38	8	0	41	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10140928	10777575	deletion	24	14	23	19	4	0	20	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10141057	10877563	deletion	1	1	54	53	1	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10141058	10877633	deletion	4	11	69	62	7	0	64	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10141087	10888017	insertion	6	4	37	32	4	1	36	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-274977	10906031	deletion	2	0	39	1	38	0	38	0	1	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-274982	10906259	deletion	3	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+two alleles, in a repeat	10144047	11930833	insertion	2	12	50	44	6	0	46	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275010	11951438	deletion	2	7	25	0	25	0	0	0	25	homozygous reference	no reads	1/1	1/1
+indel, not in the callset	-275014	11951619	deletion	4	0	1	0	1	0	1	0	0	homozygous reference	homozygous variant	./.	1/1
+sure, not in a repeat	10144375	11976276	deletion	1	4	71	66	5	0	66	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10144448	11993675	deletion	1	1	53	50	3	0	50	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10144491	12001280	deletion	2	11	44	34	10	0	40	0	4	heterozygous	homozygous variant	2/2	2/2
+two alleles, not in a repeat	10144531	12006714	insertion	10	2	50	36	13	1	47	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10144539	12008625	deletion	16	12	24	15	9	0	19	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10144628	12048532	insertion	1	7	27	23	4	0	23	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10144645	12049869	insertion	1	6	44	42	2	0	41	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10144839	12081672	deletion	1	1	48	46	2	0	48	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10145043	12109969	insertion	1	0	69	69	0	0	69	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10145254	12165965	insertion	4	4	35	30	5	0	33	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10145599	12193519	deletion	24	33	27	14	13	0	14	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10145635	12205991	deletion	26	26	21	5	16	0	12	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10145675	12219283	deletion	1	6	29	25	4	0	26	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10146628	12441316	insertion	8	47	49	24	25	0	24	0	25	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275067	12524996	insertion	5	0	9	4	3	2	8	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10147328	12547186	insertion	5	6	55	42	13	0	50	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10147986	12626387	deletion	4	15	49	38	11	0	41	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10148021	12645421	deletion	1	6	38	35	3	0	35	0	3	homozygous variant	homozygous variant	2/2	2/2
+two alleles, in a repeat	10148057	12664556	deletion	9	20	38	29	9	0	32	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10148237	12687315	deletion	1	7	22	18	4	0	17	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275097	12702214	insertion	1	0	41	0	41	0	41	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10148460	12703407	deletion	2	7	28	23	5	0	25	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10148463	12703630	insertion	1	7	26	20	6	0	22	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275099	12705173	insertion	1	0	30	24	6	0	30	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10148504	12705749	deletion	7	3	37	30	7	0	34	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10148517	12706143	insertion	1	1	51	48	3	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10148620	12721971	deletion	5	3	56	47	9	0	52	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10148652	12723812	insertion	1	2	21	15	6	0	19	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10148709	12726042	insertion	7	2	50	42	8	0	47	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10148727	12726498	deletion	2	8	46	41	5	0	42	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10148965	12758494	deletion	3	6	31	24	7	0	27	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10148997	12771375	deletion	5	20	42	32	10	0	35	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149001	12771850	deletion	4	43	50	16	34	0	17	0	33	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10149056	12794935	insertion	2	1	41	38	3	0	41	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149068	12797969	deletion	4	12	36	26	10	0	27	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10149185	12813345	deletion	1	7	45	37	8	0	37	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10149344	12841627	deletion	1	1	43	42	1	0	43	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10149383	12857502	deletion	1	6	30	28	2	0	28	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10149388	12863933	deletion	13	2	35	26	9	0	33	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149427	12891339	deletion	2	10	17	13	4	0	13	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149464	12946821	insertion	4	26	18	9	9	0	9	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10149479	12962646	insertion	1	7	55	54	1	0	53	1	1	homozygous variant	homozygous variant	1/2	1/1
+two alleles, in a repeat	10149494	12974516	insertion	7	27	43	30	13	0	32	0	11	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10149602	13082099	insertion	1	7	65	58	7	0	57	0	8	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149620	13094517	insertion	6	40	33	11	22	0	15	0	18	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10149919	13169338	deletion	16	44	23	8	15	0	15	0	8	heterozygous	homozygous variant	2/2	0/2
+two alleles, not in a repeat	10149935	13175957	deletion	2	1	33	26	7	0	32	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10149944	13180173	insertion	12	5	41	26	15	0	37	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10150034	13223477	deletion	4	27	49	33	15	1	39	0	10	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10150253	13281720	deletion	1	3	28	26	2	0	26	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10150263	13284386	insertion	1	9	46	39	6	1	39	1	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10150316	13295539	deletion	8	31	38	20	18	0	24	0	14	heterozygous	homozygous variant	./.	1/1
+sure, in a repeat	10150345	13303303	insertion	1	6	38	37	1	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10150768	13375263	deletion	1	6	48	45	3	0	46	0	2	homozygous variant	homozygous variant	2/2	2/2
+two alleles, not in a repeat	10150779	13377317	insertion	1	2	38	34	4	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10150829	13384429	deletion	1	7	21	17	3	1	18	0	3	heterozygous	homozygous variant	2/2	2/2
+two alleles, in a repeat	10151004	13402166	deletion	1	5	50	40	10	0	49	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10151023	13403800	insertion	1	6	26	23	3	0	25	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10151162	13414345	insertion	1	0	41	36	5	0	41	0	0	homozygous variant	homozygous variant	1/1	./.
+two alleles, in a repeat	10151165	13414417	insertion	4	17	40	24	16	0	31	0	9	heterozygous	homozygous variant	./.	./.
+indel, not in the callset	-275162	13414741	deletion	1	1	37	0	37	0	34	0	3	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10151458	13430985	insertion	1	6	24	23	1	0	24	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10151478	13432982	insertion	1	8	38	36	2	0	36	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10151541	13442934	deletion	4	13	35	26	8	1	28	0	7	heterozygous	homozygous variant	2/2	0/2
+sure, in a repeat	10151578	13447124	insertion	1	6	20	17	3	0	18	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10151607	13449828	insertion	4	17	54	42	12	0	45	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10151662	13456971	deletion	1	7	45	42	3	0	42	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10151812	13532162	insertion	4	25	43	25	17	1	26	1	16	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10151839	13549894	insertion	1	7	27	24	3	0	21	0	6	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10151847	13555661	insertion	2	3	43	40	3	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10151876	13576078	deletion	1	8	34	26	8	0	26	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10151892	13581105	insertion	1	7	19	16	3	0	16	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10151929	13598445	insertion	8	32	47	20	26	1	32	0	15	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10152011	13634783	insertion	4	22	24	16	8	0	21	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10152042	13653283	insertion	1	5	17	15	2	0	15	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10152094	13681880	deletion	1	7	42	40	2	0	40	0	2	homozygous variant	homozygous variant	2/2	2/2
+sure, in a repeat	10152127	13698782	insertion	1	6	45	42	3	0	41	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10152173	13745952	deletion	1	1	33	33	0	0	33	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10152177	13748225	deletion	1	8	30	26	4	0	26	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10152333	13782010	deletion	1	4	17	13	4	0	14	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10152343	13782630	insertion	1	3	37	36	1	0	35	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10152444	13796115	insertion	9	4	34	25	9	0	33	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10152458	13797629	insertion	1	0	50	46	4	0	49	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10152492	13814298	deletion	2	7	34	33	1	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275202	13870537	deletion	1	2	12	6	6	0	10	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275220	13870841	deletion	1	4	51	46	5	0	46	0	5	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10152788	13870991	insertion	3	2	43	40	3	0	40	0	3	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10153025	13875799	deletion	1	0	28	26	2	0	27	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275244	13878211	insertion	3	0	7	7	0	0	7	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10153116	13878997	deletion	9	3	38	32	6	0	38	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153299	13918144	deletion	2	10	23	17	6	0	15	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10153399	13956595	insertion	5	10	42	30	12	0	39	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153476	13993535	deletion	7	9	38	29	9	0	32	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153555	14022055	insertion	20	26	24	16	7	1	20	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153577	14029086	deletion	2	10	33	25	8	0	29	1	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10153617	14066036	insertion	2	2	47	45	2	0	46	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153700	14103330	deletion	8	23	40	18	22	0	24	0	16	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10153754	14121859	insertion	1	7	38	31	7	0	33	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10153771	14134321	insertion	1	0	49	49	0	0	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10153778	14136868	insertion	14	5	31	11	20	0	31	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153779	14136912	insertion	2	8	25	20	5	0	22	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10153811	14151060	deletion	4	6	34	28	6	0	31	1	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153818	14153152	deletion	1	6	23	18	5	0	18	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10153861	14161136	deletion	1	5	27	24	3	0	25	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10154020	14176648	insertion	2	1	48	48	0	0	48	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10154067	14179750	insertion	1	2	22	21	1	0	21	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10154068	14180078	insertion	1	3	44	42	2	0	43	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10154199	14193010	deletion	3	6	31	23	8	0	24	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10154227	14194053	deletion	2	5	30	26	4	0	27	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10154228	14194137	deletion	5	10	34	25	9	0	32	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10154255	14204720	insertion	1	6	41	37	4	0	40	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10154404	14251100	deletion	5	4	60	55	5	0	58	1	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10154416	14252310	deletion	4	4	33	32	1	0	32	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10154583	14279998	insertion	1	6	30	26	4	0	27	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10154629	14285257	insertion	1	5	34	31	3	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275311	14302962	insertion	20	1	41	1	40	0	39	0	2	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10154678	14302977	deletion	1	1	45	45	0	0	29	0	16	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10154852	14360564	insertion	3	12	20	16	4	0	17	1	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10154882	14366784	deletion	1	1	45	45	0	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10154891	14367814	deletion	6	11	19	15	4	0	17	0	2	heterozygous	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10154934	14372214	deletion	1	0	37	36	1	0	36	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10154999	14382582	insertion	6	9	40	29	11	0	37	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10155031	14399572	insertion	1	4	34	31	3	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155171	14428193	deletion	4	12	41	35	6	0	37	1	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10155218	14439109	insertion	3	4	62	56	6	0	59	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155288	14473391	deletion	3	10	39	35	4	0	35	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10155349	14499690	insertion	20	2	27	7	17	3	27	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10155372	14525261	deletion	1	9	57	52	5	0	51	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155382	14526476	deletion	5	30	26	16	10	0	18	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10155429	14535557	insertion	1	6	27	26	1	0	26	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155430	14535606	deletion	1	8	26	23	3	0	24	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10155460	14544158	deletion	3	3	38	34	4	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10155804	14632573	insertion	1	2	36	33	3	0	35	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10155818	14633506	deletion	1	1	40	39	1	0	40	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155864	14647339	insertion	6	19	17	9	8	0	9	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155876	14651775	deletion	6	38	60	34	26	0	36	1	23	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10155962	14700060	deletion	4	9	50	38	12	0	42	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10156102	14767226	deletion	1	9	58	55	3	0	55	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10156174	14795724	deletion	1	8	47	44	3	0	41	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10156177	14796036	deletion	2	1	53	46	7	0	48	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10156199	14799579	deletion	1	7	63	59	4	0	59	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275347	14821654	insertion	4	1	8	0	8	0	8	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10156357	14826057	insertion	1	6	52	43	9	0	44	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10156442	14831724	deletion	4	2	34	30	4	0	34	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10156475	14834105	insertion	2	13	31	23	8	0	26	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10156532	14893385	deletion	4	16	23	14	9	0	18	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10156683	14927765	deletion	4	17	23	11	12	0	13	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10156763	14946072	insertion	2	9	16	14	2	0	14	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275362	14948683	deletion	1	1	8	0	8	0	8	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10156790	14950580	insertion	1	0	72	70	2	0	71	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275373	14959063	deletion	9	0	42	27	15	0	41	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275376	14968349	deletion	11	0	5	0	5	0	5	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10156979	15059960	deletion	1	6	20	19	1	0	19	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10157069	15214407	deletion	4	28	47	31	15	1	33	0	14	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10157123	15292868	deletion	1	8	49	46	3	0	46	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10157140	15321724	deletion	3	2	35	33	2	0	33	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10157154	15324354	insertion	4	5	48	36	12	0	42	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10157187	15330120	insertion	11	5	64	39	22	3	57	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10157218	15334003	deletion	1	0	52	51	1	0	52	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10157225	15336851	insertion	2	10	23	18	5	0	20	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10157472	15373391	deletion	1	6	16	16	0	0	16	0	0	homozygous variant	homozygous variant	0/1	1/1
+two alleles, in a repeat	10157540	15400604	deletion	6	13	54	38	16	0	47	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10157591	15423954	deletion	1	8	51	47	3	1	48	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10157611	15432659	deletion	1	3	54	51	3	0	51	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10157630	15444487	deletion	1	7	19	18	1	0	18	0	1	homozygous variant	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10157836	15483700	deletion	2	1	26	5	21	0	25	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10157925	15494201	insertion	1	8	26	22	4	0	24	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10157967	15507665	deletion	1	7	48	45	3	0	45	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10158165	15548918	deletion	1	6	62	56	6	0	56	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10158183	15550255	deletion	1	2	55	45	10	0	53	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10158206	15553471	deletion	4	8	50	44	6	0	45	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10158851	15780385	insertion	4	12	48	38	10	0	43	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10158961	15848863	insertion	4	15	40	30	10	0	36	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10158966	15848925	insertion	1	4	40	36	4	0	37	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10158975	15858493	deletion	5	43	30	9	21	0	9	0	21	heterozygous	homozygous variant	2/3	3/3
+two alleles, in a repeat	10159023	15898452	insertion	5	16	42	28	10	4	34	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10159110	15921404	insertion	3	5	51	41	10	0	46	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10159129	15922367	deletion	10	1	42	39	3	0	41	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275436	15936959	insertion	6	2	35	13	22	0	34	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10159303	15938235	deletion	6	7	53	45	8	0	48	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275454	16106167	insertion	24	63	76	0	76	0	38	0	38	homozygous reference	homozygous variant	1/1	0/1
+two alleles, not in a repeat	10160238	16128989	insertion	18	10	38	20	18	0	35	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10160260	16150138	deletion	1	2	52	48	4	0	47	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10160324	16296095	deletion	1	6	39	37	2	0	38	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10160392	16398169	deletion	1	6	64	58	6	0	58	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10160436	16401475	insertion	1	6	60	55	5	0	58	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10160596	16411102	deletion	1	5	40	37	3	0	37	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10160643	16426452	deletion	1	8	50	48	2	0	49	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10160755	16486499	deletion	10	40	52	14	38	0	20	0	32	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275478	16488679	insertion	1	1	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+sure, not in a repeat	10160802	16490892	deletion	1	1	54	51	3	0	53	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10160818	16496208	deletion	27	2	37	16	21	0	35	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161028	16583315	deletion	1	0	43	42	1	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10161089	16656733	insertion	3	23	39	23	16	0	25	1	13	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10161261	16802495	insertion	1	6	49	44	5	0	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161480	16816085	deletion	2	4	45	42	3	0	42	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275514	16820484	deletion	3	0	32	22	10	0	26	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161650	16830291	deletion	3	2	23	20	3	0	21	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161745	16835432	insertion	2	6	56	50	6	0	52	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10161819	16840249	deletion	5	21	44	29	14	1	31	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161894	16847919	insertion	2	1	60	56	4	0	58	1	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10161935	16850930	insertion	2	3	37	34	3	0	35	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10162004	16852793	deletion	1	0	54	51	3	0	52	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10162022	16853397	deletion	1	4	54	46	8	0	47	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162025	16853498	insertion	1	1	59	54	5	0	56	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10162096	16857079	insertion	4	12	38	26	11	1	31	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10162247	16863871	deletion	1	5	55	51	4	0	52	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10162265	16864879	insertion	6	17	24	14	10	0	20	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162318	16866917	deletion	1	3	50	48	2	0	47	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275549	16869326	insertion	5	0	41	0	41	0	0	1	40	homozygous reference	homozygous reference	1/1	1/1
+sure, not in a repeat	10162375	16870095	insertion	4	4	47	44	3	0	46	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10162402	16873191	deletion	6	11	42	34	8	0	42	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10162423	16875918	insertion	11	0	48	31	17	0	47	1	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275564	16877716	insertion	1	0	28	0	28	0	28	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162469	16877793	deletion	4	0	44	39	5	0	44	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162491	16878950	deletion	7	2	38	36	2	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10162504	16881487	insertion	1	1	34	32	2	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10162592	16887252	deletion	8	23	44	30	14	0	33	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162666	16891733	deletion	1	1	36	34	2	0	35	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10162808	16897918	insertion	6	14	66	53	13	0	60	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275603	16908299	deletion	8	10	13	13	0	0	13	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275606	16910751	deletion	3	0	31	0	31	0	31	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10163094	16912559	deletion	4	14	40	33	7	0	33	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163242	16922032	deletion	1	1	40	38	2	0	39	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163316	16924511	insertion	10	3	43	29	14	0	39	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163387	16927860	deletion	10	2	39	32	7	0	39	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163511	16931852	insertion	3	3	51	45	6	0	49	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163539	16933464	insertion	2	1	41	30	11	0	35	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10163546	16933590	deletion	5	25	35	19	16	0	23	2	10	heterozygous	homozygous variant	0/1	1/1
+indel, not in the callset	-275628	16935456	insertion	2	2	40	1	39	0	5	0	35	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10163595	16937260	insertion	12	1	43	26	17	0	43	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10163608	16937884	insertion	4	15	39	32	7	0	35	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275633	16938121	deletion	1	0	36	0	36	0	36	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10163743	16943947	insertion	3	2	43	39	4	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10163835	16947755	deletion	1	6	50	44	6	0	47	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275655	16952527	insertion	48	0	91	0	91	0	70	0	21	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10163949	16955977	deletion	4	5	45	38	7	0	42	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10163976	16958966	insertion	1	4	55	51	4	0	53	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275664	16959957	deletion	1	2	56	55	1	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10164113	16965485	deletion	12	27	35	20	14	1	27	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10164135	16966627	deletion	10	2	52	38	14	0	50	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10164284	16973295	insertion	4	3	57	56	1	0	56	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10164299	16973744	insertion	1	3	54	50	4	0	51	0	3	homozygous variant	homozygous variant	1/1	./.
+indel, not in the callset	-275690	16976411	deletion	3	1	13	0	13	0	13	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-275691	16976429	insertion	1	1	13	0	0	13	13	0	0	no reads	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10164371	16977239	deletion	9	1	39	32	7	0	38	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10164377	16977662	insertion	4	12	50	43	7	0	43	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10164384	16977946	deletion	4	4	28	25	3	0	26	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275695	16978102	deletion	16	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+two alleles, in a repeat	10164531	16985733	deletion	12	14	53	43	10	0	45	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10164539	16986218	deletion	1	6	19	17	2	0	18	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10164607	16991877	insertion	1	5	47	46	1	0	47	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10164760	16999292	insertion	1	6	45	45	0	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10164830	17003394	deletion	6	0	37	36	1	0	37	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10164888	17006083	deletion	2	6	40	26	10	4	34	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10165022	17012952	insertion	4	18	31	18	12	1	26	0	5	heterozygous	homozygous variant	0/1	1/1
+two alleles, not in a repeat	10165035	17013484	insertion	7	9	53	39	14	0	50	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275741	17015379	deletion	2	0	23	0	23	0	1	1	21	homozygous reference	heterozygous	1/1	1/1
+indel, not in the callset	-275742	17015381	insertion	3	0	16	0	16	0	14	1	1	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10165137	17021380	insertion	1	1	41	36	5	0	39	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10165153	17022690	insertion	2	4	31	30	1	0	31	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10165220	17027185	insertion	7	3	48	29	18	1	47	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10165224	17027923	insertion	12	3	42	27	14	1	39	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275761	17044267	deletion	1	0	9	0	9	0	8	0	1	homozygous reference	homozygous variant	./.	0/1
+two alleles, not in a repeat	10165700	17056578	deletion	14	1	38	28	10	0	37	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10165713	17057212	deletion	2	10	50	45	5	0	45	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10166098	17077590	deletion	1	8	18	17	1	0	17	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10166199	17084110	deletion	12	3	44	36	8	0	43	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10166259	17088223	insertion	11	5	50	27	23	0	43	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10166363	17092123	insertion	1	6	45	44	1	0	43	0	2	homozygous variant	homozygous variant	./.	./.
+sure, not in a repeat	10166544	17101625	deletion	1	4	58	53	5	0	55	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10166647	17107869	insertion	10	3	34	11	23	0	32	0	2	heterozygous	homozygous variant	1/1	0/1
+sure, in a repeat	10166671	17108749	deletion	1	5	50	48	2	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275796	17110017	deletion	7	0	46	0	20	26	46	0	0	homozygous reference	homozygous variant	1/1	./.
+two alleles, in a repeat	10166727	17111452	insertion	2	11	62	55	7	0	57	1	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275810	17115353	insertion	1	0	11	0	11	0	11	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10167019	17126535	deletion	1	6	55	52	3	0	52	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10167084	17130537	deletion	1	8	52	39	12	1	45	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10167112	17132735	deletion	12	11	40	28	11	1	33	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10167153	17136386	deletion	1	6	40	37	3	0	37	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10167244	17141295	deletion	1	3	56	54	2	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10167268	17143812	insertion	1	6	23	19	4	0	19	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10167390	17152365	deletion	20	10	35	15	20	0	27	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10167391	17152416	insertion	1	0	44	44	0	0	41	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10167424	17153472	deletion	7	2	49	43	6	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10167483	17155472	deletion	1	2	51	49	2	0	49	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10167502	17156121	deletion	4	0	66	53	8	5	65	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10167574	17159196	insertion	2	1	76	73	3	0	73	1	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10167822	17177529	insertion	1	1	67	67	0	0	65	0	2	homozygous variant	homozygous variant	1/1	./.
+indel, not in the callset	-275847	17178354	deletion	3	0	13	0	13	0	12	0	1	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10167870	17179765	insertion	10	0	43	32	11	0	42	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10167958	17184616	deletion	1	0	61	52	9	0	55	0	6	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275852	17187500	deletion	41	0	29	0	29	0	23	0	6	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-275855	17191428	insertion	4	3	10	0	10	0	4	4	2	homozygous reference	heterozygous	1/1	1/1
+indel, not in the callset	-275862	17194656	insertion	2	0	50	0	50	0	49	0	1	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10168170	17199557	deletion	1	6	52	47	5	0	47	0	5	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275875	17202002	insertion	3	2	27	26	1	0	26	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275878	17204556	insertion	1	1	46	27	19	0	45	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10168307	17207571	insertion	4	19	38	20	17	1	25	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10168317	17207988	deletion	23	3	33	18	15	0	31	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10168396	17211936	deletion	2	4	33	30	3	0	31	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10168486	17214565	insertion	4	1	49	38	11	0	45	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275888	17215485	deletion	1	0	59	51	8	0	53	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10168556	17215942	deletion	1	6	35	28	7	0	29	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10168605	17217827	insertion	4	4	40	32	8	0	38	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10168622	17218228	deletion	1	1	54	50	4	0	52	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10168634	17218554	insertion	1	6	60	56	4	0	56	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10168726	17221375	insertion	1	3	47	42	5	0	43	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10168732	17221564	insertion	1	1	41	37	4	0	40	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10168787	17223184	insertion	2	6	64	59	5	0	60	1	3	homozygous variant	homozygous variant	./.	./.
+two alleles, not in a repeat	10168867	17225489	insertion	10	0	44	29	15	0	44	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10168917	17227002	insertion	2	9	25	17	8	0	20	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10169114	17232328	deletion	22	0	49	30	19	0	49	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10169315	17238045	deletion	1	2	52	50	2	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10169333	17238688	insertion	2	4	38	32	6	0	38	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10169357	17239506	deletion	1	2	68	64	4	0	65	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10169447	17242307	insertion	11	5	33	21	12	0	31	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-275934	17245692	insertion	2	0	37	0	37	0	37	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-275936	17246101	insertion	3	0	47	1	46	0	46	0	1	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10169703	17249968	deletion	2	0	70	63	7	0	69	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10169779	17251951	insertion	1	1	55	52	3	0	55	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10169950	17256195	insertion	1	3	46	42	4	0	43	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10170052	17260576	deletion	3	5	55	51	4	0	53	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10170124	17262869	deletion	4	11	40	33	7	0	36	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10170174	17264463	deletion	4	14	36	27	9	0	33	0	3	heterozygous	homozygous variant	0/1	1/1
+sure, not in a repeat	10170180	17264615	insertion	1	1	46	42	4	0	44	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10170213	17265594	insertion	1	6	24	23	1	0	23	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10170376	17272098	insertion	12	13	59	23	36	0	51	1	7	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10170381	17272190	deletion	1	2	58	56	2	0	57	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10170557	17278333	deletion	6	2	54	51	1	2	53	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-275978	17279968	deletion	1	5	33	27	6	0	30	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10170758	17284164	insertion	1	0	29	29	0	0	29	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10170762	17284286	deletion	2	12	39	32	7	0	37	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10170777	17284905	deletion	3	10	58	49	9	0	51	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10170811	17286350	deletion	1	0	43	43	0	0	43	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10170983	17291181	deletion	40	10	24	2	22	0	18	0	6	homozygous reference	homozygous variant	2/2	2/2
+two alleles, not in a repeat	10171085	17294609	insertion	1	4	48	45	3	0	46	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276003	17298361	deletion	2	0	40	38	2	0	40	0	0	homozygous variant	homozygous variant	./.	./.
+two alleles, not in a repeat	10171389	17309841	deletion	6	4	53	48	5	0	51	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276028	17322272	deletion	2	0	15	0	14	1	1	3	11	homozygous reference	heterozygous	1/1	1/1
+sure, in a repeat	10171803	17323116	deletion	1	5	56	49	7	0	51	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10171905	17325608	insertion	3	7	63	55	8	0	57	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10172050	17330745	insertion	4	15	57	43	13	1	49	0	8	heterozygous	homozygous variant	0/1	1/1
+sure, not in a repeat	10172106	17332642	deletion	1	1	51	50	1	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10172233	17337809	deletion	3	0	57	50	7	0	57	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10172253	17338399	insertion	1	7	45	37	8	0	39	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10172278	17338909	deletion	4	4	32	28	4	0	31	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10172631	17351071	deletion	2	1	60	57	3	0	59	0	1	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10172637	17351264	deletion	1	0	45	42	3	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10172691	17353632	deletion	1	1	36	30	6	0	34	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276072	17355725	deletion	14	0	28	0	28	0	28	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10173091	17370197	deletion	1	1	56	55	1	0	56	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10173154	17373822	deletion	1	6	45	38	7	0	38	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10173230	17376795	deletion	4	1	40	31	8	1	39	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10173329	17381549	insertion	2	0	56	53	3	0	54	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10173350	17382205	deletion	1	6	33	29	4	0	30	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10173403	17383569	insertion	3	2	55	53	2	0	55	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10173440	17384866	insertion	1	6	15	15	0	0	15	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10173490	17388362	insertion	2	2	49	45	4	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276108	17392462	insertion	3	3	22	0	21	1	19	0	3	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-276116	17396801	deletion	1	1	33	0	33	0	33	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10173705	17399910	insertion	6	10	36	24	12	0	30	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276117	17402830	deletion	2	1	20	19	1	0	20	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10173764	17404753	insertion	15	12	51	27	24	0	42	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10174053	17420696	insertion	1	1	48	41	7	0	47	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10174055	17420722	deletion	1	6	44	40	4	0	42	0	2	homozygous variant	homozygous variant	2/2	2/2
+indel, not in the callset	-276136	17422897	deletion	2	1	6	0	6	0	6	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-276138	17423193	insertion	3	0	17	0	17	0	0	0	17	homozygous reference	no reads	1/1	1/1
+two alleles, in a repeat	10174366	17435749	deletion	2	6	55	48	7	0	50	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10174673	17448080	insertion	1	0	55	53	2	0	52	1	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10174698	17448724	deletion	2	4	23	23	0	0	23	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10175052	17465176	deletion	1	5	43	39	4	0	41	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10175159	17472405	insertion	1	1	54	49	5	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10175268	17476792	deletion	2	7	46	42	4	0	42	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10175430	17490410	deletion	1	5	54	44	10	0	52	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10175449	17491527	deletion	12	0	45	35	10	0	43	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10175670	17505336	insertion	4	14	50	42	8	0	46	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10175773	17512945	deletion	8	20	40	24	16	0	27	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10175922	17521793	insertion	1	6	53	41	12	0	47	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276233	17540100	deletion	4	3	32	0	32	0	20	0	12	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10176329	17551450	insertion	1	7	32	29	3	0	30	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10176430	17559299	insertion	4	4	50	39	11	0	48	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10176585	17569453	deletion	1	6	31	27	4	0	27	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10176646	17573408	insertion	8	28	24	8	16	0	13	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10176861	17587295	deletion	5	1	60	55	5	0	59	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10176996	17598725	insertion	3	2	39	34	5	0	38	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10177022	17599925	insertion	1	0	35	33	2	0	34	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10177042	17601076	insertion	4	4	28	24	3	1	26	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10177072	17601838	deletion	3	2	52	46	6	0	48	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276270	17602813	insertion	15	0	20	6	13	1	19	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276273	17608984	insertion	7	0	27	0	27	0	27	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10177237	17610008	insertion	1	6	58	49	9	0	54	0	4	heterozygous	homozygous variant	1/1	./.
+two alleles, not in a repeat	10177338	17615046	insertion	4	2	27	24	3	0	26	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10177514	17626385	insertion	2	9	22	17	5	0	18	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276304	17643016	deletion	1	0	16	15	1	0	0	1	15	homozygous variant	homozygous reference	1/1	1/1
+sure, in a repeat	10177824	17647089	deletion	1	6	51	48	3	0	48	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10177980	17657638	insertion	3	15	64	51	11	2	55	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10177983	17657695	insertion	1	3	58	53	5	0	54	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10177987	17657898	deletion	1	1	58	55	3	0	56	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10178058	17665003	insertion	3	1	47	42	5	0	46	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10178135	17670411	insertion	1	0	45	44	1	0	44	1	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10178282	17683774	deletion	12	3	27	24	3	0	26	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10178338	17686420	deletion	1	6	46	45	1	0	46	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10178386	17690665	deletion	4	4	28	23	5	0	28	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10178423	17692300	insertion	1	2	52	51	1	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10178798	17720947	insertion	1	6	36	25	10	1	27	0	9	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276354	17724983	deletion	26	0	37	0	37	0	23	13	1	homozygous reference	heterozygous	1/1	1/1
+two alleles, in a repeat	10178909	17726290	insertion	1	7	34	23	11	0	29	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10179030	17735308	insertion	1	7	46	38	8	0	40	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10179059	17736911	deletion	3	10	55	49	6	0	50	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10179075	17738054	insertion	2	0	36	33	3	0	33	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10179094	17738865	insertion	1	2	39	36	3	0	37	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10179342	17749292	insertion	1	6	50	41	9	0	47	1	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10179350	17749751	deletion	1	7	53	47	6	0	47	0	6	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10179582	17759194	insertion	7	0	33	32	1	0	32	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10179594	17759684	deletion	1	7	41	37	4	0	37	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276383	17761547	insertion	1	0	17	0	17	0	5	0	12	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10179641	17762487	deletion	1	6	54	49	5	0	49	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10179700	17765511	insertion	1	0	52	50	2	0	52	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10179770	17768419	deletion	1	7	45	41	4	0	41	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10179970	17778566	insertion	1	5	52	44	8	0	49	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10180066	17787328	deletion	2	6	50	44	6	0	49	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10180139	17792795	deletion	1	2	54	53	1	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10180182	17795501	deletion	1	8	54	49	5	0	50	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10180214	17797357	deletion	5	5	25	17	8	0	22	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10180274	17801645	insertion	1	8	38	32	5	1	34	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10180539	17816519	deletion	24	15	20	10	10	0	14	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10180558	17817810	deletion	1	5	40	35	5	0	36	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10180595	17820638	deletion	4	29	72	47	25	0	47	0	25	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10180613	17823128	deletion	4	4	44	39	5	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276430	17841446	deletion	2	0	1	0	1	0	1	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10181021	17847654	deletion	12	12	43	25	18	0	34	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10181105	17852123	deletion	4	13	33	24	9	0	29	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10181214	17858461	insertion	1	1	51	48	3	0	49	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10181245	17859938	insertion	1	2	24	21	3	0	21	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10181335	17868876	insertion	1	3	46	42	4	0	43	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10181350	17869433	insertion	11	3	38	20	18	0	38	0	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276457	17871947	deletion	3	4	58	51	7	0	57	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10181459	17875343	insertion	1	0	52	51	1	0	51	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10181498	17877327	insertion	1	6	40	33	7	0	35	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10181571	17882180	deletion	2	9	31	28	3	0	28	0	3	homozygous variant	homozygous variant	2/2	2/2
+indel, not in the callset	-276470	17890064	deletion	2	2	38	14	22	2	22	3	13	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10181744	17897756	deletion	1	6	51	46	5	0	46	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10181896	17913114	deletion	2	7	17	14	3	0	15	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10182058	17922919	insertion	1	4	44	42	2	0	41	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276502	17930539	insertion	1	8	56	46	10	0	45	0	11	heterozygous	homozygous variant	1/2	1/1
+two alleles, in a repeat	10182302	17942699	deletion	5	13	60	47	13	0	39	14	7	heterozygous	heterozygous	1/1	1/1
+sure, not in a repeat	10182323	17944214	insertion	1	0	61	58	3	0	59	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276505	17945369	insertion	1	0	6	0	6	0	0	6	0	homozygous reference	homozygous reference	1/1	1/1
+indel, not in the callset	-276507	17945383	insertion	17	1	6	0	6	0	2	0	4	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-276508	17945391	insertion	2	0	6	0	6	0	0	6	0	homozygous reference	homozygous reference	1/1	1/1
+indel, not in the callset	-276514	17947038	deletion	32	1	27	0	11	16	16	0	11	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-276516	17949090	deletion	7	0	0	0	0	0	0	0	0	no reads	no reads	1/1	0/1
+indel, not in the callset	-276528	17949466	deletion	11	1	17	1	16	0	17	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10182628	17959699	insertion	1	7	60	54	6	0	56	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10182675	17963541	insertion	2	3	44	42	2	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10182774	17971179	deletion	2	5	35	29	6	0	31	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10183048	17988523	insertion	5	3	44	39	4	1	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276563	17988598	deletion	1	1	39	38	1	0	38	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10183214	17997701	deletion	1	5	49	44	5	0	45	0	4	homozygous variant	homozygous variant	1/1	0/1
+two alleles, in a repeat	10183388	18006885	insertion	3	14	47	36	11	0	39	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10183562	18018945	insertion	1	1	38	37	1	0	38	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10183901	18041699	insertion	1	0	47	47	0	0	47	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10183967	18046744	deletion	11	4	53	41	12	0	51	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10183984	18048832	deletion	4	7	53	51	2	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276589	18064840	insertion	2	0	20	19	1	0	20	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10184157	18066328	insertion	2	1	51	47	4	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10184176	18068155	deletion	1	2	43	38	5	0	43	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276599	18074146	deletion	1	7	42	40	2	0	41	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10184316	18076527	deletion	1	2	44	42	2	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10184328	18076871	deletion	4	2	56	53	3	0	56	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10184389	18080066	deletion	1	3	27	27	0	0	27	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276602	18080231	insertion	16	2	5	0	5	0	2	1	2	homozygous reference	heterozygous	1/1	1/1
+sure, not in a repeat	10184603	18093998	insertion	4	3	54	50	4	0	51	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10184685	18101385	insertion	5	0	30	27	2	1	30	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10184748	18106100	deletion	1	6	55	48	7	0	51	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10184793	18110041	insertion	1	4	40	36	4	0	37	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10184806	18111122	insertion	1	7	29	21	8	0	21	0	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276623	18119047	deletion	4	1	32	30	2	0	0	0	32	homozygous variant	no reads	1/1	1/1
+two alleles, not in a repeat	10184940	18120373	insertion	8	3	48	31	14	3	43	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10184980	18122681	insertion	1	6	27	25	2	0	26	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10184990	18123247	deletion	6	23	42	27	15	0	27	0	15	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10185000	18123839	deletion	1	4	45	42	3	0	44	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10185420	18149746	insertion	2	1	27	11	16	0	26	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276665	18149768	insertion	10	2	21	7	6	8	19	1	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10185500	18153029	deletion	2	2	40	34	6	0	38	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276682	18174004	insertion	22	2	11	0	11	0	10	0	1	homozygous reference	homozygous variant	1/1	./.
+two alleles, not in a repeat	10185834	18183304	deletion	9	7	44	40	4	0	43	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10185877	18186186	insertion	1	2	54	52	2	0	53	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10185889	18186934	insertion	3	5	54	46	8	0	49	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10185939	18190154	insertion	3	4	38	36	2	0	38	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10186165	18199174	deletion	20	21	20	16	4	0	16	0	4	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10186295	18206039	insertion	1	0	46	45	1	0	46	0	0	homozygous variant	homozygous variant	1/2	1/1
+sure, in a repeat	10186297	18206361	deletion	1	7	55	50	5	0	50	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10186305	18207062	deletion	1	6	44	39	5	0	41	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10186432	18214378	deletion	1	5	35	33	2	0	33	0	2	homozygous variant	homozygous variant	./.	1/1
+two alleles, not in a repeat	10186486	18221690	deletion	18	0	46	34	12	0	46	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10186524	18224951	insertion	1	6	37	34	3	0	36	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10186614	18241788	deletion	5	16	34	25	9	0	27	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10186778	18254184	insertion	2	11	26	19	7	0	24	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10186959	18266909	deletion	1	7	53	51	2	0	51	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10187029	18271102	insertion	5	8	41	32	9	0	39	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10187055	18276668	insertion	1	2	38	35	3	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10187396	18317035	insertion	2	6	51	46	5	0	48	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10187403	18317654	deletion	3	3	32	28	4	0	30	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10187429	18321988	deletion	4	26	27	12	15	0	17	0	10	heterozygous	homozygous variant	0/1	1/1
+two alleles, in a repeat	10187486	18339770	deletion	2	11	30	24	4	2	27	0	3	homozygous variant	homozygous variant	0/2	2/2
+sure, not in a repeat	10188159	18523748	deletion	1	0	59	58	1	0	58	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10188275	18535721	insertion	2	12	34	31	3	0	32	1	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10188314	18547190	deletion	1	6	51	45	6	0	47	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10188315	18548116	insertion	2	13	43	35	8	0	37	1	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10188441	18581408	deletion	7	3	41	36	5	0	38	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10188531	18588489	deletion	4	4	24	19	5	0	23	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10188665	18610654	insertion	5	2	53	47	6	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10188800	18621675	insertion	1	1	53	50	3	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10188892	18630663	insertion	1	1	61	58	3	0	60	1	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276755	18632196	deletion	4	0	27	0	27	0	25	0	2	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-276759	18637873	deletion	2	0	25	0	25	0	24	1	0	homozygous reference	homozygous variant	1/1	./.
+sure, not in a repeat	10189057	18642028	deletion	1	0	53	50	3	0	50	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10189173	18665295	deletion	4	25	21	14	7	0	16	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10189320	18678837	deletion	3	5	30	23	7	0	24	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10189364	18681740	insertion	1	1	42	42	0	0	42	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10189470	18695349	insertion	1	4	54	43	11	0	44	0	10	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10189483	18696307	insertion	2	5	31	30	1	0	31	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10189490	18696937	deletion	1	1	33	31	2	0	32	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10189611	18713288	insertion	7	15	42	27	15	0	34	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10189643	18722179	insertion	12	7	18	8	10	0	13	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10189670	18726435	deletion	10	14	26	22	4	0	25	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10189678	18729129	insertion	1	8	20	18	2	0	18	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10189714	18733811	deletion	3	11	46	37	9	0	40	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276792	18785999	deletion	9	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+two alleles, not in a repeat	10190260	18862942	deletion	24	4	44	26	18	0	41	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10190293	18864473	deletion	1	0	56	55	1	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10190313	18865200	insertion	1	7	34	32	2	0	32	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10190350	18868478	insertion	2	12	56	46	10	0	49	3	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10190395	18873205	deletion	3	4	60	47	13	0	52	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10190438	18877534	deletion	1	3	53	49	4	0	51	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10190552	18895211	deletion	3	4	61	54	7	0	57	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10190955	19009157	deletion	10	41	45	22	23	0	25	0	20	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10191026	19073545	insertion	4	4	43	38	5	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10191140	19113322	deletion	1	5	26	24	2	0	24	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10191458	19254428	deletion	1	4	52	47	5	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10191538	19270044	deletion	2	7	61	47	14	0	54	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10192239	19360946	insertion	1	7	30	24	6	0	25	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10192645	19457269	insertion	10	30	26	10	16	0	13	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10192820	19526034	insertion	6	22	40	31	9	0	33	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10193365	19687790	insertion	1	8	49	41	8	0	41	0	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276837	19803563	insertion	10	45	43	3	38	2	18	0	25	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10193688	19806537	insertion	12	41	29	0	29	0	16	0	13	homozygous reference	homozygous variant	1/1	0/1
+two alleles, in a repeat	10193696	19809442	insertion	2	11	51	43	8	0	44	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10193714	19813446	deletion	17	13	24	19	5	0	19	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10194080	19831925	deletion	1	7	31	28	3	0	30	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10194081	19831958	deletion	1	7	31	27	4	0	29	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10194156	19842552	deletion	1	7	30	29	1	0	29	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10194270	19851669	deletion	1	1	16	15	1	0	16	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10194594	19891508	deletion	2	9	17	14	3	0	15	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10194659	19901167	deletion	2	6	49	42	7	0	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10194744	19905085	insertion	2	1	18	18	0	0	18	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10194758	19905843	deletion	1	8	49	42	7	0	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10194807	19907241	deletion	1	1	56	55	1	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276897	19907669	deletion	2	3	39	0	39	0	38	0	1	homozygous reference	homozygous variant	0/0	1/1
+two alleles, in a repeat	10195081	19927871	deletion	1	6	15	11	4	0	10	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10195181	19934742	deletion	1	6	23	19	4	0	19	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10195249	19945702	deletion	2	4	30	9	14	7	25	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10195317	19949634	deletion	4	0	40	36	4	0	40	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10195519	19971000	deletion	5	3	26	25	1	0	25	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10195545	19975513	deletion	1	6	49	41	8	0	43	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10195723	20010744	deletion	1	6	19	15	4	0	15	0	4	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10195746	20011708	deletion	1	5	22	22	0	0	22	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10195769	20013072	insertion	2	12	42	35	7	0	38	1	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10195815	20016942	deletion	12	31	21	9	12	0	9	0	12	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276936	20037512	deletion	24	3	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+indel, not in the callset	-276940	20043187	deletion	7	0	27	27	0	0	27	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10196231	20052012	insertion	2	1	53	51	2	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-276942	20053445	deletion	6	0	48	0	48	0	46	0	2	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10196398	20059713	deletion	5	2	33	33	0	0	33	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10196411	20060116	deletion	2	1	23	7	16	0	20	3	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276963	20076846	insertion	2	1	5	1	4	0	3	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10196550	20080115	insertion	1	0	32	29	3	0	29	1	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10197052	20149438	insertion	1	8	17	12	5	0	12	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-276984	20150570	insertion	2	7	33	25	8	0	18	6	9	heterozygous	heterozygous	1/1	1/1
+sure, in a repeat	10197260	20163735	insertion	1	6	43	41	2	0	39	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10197318	20169407	deletion	5	21	31	26	5	0	27	0	4	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10197341	20170547	deletion	3	1	33	32	1	0	33	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10197351	20171730	insertion	2	9	21	21	0	0	21	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10197482	20188793	insertion	1	2	61	55	6	0	57	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10197589	20193898	insertion	2	2	56	49	7	0	53	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10197616	20198870	insertion	4	15	43	29	14	0	36	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10197668	20205684	deletion	3	18	47	35	12	0	39	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10197710	20216056	insertion	1	7	38	33	5	0	34	1	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10197939	20266475	deletion	1	0	46	45	1	0	44	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10198300	20328910	insertion	1	4	53	50	3	0	50	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10198464	20356508	insertion	1	3	41	37	4	0	39	0	2	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10198580	20369344	insertion	4	2	16	13	3	0	15	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10198644	20373664	insertion	3	4	21	20	1	0	20	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10198831	20383091	deletion	2	7	56	46	10	0	53	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10198855	20384873	deletion	1	3	51	48	3	0	48	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10198935	20396308	insertion	4	23	28	17	11	0	20	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10199084	20422229	deletion	4	4	60	53	7	0	56	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10199186	20433086	deletion	2	8	47	38	9	0	41	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277060	20434990	insertion	4	0	40	0	40	0	39	0	1	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10199208	20435355	deletion	1	1	43	41	2	0	41	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10199210	20435496	deletion	1	5	44	40	4	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277067	20438263	deletion	2	1	16	0	16	0	7	0	9	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10199484	20469308	deletion	1	3	49	48	1	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277090	20477433	insertion	9	1	10	6	4	0	10	0	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277100	20483633	insertion	1	0	31	31	0	0	31	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10199783	20484034	deletion	1	5	48	40	8	0	39	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10199955	20491592	insertion	2	11	60	54	6	0	57	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10199983	20504811	insertion	4	21	39	27	12	0	29	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10199995	20511403	insertion	14	2	22	1	21	0	22	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10200057	20589039	insertion	6	1	19	15	3	1	9	0	10	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10200107	20597499	insertion	1	7	41	34	7	0	34	2	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10200108	20597939	deletion	1	6	43	39	4	0	41	0	2	homozygous variant	homozygous variant	0/1	1/1
+sure, not in a repeat	10200145	20616642	insertion	3	4	50	46	4	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10200157	20619071	deletion	13	4	40	30	10	0	36	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277108	20628179	insertion	1	0	32	32	0	0	32	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10200405	20673581	deletion	4	13	39	32	7	0	33	0	6	heterozygous	homozygous variant	0/1	1/1
+two alleles, in a repeat	10200437	20677152	insertion	10	30	44	20	24	0	27	0	17	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10200901	20806424	deletion	5	44	19	8	11	0	8	0	11	heterozygous	homozygous variant	0/1	1/1
+sure, in a repeat	10202497	21250850	deletion	1	7	59	54	5	0	53	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10202667	21337610	deletion	12	3	49	39	10	0	47	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10202807	21382756	deletion	3	1	57	56	1	0	57	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10202827	21384139	deletion	10	37	44	19	25	0	26	0	18	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10203165	21460430	insertion	8	1	43	32	10	1	43	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10203346	21479932	insertion	1	1	51	50	1	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10203371	21481081	deletion	1	6	48	42	6	0	42	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10203933	21513120	deletion	2	6	41	35	6	0	36	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204139	21617256	deletion	5	27	56	36	20	0	38	0	18	heterozygous	homozygous variant	1/1	0/1
+two alleles, in a repeat	10204249	21754355	deletion	4	29	35	23	12	0	23	0	12	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204300	21765195	deletion	4	22	43	25	18	0	27	0	16	heterozygous	homozygous variant	1/2	2/2
+sure, not in a repeat	10204360	21770026	insertion	1	5	62	62	0	0	61	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10204418	21773363	deletion	1	8	43	39	4	0	40	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204446	21781122	deletion	5	28	21	9	12	0	12	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204541	21817611	deletion	2	11	25	20	5	0	17	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10204649	21846941	insertion	2	5	66	56	10	0	61	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204711	21849249	deletion	2	11	52	41	11	0	46	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10204796	21854796	insertion	2	0	63	54	9	0	60	2	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10204846	21862422	insertion	3	2	38	31	7	0	35	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10204876	21865065	deletion	3	7	56	48	8	0	50	0	6	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10204927	21871255	deletion	1	7	49	42	7	0	45	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277178	21872029	insertion	2	0	47	1	46	0	46	0	1	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-277179	21872033	deletion	2	0	42	0	42	0	41	0	1	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10204963	21874928	insertion	1	8	40	32	8	0	31	1	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277185	21880924	deletion	2	0	39	28	11	0	38	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277188	21883352	deletion	1	5	47	4	43	0	44	0	3	homozygous reference	homozygous variant	1/1	./.
+indel, not in the callset	-277192	21887423	insertion	17	1	2	1	1	0	1	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10205187	21887552	insertion	1	6	37	33	3	1	34	1	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10205246	21891414	insertion	1	2	68	65	2	1	64	0	4	homozygous variant	homozygous variant	1/1	./.
+sure, in a repeat	10205281	21892962	deletion	1	8	28	25	3	0	25	1	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10205440	21909260	insertion	2	10	33	30	3	0	30	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10205501	21913479	insertion	9	0	49	35	14	0	49	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10205665	21935170	deletion	2	0	25	9	16	0	18	0	7	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277211	21935652	insertion	1	0	43	38	5	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10205708	21936945	insertion	4	4	18	15	3	0	17	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10205807	21945187	insertion	6	48	36	14	22	0	20	0	16	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206040	21960419	insertion	4	18	53	43	10	0	44	1	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10206115	21967466	insertion	1	5	16	14	2	0	14	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206563	22052139	deletion	7	9	35	25	10	0	28	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10206578	22053299	deletion	1	5	45	38	7	0	38	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10206592	22054374	insertion	1	7	34	32	2	0	33	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206593	22054590	insertion	1	7	45	35	10	0	39	1	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206659	22060510	deletion	10	39	23	7	16	0	7	0	16	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10206680	22063032	insertion	1	4	59	55	4	0	57	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10206733	22065855	insertion	3	2	49	40	9	0	44	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206781	22072265	insertion	4	9	43	28	15	0	38	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10206828	22081210	insertion	1	5	34	31	3	0	31	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10206832	22083652	deletion	3	22	43	33	10	0	35	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10206835	22084757	insertion	1	8	32	27	5	0	30	1	1	heterozygous	homozygous variant	1/2	1/1
+sure, in a repeat	10207047	22136957	insertion	1	6	47	43	4	0	44	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10207871	22231223	deletion	15	24	20	8	12	0	15	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10208109	22256791	insertion	2	7	62	54	8	0	57	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10208252	22272784	insertion	8	0	31	23	8	0	30	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10208254	22272890	deletion	1	6	46	43	3	0	43	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10208320	22277062	deletion	2	1	65	58	7	0	65	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10208344	22284021	insertion	4	4	33	27	6	0	29	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10208597	22328361	insertion	5	37	57	30	26	1	33	0	24	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10208757	22359437	insertion	1	1	32	32	0	0	32	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10209050	22387543	deletion	2	1	48	47	1	0	48	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10209132	22395855	insertion	2	2	33	31	2	0	32	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10209239	22419046	deletion	1	5	45	41	4	0	41	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277283	22432813	deletion	1	1	32	31	1	0	32	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10209417	22433457	deletion	1	0	44	36	8	0	41	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10209426	22433804	insertion	3	1	46	39	7	0	45	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10209456	22434804	insertion	2	1	42	42	0	0	42	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10209470	22436429	deletion	1	6	43	37	6	0	40	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10209513	22438605	deletion	1	6	42	37	5	0	37	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10209572	22445688	insertion	5	18	15	5	9	1	10	1	4	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10209737	22491091	deletion	3	0	27	27	0	0	27	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10209773	22503815	deletion	2	8	58	46	12	0	47	0	11	heterozygous	homozygous variant	3/3	3/3
+sure, in a repeat	10209829	22506443	deletion	2	9	47	42	5	0	43	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10209872	22513169	deletion	4	31	60	37	23	0	39	0	21	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277300	22546216	deletion	3	0	25	20	4	1	24	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10210057	22564737	deletion	1	7	39	31	8	0	32	0	7	heterozygous	homozygous variant	0/1	0/1
+two alleles, in a repeat	10210102	22566809	deletion	15	44	61	9	52	0	19	0	42	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10210170	22568769	deletion	1	0	49	49	0	0	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10210321	22572809	insertion	1	1	56	50	6	0	52	3	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277326	22580463	insertion	1	0	23	23	0	0	0	23	0	homozygous variant	homozygous reference	1/1	1/1
+two alleles, in a repeat	10210617	22594948	deletion	4	9	59	51	8	0	51	0	8	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10210669	22599334	insertion	4	4	47	42	5	0	47	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10210675	22601182	insertion	8	3	54	41	13	0	51	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10210725	22606114	deletion	6	4	42	36	5	1	38	1	3	homozygous variant	homozygous variant	./.	./.
+two alleles, not in a repeat	10210782	22610560	insertion	7	3	62	45	15	2	59	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10210846	22620813	deletion	8	5	37	37	0	0	37	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10211344	22663604	deletion	1	8	64	59	5	0	59	0	5	homozygous variant	homozygous variant	2/2	2/2
+indel, not in the callset	-277354	22666074	insertion	13	2	31	0	31	0	30	0	1	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10211383	22668728	deletion	20	17	32	17	15	0	25	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10211447	22676709	insertion	1	2	50	48	2	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10211459	22677205	deletion	3	0	73	73	0	0	73	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10211485	22678421	insertion	1	5	49	44	5	0	45	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10211511	22681746	insertion	6	2	46	39	5	2	46	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10211554	22684211	deletion	14	3	20	12	8	0	18	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10211562	22684388	insertion	4	0	31	26	5	0	31	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10211657	22690734	insertion	1	8	45	42	3	0	43	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10211746	22697754	insertion	1	6	28	26	2	0	24	0	4	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10211758	22698348	insertion	1	0	49	47	2	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10211790	22703083	insertion	19	6	35	12	21	2	34	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277365	22709521	insertion	2	0	63	58	5	0	62	0	1	homozygous variant	homozygous variant	1/2	1/1
+two alleles, not in a repeat	10211946	22710462	insertion	1	1	50	46	4	0	49	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10211992	22712343	deletion	8	16	41	26	15	0	33	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10212023	22713242	deletion	1	0	50	48	2	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10212043	22715207	deletion	2	0	42	41	0	1	41	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277377	22719489	insertion	1	0	28	0	28	0	28	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10212200	22732579	insertion	1	2	50	47	3	0	49	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10212236	22736853	deletion	2	11	42	33	9	0	37	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10212251	22737598	deletion	1	5	36	33	3	0	34	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10212336	22742786	insertion	6	2	42	32	9	1	40	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10212371	22744544	deletion	1	6	50	47	3	0	48	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10212933	22781020	insertion	2	6	56	54	2	0	55	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10212935	22781300	deletion	4	11	43	36	7	0	37	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10212984	22784720	insertion	1	6	37	36	1	0	35	0	2	homozygous variant	homozygous variant	1/1	./.
+indel, not in the callset	-277405	22785038	deletion	2	0	15	0	15	0	7	3	5	homozygous reference	heterozygous	1/1	1/1
+two alleles, in a repeat	10213088	22789997	deletion	2	6	53	46	7	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277415	22790640	insertion	20	0	22	2	20	0	22	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10213142	22792018	insertion	1	2	54	50	4	0	50	0	4	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277418	22793954	deletion	1	0	49	0	11	38	36	0	13	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10213208	22794340	deletion	10	13	59	43	16	0	52	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10213234	22795595	insertion	4	2	66	54	10	2	65	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10213385	22806384	insertion	4	15	27	21	6	0	23	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10213813	22845208	deletion	7	5	30	25	5	0	28	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277444	22845534	deletion	4	1	34	21	12	1	10	0	24	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277458	22862923	insertion	1	0	41	29	12	0	39	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10214073	22864934	insertion	3	2	46	42	4	0	46	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10214150	22869605	deletion	1	6	51	46	5	0	46	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10214378	22881860	deletion	4	2	34	32	2	0	34	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10214414	22883188	deletion	1	4	60	56	4	0	60	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10214433	22883810	deletion	30	24	37	12	25	0	24	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10214447	22885548	insertion	1	3	40	35	5	0	36	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10214516	22889050	deletion	19	36	32	7	25	0	14	0	18	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277503	22897044	deletion	1	3	47	47	0	0	47	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10214667	22900812	insertion	6	22	47	23	24	0	34	0	13	heterozygous	homozygous variant	1/1	./.
+two alleles, not in a repeat	10214692	22903208	deletion	7	1	41	33	8	0	39	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10214744	22905807	deletion	8	23	46	25	21	0	26	0	20	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10214748	22906176	deletion	8	17	46	35	11	0	39	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10214817	22911337	deletion	3	3	47	45	2	0	45	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10214873	22914565	deletion	25	2	41	14	27	0	37	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277530	22920561	deletion	1	3	27	27	0	0	27	0	0	homozygous variant	homozygous variant	./.	./.
+sure, not in a repeat	10214990	22921933	deletion	6	6	25	23	1	1	24	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277532	22922105	insertion	1	1	0	0	0	0	0	0	0	no reads	no reads	./.	1/1
+sure, in a repeat	10215047	22926320	insertion	1	6	49	43	6	0	43	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10215055	22927093	deletion	1	3	57	52	5	0	53	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10215067	22929299	insertion	10	38	45	11	34	0	22	0	23	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10215097	22932171	insertion	9	3	43	32	11	0	42	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10215183	22940038	deletion	5	0	55	54	1	0	54	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10215194	22940880	deletion	4	0	43	38	5	0	42	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277543	22941317	deletion	3	2	44	41	3	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277544	22941341	deletion	3	2	52	34	18	0	46	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10215257	22943211	insertion	1	2	51	42	9	0	50	0	1	heterozygous	homozygous variant	1/1	0/1
+two alleles, not in a repeat	10215287	22944562	deletion	1	2	51	49	2	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10215311	22945965	deletion	22	22	41	15	26	0	29	0	12	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10215369	22949266	deletion	1	4	39	32	7	0	33	1	5	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10215688	22974712	deletion	6	2	41	36	5	0	41	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277585	22980848	deletion	4	1	34	0	34	0	34	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10215775	22980866	deletion	1	0	34	32	2	0	34	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10215878	22989065	deletion	1	2	66	62	4	0	65	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216055	23004474	deletion	3	3	46	41	5	0	46	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216090	23005686	deletion	3	3	42	38	4	0	39	1	2	homozygous variant	homozygous variant	./.	1/1
+sure, not in a repeat	10216189	23013068	insertion	5	2	59	54	4	1	59	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216333	23019261	deletion	8	3	18	11	7	0	17	0	1	heterozygous	homozygous variant	1/1	./.
+sure, in a repeat	10216334	23019334	deletion	1	5	35	34	1	0	35	0	0	homozygous variant	homozygous variant	1/1	./.
+two alleles, in a repeat	10216343	23019719	deletion	8	8	34	28	6	0	32	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277604	23022635	insertion	2	0	45	0	45	0	24	1	20	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-277606	23027703	insertion	17	0	3	1	2	0	3	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10216504	23028144	insertion	4	12	35	24	11	0	30	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216557	23030302	deletion	3	0	30	25	5	0	30	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216590	23033507	insertion	8	9	44	33	11	0	43	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10216627	23035693	deletion	1	3	51	49	2	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10216710	23040237	insertion	1	6	62	50	12	0	54	0	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277627	23049835	deletion	3	0	22	21	1	0	22	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216844	23050278	deletion	1	0	49	48	1	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216899	23052586	insertion	3	5	43	34	9	0	39	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10216912	23053031	deletion	4	7	49	43	6	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10216943	23054506	insertion	9	5	54	39	15	0	50	0	4	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10217184	23067715	insertion	1	7	40	35	5	0	31	0	9	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10217201	23068970	insertion	3	0	59	47	8	4	59	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10217250	23072240	insertion	1	0	71	69	2	0	71	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217363	23078179	insertion	1	7	40	38	2	0	37	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10217452	23086680	deletion	1	3	31	30	1	0	30	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217498	23089375	deletion	5	11	24	20	4	0	22	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277648	23089882	insertion	3	2	21	21	0	0	21	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10217574	23092088	deletion	25	0	50	31	19	0	49	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10217612	23094156	deletion	1	8	59	53	5	1	53	0	6	homozygous variant	homozygous variant	0/1	1/1
+sure, not in a repeat	10217665	23097334	insertion	1	3	58	56	2	0	56	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217704	23099037	deletion	4	13	49	38	11	0	40	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217767	23102169	insertion	3	16	49	42	7	0	42	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217818	23103768	insertion	5	18	40	24	15	1	30	1	9	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277667	23104468	deletion	5	1	23	0	1	22	23	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10217837	23104938	deletion	1	7	17	14	3	0	14	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10217868	23108416	insertion	8	19	48	35	13	0	36	0	12	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277669	23116255	insertion	25	44	13	0	13	0	4	0	9	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10218093	23132699	insertion	1	1	57	54	3	0	55	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10218150	23139246	deletion	34	5	41	11	30	0	33	0	8	heterozygous	homozygous variant	./.	1/1
+sure, not in a repeat	10218210	23146916	deletion	2	2	34	33	1	0	34	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10218264	23150115	deletion	8	4	65	54	11	0	59	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10218347	23154959	insertion	4	3	56	47	9	0	51	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277695	23157085	deletion	1	0	1	0	0	1	1	0	0	no reads	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10218400	23157422	deletion	20	9	36	20	16	0	31	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10218405	23157711	insertion	1	9	46	35	10	1	38	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10218410	23157855	deletion	2	0	38	38	0	0	38	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277700	23158112	deletion	2	1	9	6	3	0	8	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277702	23158282	deletion	5	5	26	20	6	0	23	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10218556	23163710	deletion	1	0	42	35	7	0	38	1	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10218572	23164368	deletion	1	6	70	49	21	0	64	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10218646	23171834	deletion	2	7	55	51	4	0	52	0	3	homozygous variant	homozygous variant	2/2	2/2
+two alleles, in a repeat	10218813	23179674	deletion	4	15	33	20	12	1	24	0	9	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10218824	23180166	insertion	4	0	50	49	0	1	50	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10218848	23182078	deletion	2	11	35	25	8	2	29	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277722	23188438	deletion	1	2	53	34	19	0	38	7	8	heterozygous	heterozygous	1/1	1/1
+two alleles, in a repeat	10218971	23188800	insertion	4	14	48	32	16	0	38	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219029	23193388	deletion	1	6	50	40	8	2	44	1	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10219264	23204066	deletion	1	6	55	48	7	0	49	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219289	23207982	deletion	4	25	20	15	5	0	16	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219297	23209487	insertion	4	15	40	23	14	3	29	0	11	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10219350	23218535	insertion	1	7	21	18	3	0	18	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10219361	23219415	deletion	40	3	22	10	12	0	22	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219443	23230970	insertion	3	14	39	28	11	0	29	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219483	23234786	insertion	6	10	41	33	8	0	37	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10219556	23239450	deletion	1	4	57	52	5	0	52	1	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219628	23242444	deletion	2	6	40	35	5	0	36	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10219637	23243013	deletion	6	3	36	32	4	0	33	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277760	23250969	deletion	2	0	2	2	0	0	2	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10219796	23255662	deletion	3	3	24	21	3	0	22	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10219875	23260945	deletion	1	5	44	39	5	0	40	1	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10219941	23265425	insertion	1	0	54	47	7	0	53	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10219982	23268134	insertion	1	6	57	47	10	0	51	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10220031	23271077	deletion	1	0	37	34	3	0	34	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10220083	23273343	insertion	7	1	40	33	6	1	40	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10220292	23285575	insertion	1	7	56	49	7	0	48	0	8	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277800	23288242	insertion	32	1	48	0	48	0	47	0	1	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10220399	23292715	deletion	1	5	43	40	3	0	40	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10220404	23292953	deletion	1	6	54	49	5	0	49	0	5	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277804	23293777	deletion	1	0	32	31	1	0	31	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10220427	23294028	deletion	2	6	35	30	5	0	33	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10220600	23307553	deletion	8	7	28	23	5	0	25	1	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10220679	23317032	insertion	1	0	42	34	8	0	41	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10220748	23321299	insertion	12	1	36	21	15	0	34	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10220767	23322764	deletion	1	0	61	60	1	0	60	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277831	23326875	deletion	2	0	25	25	0	0	25	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10220827	23330530	deletion	7	7	26	22	4	0	24	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10220922	23339004	insertion	1	0	53	51	2	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10220959	23341499	deletion	1	7	52	48	4	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10220969	23342419	insertion	1	1	49	45	3	1	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10221068	23351853	insertion	10	17	62	41	21	0	55	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10221206	23358687	insertion	2	9	20	15	5	0	15	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10221404	23372767	deletion	1	7	26	23	3	0	24	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10221437	23375704	deletion	1	1	34	32	2	0	32	0	2	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10221458	23377709	insertion	15	3	47	32	15	0	46	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10221568	23384809	insertion	1	0	32	32	0	0	32	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10221591	23385947	deletion	12	20	42	31	11	0	31	0	11	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10221654	23396548	insertion	5	2	57	45	9	3	54	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277865	23396567	deletion	2	0	38	27	11	0	37	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10221786	23406499	deletion	2	0	49	47	2	0	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10222019	23421180	deletion	20	21	30	6	24	0	21	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10222066	23429552	insertion	4	27	53	32	21	0	35	0	18	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10222515	23455398	insertion	4	15	40	22	18	0	30	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10222580	23458452	insertion	18	30	43	4	39	0	21	0	22	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10222624	23462470	insertion	1	6	31	28	3	0	30	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277900	23464595	deletion	24	0	3	2	1	0	2	1	0	heterozygous	heterozygous	0/1	./.
+sure, not in a repeat	10222711	23465184	insertion	1	1	42	42	0	0	42	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277914	23473804	insertion	26	2	54	0	52	2	51	0	3	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10222994	23477289	deletion	1	1	39	39	0	0	39	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277923	23477643	insertion	2	0	15	15	0	0	15	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10223022	23477825	insertion	2	0	48	47	1	0	48	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-277932	23480592	deletion	1	0	51	41	10	0	46	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277936	23481589	deletion	1	0	38	0	38	0	36	0	2	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10223147	23485947	deletion	10	3	55	43	12	0	52	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10223299	23495331	deletion	6	8	23	14	9	0	17	0	6	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277942	23496092	deletion	1	0	11	1	10	0	11	0	0	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-277943	23496096	insertion	2	1	11	1	10	0	11	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10223446	23501917	deletion	1	0	49	49	0	0	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10223447	23501989	deletion	1	7	59	55	4	0	56	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10223493	23506008	deletion	1	8	54	49	5	0	49	0	5	homozygous variant	homozygous variant	2/2	2/2
+two alleles, not in a repeat	10223711	23518841	insertion	21	35	45	29	16	0	29	0	16	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10223929	23534413	insertion	1	1	59	56	3	0	58	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10224014	23541440	insertion	2	1	52	48	4	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10224131	23550471	deletion	2	4	64	59	5	0	62	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10224348	23560960	deletion	3	8	40	34	6	0	35	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10224439	23564934	deletion	1	1	53	46	7	0	49	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10224464	23566085	deletion	1	4	35	29	6	0	29	1	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10224569	23573326	insertion	8	1	50	0	50	0	49	0	1	homozygous reference	homozygous variant		
+sure, in a repeat	10224646	23578009	deletion	1	5	29	25	4	0	25	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10224662	23578852	deletion	2	0	24	22	2	0	24	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10224717	23580811	deletion	22	16	33	10	23	0	25	0	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-277979	23593432	deletion	2	2	9	2	7	0	3	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10224933	23595347	insertion	1	6	38	35	3	0	35	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10224999	23605086	insertion	2	10	42	36	6	0	38	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10225024	23606457	deletion	1	0	48	45	3	0	47	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10225027	23606540	insertion	3	18	47	40	7	0	42	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10225120	23612062	insertion	1	1	49	44	5	0	46	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10225139	23613134	deletion	1	1	44	42	2	0	43	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10225140	23613166	deletion	10	1	44	38	6	0	44	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10225167	23614475	insertion	1	5	54	50	4	0	51	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10225196	23615830	deletion	1	8	59	51	8	0	52	1	6	homozygous variant	homozygous variant	2/2	2/2
+sure, not in a repeat	10225202	23616035	deletion	1	0	41	40	1	0	41	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10225258	23621555	insertion	2	0	55	54	0	1	54	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10225344	23624878	deletion	1	1	38	32	6	0	36	0	2	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10225385	23627240	insertion	1	1	33	32	1	0	32	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10225697	23647282	deletion	10	14	45	25	20	0	31	0	14	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10225739	23649875	insertion	1	8	45	39	6	0	41	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10225849	23656468	deletion	3	8	54	44	10	0	48	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10226015	23668505	insertion	1	1	50	48	2	0	46	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10226338	23693575	insertion	14	2	44	31	13	0	44	0	0	heterozygous	homozygous variant	0/1	1/1
+sure, in a repeat	10226344	23694261	deletion	1	6	30	29	1	0	29	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10226597	23712086	deletion	2	1	46	46	0	0	46	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278051	23712944	deletion	1	6	54	48	6	0	49	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10226620	23713207	deletion	1	5	30	28	2	0	28	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10226648	23715353	deletion	1	6	61	57	4	0	58	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10226678	23717136	deletion	1	8	48	44	4	0	43	1	4	homozygous variant	homozygous variant	2/2	2/2
+sure, in a repeat	10226685	23717660	deletion	1	6	45	39	6	0	40	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10226732	23720912	deletion	1	1	37	35	2	0	37	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10226760	23724582	deletion	1	6	36	35	1	0	35	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10226839	23732215	insertion	1	2	52	50	2	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278059	23734676	insertion	26	0	50	0	50	0	50	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10226982	23742380	deletion	1	4	48	46	2	0	47	1	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278064	23744737	insertion	2	6	22	16	6	0	21	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227115	23747042	deletion	1	0	39	39	0	0	39	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227234	23762005	insertion	22	1	45	18	26	1	42	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227316	23769083	deletion	15	5	49	35	14	0	42	0	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227327	23769963	insertion	17	17	50	19	31	0	41	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227461	23777841	insertion	8	10	50	36	14	0	42	0	8	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278080	23778289	insertion	2	3	56	45	11	0	51	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227508	23779212	deletion	2	3	51	44	7	0	50	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10227640	23786661	deletion	2	1	20	20	0	0	20	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10227656	23787528	deletion	1	8	40	31	9	0	33	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10227786	23795679	deletion	1	7	45	42	3	0	42	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10227842	23799669	insertion	1	8	51	41	10	0	42	1	8	heterozygous	homozygous variant	1/2	1/1
+sure, not in a repeat	10227885	23802725	deletion	1	1	52	49	3	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10227986	23810333	deletion	1	4	40	36	4	0	40	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10228003	23811501	deletion	2	1	41	37	4	0	41	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10228056	23816301	insertion	1	6	38	34	4	0	35	1	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10228078	23817778	insertion	2	1	62	58	4	0	60	1	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278114	23825124	deletion	42	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+sure, in a repeat	10228630	23862632	deletion	1	5	70	63	7	0	65	0	5	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278147	23888670	insertion	3	0	17	0	17	0	17	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10229057	23889970	deletion	2	8	39	34	5	0	37	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10229169	23898693	insertion	10	1	46	25	21	0	46	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10229447	23919330	deletion	1	1	60	60	0	0	60	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10229543	23926319	deletion	5	13	51	36	15	0	39	0	12	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10229563	23927086	deletion	2	6	53	46	7	0	48	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10229759	23937353	insertion	1	4	60	49	11	0	53	0	7	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10229842	23941882	insertion	1	1	53	52	1	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10229857	23942750	deletion	1	0	64	62	2	0	62	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278192	23949877	deletion	2	1	35	1	34	0	35	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10230046	23953172	insertion	1	4	52	49	3	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10230120	23958101	deletion	1	7	39	35	4	0	35	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10230212	23963188	insertion	1	3	49	43	6	0	42	0	7	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10230237	23965722	deletion	5	1	58	48	10	0	56	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10230348	23970833	insertion	2	8	57	50	7	0	54	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10230389	23971741	insertion	1	2	41	39	2	0	39	1	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10230539	23979936	deletion	1	5	49	48	1	0	48	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10230711	23987856	insertion	1	3	55	51	4	0	53	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278241	23996044	insertion	13	0	2	0	2	0	2	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10230878	23996638	deletion	10	2	42	29	13	0	40	0	2	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278248	23998118	deletion	15	0	4	2	2	0	3	0	1	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10230952	23998660	deletion	1	1	24	24	0	0	24	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10231089	24004910	deletion	3	6	42	30	12	0	35	1	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10231295	24016136	insertion	4	23	60	33	27	0	42	0	18	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10231314	24016569	deletion	1	8	62	57	5	0	57	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10231333	24018202	insertion	6	4	48	39	8	1	46	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10231569	24036852	insertion	5	4	42	37	5	0	40	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10231790	24048772	insertion	2	5	68	59	9	0	62	0	6	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10231888	24057176	deletion	1	5	76	67	9	0	68	0	8	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10231981	24064247	deletion	1	6	42	40	2	0	40	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10232191	24083830	insertion	14	3	36	24	9	3	35	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278300	24084498	deletion	4	4	49	47	2	0	48	0	1	homozygous variant	homozygous variant	1/1	./.
+indel, not in the callset	-278305	24109442	insertion	10	1	30	0	30	0	26	0	4	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10232467	24112096	deletion	1	6	26	21	5	0	22	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10232519	24114476	insertion	1	0	59	58	1	0	57	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278310	24115365	deletion	1	0	37	25	12	0	32	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10232668	24121423	deletion	4	4	36	34	2	0	34	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10232671	24121568	deletion	2	5	55	46	9	0	51	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10232696	24122544	deletion	2	4	47	39	8	0	44	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10232715	24123438	insertion	1	3	79	77	2	0	77	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10232741	24125497	deletion	9	0	31	25	6	0	31	0	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278320	24126746	deletion	1	3	60	55	5	0	58	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278326	24126870	insertion	17	0	0	0	0	0	0	0	0	no reads	no reads	./.	1/1
+sure, not in a repeat	10233035	24141566	insertion	1	1	49	49	0	0	49	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10233038	24141980	deletion	1	5	57	54	3	0	53	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233098	24145599	insertion	1	1	24	22	2	0	23	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233141	24148020	insertion	11	3	51	27	24	0	51	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10233158	24149241	deletion	2	1	48	20	28	0	47	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233189	24150194	insertion	7	8	56	42	14	0	50	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10233211	24150815	insertion	1	6	72	69	3	0	69	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278358	24151119	deletion	2	0	48	0	48	0	46	0	2	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233262	24152662	deletion	24	0	18	10	8	0	18	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10233291	24154009	deletion	14	0	55	35	20	0	55	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10233324	24156778	deletion	4	26	48	34	14	0	37	0	11	heterozygous	homozygous variant	./.	./.
+sure, not in a repeat	10233391	24160665	insertion	1	2	44	41	3	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233405	24161425	insertion	1	2	47	43	4	0	46	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233432	24162754	deletion	1	2	50	0	5	45	50	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10233469	24164942	deletion	1	7	28	23	5	0	24	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233470	24164968	insertion	1	0	34	32	2	0	34	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233488	24165907	deletion	6	5	42	31	11	0	40	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233496	24166434	deletion	1	1	56	52	4	0	53	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10233518	24168106	deletion	3	11	58	52	6	0	52	0	6	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10233535	24169733	deletion	1	2	33	33	0	0	33	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278381	24176138	insertion	3	0	46	0	46	0	46	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233670	24178081	insertion	1	0	53	46	7	0	53	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233706	24181061	deletion	3	3	38	34	4	0	36	0	2	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278395	24183058	insertion	2	1	37	24	13	0	36	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233816	24185686	deletion	1	1	23	22	1	0	22	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10233859	24188873	insertion	1	2	30	29	1	0	29	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10233999	24196602	insertion	2	4	21	21	0	0	21	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10234028	24199432	insertion	23	2	36	10	26	0	35	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10234136	24208465	insertion	1	6	29	25	4	0	26	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10234139	24208836	insertion	10	1	36	30	6	0	36	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10234155	24210663	insertion	1	0	46	44	2	0	45	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10234158	24210874	insertion	11	0	50	32	18	0	48	0	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10234260	24218251	insertion	4	11	44	28	16	0	36	1	7	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10234352	24225717	deletion	1	5	29	25	4	0	26	0	3	homozygous variant	homozygous variant	./.	1/1
+indel, not in the callset	-278442	24229410	deletion	1	0	38	0	38	0	35	0	3	homozygous reference	homozygous variant	1/1	1/1
+sure, not in a repeat	10234602	24239380	deletion	8	3	45	44	1	0	44	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10234608	24240004	deletion	8	21	27	14	13	0	15	0	12	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278462	24240402	insertion	1	2	4	1	1	2	4	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10234705	24245579	insertion	1	7	63	51	12	0	61	0	2	heterozygous	homozygous variant	1/2	1/1
+two alleles, not in a repeat	10234724	24248073	insertion	19	5	42	26	15	1	39	0	3	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10234813	24255086	deletion	8	2	36	28	8	0	35	1	0	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278476	24265279	deletion	1	3	37	0	19	18	34	0	3	homozygous reference	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235113	24276691	insertion	2	0	58	55	3	0	58	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10235177	24279388	deletion	2	9	57	51	6	0	52	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235192	24280297	deletion	2	1	53	46	7	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10235202	24280889	insertion	5	15	55	37	18	0	40	0	15	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278504	24286400	deletion	8	0	0	0	0	0	0	0	0	no reads	no reads	1/1	1/1
+two alleles, in a repeat	10235436	24299421	insertion	8	17	44	25	19	0	38	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10235443	24300110	deletion	5	0	44	40	3	1	44	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235458	24300814	insertion	3	3	61	53	8	0	56	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235473	24301202	deletion	2	2	40	37	3	0	38	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10235540	24306216	deletion	2	1	59	57	2	0	58	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10235665	24314003	deletion	1	6	59	52	7	0	53	0	6	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10235832	24328646	deletion	1	5	37	34	3	0	35	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235952	24335139	deletion	14	1	35	29	6	0	35	0	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10235973	24336193	insertion	4	3	42	33	9	0	37	0	5	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10236021	24339028	insertion	1	6	51	46	5	0	46	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10236035	24339945	insertion	18	3	46	12	34	0	45	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10236231	24347862	deletion	5	3	49	41	8	0	46	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278543	24350790	deletion	22	0	10	0	7	3	10	0	0	homozygous reference	homozygous variant	./.	1/1
+two alleles, in a repeat	10236465	24362218	deletion	12	12	38	22	16	0	33	0	5	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278558	24363511	insertion	1	0	23	0	23	0	19	0	4	homozygous reference	homozygous variant	1/1	1/1
+indel, not in the callset	-278561	24363519	deletion	2	0	19	0	19	0	19	0	0	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10236719	24379479	deletion	8	21	39	24	15	0	31	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10236750	24380674	insertion	1	3	48	44	4	0	47	0	1	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278570	24381523	insertion	1	1	48	48	0	0	48	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10236782	24381842	insertion	3	3	59	56	2	1	57	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10236868	24385320	insertion	1	6	37	34	3	0	36	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10236979	24391309	insertion	18	3	43	12	31	0	40	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10237009	24392946	deletion	1	6	48	43	5	0	43	0	5	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10237058	24395690	deletion	1	7	54	54	0	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278576	24396166	insertion	1	0	3	0	3	0	3	0	0	homozygous reference	homozygous variant	1/1	1/1
+sure, in a repeat	10237105	24397808	insertion	1	7	43	40	3	0	40	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237117	24399558	deletion	4	25	50	31	19	0	31	1	18	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10237341	24418197	deletion	12	1	35	30	5	0	35	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10237400	24432669	insertion	10	10	39	24	15	0	33	0	6	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10237413	24433633	insertion	1	7	54	44	10	0	46	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237478	24437972	deletion	1	6	35	31	4	0	33	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237521	24441098	deletion	12	15	18	11	7	0	14	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237562	24444482	deletion	4	13	50	38	12	0	42	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237581	24446016	deletion	5	15	48	38	10	0	40	0	8	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237680	24454815	deletion	23	25	36	5	31	0	15	0	21	homozygous reference	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237767	24462796	insertion	3	6	49	41	7	1	44	0	5	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10237905	24471965	insertion	4	1	57	51	6	0	56	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10237947	24476422	insertion	2	7	39	31	7	1	36	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278615	24487164	insertion	2	5	8	5	3	0	6	0	2	heterozygous	homozygous variant	1/1	1/2
+two alleles, in a repeat	10238150	24491476	insertion	4	20	64	41	23	0	47	0	17	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238218	24494217	deletion	6	16	36	24	12	0	27	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10238245	24495814	deletion	1	2	44	40	4	0	42	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10238255	24496069	deletion	2	6	61	56	5	0	58	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10238278	24497358	insertion	1	2	52	49	3	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10238362	24504290	deletion	4	12	31	27	3	1	28	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10238367	24504519	insertion	2	2	38	34	4	0	37	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10238376	24504834	insertion	13	2	45	29	16	0	42	0	3	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278647	24504986	insertion	2	0	36	0	36	0	1	0	35	homozygous reference	homozygous variant	1/1	./.
+two alleles, not in a repeat	10238415	24506582	insertion	5	4	52	48	4	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10238427	24508889	insertion	1	6	75	66	9	0	67	0	8	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10238447	24510131	insertion	3	3	66	62	4	0	65	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10238487	24513103	insertion	1	0	50	47	3	0	50	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238529	24514089	deletion	8	18	43	28	15	0	28	0	15	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238620	24519089	deletion	8	11	47	36	11	0	40	0	7	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278664	24522198	insertion	4	0	13	0	13	0	5	8	0	homozygous reference	heterozygous	1/1	1/1
+indel, not in the callset	-278665	24522200	insertion	1	0	13	0	0	13	13	0	0	no reads	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238664	24522762	insertion	15	13	59	39	18	2	45	0	14	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238744	24529705	deletion	17	35	46	16	29	1	28	0	18	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10238896	24537581	deletion	1	5	38	32	6	0	33	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238923	24539499	deletion	5	14	41	30	11	0	33	0	8	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10238938	24540121	deletion	1	6	51	47	4	0	47	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10238942	24540221	insertion	6	15	62	20	42	0	53	0	9	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10239081	24551614	insertion	4	9	50	42	8	0	44	0	6	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10239155	24555859	deletion	7	15	17	11	5	1	13	0	4	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278694	24560330	insertion	7	2	9	0	9	0	1	8	0	homozygous reference	homozygous reference	1/1	1/1
+two alleles, not in a repeat	10239227	24562893	insertion	18	13	52	10	42	0	40	0	12	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10239336	24570219	insertion	1	6	46	42	4	0	42	0	4	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10239412	24575294	deletion	1	1	54	50	4	0	54	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10239536	24582260	insertion	1	6	52	49	3	0	49	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10239541	24582484	deletion	4	4	53	10	8	35	43	6	4	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10239551	24583677	deletion	2	2	44	41	3	0	41	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10239670	24592529	insertion	2	3	59	51	8	0	57	0	2	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10239765	24596998	deletion	2	3	38	35	3	0	38	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10239769	24597189	insertion	1	4	58	56	2	0	56	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10239817	24604326	insertion	1	1	53	52	1	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10239842	24605922	deletion	1	6	64	56	8	0	63	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10239977	24611412	deletion	10	6	47	40	7	0	46	0	1	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10239983	24611731	insertion	4	2	41	36	5	0	38	0	3	homozygous variant	homozygous variant	1/1	1/1
+indel, not in the callset	-278736	24612236	deletion	4	19	33	19	14	0	22	0	11	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278738	24613476	insertion	2	4	31	30	1	0	31	0	0	homozygous variant	homozygous variant	1/1	./.
+two alleles, not in a repeat	10240111	24618063	deletion	3	2	25	22	3	0	24	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10240264	24626667	deletion	2	1	50	50	0	0	50	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10240393	24640618	insertion	1	4	37	33	4	0	34	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10240408	24640978	deletion	3	14	29	23	5	1	26	1	2	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10240482	24645867	insertion	13	3	42	32	3	7	39	0	3	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10240550	24650954	deletion	5	3	49	41	8	0	45	0	4	heterozygous	homozygous variant	1/1	1/1
+two alleles, in a repeat	10240589	24653254	deletion	25	28	55	18	37	0	42	0	13	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10240641	24656267	insertion	7	3	49	38	11	0	46	0	3	heterozygous	homozygous variant	1/1	1/1
+sure, in a repeat	10240775	24670434	insertion	1	8	30	26	4	0	27	0	3	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10240811	24671396	insertion	1	0	65	64	1	0	64	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10240936	24681866	deletion	1	7	40	31	9	0	30	0	10	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10241129	24691932	insertion	4	2	75	64	11	0	74	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10241137	24692356	insertion	7	9	46	31	12	3	41	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10241185	24695005	deletion	28	0	71	50	21	0	71	0	0	heterozygous	homozygous variant	1/1	1/1
+sure, not in a repeat	10241470	24722379	insertion	4	3	42	39	3	0	41	1	0	homozygous variant	homozygous variant	1/2	1/1
+two alleles, not in a repeat	10241612	24734336	insertion	3	1	55	46	9	0	54	1	0	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10241644	24736717	insertion	8	2	35	30	3	2	35	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10241751	24742331	deletion	3	4	45	36	9	0	40	0	5	heterozygous	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10241837	24748608	deletion	1	0	41	38	3	0	39	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10241857	24749250	deletion	1	9	33	30	3	0	31	0	2	homozygous variant	homozygous variant	2/2	2/2
+two alleles, not in a repeat	10241925	24752915	insertion	2	0	55	44	10	1	54	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278833	24762296	insertion	1	1	21	21	0	0	21	0	0	homozygous variant	homozygous variant	1/1	1/1
+two alleles, in a repeat	10242303	24773215	deletion	4	7	15	10	5	0	14	0	1	heterozygous	homozygous variant	1/1	1/1
+indel, not in the callset	-278848	24774664	insertion	4	2	29	22	7	0	26	0	3	heterozygous	homozygous variant	./.	./.
+two alleles, not in a repeat	10242476	24786147	deletion	6	1	41	36	5	0	39	1	1	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10242544	24790644	deletion	1	6	42	41	1	0	41	0	1	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10242550	24791029	deletion	1	1	45	44	1	0	45	0	0	homozygous variant	homozygous variant	1/1	1/1
+sure, in a repeat	10242577	24795240	deletion	1	5	52	50	2	0	50	0	2	homozygous variant	homozygous variant	1/1	1/1
+sure, not in a repeat	10242627	24797921	insertion	1	1	53	51	2	0	52	0	1	homozygous variant	homozygous variant	1/1	1/1
+two alleles, not in a repeat	10242637	24799664	deletion	1	1	46	41	5	0	45	0	1	homozygous variant	homozygous variant	1/1	1/1

@@ -1,0 +1,16 @@
+kind	in_database_5.17	class	rows
+SNP	new	adds	72271
+SNP	new	written differently	495
+SNP	new	replaces a doubtful call	16693
+SNP	new	differs from a sure call	18202
+SNP	new	not compared	1594
+indel	new	adds	78316
+indel	new	written differently	12585
+indel	new	replaces a doubtful call	8569
+indel	new	differs from a sure call	12054
+indel	new	not compared	782
+indel	beside a listed indel	adds	3352
+indel	beside a listed indel	written differently	7411
+indel	beside a listed indel	replaces a doubtful call	26557
+indel	beside a listed indel	differs from a sure call	24867
+indel	beside a listed indel	not compared	255

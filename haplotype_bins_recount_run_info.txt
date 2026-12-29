@@ -1,30 +1,19 @@
 Run record of 2s_recount_haplotype_bins.py
-written: 2026-12-28 23:12
+written: 2026-12-29 10:23
 python: 3.9.6 on darwin
 rule: bins of 100000 bp; two founders alike at no more than 20 confident SNPs; under 3 records, no data
 
 the bin rule here, run on mm10, gives the table step 3 wrote (25589 bins)          passed
 GRCm39: bins written                                                                25569
 
-mm10: 25589 bins; counts of differing SNPs changed in 5718; groups of founders changed in 6; genotypes told apart changed in 3
-  groups, version 5.16 -> version 5.17, the 12 most common changes:
-         2  C=B=H=D                -> C=B | H=D
-         1  C=H=D | B              -> C=H | B | D
-         1  C | B=H=D              -> C | B=H | D
-         1  B | C=H=D              -> C | B | H=D
-         1  C=B=H | D              -> C=H | B | D
-  genotypes told apart, version 5.16 -> version 5.17:
-         3  2 -> 4
-  genotypes told apart, bins of version 5.17: 0: 76, 1: 9664, 2: 10246, 3: 2054, 4: 3549
+mm10: 25589 bins; counts of differing SNPs changed in 0; groups of founders changed in 0; genotypes told apart changed in 0
+  groups, version 5.17 -> version 5.18, the 12 most common changes:
+  genotypes told apart, version 5.17 -> version 5.18:
+  genotypes told apart, bins of version 5.18: 0: 76, 1: 9664, 2: 10246, 3: 2054, 4: 3549
 
-mm39: 25569 bins; counts of differing SNPs changed in 5701; groups of founders changed in 5; genotypes told apart changed in 4
-  groups, version 5.16 -> version 5.17, the 12 most common changes:
-         3  C=B=H=D                -> C=B=H | D
-         1  C=B=H | D              -> C=H | B | D
-         1  C=B=H=D                -> C=B | H=D
-  genotypes told apart, version 5.16 -> version 5.17:
-         3  1 -> 2
-         1  2 -> 4
-  genotypes told apart, bins of version 5.17: 0: 75, 1: 9652, 2: 10246, 3: 2068, 4: 3528
+mm39: 25569 bins; counts of differing SNPs changed in 0; groups of founders changed in 0; genotypes told apart changed in 0
+  groups, version 5.17 -> version 5.18, the 12 most common changes:
+  genotypes told apart, version 5.17 -> version 5.18:
+  genotypes told apart, bins of version 5.18: 0: 75, 1: 9652, 2: 10246, 3: 2068, 4: 3528
 
-seconds: 16
+seconds: 22

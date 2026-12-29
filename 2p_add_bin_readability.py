@@ -32,10 +32,10 @@
 #
 import datetime, hashlib, os, sqlite3, sys, time
 
-DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.17_mm10.sqlite",   # 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
-             "data/local/founder_db/UMHET3_founder_variants_v5.17_mm39.sqlite"]   # 5.17 (28 December 2026): again, after step 2w
+DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.18_mm10.sqlite",   # 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
+             "data/local/founder_db/UMHET3_founder_variants_v5.18_mm39.sqlite"]   # 5.17 (28 December 2026): again, after step 2w
 RUN_RECORD = "UMHET3/variant_browser/bin_readability_run_info.txt"
-VERSION = "5.17"                    # the database version these columns make
+VERSION = "5.18"                    # the database version these columns make
 BIN = 100000                        # bp, the bin of haplotype_bin
 SPARSE_RECORDS = 50                 # a bin with fewer records than this is thinly covered, whatever its calls look like
 UNREADABLE_UNCERTAIN = 0.90         # with SPARSE_RECORDS or more records, a bin at or above this unconfident fraction cannot be read
@@ -92,7 +92,8 @@ for path in DATABASES:
     for row in database.execute(
             "SELECT chromosome, position / ? * ?, COUNT(*), SUM(confident), SUM(call_C LIKE '%/%'),"
             " SUM(call_H LIKE '%/%'), SUM(call_D LIKE '%/%'), SUM(in_duplication)"
-            " FROM variant GROUP BY chromosome, position / ?", (BIN, BIN, BIN)):
+            " FROM variant" + (" WHERE in_callset = 1" if "in_callset" in [column[1] for column in database.execute("PRAGMA table_info(variant)")] else "") +      # version 5.18, as in step 3: only the callset's rows
+            " GROUP BY chromosome, position / ?", (BIN, BIN, BIN)):
         counts[(row[0], row[1])] = tuple(value or 0 for value in row[2:])
 
     # Step 3. Write them onto the bins, with the duplicated fraction of each bin's base pairs.

@@ -361,6 +361,54 @@ For UM-HET3 the confident count rises too, by 14,837 SNPs and 94,468 short indel
 - **A sure call the strains do not bear out is left as it is,** with the verdict beside it.
 - **The linked reads' barcodes are not used here.** They could tell two copies of a duplicated stretch apart where a strain looks heterozygous.
 
+### The strains' variants join the main table (steps 2x to 2z, database 5.18)
+
+Rob Williams, 29 December 2026: "Given the evident lack of an epoch effect I think we can merge these 'BXD' variants into the main DBA/2J founder database." And of keeping them in a table of their own: "Let's NOT make the distinction for any variant NOT regarded as unique to BXDs: epoch-type."
+
+**Why they are DBA/2J's own.** Two checks, both on the variants that version 5.17 kept in `bxd_variant`.
+
+- **Every epoch carries them alike** (step 2x). The family was made in epochs, each from fresh C57BL/6J and DBA/2J mice. A variant that arose in the DBA/2J colony between two crosses would be missing from the early strains. Among the samples with the D haplotype at a place, the new SNPs are homozygous in 98.30% of those of epochs 1 and 2 (32 samples) and in 98.30% of the later ones (121 samples); the new indels in 97.89% and 97.90%. None is missing from the early epochs.
+- **The Sanger DBA/2J mouse has them too** (step 10). At 200 of the new SNPs on Chr 19, 92% of its reads show the variant. At 200 of the new indels its reads were mostly placed without the gap, but 84% fit the variant when compared with both sequences.
+
+**Sorted by sequence first** (step 2y). Two callers can cut one small change into different pieces: bcftools may write an insertion where GATK writes a SNP beside a shorter indel. So at each place the callset's alleles for DBA/2J and the strains' alleles were written out as sequences and compared. Each of the 284,003 rows of `bxd_variant` got a class:
+
+| Class | Rows | What it means | Where it is in 5.18 |
+|---|---|---|---|
+| adds | 153,939 | no unmatched allele of the callset lies within 10 bp | `variant` |
+| replaces a doubtful call | 51,819 | its sequence differs from a doubtful call of the callset beside it (two alleles, or few reads) | `variant` |
+| written differently | 20,491 | the same sequence as rows the callset lists, cut another way | `bxd_variant`, with those rows in `rewrites_variant_ids` |
+| differs from a sure call | 55,123 | it contradicts a call the callset was sure of within 10 bp; one of the two is wrong | `bxd_variant` |
+| not compared | 2,631 | too many alleles at the place to compare | `bxd_variant` |
+
+The check of the comparison: 498 indels of the callset inside tandem repeats, moved one repeat unit to the right, were all found to be the same change; made one base longer, all were found to differ.
+
+**What version 5.18 holds** (step 2z).
+
+- **205,758 more rows of `variant`** (88,964 SNPs and 116,794 short indels), with `in_callset = 0`. Every other row has `in_callset = 1`.
+  - DBA/2J's call is the variant and C57BL/6J's the reference. `bxd_strains` is "D", with the strains' counts; `call_d_source` is "BXD strains"; `call_before_fill` is "D:not in the callset".
+  - **BALB/cByJ and C3H/HeJ have no call.** Nobody has read them at these places: the callset's silence there is no evidence, since the reads that hid the variant in DBA/2J would hide it in them. So `confident` is 0 and `pattern` is empty. The rows count for the BXD family, which asks for DBA/2J's call alone, and will count for UM-HET3 once those two founders are read there.
+  - GATK's calls for the two DBA/2J and the two C57BL/6J libraries of Sasani et al. 2022 are in `dba2j_library_1`, `dba2j_library_2`, `c57bl6j_library_1` and `c57bl6j_library_2`.
+- **`bxd_variant` keeps 78,245 alleles** that are not rows of `variant`, each with its `class`. None is counted as a variant.
+- **The haplotype bins count only the callset's rows** (`in_callset = 1`). A variant from the strains says nothing of how well BALB/cByJ and C3H/HeJ were read in a bin. With that, no bin differs from version 5.17.
+
+**What it does to the counts** of variants at which DBA/2J differs from C57BL/6J with a sure call:
+
+| | Version 5.17 | Version 5.18 |
+|---|---|---|
+| SNPs | 5,262,956 | 5,242,665 |
+| Short indels | 826,728 | 831,216 |
+| With the large variants | 6,148,266 | 6,132,463 |
+
+The total falls by 15,803: version 5.17 counted alleles that turn out to rewrite a listed change or to contradict a sure call, and did not count indels beside a listed indel that turn out to differ from it in sequence.
+
+**In the browser.** The merged variants are ordinary rows; their Flags say "found in the sequenced BXD strains, not in the founders' callset". The alleles kept apart still show, dimmed and in blue, when uncertain calls are shown, and say why they are apart. *Type: DBA/2J variants found in the sequenced BXD strains* lists both.
+
+**Limits.**
+
+- **The 55,123 alleles that differ from a sure call are not settled.** The strains carry them, yet the callset was sure of another sequence at the same place. Reads that neither side used can settle them: the DBA/2J reads of Wang et al. 2016.
+- **The comparison is local.** Alleles are compared in clusters chained at 10 bp. Two descriptions of one change that lie farther apart are not recognized as the same.
+- **The table `consequence`** (one row per transcript a variant touches) has no rows for the merged variants. Their main effect is in `variant` itself.
+
 ## What is in the package
 
 | File | What it is |
@@ -401,7 +449,7 @@ For UM-HET3 the confident count rises too, by 14,837 SNPs and 94,468 short indel
   - **BALB/cByJ:** short reads from Beierle et al. 2022 (Camron Bryant's lab), a reduced complexity cross of BALB/cJ and BALB/cByJ. Arends et al. cite this paper for them.
   - **C57BL/6NJ, C3H/HeJ and DBA/2J:** short reads from the Sanger Mouse Genomes Project (Keane et al. 2011), release REL-1604, which the VCF's header names.
 - **B6 is the reference.** The B6 founder of UM-HET3 is C57BL/6J, and the reference genome is C57BL/6J. So B6's allele is the reference allele at every site. The sequenced C57BL/6NJ is a substrain; it is kept only as a check (`call_6NJ` in the database).
-- **DBA/2J's calls start from the Sanger sample.** From database 5.17 they are checked against the sequenced BXD strains (Sasani et al. 2022), which settle the doubtful ones and add variants the callset lacks: see *DBA/2J's alleles, settled by the BXD strains*. The UTHSC sequencing of DBA/2J (Wang et al. 2010 and 2016) is not used; see *References*, below.
+- **DBA/2J's calls start from the Sanger sample.** From database 5.17 they are checked against the sequenced BXD strains (Sasani et al. 2022), which settle the doubtful ones and add variants the callset lacks (rows of the main table from 5.18): see *DBA/2J's alleles, settled by the BXD strains* and *The strains' variants join the main table*. The UTHSC sequencing of DBA/2J (Wang et al. 2010 and 2016) is not used; see *References*, below.
 - **Gene models:** Ensembl release 102, the last for GRCm38.
 - **Structural variants:** Ferraj et al. 2023 (Christine Beck's lab), Zenodo record 7644286, CC BY 4.0, called with PAV (Ebert et al. 2021) on GRCm39 and moved to mm10 with UCSC's chain file `mm39ToMm10.over.chain.gz`; see *Structural variants, from long reads*, above.
 - **Impact scores:** phyloP from UCSC (Pollard et al. 2010) and SIFT from Ensembl release 102 (Vaser et al. 2016); see *Impact scores: phyloP and SIFT*, above.
@@ -706,6 +754,7 @@ Step 6, `6_lift_to_grcm39.py`, makes it from the mm10 file and the GRCm39 genome
 
 ## Versions
 
+- **Database 5.18, 29 December 2026** (with page version 23.58, which is not in this repository). The DBA/2J variants that the sequenced BXD strains added are rows of the main table: see *The strains' variants join the main table*. Rob Williams, 29 December 2026: "Given the evident lack of an epoch effect I think we can merge these 'BXD' variants into the main DBA/2J founder database." 205,758 variants moved into `variant` (`in_callset = 0`) after a comparison of sequences; 78,245 alleles stay apart. Confident variants between C57BL/6J and DBA/2J: 6.13 million.
 - **Database 5.17, 28 December 2026** (with page version 23.57, which is not in this repository). The sequenced BXD strains settle DBA/2J's alleles: see *DBA/2J's alleles, settled by the BXD strains*. DBA/2J's call made sure in 300,153 rows; 109,255 SNPs and 112,306 short indels added that the founders' callset lacks; confident variants between C57BL/6J and DBA/2J rise from 5.63 to 6.15 million. The design is Rob Williams's.
 - **Version 23.46, 13 December 2026; database 5.12.** The BXD STRs on the gene models, and the new ones as rows of their own (Rob: "how many will impact coding sequence or splice sites or promoter sequence? Those are the ones to highlight in some different color ... we should probably have some quality metric for Is this Really a Coding Exon?").
   - **Step 2o** places every BXD repeat on Ensembl 102. Its region is coding, splice site (within 8 bp of intron beside an internal exon boundary), 5' or 3' UTR, noncoding exon, promoter (within 1 kb upstream of a basic transcript's start), intron or intergenic. For a coding repeat it adds:

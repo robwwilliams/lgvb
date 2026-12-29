@@ -1,0 +1,1776 @@
+kind	length_bp	window_bp	call_of_dba2j_in_callset	repeat_unit_bp	verdict_of_bxd_strains	indels	bxd_d_samples	bxd_d_homozygous	bxd_d_heterozygous
+deletion	1	0	sure, differs from B	0	D	474	30356	30014	329
+deletion	1	0	sure, differs from B	0	D only, mostly heterozygous calls	23	1466	339	1113
+deletion	1	0	sure, differs from B	0	D, with heterozygous calls	37	2452	1934	518
+deletion	1	0	sure, differs from B	0	an indel within 10 bp is on D	21	413	0	117
+deletion	1	0	sure, differs from B	0	both	2	94	93	1
+deletion	1	0	sure, differs from B	0	not in the BXD file	35	0	0	0
+deletion	1	0	sure, differs from B	0	too few strains	6	58	16	36
+deletion	1	0	sure, differs from B	0	unclear	4	214	113	44
+deletion	1	0	two alleles	0	D	178	11219	11093	120
+deletion	1	0	two alleles	0	D only, mostly heterozygous calls	34	2059	448	1572
+deletion	1	0	two alleles	0	D, with heterozygous calls	32	1935	1407	511
+deletion	1	0	two alleles	0	an indel within 10 bp is on D	33	756	0	285
+deletion	1	0	two alleles	0	another allele here is on D	1	0	0	0
+deletion	1	0	two alleles	0	neither	13	706	0	27
+deletion	1	0	two alleles	0	not in the BXD file	76	0	0	0
+deletion	1	0	two alleles	0	too few strains	12	133	44	24
+deletion	1	0	two alleles	0	unclear	25	1122	188	369
+deletion	1	1 to 2	sure, differs from B	0	D	735	47277	46963	302
+deletion	1	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	3	214	86	128
+deletion	1	1 to 2	sure, differs from B	0	D, with heterozygous calls	23	1483	1172	308
+deletion	1	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	10	0	0	0
+deletion	1	1 to 2	sure, differs from B	0	another allele here is on D	1	0	0	0
+deletion	1	1 to 2	sure, differs from B	0	both	14	788	786	2
+deletion	1	1 to 2	sure, differs from B	0	not in the BXD file	24	0	0	0
+deletion	1	1 to 2	sure, differs from B	0	too few strains	4	35	14	5
+deletion	1	1 to 2	sure, differs from B	0	unclear	5	218	40	25
+deletion	1	1 to 2	two alleles	0	D	297	18847	18699	143
+deletion	1	1 to 2	two alleles	0	D only, mostly heterozygous calls	20	1226	305	914
+deletion	1	1 to 2	two alleles	0	D, with heterozygous calls	15	933	701	228
+deletion	1	1 to 2	two alleles	0	an indel within 10 bp is on D	28	607	60	152
+deletion	1	1 to 2	two alleles	0	another allele here is on D	1	0	0	0
+deletion	1	1 to 2	two alleles	0	both	3	187	186	1
+deletion	1	1 to 2	two alleles	0	neither	2	98	0	3
+deletion	1	1 to 2	two alleles	0	not in the BXD file	55	0	0	0
+deletion	1	1 to 2	two alleles	0	too few strains	15	124	48	18
+deletion	1	1 to 2	two alleles	0	unclear	9	444	108	209
+deletion	1	3 to 5	sure, differs from B	0	D	475	30653	30449	186
+deletion	1	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	2	116	39	76
+deletion	1	3 to 5	sure, differs from B	0	D, with heterozygous calls	7	427	351	73
+deletion	1	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	3	0	0	0
+deletion	1	3 to 5	sure, differs from B	0	another allele here is on D	2	63	0	0
+deletion	1	3 to 5	sure, differs from B	0	both	24	1399	1399	0
+deletion	1	3 to 5	sure, differs from B	0	not in the BXD file	9	0	0	0
+deletion	1	3 to 5	sure, differs from B	0	too few strains	7	58	47	7
+deletion	1	3 to 5	sure, differs from B	0	unclear	1	58	43	7
+deletion	1	3 to 5	sure, differs from B	1	D	258	16574	16308	248
+deletion	1	3 to 5	sure, differs from B	1	D, with heterozygous calls	5	314	252	62
+deletion	1	3 to 5	sure, differs from B	1	an indel within 10 bp is on D	1	0	0	0
+deletion	1	3 to 5	sure, differs from B	1	another allele here is on D	1	0	0	0
+deletion	1	3 to 5	sure, differs from B	1	both	4	212	210	2
+deletion	1	3 to 5	sure, differs from B	1	not in the BXD file	4	0	0	0
+deletion	1	3 to 5	sure, differs from B	1	unclear	15	912	876	24
+deletion	1	3 to 5	two alleles	0	D	157	9976	9904	62
+deletion	1	3 to 5	two alleles	0	D only, mostly heterozygous calls	2	105	19	86
+deletion	1	3 to 5	two alleles	0	D, with heterozygous calls	5	285	245	36
+deletion	1	3 to 5	two alleles	0	an indel within 10 bp is on D	9	55	1	18
+deletion	1	3 to 5	two alleles	0	another allele here is on D	1	0	0	0
+deletion	1	3 to 5	two alleles	0	both	6	330	325	2
+deletion	1	3 to 5	two alleles	0	not in the BXD file	14	0	0	0
+deletion	1	3 to 5	two alleles	0	too few strains	5	39	31	4
+deletion	1	3 to 5	two alleles	0	unclear	5	255	79	86
+deletion	1	3 to 5	two alleles	1	D	61	3839	3759	75
+deletion	1	3 to 5	two alleles	1	D only, mostly heterozygous calls	1	49	22	27
+deletion	1	3 to 5	two alleles	1	D, with heterozygous calls	4	232	195	37
+deletion	1	3 to 5	two alleles	1	an indel within 10 bp is on D	2	0	0	0
+deletion	1	3 to 5	two alleles	1	another allele here is on D	2	0	0	0
+deletion	1	3 to 5	two alleles	1	not in the BXD file	4	0	0	0
+deletion	1	3 to 5	two alleles	1	unclear	7	410	337	22
+deletion	1	6 to 10	sure, differs from B	1	D	658	42395	41057	1271
+deletion	1	6 to 10	sure, differs from B	1	D only, mostly heterozygous calls	5	299	87	208
+deletion	1	6 to 10	sure, differs from B	1	D, with heterozygous calls	79	4992	4213	747
+deletion	1	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	7	299	0	13
+deletion	1	6 to 10	sure, differs from B	1	another allele here is on D	2	0	0	0
+deletion	1	6 to 10	sure, differs from B	1	both	1	41	41	0
+deletion	1	6 to 10	sure, differs from B	1	mixed reads	5	316	32	275
+deletion	1	6 to 10	sure, differs from B	1	not in the BXD file	10	0	0	0
+deletion	1	6 to 10	sure, differs from B	1	too few strains	8	210	132	66
+deletion	1	6 to 10	sure, differs from B	1	unclear	823	51204	37264	13051
+deletion	1	6 to 10	two alleles	1	D	105	6796	6575	215
+deletion	1	6 to 10	two alleles	1	D only, mostly heterozygous calls	3	168	45	118
+deletion	1	6 to 10	two alleles	1	D, with heterozygous calls	17	1003	822	173
+deletion	1	6 to 10	two alleles	1	an indel within 10 bp is on D	10	337	54	12
+deletion	1	6 to 10	two alleles	1	another allele here is on D	2	0	0	0
+deletion	1	6 to 10	two alleles	1	both	1	58	55	3
+deletion	1	6 to 10	two alleles	1	mixed reads	5	325	2	280
+deletion	1	6 to 10	two alleles	1	not in the BXD file	3	0	0	0
+deletion	1	6 to 10	two alleles	1	too few strains	5	40	25	14
+deletion	1	6 to 10	two alleles	1	unclear	124	7477	4346	2822
+deletion	1	11 to 20	sure, differs from B	1	an indel within 10 bp is on D	1	40	0	0
+deletion	1	11 to 20	sure, differs from B	1	mixed reads	1	77	8	69
+deletion	1	11 to 20	sure, differs from B	1	unclear	72	4285	2220	1488
+deletion	1	11 to 20	two alleles	1	unclear	13	821	348	346
+deletion	2	0	sure, differs from B	0	D	132	8488	8377	106
+deletion	2	0	sure, differs from B	0	D only, mostly heterozygous calls	9	588	137	449
+deletion	2	0	sure, differs from B	0	D, with heterozygous calls	26	1647	1228	402
+deletion	2	0	sure, differs from B	0	an indel within 10 bp is on D	35	324	1	101
+deletion	2	0	sure, differs from B	0	another allele here is on D	2	0	0	0
+deletion	2	0	sure, differs from B	0	not in the BXD file	12	0	0	0
+deletion	2	0	sure, differs from B	0	too few strains	1	16	1	2
+deletion	2	0	sure, differs from B	0	unclear	8	445	165	166
+deletion	2	0	two alleles	0	D	66	4020	3964	47
+deletion	2	0	two alleles	0	D only, mostly heterozygous calls	3	149	41	102
+deletion	2	0	two alleles	0	D, with heterozygous calls	13	811	635	163
+deletion	2	0	two alleles	0	an indel within 10 bp is on D	47	354	0	50
+deletion	2	0	two alleles	0	another allele here is on D	6	0	0	0
+deletion	2	0	two alleles	0	neither	2	95	0	2
+deletion	2	0	two alleles	0	not in the BXD file	68	0	0	0
+deletion	2	0	two alleles	0	too few strains	7	46	8	19
+deletion	2	0	two alleles	0	unclear	21	968	204	215
+deletion	2	1 to 2	sure, differs from B	0	D	206	13034	12902	125
+deletion	2	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	9	578	182	396
+deletion	2	1 to 2	sure, differs from B	0	D, with heterozygous calls	18	1102	798	301
+deletion	2	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	37	642	0	252
+deletion	2	1 to 2	sure, differs from B	0	another allele here is on D	1	0	0	0
+deletion	2	1 to 2	sure, differs from B	0	both	1	46	45	1
+deletion	2	1 to 2	sure, differs from B	0	not in the BXD file	18	0	0	0
+deletion	2	1 to 2	sure, differs from B	0	too few strains	4	69	69	0
+deletion	2	1 to 2	sure, differs from B	0	unclear	7	380	88	45
+deletion	2	1 to 2	two alleles	0	D	155	9961	9862	83
+deletion	2	1 to 2	two alleles	0	D only, mostly heterozygous calls	29	1786	330	1429
+deletion	2	1 to 2	two alleles	0	D, with heterozygous calls	17	1038	793	241
+deletion	2	1 to 2	two alleles	0	an indel within 10 bp is on D	85	1207	9	331
+deletion	2	1 to 2	two alleles	0	another allele here is on D	4	0	0	0
+deletion	2	1 to 2	two alleles	0	neither	17	886	1	25
+deletion	2	1 to 2	two alleles	0	not in the BXD file	159	0	0	0
+deletion	2	1 to 2	two alleles	0	too few strains	10	104	60	19
+deletion	2	1 to 2	two alleles	0	unclear	22	1066	194	235
+deletion	2	3 to 5	sure, differs from B	0	D	86	5513	5473	38
+deletion	2	3 to 5	sure, differs from B	0	D, with heterozygous calls	4	238	182	56
+deletion	2	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	6	4	1	1
+deletion	2	3 to 5	sure, differs from B	0	another allele here is on D	2	0	0	0
+deletion	2	3 to 5	sure, differs from B	0	both	1	51	51	0
+deletion	2	3 to 5	sure, differs from B	0	not in the BXD file	2	0	0	0
+deletion	2	3 to 5	sure, differs from B	0	too few strains	2	22	22	0
+deletion	2	3 to 5	sure, differs from B	0	unclear	1	49	42	0
+deletion	2	3 to 5	sure, differs from B	1	D	12	778	768	9
+deletion	2	3 to 5	sure, differs from B	1	D, with heterozygous calls	1	64	38	25
+deletion	2	3 to 5	sure, differs from B	1	an indel within 10 bp is on D	1	0	0	0
+deletion	2	3 to 5	sure, differs from B	1	another allele here is on D	1	0	0	0
+deletion	2	3 to 5	sure, differs from B	1	unclear	1	69	67	2
+deletion	2	3 to 5	two alleles	0	D	95	5948	5907	40
+deletion	2	3 to 5	two alleles	0	D only, mostly heterozygous calls	3	153	41	110
+deletion	2	3 to 5	two alleles	0	D, with heterozygous calls	5	306	214	89
+deletion	2	3 to 5	two alleles	0	an indel within 10 bp is on D	19	170	2	52
+deletion	2	3 to 5	two alleles	0	another allele here is on D	1	38	0	0
+deletion	2	3 to 5	two alleles	0	neither	2	73	0	1
+deletion	2	3 to 5	two alleles	0	not in the BXD file	19	0	0	0
+deletion	2	3 to 5	two alleles	0	too few strains	4	21	6	7
+deletion	2	3 to 5	two alleles	0	unclear	5	276	48	77
+deletion	2	3 to 5	two alleles	1	D	15	963	944	12
+deletion	2	3 to 5	two alleles	1	D, with heterozygous calls	1	70	57	13
+deletion	2	3 to 5	two alleles	1	an indel within 10 bp is on D	4	0	0	0
+deletion	2	3 to 5	two alleles	1	unclear	4	225	222	3
+deletion	2	6 to 10	sure, differs from B	1	D	28	1903	1868	16
+deletion	2	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	6	69	0	1
+deletion	2	6 to 10	sure, differs from B	1	not in the BXD file	5	0	0	0
+deletion	2	6 to 10	sure, differs from B	1	too few strains	1	2	2	0
+deletion	2	6 to 10	sure, differs from B	1	unclear	203	13074	10057	393
+deletion	2	6 to 10	sure, differs from B	2	D	10	590	575	12
+deletion	2	6 to 10	sure, differs from B	2	D only, mostly heterozygous calls	1	66	10	56
+deletion	2	6 to 10	sure, differs from B	2	D, with heterozygous calls	2	121	96	25
+deletion	2	6 to 10	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+deletion	2	6 to 10	sure, differs from B	2	another allele here is on D	1	0	0	0
+deletion	2	6 to 10	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	2	6 to 10	sure, differs from B	2	too few strains	1	3	3	0
+deletion	2	6 to 10	sure, differs from B	2	unclear	1	26	10	13
+deletion	2	6 to 10	two alleles	1	D	36	2413	2370	22
+deletion	2	6 to 10	two alleles	1	an indel within 10 bp is on D	11	197	111	5
+deletion	2	6 to 10	two alleles	1	not in the BXD file	6	0	0	0
+deletion	2	6 to 10	two alleles	1	too few strains	4	69	20	7
+deletion	2	6 to 10	two alleles	1	unclear	194	11736	7375	1145
+deletion	2	6 to 10	two alleles	2	D	73	4637	4524	109
+deletion	2	6 to 10	two alleles	2	D only, mostly heterozygous calls	1	44	15	29
+deletion	2	6 to 10	two alleles	2	D, with heterozygous calls	11	504	372	131
+deletion	2	6 to 10	two alleles	2	an indel within 10 bp is on D	6	130	0	2
+deletion	2	6 to 10	two alleles	2	neither	1	63	0	4
+deletion	2	6 to 10	two alleles	2	not in the BXD file	11	0	0	0
+deletion	2	6 to 10	two alleles	2	too few strains	3	18	17	1
+deletion	2	6 to 10	two alleles	2	unclear	4	186	42	89
+deletion	2	11 to 20	sure, differs from B	1	an indel within 10 bp is on D	3	63	0	22
+deletion	2	11 to 20	sure, differs from B	1	not in the BXD file	3	0	0	0
+deletion	2	11 to 20	sure, differs from B	1	unclear	49	3026	1616	156
+deletion	2	11 to 20	sure, differs from B	2	D	12	772	748	21
+deletion	2	11 to 20	sure, differs from B	2	D only, mostly heterozygous calls	1	64	6	58
+deletion	2	11 to 20	sure, differs from B	2	an indel within 10 bp is on D	4	51	1	1
+deletion	2	11 to 20	sure, differs from B	2	neither	1	63	0	0
+deletion	2	11 to 20	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	2	11 to 20	sure, differs from B	2	too few strains	1	8	3	5
+deletion	2	11 to 20	sure, differs from B	2	unclear	11	676	300	107
+deletion	2	11 to 20	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+deletion	2	11 to 20	two alleles	1	not in the BXD file	3	0	0	0
+deletion	2	11 to 20	two alleles	1	too few strains	4	107	15	25
+deletion	2	11 to 20	two alleles	1	unclear	170	10141	3416	960
+deletion	2	11 to 20	two alleles	2	D	55	3267	3163	99
+deletion	2	11 to 20	two alleles	2	D only, mostly heterozygous calls	10	571	141	410
+deletion	2	11 to 20	two alleles	2	D, with heterozygous calls	18	1004	836	140
+deletion	2	11 to 20	two alleles	2	an indel within 10 bp is on D	11	93	3	2
+deletion	2	11 to 20	two alleles	2	mixed reads	4	229	16	131
+deletion	2	11 to 20	two alleles	2	neither	8	405	1	6
+deletion	2	11 to 20	two alleles	2	not in the BXD file	24	0	0	0
+deletion	2	11 to 20	two alleles	2	too few strains	11	92	25	6
+deletion	2	11 to 20	two alleles	2	unclear	146	8738	5330	1377
+deletion	2	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	2	134	0	0
+deletion	2	21 to 40	sure, differs from B	2	unclear	1	35	23	8
+deletion	2	21 to 40	two alleles	2	D, with heterozygous calls	1	48	25	21
+deletion	2	21 to 40	two alleles	2	an indel within 10 bp is on D	3	72	0	0
+deletion	2	21 to 40	two alleles	2	mixed reads	49	2673	92	1574
+deletion	2	21 to 40	two alleles	2	neither	1	40	0	3
+deletion	2	21 to 40	two alleles	2	not in the BXD file	17	0	0	0
+deletion	2	21 to 40	two alleles	2	too few strains	10	221	41	60
+deletion	2	21 to 40	two alleles	2	unclear	283	16189	3763	3951
+deletion	2	over 40	sure, differs from B	2	an indel within 10 bp is on D	1	76	0	0
+deletion	2	over 40	sure, differs from B	2	unclear	1	49	18	12
+deletion	2	over 40	two alleles	2	an indel within 10 bp is on D	1	41	0	0
+deletion	2	over 40	two alleles	2	mixed reads	14	747	27	375
+deletion	2	over 40	two alleles	2	not in the BXD file	1	0	0	0
+deletion	2	over 40	two alleles	2	too few strains	5	131	11	38
+deletion	2	over 40	two alleles	2	unclear	160	8208	994	2171
+deletion	3 to 5	0	sure, differs from B	0	D	153	9778	9642	123
+deletion	3 to 5	0	sure, differs from B	0	D only, mostly heterozygous calls	11	678	203	474
+deletion	3 to 5	0	sure, differs from B	0	D, with heterozygous calls	10	647	517	110
+deletion	3 to 5	0	sure, differs from B	0	an indel within 10 bp is on D	86	496	1	105
+deletion	3 to 5	0	sure, differs from B	0	another allele here is on D	13	0	0	0
+deletion	3 to 5	0	sure, differs from B	0	neither	1	40	0	1
+deletion	3 to 5	0	sure, differs from B	0	not in the BXD file	31	0	0	0
+deletion	3 to 5	0	sure, differs from B	0	unclear	29	1774	823	162
+deletion	3 to 5	0	two alleles	0	D	63	3800	3745	51
+deletion	3 to 5	0	two alleles	0	D only, mostly heterozygous calls	2	118	34	84
+deletion	3 to 5	0	two alleles	0	D, with heterozygous calls	11	683	523	157
+deletion	3 to 5	0	two alleles	0	an indel within 10 bp is on D	195	1252	2	273
+deletion	3 to 5	0	two alleles	0	another allele here is on D	21	126	0	0
+deletion	3 to 5	0	two alleles	0	neither	17	985	2	19
+deletion	3 to 5	0	two alleles	0	not in the BXD file	426	0	0	0
+deletion	3 to 5	0	two alleles	0	too few strains	6	50	20	5
+deletion	3 to 5	0	two alleles	0	unclear	26	1469	285	151
+deletion	3 to 5	1 to 2	sure, differs from B	0	D	211	13475	13345	122
+deletion	3 to 5	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	26	1585	402	1176
+deletion	3 to 5	1 to 2	sure, differs from B	0	D, with heterozygous calls	17	1067	713	353
+deletion	3 to 5	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	62	698	62	196
+deletion	3 to 5	1 to 2	sure, differs from B	0	another allele here is on D	5	0	0	0
+deletion	3 to 5	1 to 2	sure, differs from B	0	not in the BXD file	26	0	0	0
+deletion	3 to 5	1 to 2	sure, differs from B	0	too few strains	2	60	57	1
+deletion	3 to 5	1 to 2	sure, differs from B	0	unclear	7	368	187	37
+deletion	3 to 5	1 to 2	sure, differs from B	1	an indel within 10 bp is on D	1	0	0	0
+deletion	3 to 5	1 to 2	sure, differs from B	1	not in the BXD file	1	0	0	0
+deletion	3 to 5	1 to 2	two alleles	0	D	182	11440	11316	117
+deletion	3 to 5	1 to 2	two alleles	0	D only, mostly heterozygous calls	20	1252	277	959
+deletion	3 to 5	1 to 2	two alleles	0	D, with heterozygous calls	6	386	295	89
+deletion	3 to 5	1 to 2	two alleles	0	an indel within 10 bp is on D	167	2253	18	855
+deletion	3 to 5	1 to 2	two alleles	0	another allele here is on D	9	0	0	0
+deletion	3 to 5	1 to 2	two alleles	0	neither	16	981	1	34
+deletion	3 to 5	1 to 2	two alleles	0	not in the BXD file	284	0	0	0
+deletion	3 to 5	1 to 2	two alleles	0	too few strains	11	96	35	9
+deletion	3 to 5	1 to 2	two alleles	0	unclear	37	1859	337	423
+deletion	3 to 5	1 to 2	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+deletion	3 to 5	1 to 2	two alleles	1	another allele here is on D	1	0	0	0
+deletion	3 to 5	1 to 2	two alleles	1	not in the BXD file	2	0	0	0
+deletion	3 to 5	1 to 2	two alleles	1	too few strains	1	19	18	1
+deletion	3 to 5	3 to 5	sure, differs from B	0	D	196	12682	12553	127
+deletion	3 to 5	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	10	644	144	493
+deletion	3 to 5	3 to 5	sure, differs from B	0	D, with heterozygous calls	12	756	597	156
+deletion	3 to 5	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	28	428	1	106
+deletion	3 to 5	3 to 5	sure, differs from B	0	another allele here is on D	1	0	0	0
+deletion	3 to 5	3 to 5	sure, differs from B	0	not in the BXD file	14	0	0	0
+deletion	3 to 5	3 to 5	sure, differs from B	0	too few strains	4	36	30	3
+deletion	3 to 5	3 to 5	sure, differs from B	0	unclear	5	304	160	31
+deletion	3 to 5	3 to 5	sure, differs from B	1	D	6	394	390	3
+deletion	3 to 5	3 to 5	sure, differs from B	1	D, with heterozygous calls	1	59	50	9
+deletion	3 to 5	3 to 5	sure, differs from B	1	an indel within 10 bp is on D	5	70	70	0
+deletion	3 to 5	3 to 5	sure, differs from B	1	unclear	1	72	71	1
+deletion	3 to 5	3 to 5	sure, differs from B	2	D	5	350	342	8
+deletion	3 to 5	3 to 5	two alleles	0	D	348	22020	21813	200
+deletion	3 to 5	3 to 5	two alleles	0	D only, mostly heterozygous calls	21	1318	262	1038
+deletion	3 to 5	3 to 5	two alleles	0	D, with heterozygous calls	13	783	569	208
+deletion	3 to 5	3 to 5	two alleles	0	an indel within 10 bp is on D	118	2158	30	709
+deletion	3 to 5	3 to 5	two alleles	0	another allele here is on D	2	0	0	0
+deletion	3 to 5	3 to 5	two alleles	0	neither	8	430	0	6
+deletion	3 to 5	3 to 5	two alleles	0	not in the BXD file	178	0	0	0
+deletion	3 to 5	3 to 5	two alleles	0	too few strains	11	123	71	11
+deletion	3 to 5	3 to 5	two alleles	0	unclear	12	515	159	81
+deletion	3 to 5	3 to 5	two alleles	1	D	8	561	559	2
+deletion	3 to 5	3 to 5	two alleles	1	D, with heterozygous calls	1	56	37	19
+deletion	3 to 5	3 to 5	two alleles	1	an indel within 10 bp is on D	5	0	0	0
+deletion	3 to 5	3 to 5	two alleles	1	not in the BXD file	5	0	0	0
+deletion	3 to 5	3 to 5	two alleles	1	too few strains	1	1	0	0
+deletion	3 to 5	3 to 5	two alleles	1	unclear	11	664	593	30
+deletion	3 to 5	3 to 5	two alleles	2	D	15	886	877	9
+deletion	3 to 5	3 to 5	two alleles	2	D, with heterozygous calls	1	78	60	18
+deletion	3 to 5	3 to 5	two alleles	2	an indel within 10 bp is on D	3	0	0	0
+deletion	3 to 5	3 to 5	two alleles	2	not in the BXD file	3	0	0	0
+deletion	3 to 5	3 to 5	two alleles	2	too few strains	1	13	13	0
+deletion	3 to 5	3 to 5	two alleles	2	unclear	2	110	27	52
+deletion	3 to 5	6 to 10	sure, differs from B	0	D	12	727	718	9
+deletion	3 to 5	6 to 10	sure, differs from B	0	D, with heterozygous calls	2	127	102	25
+deletion	3 to 5	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+deletion	3 to 5	6 to 10	sure, differs from B	0	unclear	2	137	46	0
+deletion	3 to 5	6 to 10	sure, differs from B	1	D	2	128	125	2
+deletion	3 to 5	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	5	0	0	0
+deletion	3 to 5	6 to 10	sure, differs from B	1	not in the BXD file	2	0	0	0
+deletion	3 to 5	6 to 10	sure, differs from B	1	unclear	59	3785	2899	80
+deletion	3 to 5	6 to 10	sure, differs from B	2	D	2	121	120	1
+deletion	3 to 5	6 to 10	sure, differs from B	2	an indel within 10 bp is on D	1	54	0	2
+deletion	3 to 5	6 to 10	sure, differs from B	2	not in the BXD file	2	0	0	0
+deletion	3 to 5	6 to 10	sure, differs from B	2	unclear	1	48	1	0
+deletion	3 to 5	6 to 10	sure, differs from B	3	D	12	722	718	4
+deletion	3 to 5	6 to 10	sure, differs from B	3	an indel within 10 bp is on D	3	0	0	0
+deletion	3 to 5	6 to 10	sure, differs from B	3	unclear	1	52	23	5
+deletion	3 to 5	6 to 10	sure, differs from B	4	D	4	257	255	2
+deletion	3 to 5	6 to 10	two alleles	0	D	77	4805	4737	66
+deletion	3 to 5	6 to 10	two alleles	0	D only, mostly heterozygous calls	1	72	27	45
+deletion	3 to 5	6 to 10	two alleles	0	an indel within 10 bp is on D	10	181	1	75
+deletion	3 to 5	6 to 10	two alleles	0	another allele here is on D	1	0	0	0
+deletion	3 to 5	6 to 10	two alleles	0	not in the BXD file	7	0	0	0
+deletion	3 to 5	6 to 10	two alleles	0	too few strains	1	4	1	0
+deletion	3 to 5	6 to 10	two alleles	0	unclear	1	63	28	2
+deletion	3 to 5	6 to 10	two alleles	1	D	5	288	284	3
+deletion	3 to 5	6 to 10	two alleles	1	an indel within 10 bp is on D	13	346	100	81
+deletion	3 to 5	6 to 10	two alleles	1	not in the BXD file	5	0	0	0
+deletion	3 to 5	6 to 10	two alleles	1	too few strains	3	115	18	10
+deletion	3 to 5	6 to 10	two alleles	1	unclear	213	13192	8864	586
+deletion	3 to 5	6 to 10	two alleles	2	D	12	780	767	13
+deletion	3 to 5	6 to 10	two alleles	2	D only, mostly heterozygous calls	1	66	23	40
+deletion	3 to 5	6 to 10	two alleles	2	an indel within 10 bp is on D	6	58	0	6
+deletion	3 to 5	6 to 10	two alleles	2	not in the BXD file	2	0	0	0
+deletion	3 to 5	6 to 10	two alleles	2	unclear	5	258	139	32
+deletion	3 to 5	6 to 10	two alleles	3	D	41	2611	2573	37
+deletion	3 to 5	6 to 10	two alleles	3	D, with heterozygous calls	2	84	63	20
+deletion	3 to 5	6 to 10	two alleles	3	an indel within 10 bp is on D	3	0	0	0
+deletion	3 to 5	6 to 10	two alleles	3	not in the BXD file	7	0	0	0
+deletion	3 to 5	6 to 10	two alleles	3	too few strains	1	19	18	1
+deletion	3 to 5	6 to 10	two alleles	3	unclear	2	92	1	38
+deletion	3 to 5	6 to 10	two alleles	4	D	22	1373	1353	20
+deletion	3 to 5	6 to 10	two alleles	4	D, with heterozygous calls	4	218	164	51
+deletion	3 to 5	6 to 10	two alleles	4	an indel within 10 bp is on D	4	122	0	66
+deletion	3 to 5	6 to 10	two alleles	4	another allele here is on D	1	0	0	0
+deletion	3 to 5	6 to 10	two alleles	4	not in the BXD file	5	0	0	0
+deletion	3 to 5	6 to 10	two alleles	5	D	1	70	70	0
+deletion	3 to 5	11 to 20	sure, differs from B	1	an indel within 10 bp is on D	2	0	0	0
+deletion	3 to 5	11 to 20	sure, differs from B	1	not in the BXD file	2	0	0	0
+deletion	3 to 5	11 to 20	sure, differs from B	1	unclear	25	1525	744	24
+deletion	3 to 5	11 to 20	sure, differs from B	2	D	2	92	90	0
+deletion	3 to 5	11 to 20	sure, differs from B	2	an indel within 10 bp is on D	2	52	0	38
+deletion	3 to 5	11 to 20	sure, differs from B	2	not in the BXD file	3	0	0	0
+deletion	3 to 5	11 to 20	sure, differs from B	2	unclear	4	261	167	15
+deletion	3 to 5	11 to 20	sure, differs from B	3	D	4	253	246	6
+deletion	3 to 5	11 to 20	sure, differs from B	3	D, with heterozygous calls	1	47	28	19
+deletion	3 to 5	11 to 20	sure, differs from B	4	D	6	353	344	8
+deletion	3 to 5	11 to 20	sure, differs from B	4	an indel within 10 bp is on D	1	26	0	1
+deletion	3 to 5	11 to 20	sure, differs from B	4	another allele here is on D	1	0	0	0
+deletion	3 to 5	11 to 20	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	3 to 5	11 to 20	sure, differs from B	4	too few strains	1	9	8	1
+deletion	3 to 5	11 to 20	sure, differs from B	5	D	1	77	76	1
+deletion	3 to 5	11 to 20	two alleles	1	an indel within 10 bp is on D	4	165	48	4
+deletion	3 to 5	11 to 20	two alleles	1	not in the BXD file	7	0	0	0
+deletion	3 to 5	11 to 20	two alleles	1	too few strains	1	39	13	9
+deletion	3 to 5	11 to 20	two alleles	1	unclear	191	11670	3934	546
+deletion	3 to 5	11 to 20	two alleles	2	D	12	810	784	17
+deletion	3 to 5	11 to 20	two alleles	2	D only, mostly heterozygous calls	1	30	12	18
+deletion	3 to 5	11 to 20	two alleles	2	D, with heterozygous calls	2	131	113	15
+deletion	3 to 5	11 to 20	two alleles	2	an indel within 10 bp is on D	5	212	53	8
+deletion	3 to 5	11 to 20	two alleles	2	neither	3	163	0	8
+deletion	3 to 5	11 to 20	two alleles	2	not in the BXD file	11	0	0	0
+deletion	3 to 5	11 to 20	two alleles	2	too few strains	1	1	0	0
+deletion	3 to 5	11 to 20	two alleles	2	unclear	52	3134	2111	233
+deletion	3 to 5	11 to 20	two alleles	3	D	23	1455	1431	16
+deletion	3 to 5	11 to 20	two alleles	3	D, with heterozygous calls	4	215	179	31
+deletion	3 to 5	11 to 20	two alleles	3	an indel within 10 bp is on D	2	0	0	0
+deletion	3 to 5	11 to 20	two alleles	3	another allele here is on D	1	0	0	0
+deletion	3 to 5	11 to 20	two alleles	3	not in the BXD file	5	0	0	0
+deletion	3 to 5	11 to 20	two alleles	3	too few strains	1	2	2	0
+deletion	3 to 5	11 to 20	two alleles	3	unclear	3	173	48	58
+deletion	3 to 5	11 to 20	two alleles	4	D	86	5303	5178	116
+deletion	3 to 5	11 to 20	two alleles	4	D only, mostly heterozygous calls	3	182	69	110
+deletion	3 to 5	11 to 20	two alleles	4	D, with heterozygous calls	15	909	753	147
+deletion	3 to 5	11 to 20	two alleles	4	an indel within 10 bp is on D	8	54	0	3
+deletion	3 to 5	11 to 20	two alleles	4	neither	2	114	0	2
+deletion	3 to 5	11 to 20	two alleles	4	not in the BXD file	13	0	0	0
+deletion	3 to 5	11 to 20	two alleles	4	too few strains	4	56	27	19
+deletion	3 to 5	11 to 20	two alleles	4	unclear	6	255	84	74
+deletion	3 to 5	11 to 20	two alleles	5	D	29	1771	1740	30
+deletion	3 to 5	11 to 20	two alleles	5	D only, mostly heterozygous calls	2	103	20	83
+deletion	3 to 5	11 to 20	two alleles	5	an indel within 10 bp is on D	3	51	0	19
+deletion	3 to 5	11 to 20	two alleles	5	not in the BXD file	3	0	0	0
+deletion	3 to 5	11 to 20	two alleles	5	too few strains	1	1	1	0
+deletion	3 to 5	21 to 40	sure, differs from B	2	D, with heterozygous calls	1	63	32	26
+deletion	3 to 5	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	3	107	0	3
+deletion	3 to 5	21 to 40	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	3 to 5	21 to 40	sure, differs from B	2	unclear	4	171	33	11
+deletion	3 to 5	21 to 40	sure, differs from B	4	D	3	168	153	10
+deletion	3 to 5	21 to 40	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+deletion	3 to 5	21 to 40	sure, differs from B	4	neither	1	59	0	0
+deletion	3 to 5	21 to 40	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	3 to 5	21 to 40	sure, differs from B	4	unclear	1	61	0	0
+deletion	3 to 5	21 to 40	sure, differs from B	5	an indel within 10 bp is on D	1	60	0	6
+deletion	3 to 5	21 to 40	sure, differs from B	5	too few strains	1	7	0	0
+deletion	3 to 5	21 to 40	two alleles	2	an indel within 10 bp is on D	4	137	0	0
+deletion	3 to 5	21 to 40	two alleles	2	not in the BXD file	17	0	0	0
+deletion	3 to 5	21 to 40	two alleles	2	too few strains	13	223	53	16
+deletion	3 to 5	21 to 40	two alleles	2	unclear	156	8928	2135	1035
+deletion	3 to 5	21 to 40	two alleles	3	D	12	806	770	13
+deletion	3 to 5	21 to 40	two alleles	3	D only, mostly heterozygous calls	1	51	13	38
+deletion	3 to 5	21 to 40	two alleles	3	D, with heterozygous calls	1	57	51	6
+deletion	3 to 5	21 to 40	two alleles	3	not in the BXD file	2	0	0	0
+deletion	3 to 5	21 to 40	two alleles	3	too few strains	1	50	40	1
+deletion	3 to 5	21 to 40	two alleles	3	unclear	22	1292	667	169
+deletion	3 to 5	21 to 40	two alleles	4	D	111	6599	6324	180
+deletion	3 to 5	21 to 40	two alleles	4	D only, mostly heterozygous calls	3	170	24	141
+deletion	3 to 5	21 to 40	two alleles	4	D, with heterozygous calls	43	2557	2129	276
+deletion	3 to 5	21 to 40	two alleles	4	an indel within 10 bp is on D	3	3	0	0
+deletion	3 to 5	21 to 40	two alleles	4	another allele here is on D	1	0	0	0
+deletion	3 to 5	21 to 40	two alleles	4	both	1	66	61	2
+deletion	3 to 5	21 to 40	two alleles	4	neither	4	183	0	0
+deletion	3 to 5	21 to 40	two alleles	4	not in the BXD file	13	0	0	0
+deletion	3 to 5	21 to 40	two alleles	4	too few strains	7	125	78	11
+deletion	3 to 5	21 to 40	two alleles	4	unclear	30	1663	968	144
+deletion	3 to 5	21 to 40	two alleles	5	D	30	1835	1766	65
+deletion	3 to 5	21 to 40	two alleles	5	D, with heterozygous calls	5	289	252	30
+deletion	3 to 5	21 to 40	two alleles	5	an indel within 10 bp is on D	2	2	0	0
+deletion	3 to 5	21 to 40	two alleles	5	both	1	55	55	0
+deletion	3 to 5	21 to 40	two alleles	5	not in the BXD file	2	0	0	0
+deletion	3 to 5	21 to 40	two alleles	5	too few strains	2	19	15	1
+deletion	3 to 5	21 to 40	two alleles	5	unclear	3	191	52	62
+deletion	3 to 5	over 40	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	3 to 5	over 40	sure, differs from B	4	unclear	1	56	43	7
+deletion	3 to 5	over 40	two alleles	0	unclear	1	44	0	0
+deletion	3 to 5	over 40	two alleles	2	not in the BXD file	6	0	0	0
+deletion	3 to 5	over 40	two alleles	2	too few strains	10	132	11	16
+deletion	3 to 5	over 40	two alleles	2	unclear	107	5492	934	728
+deletion	3 to 5	over 40	two alleles	3	D, with heterozygous calls	1	35	25	8
+deletion	3 to 5	over 40	two alleles	3	not in the BXD file	1	0	0	0
+deletion	3 to 5	over 40	two alleles	3	unclear	16	831	370	137
+deletion	3 to 5	over 40	two alleles	4	D	8	431	398	18
+deletion	3 to 5	over 40	two alleles	4	D, with heterozygous calls	18	1005	810	141
+deletion	3 to 5	over 40	two alleles	4	an indel within 10 bp is on D	2	109	0	0
+deletion	3 to 5	over 40	two alleles	4	another allele here is on D	2	58	0	0
+deletion	3 to 5	over 40	two alleles	4	neither	4	182	0	11
+deletion	3 to 5	over 40	two alleles	4	not in the BXD file	3	0	0	0
+deletion	3 to 5	over 40	two alleles	4	too few strains	4	52	14	4
+deletion	3 to 5	over 40	two alleles	4	unclear	59	3004	1635	246
+deletion	3 to 5	over 40	two alleles	5	D	7	418	398	20
+deletion	3 to 5	over 40	two alleles	5	D, with heterozygous calls	4	212	181	25
+deletion	3 to 5	over 40	two alleles	5	not in the BXD file	1	0	0	0
+deletion	3 to 5	over 40	two alleles	5	unclear	3	127	28	4
+deletion	6 to 10	0	sure, differs from B	0	D	66	4354	4286	45
+deletion	6 to 10	0	sure, differs from B	0	D only, mostly heterozygous calls	4	273	75	197
+deletion	6 to 10	0	sure, differs from B	0	D, with heterozygous calls	8	460	334	126
+deletion	6 to 10	0	sure, differs from B	0	an indel within 10 bp is on D	60	377	0	66
+deletion	6 to 10	0	sure, differs from B	0	another allele here is on D	14	0	0	0
+deletion	6 to 10	0	sure, differs from B	0	neither	1	45	0	0
+deletion	6 to 10	0	sure, differs from B	0	not in the BXD file	9	0	0	0
+deletion	6 to 10	0	sure, differs from B	0	too few strains	2	24	19	0
+deletion	6 to 10	0	sure, differs from B	0	unclear	6	351	175	26
+deletion	6 to 10	0	sure, differs from B	1	D, with heterozygous calls	2	115	80	35
+deletion	6 to 10	0	sure, differs from B	1	not in the BXD file	1	0	0	0
+deletion	6 to 10	0	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	0	sure, differs from B	2	unclear	1	73	0	0
+deletion	6 to 10	0	two alleles	0	D	38	2410	2394	11
+deletion	6 to 10	0	two alleles	0	D only, mostly heterozygous calls	8	486	109	369
+deletion	6 to 10	0	two alleles	0	D, with heterozygous calls	4	268	168	99
+deletion	6 to 10	0	two alleles	0	an indel within 10 bp is on D	120	1323	16	315
+deletion	6 to 10	0	two alleles	0	another allele here is on D	24	60	0	0
+deletion	6 to 10	0	two alleles	0	neither	3	172	0	4
+deletion	6 to 10	0	two alleles	0	not in the BXD file	258	0	0	0
+deletion	6 to 10	0	two alleles	0	too few strains	4	40	4	7
+deletion	6 to 10	0	two alleles	0	unclear	9	458	157	98
+deletion	6 to 10	0	two alleles	1	D	1	67	65	2
+deletion	6 to 10	0	two alleles	1	D, with heterozygous calls	1	62	54	8
+deletion	6 to 10	0	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	0	two alleles	1	unclear	1	72	67	4
+deletion	6 to 10	1 to 2	sure, differs from B	0	D	99	6367	6305	56
+deletion	6 to 10	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	8	471	129	336
+deletion	6 to 10	1 to 2	sure, differs from B	0	D, with heterozygous calls	14	820	614	195
+deletion	6 to 10	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	32	286	2	131
+deletion	6 to 10	1 to 2	sure, differs from B	0	another allele here is on D	7	0	0	0
+deletion	6 to 10	1 to 2	sure, differs from B	0	neither	1	78	0	2
+deletion	6 to 10	1 to 2	sure, differs from B	0	not in the BXD file	20	0	0	0
+deletion	6 to 10	1 to 2	sure, differs from B	0	too few strains	3	20	2	12
+deletion	6 to 10	1 to 2	sure, differs from B	0	unclear	10	558	253	151
+deletion	6 to 10	1 to 2	sure, differs from B	1	unclear	1	47	39	7
+deletion	6 to 10	1 to 2	sure, differs from B	2	D	1	50	50	0
+deletion	6 to 10	1 to 2	sure, differs from B	2	an indel within 10 bp is on D	1	25	0	1
+deletion	6 to 10	1 to 2	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	6 to 10	1 to 2	two alleles	0	D	151	9489	9431	55
+deletion	6 to 10	1 to 2	two alleles	0	D only, mostly heterozygous calls	18	1143	298	830
+deletion	6 to 10	1 to 2	two alleles	0	D, with heterozygous calls	4	218	148	64
+deletion	6 to 10	1 to 2	two alleles	0	an indel within 10 bp is on D	127	2103	4	673
+deletion	6 to 10	1 to 2	two alleles	0	another allele here is on D	13	175	1	0
+deletion	6 to 10	1 to 2	two alleles	0	neither	15	812	1	32
+deletion	6 to 10	1 to 2	two alleles	0	not in the BXD file	210	0	0	0
+deletion	6 to 10	1 to 2	two alleles	0	too few strains	8	89	34	11
+deletion	6 to 10	1 to 2	two alleles	0	unclear	40	2185	444	449
+deletion	6 to 10	1 to 2	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	1 to 2	two alleles	1	too few strains	3	31	2	3
+deletion	6 to 10	1 to 2	two alleles	2	an indel within 10 bp is on D	2	61	0	13
+deletion	6 to 10	1 to 2	two alleles	2	neither	1	54	0	0
+deletion	6 to 10	1 to 2	two alleles	2	not in the BXD file	1	0	0	0
+deletion	6 to 10	1 to 2	two alleles	3	D	1	56	56	0
+deletion	6 to 10	3 to 5	sure, differs from B	0	D	39	2381	2315	60
+deletion	6 to 10	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	9	568	98	469
+deletion	6 to 10	3 to 5	sure, differs from B	0	D, with heterozygous calls	14	793	610	172
+deletion	6 to 10	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	26	154	1	13
+deletion	6 to 10	3 to 5	sure, differs from B	0	another allele here is on D	4	0	0	0
+deletion	6 to 10	3 to 5	sure, differs from B	0	not in the BXD file	6	0	0	0
+deletion	6 to 10	3 to 5	sure, differs from B	0	too few strains	1	5	0	0
+deletion	6 to 10	3 to 5	sure, differs from B	0	unclear	3	167	48	27
+deletion	6 to 10	3 to 5	sure, differs from B	1	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	3 to 5	sure, differs from B	2	D, with heterozygous calls	1	49	44	5
+deletion	6 to 10	3 to 5	sure, differs from B	3	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	3 to 5	two alleles	0	D	180	11700	11556	128
+deletion	6 to 10	3 to 5	two alleles	0	D only, mostly heterozygous calls	15	964	197	758
+deletion	6 to 10	3 to 5	two alleles	0	D, with heterozygous calls	13	786	624	160
+deletion	6 to 10	3 to 5	two alleles	0	an indel within 10 bp is on D	95	2311	55	770
+deletion	6 to 10	3 to 5	two alleles	0	another allele here is on D	5	41	0	0
+deletion	6 to 10	3 to 5	two alleles	0	neither	8	395	1	8
+deletion	6 to 10	3 to 5	two alleles	0	not in the BXD file	121	0	0	0
+deletion	6 to 10	3 to 5	two alleles	0	too few strains	4	27	25	1
+deletion	6 to 10	3 to 5	two alleles	0	unclear	18	970	247	257
+deletion	6 to 10	3 to 5	two alleles	1	D only, mostly heterozygous calls	1	74	27	47
+deletion	6 to 10	3 to 5	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	3 to 5	two alleles	1	too few strains	1	19	14	0
+deletion	6 to 10	3 to 5	two alleles	1	unclear	4	246	240	5
+deletion	6 to 10	3 to 5	two alleles	2	D	1	53	53	0
+deletion	6 to 10	3 to 5	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	3 to 5	two alleles	2	not in the BXD file	2	0	0	0
+deletion	6 to 10	3 to 5	two alleles	3	D	2	145	140	5
+deletion	6 to 10	3 to 5	two alleles	3	an indel within 10 bp is on D	2	0	0	0
+deletion	6 to 10	3 to 5	two alleles	7	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	0	D	7	443	431	12
+deletion	6 to 10	6 to 10	sure, differs from B	0	D only, mostly heterozygous calls	3	193	47	145
+deletion	6 to 10	6 to 10	sure, differs from B	0	D, with heterozygous calls	2	123	96	27
+deletion	6 to 10	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	4	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	0	not in the BXD file	5	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	0	unclear	3	127	92	5
+deletion	6 to 10	6 to 10	sure, differs from B	1	D	2	126	122	0
+deletion	6 to 10	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	2	58	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	1	unclear	4	269	255	1
+deletion	6 to 10	6 to 10	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	2	too few strains	1	10	10	0
+deletion	6 to 10	6 to 10	sure, differs from B	7	not in the BXD file	2	0	0	0
+deletion	6 to 10	6 to 10	sure, differs from B	7	too few strains	1	16	16	0
+deletion	6 to 10	6 to 10	two alleles	0	D	67	4231	4177	51
+deletion	6 to 10	6 to 10	two alleles	0	D only, mostly heterozygous calls	11	657	150	499
+deletion	6 to 10	6 to 10	two alleles	0	D, with heterozygous calls	8	485	378	106
+deletion	6 to 10	6 to 10	two alleles	0	an indel within 10 bp is on D	53	1607	1	548
+deletion	6 to 10	6 to 10	two alleles	0	neither	1	44	0	3
+deletion	6 to 10	6 to 10	two alleles	0	not in the BXD file	48	0	0	0
+deletion	6 to 10	6 to 10	two alleles	0	too few strains	4	26	10	3
+deletion	6 to 10	6 to 10	two alleles	0	unclear	9	475	38	131
+deletion	6 to 10	6 to 10	two alleles	1	D	2	123	119	1
+deletion	6 to 10	6 to 10	two alleles	1	not in the BXD file	3	0	0	0
+deletion	6 to 10	6 to 10	two alleles	1	too few strains	1	57	44	5
+deletion	6 to 10	6 to 10	two alleles	1	unclear	30	1905	1541	46
+deletion	6 to 10	6 to 10	two alleles	2	D	7	466	455	11
+deletion	6 to 10	6 to 10	two alleles	2	D only, mostly heterozygous calls	1	54	19	35
+deletion	6 to 10	6 to 10	two alleles	2	an indel within 10 bp is on D	2	0	0	0
+deletion	6 to 10	6 to 10	two alleles	2	not in the BXD file	5	0	0	0
+deletion	6 to 10	6 to 10	two alleles	2	unclear	7	419	332	39
+deletion	6 to 10	6 to 10	two alleles	3	D	3	192	189	3
+deletion	6 to 10	6 to 10	two alleles	3	D, with heterozygous calls	1	68	56	12
+deletion	6 to 10	6 to 10	two alleles	4	D	2	128	126	2
+deletion	6 to 10	6 to 10	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	6 to 10	two alleles	4	another allele here is on D	1	0	0	0
+deletion	6 to 10	6 to 10	two alleles	4	not in the BXD file	1	0	0	0
+deletion	6 to 10	6 to 10	two alleles	5	D	2	143	139	4
+deletion	6 to 10	6 to 10	two alleles	7	D	31	1921	1902	18
+deletion	6 to 10	6 to 10	two alleles	7	D only, mostly heterozygous calls	1	55	10	44
+deletion	6 to 10	6 to 10	two alleles	7	D, with heterozygous calls	3	176	140	35
+deletion	6 to 10	6 to 10	two alleles	7	an indel within 10 bp is on D	5	0	0	0
+deletion	6 to 10	6 to 10	two alleles	7	another allele here is on D	1	0	0	0
+deletion	6 to 10	6 to 10	two alleles	7	not in the BXD file	11	0	0	0
+deletion	6 to 10	6 to 10	two alleles	7	unclear	2	83	6	24
+deletion	6 to 10	11 to 20	sure, differs from B	1	not in the BXD file	1	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	1	unclear	3	214	81	2
+deletion	6 to 10	11 to 20	sure, differs from B	2	not in the BXD file	2	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	2	too few strains	1	15	9	3
+deletion	6 to 10	11 to 20	sure, differs from B	2	unclear	3	191	185	4
+deletion	6 to 10	11 to 20	sure, differs from B	3	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	5	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	6	D	1	33	33	0
+deletion	6 to 10	11 to 20	sure, differs from B	7	D	1	68	67	1
+deletion	6 to 10	11 to 20	sure, differs from B	7	another allele here is on D	1	0	0	0
+deletion	6 to 10	11 to 20	sure, differs from B	7	not in the BXD file	1	0	0	0
+deletion	6 to 10	11 to 20	two alleles	0	D	7	436	423	13
+deletion	6 to 10	11 to 20	two alleles	0	D, with heterozygous calls	1	57	42	14
+deletion	6 to 10	11 to 20	two alleles	0	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	11 to 20	two alleles	0	not in the BXD file	4	0	0	0
+deletion	6 to 10	11 to 20	two alleles	1	too few strains	1	15	0	2
+deletion	6 to 10	11 to 20	two alleles	1	unclear	67	4136	1174	166
+deletion	6 to 10	11 to 20	two alleles	2	D	1	73	71	2
+deletion	6 to 10	11 to 20	two alleles	2	D, with heterozygous calls	1	47	40	3
+deletion	6 to 10	11 to 20	two alleles	2	an indel within 10 bp is on D	2	0	0	0
+deletion	6 to 10	11 to 20	two alleles	2	neither	1	48	0	0
+deletion	6 to 10	11 to 20	two alleles	2	not in the BXD file	10	0	0	0
+deletion	6 to 10	11 to 20	two alleles	2	unclear	62	3793	2876	244
+deletion	6 to 10	11 to 20	two alleles	3	D	27	1727	1681	30
+deletion	6 to 10	11 to 20	two alleles	3	D only, mostly heterozygous calls	2	114	29	85
+deletion	6 to 10	11 to 20	two alleles	3	D, with heterozygous calls	2	116	92	19
+deletion	6 to 10	11 to 20	two alleles	3	an indel within 10 bp is on D	3	64	3	2
+deletion	6 to 10	11 to 20	two alleles	3	not in the BXD file	2	0	0	0
+deletion	6 to 10	11 to 20	two alleles	3	unclear	1	71	62	0
+deletion	6 to 10	11 to 20	two alleles	4	D	31	2010	1954	48
+deletion	6 to 10	11 to 20	two alleles	4	D only, mostly heterozygous calls	1	67	18	49
+deletion	6 to 10	11 to 20	two alleles	4	D, with heterozygous calls	2	135	116	18
+deletion	6 to 10	11 to 20	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	11 to 20	two alleles	4	neither	1	45	1	2
+deletion	6 to 10	11 to 20	two alleles	4	not in the BXD file	2	0	0	0
+deletion	6 to 10	11 to 20	two alleles	4	unclear	3	195	59	66
+deletion	6 to 10	11 to 20	two alleles	5	D	9	552	539	12
+deletion	6 to 10	11 to 20	two alleles	5	not in the BXD file	4	0	0	0
+deletion	6 to 10	11 to 20	two alleles	6	D	25	1536	1499	37
+deletion	6 to 10	11 to 20	two alleles	6	D, with heterozygous calls	5	250	198	51
+deletion	6 to 10	11 to 20	two alleles	6	an indel within 10 bp is on D	2	0	0	0
+deletion	6 to 10	11 to 20	two alleles	6	not in the BXD file	1	0	0	0
+deletion	6 to 10	11 to 20	two alleles	6	too few strains	1	9	9	0
+deletion	6 to 10	11 to 20	two alleles	7	D	39	2441	2391	48
+deletion	6 to 10	11 to 20	two alleles	7	D, with heterozygous calls	12	746	591	151
+deletion	6 to 10	11 to 20	two alleles	7	an indel within 10 bp is on D	3	0	0	0
+deletion	6 to 10	11 to 20	two alleles	7	not in the BXD file	13	0	0	0
+deletion	6 to 10	11 to 20	two alleles	7	unclear	4	209	30	42
+deletion	6 to 10	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	3	71	0	0
+deletion	6 to 10	21 to 40	sure, differs from B	2	not in the BXD file	3	0	0	0
+deletion	6 to 10	21 to 40	sure, differs from B	2	too few strains	1	7	0	3
+deletion	6 to 10	21 to 40	sure, differs from B	2	unclear	9	481	166	32
+deletion	6 to 10	21 to 40	sure, differs from B	3	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	21 to 40	sure, differs from B	4	D	1	61	59	1
+deletion	6 to 10	21 to 40	sure, differs from B	4	an indel within 10 bp is on D	2	23	0	0
+deletion	6 to 10	21 to 40	two alleles	1	not in the BXD file	1	0	0	0
+deletion	6 to 10	21 to 40	two alleles	1	unclear	1	65	40	1
+deletion	6 to 10	21 to 40	two alleles	2	an indel within 10 bp is on D	7	127	0	7
+deletion	6 to 10	21 to 40	two alleles	2	not in the BXD file	36	0	0	0
+deletion	6 to 10	21 to 40	two alleles	2	too few strains	13	237	42	18
+deletion	6 to 10	21 to 40	two alleles	2	unclear	280	16492	4780	1773
+deletion	6 to 10	21 to 40	two alleles	3	D	3	207	200	5
+deletion	6 to 10	21 to 40	two alleles	3	D, with heterozygous calls	2	102	90	3
+deletion	6 to 10	21 to 40	two alleles	3	not in the BXD file	5	0	0	0
+deletion	6 to 10	21 to 40	two alleles	3	too few strains	5	91	39	9
+deletion	6 to 10	21 to 40	two alleles	3	unclear	22	1284	883	59
+deletion	6 to 10	21 to 40	two alleles	4	D	50	3086	2964	63
+deletion	6 to 10	21 to 40	two alleles	4	D, with heterozygous calls	8	424	356	41
+deletion	6 to 10	21 to 40	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	21 to 40	two alleles	4	not in the BXD file	6	0	0	0
+deletion	6 to 10	21 to 40	two alleles	4	unclear	18	1020	789	74
+deletion	6 to 10	21 to 40	two alleles	5	D	6	353	341	8
+deletion	6 to 10	21 to 40	two alleles	5	D, with heterozygous calls	3	164	142	19
+deletion	6 to 10	21 to 40	two alleles	5	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	21 to 40	two alleles	5	not in the BXD file	1	0	0	0
+deletion	6 to 10	21 to 40	two alleles	5	unclear	2	102	56	5
+deletion	6 to 10	21 to 40	two alleles	6	D	10	584	557	23
+deletion	6 to 10	21 to 40	two alleles	6	D, with heterozygous calls	5	307	268	39
+deletion	6 to 10	21 to 40	two alleles	6	neither	1	63	0	0
+deletion	6 to 10	21 to 40	two alleles	6	not in the BXD file	1	0	0	0
+deletion	6 to 10	21 to 40	two alleles	7	D	15	901	875	26
+deletion	6 to 10	21 to 40	two alleles	7	D, with heterozygous calls	5	253	208	43
+deletion	6 to 10	21 to 40	two alleles	7	an indel within 10 bp is on D	1	10	0	2
+deletion	6 to 10	21 to 40	two alleles	7	neither	1	34	0	0
+deletion	6 to 10	21 to 40	two alleles	7	too few strains	1	19	0	1
+deletion	6 to 10	21 to 40	two alleles	7	unclear	1	58	0	0
+deletion	6 to 10	over 40	sure, differs from B	2	not in the BXD file	4	0	0	0
+deletion	6 to 10	over 40	sure, differs from B	2	unclear	1	32	0	0
+deletion	6 to 10	over 40	two alleles	0	too few strains	1	53	15	8
+deletion	6 to 10	over 40	two alleles	2	neither	1	22	0	0
+deletion	6 to 10	over 40	two alleles	2	not in the BXD file	13	0	0	0
+deletion	6 to 10	over 40	two alleles	2	too few strains	7	84	8	11
+deletion	6 to 10	over 40	two alleles	2	unclear	118	6184	1250	725
+deletion	6 to 10	over 40	two alleles	3	D	1	56	51	1
+deletion	6 to 10	over 40	two alleles	3	D, with heterozygous calls	1	48	43	1
+deletion	6 to 10	over 40	two alleles	3	not in the BXD file	2	0	0	0
+deletion	6 to 10	over 40	two alleles	3	unclear	8	398	233	34
+deletion	6 to 10	over 40	two alleles	4	D	2	121	117	2
+deletion	6 to 10	over 40	two alleles	4	D, with heterozygous calls	6	299	251	29
+deletion	6 to 10	over 40	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+deletion	6 to 10	over 40	two alleles	4	another allele here is on D	1	40	0	0
+deletion	6 to 10	over 40	two alleles	4	unclear	43	2194	1391	147
+deletion	6 to 10	over 40	two alleles	5	D	5	314	297	12
+deletion	6 to 10	over 40	two alleles	5	D, with heterozygous calls	1	46	41	3
+deletion	6 to 10	over 40	two alleles	5	another allele here is on D	1	0	0	0
+deletion	6 to 10	over 40	two alleles	5	unclear	1	36	0	0
+deletion	6 to 10	over 40	two alleles	6	D	3	192	184	7
+deletion	6 to 10	over 40	two alleles	6	an indel within 10 bp is on D	1	58	0	5
+deletion	6 to 10	over 40	two alleles	6	another allele here is on D	1	70	0	0
+deletion	6 to 10	over 40	two alleles	6	not in the BXD file	1	0	0	0
+deletion	6 to 10	over 40	two alleles	7	not in the BXD file	1	0	0	0
+deletion	11 to 20	0	sure, differs from B	0	D	40	2465	2426	39
+deletion	11 to 20	0	sure, differs from B	0	D only, mostly heterozygous calls	5	341	94	247
+deletion	11 to 20	0	sure, differs from B	0	D, with heterozygous calls	6	311	248	54
+deletion	11 to 20	0	sure, differs from B	0	an indel within 10 bp is on D	40	76	0	11
+deletion	11 to 20	0	sure, differs from B	0	another allele here is on D	7	0	0	0
+deletion	11 to 20	0	sure, differs from B	0	not in the BXD file	11	0	0	0
+deletion	11 to 20	0	sure, differs from B	0	unclear	3	173	93	24
+deletion	11 to 20	0	two alleles	0	D	35	2289	2269	14
+deletion	11 to 20	0	two alleles	0	D only, mostly heterozygous calls	6	371	102	266
+deletion	11 to 20	0	two alleles	0	D, with heterozygous calls	5	295	233	60
+deletion	11 to 20	0	two alleles	0	an indel within 10 bp is on D	73	847	2	278
+deletion	11 to 20	0	two alleles	0	another allele here is on D	22	70	0	0
+deletion	11 to 20	0	two alleles	0	neither	4	218	0	5
+deletion	11 to 20	0	two alleles	0	not in the BXD file	116	0	0	0
+deletion	11 to 20	0	two alleles	0	too few strains	2	21	2	3
+deletion	11 to 20	0	two alleles	0	unclear	7	292	90	86
+deletion	11 to 20	1 to 2	sure, differs from B	0	D	25	1600	1570	30
+deletion	11 to 20	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	6	356	70	280
+deletion	11 to 20	1 to 2	sure, differs from B	0	D, with heterozygous calls	4	250	170	79
+deletion	11 to 20	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	33	354	0	135
+deletion	11 to 20	1 to 2	sure, differs from B	0	another allele here is on D	2	0	0	0
+deletion	11 to 20	1 to 2	sure, differs from B	0	not in the BXD file	21	0	0	0
+deletion	11 to 20	1 to 2	sure, differs from B	0	too few strains	1	19	0	2
+deletion	11 to 20	1 to 2	sure, differs from B	0	unclear	6	346	149	41
+deletion	11 to 20	1 to 2	two alleles	0	D	135	8523	8430	87
+deletion	11 to 20	1 to 2	two alleles	0	D only, mostly heterozygous calls	10	621	172	441
+deletion	11 to 20	1 to 2	two alleles	0	D, with heterozygous calls	13	839	653	181
+deletion	11 to 20	1 to 2	two alleles	0	an indel within 10 bp is on D	85	1347	43	311
+deletion	11 to 20	1 to 2	two alleles	0	another allele here is on D	4	20	0	0
+deletion	11 to 20	1 to 2	two alleles	0	neither	5	283	1	10
+deletion	11 to 20	1 to 2	two alleles	0	not in the BXD file	93	0	0	0
+deletion	11 to 20	1 to 2	two alleles	0	too few strains	4	35	18	1
+deletion	11 to 20	1 to 2	two alleles	0	unclear	18	947	83	141
+deletion	11 to 20	1 to 2	two alleles	2	D	1	65	65	0
+deletion	11 to 20	1 to 2	two alleles	2	an indel within 10 bp is on D	2	69	0	17
+deletion	11 to 20	3 to 5	sure, differs from B	0	D	17	1004	973	28
+deletion	11 to 20	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	1	50	11	39
+deletion	11 to 20	3 to 5	sure, differs from B	0	D, with heterozygous calls	10	588	470	108
+deletion	11 to 20	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	13	182	0	52
+deletion	11 to 20	3 to 5	sure, differs from B	0	neither	1	52	3	0
+deletion	11 to 20	3 to 5	sure, differs from B	0	not in the BXD file	9	0	0	0
+deletion	11 to 20	3 to 5	sure, differs from B	0	too few strains	2	22	14	3
+deletion	11 to 20	3 to 5	sure, differs from B	0	unclear	2	126	106	2
+deletion	11 to 20	3 to 5	sure, differs from B	1	unclear	1	33	0	1
+deletion	11 to 20	3 to 5	two alleles	0	D	131	8340	8223	112
+deletion	11 to 20	3 to 5	two alleles	0	D only, mostly heterozygous calls	10	648	164	478
+deletion	11 to 20	3 to 5	two alleles	0	D, with heterozygous calls	11	646	452	179
+deletion	11 to 20	3 to 5	two alleles	0	an indel within 10 bp is on D	67	963	2	261
+deletion	11 to 20	3 to 5	two alleles	0	another allele here is on D	2	0	0	0
+deletion	11 to 20	3 to 5	two alleles	0	neither	3	139	0	1
+deletion	11 to 20	3 to 5	two alleles	0	not in the BXD file	45	0	0	0
+deletion	11 to 20	3 to 5	two alleles	0	too few strains	4	54	32	8
+deletion	11 to 20	3 to 5	two alleles	0	unclear	16	824	380	80
+deletion	11 to 20	3 to 5	two alleles	1	too few strains	1	63	63	0
+deletion	11 to 20	3 to 5	two alleles	2	D	1	64	63	1
+deletion	11 to 20	3 to 5	two alleles	2	unclear	2	131	131	0
+deletion	11 to 20	3 to 5	two alleles	4	D, with heterozygous calls	1	49	27	22
+deletion	11 to 20	3 to 5	two alleles	4	an indel within 10 bp is on D	2	61	0	16
+deletion	11 to 20	3 to 5	two alleles	4	not in the BXD file	2	0	0	0
+deletion	11 to 20	6 to 10	sure, differs from B	0	D	1	77	76	1
+deletion	11 to 20	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	4	60	1	30
+deletion	11 to 20	6 to 10	sure, differs from B	0	not in the BXD file	1	0	0	0
+deletion	11 to 20	6 to 10	sure, differs from B	0	too few strains	1	7	7	0
+deletion	11 to 20	6 to 10	sure, differs from B	1	not in the BXD file	1	0	0	0
+deletion	11 to 20	6 to 10	sure, differs from B	1	unclear	1	72	56	0
+deletion	11 to 20	6 to 10	sure, differs from B	4	an indel within 10 bp is on D	1	31	0	1
+deletion	11 to 20	6 to 10	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	11 to 20	6 to 10	two alleles	0	D	42	2683	2647	36
+deletion	11 to 20	6 to 10	two alleles	0	D only, mostly heterozygous calls	10	602	154	447
+deletion	11 to 20	6 to 10	two alleles	0	D, with heterozygous calls	6	334	266	65
+deletion	11 to 20	6 to 10	two alleles	0	an indel within 10 bp is on D	32	1036	1	378
+deletion	11 to 20	6 to 10	two alleles	0	another allele here is on D	1	0	0	0
+deletion	11 to 20	6 to 10	two alleles	0	neither	3	121	0	5
+deletion	11 to 20	6 to 10	two alleles	0	not in the BXD file	26	0	0	0
+deletion	11 to 20	6 to 10	two alleles	0	too few strains	3	29	3	2
+deletion	11 to 20	6 to 10	two alleles	0	unclear	7	401	187	49
+deletion	11 to 20	6 to 10	two alleles	1	D	2	113	111	1
+deletion	11 to 20	6 to 10	two alleles	1	not in the BXD file	3	0	0	0
+deletion	11 to 20	6 to 10	two alleles	1	unclear	14	871	770	18
+deletion	11 to 20	6 to 10	two alleles	2	neither	1	56	0	0
+deletion	11 to 20	6 to 10	two alleles	2	unclear	2	147	141	5
+deletion	11 to 20	6 to 10	two alleles	4	D	2	140	131	5
+deletion	11 to 20	6 to 10	two alleles	4	D, with heterozygous calls	1	70	57	8
+deletion	11 to 20	6 to 10	two alleles	4	not in the BXD file	1	0	0	0
+deletion	11 to 20	6 to 10	two alleles	7	D	1	64	63	1
+deletion	11 to 20	11 to 20	sure, differs from B	0	D	1	30	30	0
+deletion	11 to 20	11 to 20	sure, differs from B	0	D, with heterozygous calls	1	44	37	4
+deletion	11 to 20	11 to 20	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	0	not in the BXD file	3	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	1	unclear	1	65	30	3
+deletion	11 to 20	11 to 20	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	2	too few strains	1	4	1	0
+deletion	11 to 20	11 to 20	sure, differs from B	2	unclear	2	130	107	6
+deletion	11 to 20	11 to 20	sure, differs from B	3	unclear	1	28	1	2
+deletion	11 to 20	11 to 20	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	6	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	6	not in the BXD file	1	0	0	0
+deletion	11 to 20	11 to 20	sure, differs from B	7	D	1	77	75	2
+deletion	11 to 20	11 to 20	two alleles	0	D	21	1338	1310	27
+deletion	11 to 20	11 to 20	two alleles	0	D only, mostly heterozygous calls	8	491	105	380
+deletion	11 to 20	11 to 20	two alleles	0	D, with heterozygous calls	7	371	283	84
+deletion	11 to 20	11 to 20	two alleles	0	an indel within 10 bp is on D	20	730	0	316
+deletion	11 to 20	11 to 20	two alleles	0	neither	2	133	0	5
+deletion	11 to 20	11 to 20	two alleles	0	not in the BXD file	23	0	0	0
+deletion	11 to 20	11 to 20	two alleles	0	too few strains	1	6	1	0
+deletion	11 to 20	11 to 20	two alleles	0	unclear	6	316	26	98
+deletion	11 to 20	11 to 20	two alleles	1	an indel within 10 bp is on D	1	54	48	2
+deletion	11 to 20	11 to 20	two alleles	1	not in the BXD file	1	0	0	0
+deletion	11 to 20	11 to 20	two alleles	1	unclear	45	2787	865	151
+deletion	11 to 20	11 to 20	two alleles	2	D	1	49	46	1
+deletion	11 to 20	11 to 20	two alleles	2	D, with heterozygous calls	1	40	24	14
+deletion	11 to 20	11 to 20	two alleles	2	an indel within 10 bp is on D	3	0	0	0
+deletion	11 to 20	11 to 20	two alleles	2	not in the BXD file	9	0	0	0
+deletion	11 to 20	11 to 20	two alleles	2	too few strains	1	4	2	0
+deletion	11 to 20	11 to 20	two alleles	2	unclear	34	2122	1474	186
+deletion	11 to 20	11 to 20	two alleles	3	D	4	266	259	7
+deletion	11 to 20	11 to 20	two alleles	3	D, with heterozygous calls	1	26	23	2
+deletion	11 to 20	11 to 20	two alleles	3	unclear	1	69	67	0
+deletion	11 to 20	11 to 20	two alleles	4	D	11	751	742	8
+deletion	11 to 20	11 to 20	two alleles	4	unclear	4	228	132	10
+deletion	11 to 20	11 to 20	two alleles	5	D	4	271	262	9
+deletion	11 to 20	11 to 20	two alleles	5	an indel within 10 bp is on D	1	15	0	1
+deletion	11 to 20	11 to 20	two alleles	6	D	2	125	122	3
+deletion	11 to 20	11 to 20	two alleles	6	D, with heterozygous calls	2	136	93	43
+deletion	11 to 20	11 to 20	two alleles	7	D	30	1843	1809	33
+deletion	11 to 20	11 to 20	two alleles	7	D only, mostly heterozygous calls	2	133	38	95
+deletion	11 to 20	11 to 20	two alleles	7	D, with heterozygous calls	5	253	209	41
+deletion	11 to 20	11 to 20	two alleles	7	an indel within 10 bp is on D	6	64	0	26
+deletion	11 to 20	11 to 20	two alleles	7	neither	2	67	1	3
+deletion	11 to 20	11 to 20	two alleles	7	not in the BXD file	12	0	0	0
+deletion	11 to 20	11 to 20	two alleles	7	too few strains	1	8	6	0
+deletion	11 to 20	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	21 to 40	sure, differs from B	2	not in the BXD file	6	0	0	0
+deletion	11 to 20	21 to 40	sure, differs from B	2	too few strains	1	2	1	1
+deletion	11 to 20	21 to 40	sure, differs from B	2	unclear	1	68	34	5
+deletion	11 to 20	21 to 40	sure, differs from B	4	an indel within 10 bp is on D	1	70	0	2
+deletion	11 to 20	21 to 40	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	11 to 20	21 to 40	two alleles	1	unclear	1	43	8	1
+deletion	11 to 20	21 to 40	two alleles	2	an indel within 10 bp is on D	2	0	0	0
+deletion	11 to 20	21 to 40	two alleles	2	neither	1	60	0	2
+deletion	11 to 20	21 to 40	two alleles	2	not in the BXD file	29	0	0	0
+deletion	11 to 20	21 to 40	two alleles	2	too few strains	11	213	69	16
+deletion	11 to 20	21 to 40	two alleles	2	unclear	194	11261	3560	1456
+deletion	11 to 20	21 to 40	two alleles	3	D	2	127	119	3
+deletion	11 to 20	21 to 40	two alleles	3	D, with heterozygous calls	2	135	117	10
+deletion	11 to 20	21 to 40	two alleles	3	not in the BXD file	2	0	0	0
+deletion	11 to 20	21 to 40	two alleles	3	too few strains	1	4	4	0
+deletion	11 to 20	21 to 40	two alleles	3	unclear	18	1044	763	44
+deletion	11 to 20	21 to 40	two alleles	4	D	39	2342	2229	62
+deletion	11 to 20	21 to 40	two alleles	4	D, with heterozygous calls	7	389	325	43
+deletion	11 to 20	21 to 40	two alleles	4	an indel within 10 bp is on D	4	0	0	0
+deletion	11 to 20	21 to 40	two alleles	4	neither	1	49	0	0
+deletion	11 to 20	21 to 40	two alleles	4	not in the BXD file	7	0	0	0
+deletion	11 to 20	21 to 40	two alleles	4	too few strains	2	94	78	5
+deletion	11 to 20	21 to 40	two alleles	4	unclear	24	1427	1081	89
+deletion	11 to 20	21 to 40	two alleles	5	D	13	704	689	11
+deletion	11 to 20	21 to 40	two alleles	5	too few strains	1	18	3	1
+deletion	11 to 20	21 to 40	two alleles	5	unclear	1	69	0	10
+deletion	11 to 20	21 to 40	two alleles	6	D	10	585	567	17
+deletion	11 to 20	21 to 40	two alleles	6	D, with heterozygous calls	3	164	142	22
+deletion	11 to 20	21 to 40	two alleles	6	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	21 to 40	two alleles	6	not in the BXD file	6	0	0	0
+deletion	11 to 20	21 to 40	two alleles	6	unclear	1	40	33	2
+deletion	11 to 20	21 to 40	two alleles	7	D	15	949	927	22
+deletion	11 to 20	21 to 40	two alleles	7	D only, mostly heterozygous calls	1	65	30	35
+deletion	11 to 20	21 to 40	two alleles	7	D, with heterozygous calls	1	67	40	27
+deletion	11 to 20	21 to 40	two alleles	7	neither	1	68	0	1
+deletion	11 to 20	21 to 40	two alleles	7	not in the BXD file	4	0	0	0
+deletion	11 to 20	21 to 40	two alleles	7	unclear	2	104	0	18
+deletion	11 to 20	over 40	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	over 40	two alleles	2	not in the BXD file	4	0	0	0
+deletion	11 to 20	over 40	two alleles	2	too few strains	2	31	3	6
+deletion	11 to 20	over 40	two alleles	2	unclear	23	1150	278	152
+deletion	11 to 20	over 40	two alleles	3	unclear	2	92	74	5
+deletion	11 to 20	over 40	two alleles	4	D	6	316	294	14
+deletion	11 to 20	over 40	two alleles	4	D, with heterozygous calls	5	271	235	19
+deletion	11 to 20	over 40	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+deletion	11 to 20	over 40	two alleles	4	not in the BXD file	6	0	0	0
+deletion	11 to 20	over 40	two alleles	4	too few strains	1	16	11	3
+deletion	11 to 20	over 40	two alleles	4	unclear	21	1015	586	41
+deletion	11 to 20	over 40	two alleles	5	D	4	264	258	5
+deletion	11 to 20	over 40	two alleles	5	D, with heterozygous calls	2	105	89	13
+deletion	11 to 20	over 40	two alleles	5	unclear	1	37	28	0
+deletion	11 to 20	over 40	two alleles	6	D, with heterozygous calls	2	119	99	16
+deletion	11 to 20	over 40	two alleles	7	D	4	248	244	4
+deletion	21 to 60	0	sure, differs from B	0	D	5	295	290	5
+deletion	21 to 60	0	sure, differs from B	0	D, with heterozygous calls	1	78	42	36
+deletion	21 to 60	0	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	0	sure, differs from B	0	not in the BXD file	3	0	0	0
+deletion	21 to 60	0	two alleles	0	D	23	1490	1468	19
+deletion	21 to 60	0	two alleles	0	D only, mostly heterozygous calls	3	175	66	109
+deletion	21 to 60	0	two alleles	0	D, with heterozygous calls	4	268	198	66
+deletion	21 to 60	0	two alleles	0	an indel within 10 bp is on D	12	52	0	17
+deletion	21 to 60	0	two alleles	0	another allele here is on D	7	0	0	0
+deletion	21 to 60	0	two alleles	0	not in the BXD file	17	0	0	0
+deletion	21 to 60	0	two alleles	0	too few strains	1	5	5	0
+deletion	21 to 60	0	two alleles	0	unclear	3	183	90	2
+deletion	21 to 60	1 to 2	sure, differs from B	0	D	1	64	62	0
+deletion	21 to 60	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	2	118	34	84
+deletion	21 to 60	1 to 2	sure, differs from B	0	D, with heterozygous calls	2	105	84	18
+deletion	21 to 60	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	5	120	0	26
+deletion	21 to 60	1 to 2	sure, differs from B	0	not in the BXD file	4	0	0	0
+deletion	21 to 60	1 to 2	sure, differs from B	0	unclear	2	89	44	5
+deletion	21 to 60	1 to 2	two alleles	0	D	53	3310	3250	48
+deletion	21 to 60	1 to 2	two alleles	0	D only, mostly heterozygous calls	9	548	161	370
+deletion	21 to 60	1 to 2	two alleles	0	D, with heterozygous calls	6	394	290	99
+deletion	21 to 60	1 to 2	two alleles	0	an indel within 10 bp is on D	21	789	2	255
+deletion	21 to 60	1 to 2	two alleles	0	not in the BXD file	29	0	0	0
+deletion	21 to 60	1 to 2	two alleles	0	too few strains	6	69	23	7
+deletion	21 to 60	1 to 2	two alleles	0	unclear	24	1292	380	308
+deletion	21 to 60	3 to 5	sure, differs from B	0	D	4	298	285	12
+deletion	21 to 60	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	3 to 5	sure, differs from B	0	another allele here is on D	1	0	0	0
+deletion	21 to 60	3 to 5	sure, differs from B	0	not in the BXD file	1	0	0	0
+deletion	21 to 60	3 to 5	sure, differs from B	0	too few strains	2	16	5	1
+deletion	21 to 60	3 to 5	sure, differs from B	2	not in the BXD file	1	0	0	0
+deletion	21 to 60	3 to 5	sure, differs from B	4	not in the BXD file	1	0	0	0
+deletion	21 to 60	3 to 5	two alleles	0	D	52	3345	3300	41
+deletion	21 to 60	3 to 5	two alleles	0	D only, mostly heterozygous calls	1	61	29	32
+deletion	21 to 60	3 to 5	two alleles	0	D, with heterozygous calls	6	283	199	81
+deletion	21 to 60	3 to 5	two alleles	0	an indel within 10 bp is on D	8	107	0	43
+deletion	21 to 60	3 to 5	two alleles	0	neither	1	60	0	2
+deletion	21 to 60	3 to 5	two alleles	0	not in the BXD file	17	0	0	0
+deletion	21 to 60	3 to 5	two alleles	0	too few strains	6	102	20	14
+deletion	21 to 60	3 to 5	two alleles	0	unclear	12	740	467	40
+deletion	21 to 60	3 to 5	two alleles	2	not in the BXD file	1	0	0	0
+deletion	21 to 60	3 to 5	two alleles	4	unclear	2	87	22	38
+deletion	21 to 60	3 to 5	two alleles	5	not in the BXD file	1	0	0	0
+deletion	21 to 60	6 to 10	sure, differs from B	0	D	1	50	50	0
+deletion	21 to 60	6 to 10	sure, differs from B	0	D, with heterozygous calls	1	56	45	11
+deletion	21 to 60	6 to 10	two alleles	0	D	17	1024	998	25
+deletion	21 to 60	6 to 10	two alleles	0	D only, mostly heterozygous calls	4	256	70	186
+deletion	21 to 60	6 to 10	two alleles	0	D, with heterozygous calls	6	355	270	84
+deletion	21 to 60	6 to 10	two alleles	0	an indel within 10 bp is on D	6	216	0	72
+deletion	21 to 60	6 to 10	two alleles	0	another allele here is on D	1	0	0	0
+deletion	21 to 60	6 to 10	two alleles	0	not in the BXD file	11	0	0	0
+deletion	21 to 60	6 to 10	two alleles	0	too few strains	1	51	41	3
+deletion	21 to 60	6 to 10	two alleles	0	unclear	1	61	39	4
+deletion	21 to 60	6 to 10	two alleles	1	unclear	3	196	157	6
+deletion	21 to 60	6 to 10	two alleles	2	D	1	63	62	1
+deletion	21 to 60	6 to 10	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	6 to 10	two alleles	2	unclear	1	59	59	0
+deletion	21 to 60	6 to 10	two alleles	4	D, with heterozygous calls	1	61	52	9
+deletion	21 to 60	6 to 10	two alleles	4	not in the BXD file	1	0	0	0
+deletion	21 to 60	6 to 10	two alleles	7	D	1	50	48	2
+deletion	21 to 60	6 to 10	two alleles	7	D only, mostly heterozygous calls	1	63	27	33
+deletion	21 to 60	11 to 20	sure, differs from B	0	not in the BXD file	2	0	0	0
+deletion	21 to 60	11 to 20	two alleles	0	D	25	1571	1526	43
+deletion	21 to 60	11 to 20	two alleles	0	D only, mostly heterozygous calls	1	47	15	32
+deletion	21 to 60	11 to 20	two alleles	0	D, with heterozygous calls	5	268	197	63
+deletion	21 to 60	11 to 20	two alleles	0	an indel within 10 bp is on D	4	52	0	1
+deletion	21 to 60	11 to 20	two alleles	0	not in the BXD file	10	0	0	0
+deletion	21 to 60	11 to 20	two alleles	0	unclear	7	358	90	41
+deletion	21 to 60	11 to 20	two alleles	1	unclear	4	240	94	10
+deletion	21 to 60	11 to 20	two alleles	2	D, with heterozygous calls	1	54	43	7
+deletion	21 to 60	11 to 20	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	11 to 20	two alleles	2	too few strains	1	10	1	0
+deletion	21 to 60	11 to 20	two alleles	2	unclear	29	1693	1363	117
+deletion	21 to 60	11 to 20	two alleles	3	D, with heterozygous calls	1	56	49	3
+deletion	21 to 60	11 to 20	two alleles	3	too few strains	1	6	3	0
+deletion	21 to 60	11 to 20	two alleles	3	unclear	1	68	68	0
+deletion	21 to 60	11 to 20	two alleles	4	D	5	330	327	3
+deletion	21 to 60	11 to 20	two alleles	4	D, with heterozygous calls	1	33	28	2
+deletion	21 to 60	11 to 20	two alleles	4	not in the BXD file	1	0	0	0
+deletion	21 to 60	11 to 20	two alleles	4	unclear	1	67	67	0
+deletion	21 to 60	11 to 20	two alleles	5	D	1	68	67	1
+deletion	21 to 60	11 to 20	two alleles	7	D	2	130	128	2
+deletion	21 to 60	21 to 40	sure, differs from B	5	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	21 to 40	two alleles	0	D	3	194	189	5
+deletion	21 to 60	21 to 40	two alleles	0	not in the BXD file	3	0	0	0
+deletion	21 to 60	21 to 40	two alleles	2	not in the BXD file	3	0	0	0
+deletion	21 to 60	21 to 40	two alleles	2	too few strains	1	7	1	0
+deletion	21 to 60	21 to 40	two alleles	2	unclear	44	2569	1109	352
+deletion	21 to 60	21 to 40	two alleles	3	an indel within 10 bp is on D	1	0	0	0
+deletion	21 to 60	21 to 40	two alleles	3	unclear	5	303	259	6
+deletion	21 to 60	21 to 40	two alleles	4	D	2	118	114	4
+deletion	21 to 60	21 to 40	two alleles	4	not in the BXD file	1	0	0	0
+deletion	21 to 60	21 to 40	two alleles	4	too few strains	1	4	0	0
+deletion	21 to 60	21 to 40	two alleles	4	unclear	3	181	84	41
+deletion	21 to 60	21 to 40	two alleles	5	D	3	195	188	7
+deletion	21 to 60	21 to 40	two alleles	5	D, with heterozygous calls	1	59	52	7
+deletion	21 to 60	21 to 40	two alleles	5	not in the BXD file	2	0	0	0
+deletion	21 to 60	21 to 40	two alleles	6	D	2	130	129	1
+deletion	21 to 60	21 to 40	two alleles	6	neither	1	72	0	0
+deletion	21 to 60	21 to 40	two alleles	7	D	11	716	696	20
+deletion	21 to 60	21 to 40	two alleles	7	D, with heterozygous calls	2	107	84	23
+deletion	21 to 60	21 to 40	two alleles	7	not in the BXD file	5	0	0	0
+deletion	21 to 60	over 40	two alleles	2	neither	1	38	0	1
+deletion	21 to 60	over 40	two alleles	6	another allele here is on D	1	0	0	0
+deletion	21 to 60	over 40	two alleles	7	D, with heterozygous calls	1	62	55	7
+deletion	21 to 60	over 40	two alleles	7	not in the BXD file	1	0	0	0
+insertion	1	0	sure, differs from B	0	D	526	33670	33320	257
+insertion	1	0	sure, differs from B	0	D only, mostly heterozygous calls	8	509	158	345
+insertion	1	0	sure, differs from B	0	D, with heterozygous calls	25	1559	1227	290
+insertion	1	0	sure, differs from B	0	an indel within 10 bp is on D	85	65	0	20
+insertion	1	0	sure, differs from B	0	another allele here is on D	4	0	0	0
+insertion	1	0	sure, differs from B	0	both	5	279	279	0
+insertion	1	0	sure, differs from B	0	not in the BXD file	32	0	0	0
+insertion	1	0	sure, differs from B	0	too few strains	9	79	60	3
+insertion	1	0	sure, differs from B	0	unclear	47	3014	1847	312
+insertion	1	0	sure, differs from B	4	an indel within 10 bp is on D	1	71	2	4
+insertion	1	0	two alleles	0	D	202	12804	12670	107
+insertion	1	0	two alleles	0	D only, mostly heterozygous calls	3	171	32	134
+insertion	1	0	two alleles	0	D, with heterozygous calls	5	297	233	57
+insertion	1	0	two alleles	0	an indel within 10 bp is on D	13	51	5	5
+insertion	1	0	two alleles	0	another allele here is on D	8	0	0	0
+insertion	1	0	two alleles	0	not in the BXD file	45	0	0	0
+insertion	1	0	two alleles	0	too few strains	10	96	46	13
+insertion	1	0	two alleles	0	unclear	33	1900	791	250
+insertion	1	0	two alleles	2	not in the BXD file	2	0	0	0
+insertion	1	0	two alleles	2	too few strains	1	2	1	0
+insertion	1	0	two alleles	4	not in the BXD file	1	0	0	0
+insertion	1	0	two alleles	4	unclear	2	111	79	15
+insertion	1	1 to 2	sure, differs from B	0	D	721	46078	45752	264
+insertion	1	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	4	274	81	192
+insertion	1	1 to 2	sure, differs from B	0	D, with heterozygous calls	16	1054	826	224
+insertion	1	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	38	70	0	10
+insertion	1	1 to 2	sure, differs from B	0	another allele here is on D	1	0	0	0
+insertion	1	1 to 2	sure, differs from B	0	both	10	569	568	0
+insertion	1	1 to 2	sure, differs from B	0	not in the BXD file	34	0	0	0
+insertion	1	1 to 2	sure, differs from B	0	too few strains	6	47	16	0
+insertion	1	1 to 2	sure, differs from B	0	unclear	13	867	592	7
+insertion	1	1 to 2	two alleles	0	D	369	23326	23115	177
+insertion	1	1 to 2	two alleles	0	D only, mostly heterozygous calls	6	354	95	255
+insertion	1	1 to 2	two alleles	0	D, with heterozygous calls	7	421	306	111
+insertion	1	1 to 2	two alleles	0	an indel within 10 bp is on D	25	249	46	10
+insertion	1	1 to 2	two alleles	0	another allele here is on D	5	0	0	0
+insertion	1	1 to 2	two alleles	0	both	1	48	48	0
+insertion	1	1 to 2	two alleles	0	mixed reads	1	57	15	42
+insertion	1	1 to 2	two alleles	0	neither	1	74	0	4
+insertion	1	1 to 2	two alleles	0	not in the BXD file	65	0	0	0
+insertion	1	1 to 2	two alleles	0	too few strains	9	97	70	12
+insertion	1	1 to 2	two alleles	0	unclear	46	2703	1064	357
+insertion	1	1 to 2	two alleles	6	not in the BXD file	1	0	0	0
+insertion	1	3 to 5	sure, differs from B	0	D	632	40373	39848	279
+insertion	1	3 to 5	sure, differs from B	0	D, with heterozygous calls	17	1056	900	97
+insertion	1	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	19	54	0	0
+insertion	1	3 to 5	sure, differs from B	0	another allele here is on D	2	0	0	0
+insertion	1	3 to 5	sure, differs from B	0	both	6	338	337	1
+insertion	1	3 to 5	sure, differs from B	0	not in the BXD file	12	0	0	0
+insertion	1	3 to 5	sure, differs from B	0	unclear	25	1593	1115	12
+insertion	1	3 to 5	two alleles	0	D	310	19587	19290	192
+insertion	1	3 to 5	two alleles	0	D only, mostly heterozygous calls	4	209	23	179
+insertion	1	3 to 5	two alleles	0	D, with heterozygous calls	2	103	76	27
+insertion	1	3 to 5	two alleles	0	an indel within 10 bp is on D	11	150	1	53
+insertion	1	3 to 5	two alleles	0	another allele here is on D	1	69	0	0
+insertion	1	3 to 5	two alleles	0	both	3	175	173	2
+insertion	1	3 to 5	two alleles	0	neither	1	63	2	0
+insertion	1	3 to 5	two alleles	0	not in the BXD file	23	0	0	0
+insertion	1	3 to 5	two alleles	0	too few strains	2	24	7	4
+insertion	1	3 to 5	two alleles	0	unclear	24	1476	831	112
+insertion	1	6 to 10	sure, differs from B	1	D	568	36952	35585	458
+insertion	1	6 to 10	sure, differs from B	1	D, with heterozygous calls	88	5492	4737	360
+insertion	1	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	16	203	0	0
+insertion	1	6 to 10	sure, differs from B	1	another allele here is on D	1	0	0	0
+insertion	1	6 to 10	sure, differs from B	1	both	1	55	55	0
+insertion	1	6 to 10	sure, differs from B	1	mixed reads	12	642	64	63
+insertion	1	6 to 10	sure, differs from B	1	not in the BXD file	11	0	0	0
+insertion	1	6 to 10	sure, differs from B	1	too few strains	7	59	33	4
+insertion	1	6 to 10	sure, differs from B	1	unclear	740	46668	30688	2979
+insertion	1	6 to 10	two alleles	1	D	119	7610	7378	81
+insertion	1	6 to 10	two alleles	1	D only, mostly heterozygous calls	1	56	0	53
+insertion	1	6 to 10	two alleles	1	D, with heterozygous calls	13	729	605	80
+insertion	1	6 to 10	two alleles	1	an indel within 10 bp is on D	9	242	167	7
+insertion	1	6 to 10	two alleles	1	another allele here is on D	1	0	0	0
+insertion	1	6 to 10	two alleles	1	mixed reads	24	1341	114	220
+insertion	1	6 to 10	two alleles	1	not in the BXD file	8	0	0	0
+insertion	1	6 to 10	two alleles	1	too few strains	5	99	21	7
+insertion	1	6 to 10	two alleles	1	unclear	147	8837	5019	830
+insertion	1	11 to 20	sure, differs from B	1	unclear	93	5651	2120	1601
+insertion	1	11 to 20	two alleles	1	unclear	23	1459	473	489
+insertion	2	0	sure, differs from B	0	D	121	7828	7718	53
+insertion	2	0	sure, differs from B	0	D only, mostly heterozygous calls	2	125	23	102
+insertion	2	0	sure, differs from B	0	D, with heterozygous calls	6	390	331	39
+insertion	2	0	sure, differs from B	0	an indel within 10 bp is on D	77	54	0	0
+insertion	2	0	sure, differs from B	0	another allele here is on D	9	0	0	0
+insertion	2	0	sure, differs from B	0	both	1	55	55	0
+insertion	2	0	sure, differs from B	0	not in the BXD file	20	0	0	0
+insertion	2	0	sure, differs from B	0	too few strains	3	56	42	0
+insertion	2	0	sure, differs from B	0	unclear	49	3089	1535	111
+insertion	2	0	sure, differs from B	1	unclear	2	128	65	30
+insertion	2	0	two alleles	0	D	53	3378	3346	25
+insertion	2	0	two alleles	0	D, with heterozygous calls	6	384	280	97
+insertion	2	0	two alleles	0	an indel within 10 bp is on D	102	236	15	10
+insertion	2	0	two alleles	0	another allele here is on D	11	0	0	0
+insertion	2	0	two alleles	0	neither	1	41	0	0
+insertion	2	0	two alleles	0	not in the BXD file	126	0	0	0
+insertion	2	0	two alleles	0	too few strains	4	35	19	6
+insertion	2	0	two alleles	0	unclear	24	1406	641	91
+insertion	2	0	two alleles	1	unclear	1	59	0	0
+insertion	2	0	two alleles	2	unclear	1	42	29	13
+insertion	2	0	two alleles	7	not in the BXD file	1	0	0	0
+insertion	2	1 to 2	sure, differs from B	0	D	230	14561	14432	97
+insertion	2	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	7	411	117	288
+insertion	2	1 to 2	sure, differs from B	0	D, with heterozygous calls	21	1163	923	205
+insertion	2	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	45	21	0	11
+insertion	2	1 to 2	sure, differs from B	0	another allele here is on D	9	115	0	0
+insertion	2	1 to 2	sure, differs from B	0	not in the BXD file	25	0	0	0
+insertion	2	1 to 2	sure, differs from B	0	too few strains	6	21	7	7
+insertion	2	1 to 2	sure, differs from B	0	unclear	15	952	392	196
+insertion	2	1 to 2	sure, differs from B	4	not in the BXD file	1	0	0	0
+insertion	2	1 to 2	two alleles	0	D	178	11220	11111	77
+insertion	2	1 to 2	two alleles	0	D only, mostly heterozygous calls	12	729	234	479
+insertion	2	1 to 2	two alleles	0	D, with heterozygous calls	8	474	363	102
+insertion	2	1 to 2	two alleles	0	an indel within 10 bp is on D	408	307	106	35
+insertion	2	1 to 2	two alleles	0	another allele here is on D	6	129	0	0
+insertion	2	1 to 2	two alleles	0	neither	4	188	1	6
+insertion	2	1 to 2	two alleles	0	not in the BXD file	541	0	0	0
+insertion	2	1 to 2	two alleles	0	too few strains	11	109	51	11
+insertion	2	1 to 2	two alleles	0	unclear	53	3048	798	696
+insertion	2	1 to 2	two alleles	2	not in the BXD file	1	0	0	0
+insertion	2	1 to 2	two alleles	4	not in the BXD file	1	0	0	0
+insertion	2	1 to 2	two alleles	6	D	1	63	62	1
+insertion	2	3 to 5	sure, differs from B	0	D	97	6231	6178	32
+insertion	2	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	2	125	56	69
+insertion	2	3 to 5	sure, differs from B	0	D, with heterozygous calls	3	210	179	25
+insertion	2	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	18	13	0	8
+insertion	2	3 to 5	sure, differs from B	0	another allele here is on D	5	70	1	0
+insertion	2	3 to 5	sure, differs from B	0	not in the BXD file	11	0	0	0
+insertion	2	3 to 5	sure, differs from B	0	unclear	5	284	175	7
+insertion	2	3 to 5	two alleles	0	D	101	6542	6468	43
+insertion	2	3 to 5	two alleles	0	D only, mostly heterozygous calls	5	313	71	237
+insertion	2	3 to 5	two alleles	0	D, with heterozygous calls	6	381	288	86
+insertion	2	3 to 5	two alleles	0	an indel within 10 bp is on D	61	226	65	32
+insertion	2	3 to 5	two alleles	0	another allele here is on D	1	0	0	0
+insertion	2	3 to 5	two alleles	0	neither	1	62	0	0
+insertion	2	3 to 5	two alleles	0	not in the BXD file	61	0	0	0
+insertion	2	3 to 5	two alleles	0	too few strains	3	11	8	0
+insertion	2	3 to 5	two alleles	0	unclear	17	822	219	162
+insertion	2	3 to 5	two alleles	7	not in the BXD file	1	0	0	0
+insertion	2	6 to 10	sure, differs from B	0	D	9	562	558	4
+insertion	2	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	3	0	0	0
+insertion	2	6 to 10	sure, differs from B	0	not in the BXD file	2	0	0	0
+insertion	2	6 to 10	sure, differs from B	1	D	19	1188	1147	7
+insertion	2	6 to 10	sure, differs from B	1	D, with heterozygous calls	2	127	111	4
+insertion	2	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	2	52	0	0
+insertion	2	6 to 10	sure, differs from B	1	not in the BXD file	16	0	0	0
+insertion	2	6 to 10	sure, differs from B	1	unclear	191	12104	6929	188
+insertion	2	6 to 10	sure, differs from B	2	D	8	511	506	5
+insertion	2	6 to 10	sure, differs from B	2	D, with heterozygous calls	2	120	106	10
+insertion	2	6 to 10	sure, differs from B	2	an indel within 10 bp is on D	2	0	0	0
+insertion	2	6 to 10	sure, differs from B	2	another allele here is on D	1	0	0	0
+insertion	2	6 to 10	sure, differs from B	2	unclear	1	55	12	33
+insertion	2	6 to 10	two alleles	0	D	18	1163	1156	7
+insertion	2	6 to 10	two alleles	0	D, with heterozygous calls	1	25	21	3
+insertion	2	6 to 10	two alleles	0	an indel within 10 bp is on D	1	0	0	0
+insertion	2	6 to 10	two alleles	0	another allele here is on D	1	0	0	0
+insertion	2	6 to 10	two alleles	0	neither	1	48	0	1
+insertion	2	6 to 10	two alleles	0	not in the BXD file	7	0	0	0
+insertion	2	6 to 10	two alleles	0	unclear	4	205	23	45
+insertion	2	6 to 10	two alleles	1	D	23	1484	1436	15
+insertion	2	6 to 10	two alleles	1	D only, mostly heterozygous calls	1	62	0	62
+insertion	2	6 to 10	two alleles	1	D, with heterozygous calls	3	204	176	13
+insertion	2	6 to 10	two alleles	1	an indel within 10 bp is on D	16	198	0	2
+insertion	2	6 to 10	two alleles	1	not in the BXD file	19	0	0	0
+insertion	2	6 to 10	two alleles	1	too few strains	6	106	15	4
+insertion	2	6 to 10	two alleles	1	unclear	192	11260	5244	332
+insertion	2	6 to 10	two alleles	2	D	35	2197	2118	54
+insertion	2	6 to 10	two alleles	2	D only, mostly heterozygous calls	2	109	26	83
+insertion	2	6 to 10	two alleles	2	D, with heterozygous calls	5	314	219	81
+insertion	2	6 to 10	two alleles	2	an indel within 10 bp is on D	9	66	0	0
+insertion	2	6 to 10	two alleles	2	not in the BXD file	13	0	0	0
+insertion	2	6 to 10	two alleles	2	too few strains	1	10	7	0
+insertion	2	6 to 10	two alleles	2	unclear	4	275	155	28
+insertion	2	11 to 20	sure, differs from B	1	an indel within 10 bp is on D	3	0	0	0
+insertion	2	11 to 20	sure, differs from B	1	not in the BXD file	4	0	0	0
+insertion	2	11 to 20	sure, differs from B	1	unclear	61	3812	1004	202
+insertion	2	11 to 20	sure, differs from B	2	D	1	61	59	2
+insertion	2	11 to 20	sure, differs from B	2	D only, mostly heterozygous calls	1	73	27	46
+insertion	2	11 to 20	sure, differs from B	2	D, with heterozygous calls	7	399	329	62
+insertion	2	11 to 20	sure, differs from B	2	an indel within 10 bp is on D	2	0	0	0
+insertion	2	11 to 20	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	2	11 to 20	sure, differs from B	2	unclear	6	270	127	111
+insertion	2	11 to 20	two alleles	1	an indel within 10 bp is on D	3	109	0	0
+insertion	2	11 to 20	two alleles	1	not in the BXD file	4	0	0	0
+insertion	2	11 to 20	two alleles	1	too few strains	2	24	8	3
+insertion	2	11 to 20	two alleles	1	unclear	115	6943	1661	532
+insertion	2	11 to 20	two alleles	2	D	45	2869	2694	158
+insertion	2	11 to 20	two alleles	2	D only, mostly heterozygous calls	5	326	81	236
+insertion	2	11 to 20	two alleles	2	D, with heterozygous calls	56	3376	2668	624
+insertion	2	11 to 20	two alleles	2	an indel within 10 bp is on D	9	244	0	0
+insertion	2	11 to 20	two alleles	2	another allele here is on D	2	61	0	0
+insertion	2	11 to 20	two alleles	2	neither	3	156	2	1
+insertion	2	11 to 20	two alleles	2	not in the BXD file	33	0	0	0
+insertion	2	11 to 20	two alleles	2	too few strains	5	67	31	11
+insertion	2	11 to 20	two alleles	2	unclear	100	5971	2598	2051
+insertion	2	21 to 40	two alleles	2	D only, mostly heterozygous calls	1	37	5	32
+insertion	2	21 to 40	two alleles	2	an indel within 10 bp is on D	3	186	0	0
+insertion	2	21 to 40	two alleles	2	mixed reads	2	113	22	75
+insertion	2	21 to 40	two alleles	2	neither	2	84	2	1
+insertion	2	21 to 40	two alleles	2	not in the BXD file	17	0	0	0
+insertion	2	21 to 40	two alleles	2	too few strains	3	112	11	84
+insertion	2	21 to 40	two alleles	2	unclear	233	13296	2543	7957
+insertion	2	over 40	two alleles	2	an indel within 10 bp is on D	2	127	0	1
+insertion	2	over 40	two alleles	2	mixed reads	1	71	0	68
+insertion	2	over 40	two alleles	2	not in the BXD file	2	0	0	0
+insertion	2	over 40	two alleles	2	too few strains	4	108	12	60
+insertion	2	over 40	two alleles	2	unclear	139	7245	687	4613
+insertion	3 to 5	0	sure, differs from B	0	D	111	7098	7001	64
+insertion	3 to 5	0	sure, differs from B	0	D, with heterozygous calls	5	322	263	48
+insertion	3 to 5	0	sure, differs from B	0	an indel within 10 bp is on D	105	578	59	17
+insertion	3 to 5	0	sure, differs from B	0	another allele here is on D	37	65	0	0
+insertion	3 to 5	0	sure, differs from B	0	not in the BXD file	25	0	0	0
+insertion	3 to 5	0	sure, differs from B	0	too few strains	5	29	15	4
+insertion	3 to 5	0	sure, differs from B	0	unclear	62	3767	1589	203
+insertion	3 to 5	0	sure, differs from B	1	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	0	sure, differs from B	1	not in the BXD file	1	0	0	0
+insertion	3 to 5	0	sure, differs from B	1	unclear	3	192	66	5
+insertion	3 to 5	0	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	3 to 5	0	two alleles	0	D	91	5797	5724	47
+insertion	3 to 5	0	two alleles	0	D only, mostly heterozygous calls	1	58	5	49
+insertion	3 to 5	0	two alleles	0	D, with heterozygous calls	9	480	370	106
+insertion	3 to 5	0	two alleles	0	an indel within 10 bp is on D	200	247	62	7
+insertion	3 to 5	0	two alleles	0	another allele here is on D	36	149	1	1
+insertion	3 to 5	0	two alleles	0	mixed reads	1	60	0	36
+insertion	3 to 5	0	two alleles	0	neither	2	83	0	4
+insertion	3 to 5	0	two alleles	0	not in the BXD file	224	0	0	0
+insertion	3 to 5	0	two alleles	0	too few strains	6	71	24	12
+insertion	3 to 5	0	two alleles	0	unclear	32	1772	448	39
+insertion	3 to 5	0	two alleles	1	unclear	1	51	0	1
+insertion	3 to 5	0	two alleles	2	not in the BXD file	1	0	0	0
+insertion	3 to 5	0	two alleles	2	too few strains	1	10	0	4
+insertion	3 to 5	0	two alleles	2	unclear	1	24	0	3
+insertion	3 to 5	1 to 2	sure, differs from B	0	D	171	10995	10895	81
+insertion	3 to 5	1 to 2	sure, differs from B	0	D only, mostly heterozygous calls	1	64	28	36
+insertion	3 to 5	1 to 2	sure, differs from B	0	D, with heterozygous calls	9	590	459	124
+insertion	3 to 5	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	80	191	52	2
+insertion	3 to 5	1 to 2	sure, differs from B	0	another allele here is on D	14	0	0	0
+insertion	3 to 5	1 to 2	sure, differs from B	0	not in the BXD file	52	0	0	0
+insertion	3 to 5	1 to 2	sure, differs from B	0	too few strains	3	28	28	0
+insertion	3 to 5	1 to 2	sure, differs from B	0	unclear	40	2511	1163	202
+insertion	3 to 5	1 to 2	sure, differs from B	1	unclear	1	60	14	0
+insertion	3 to 5	1 to 2	sure, differs from B	2	unclear	4	242	35	128
+insertion	3 to 5	1 to 2	two alleles	0	D	236	15131	15024	82
+insertion	3 to 5	1 to 2	two alleles	0	D only, mostly heterozygous calls	1	78	1	74
+insertion	3 to 5	1 to 2	two alleles	0	D, with heterozygous calls	11	689	528	154
+insertion	3 to 5	1 to 2	two alleles	0	an indel within 10 bp is on D	448	609	0	146
+insertion	3 to 5	1 to 2	two alleles	0	another allele here is on D	16	55	0	0
+insertion	3 to 5	1 to 2	two alleles	0	neither	2	105	0	5
+insertion	3 to 5	1 to 2	two alleles	0	not in the BXD file	520	0	0	0
+insertion	3 to 5	1 to 2	two alleles	0	too few strains	6	54	33	2
+insertion	3 to 5	1 to 2	two alleles	0	unclear	52	2776	746	419
+insertion	3 to 5	1 to 2	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	1 to 2	two alleles	1	unclear	1	42	0	0
+insertion	3 to 5	1 to 2	two alleles	2	D	1	65	63	2
+insertion	3 to 5	1 to 2	two alleles	2	not in the BXD file	4	0	0	0
+insertion	3 to 5	1 to 2	two alleles	2	unclear	1	59	6	42
+insertion	3 to 5	1 to 2	two alleles	7	not in the BXD file	1	0	0	0
+insertion	3 to 5	3 to 5	sure, differs from B	0	D	165	10525	10414	88
+insertion	3 to 5	3 to 5	sure, differs from B	0	D only, mostly heterozygous calls	3	201	51	149
+insertion	3 to 5	3 to 5	sure, differs from B	0	D, with heterozygous calls	7	444	358	69
+insertion	3 to 5	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	31	191	0	0
+insertion	3 to 5	3 to 5	sure, differs from B	0	another allele here is on D	9	58	0	0
+insertion	3 to 5	3 to 5	sure, differs from B	0	not in the BXD file	27	0	0	0
+insertion	3 to 5	3 to 5	sure, differs from B	0	too few strains	4	57	51	1
+insertion	3 to 5	3 to 5	sure, differs from B	0	unclear	16	951	464	79
+insertion	3 to 5	3 to 5	two alleles	0	D	414	26396	26134	223
+insertion	3 to 5	3 to 5	two alleles	0	D only, mostly heterozygous calls	5	353	95	250
+insertion	3 to 5	3 to 5	two alleles	0	D, with heterozygous calls	11	575	453	104
+insertion	3 to 5	3 to 5	two alleles	0	an indel within 10 bp is on D	542	665	32	181
+insertion	3 to 5	3 to 5	two alleles	0	another allele here is on D	2	0	0	0
+insertion	3 to 5	3 to 5	two alleles	0	mixed reads	1	68	0	68
+insertion	3 to 5	3 to 5	two alleles	0	neither	6	347	1	12
+insertion	3 to 5	3 to 5	two alleles	0	not in the BXD file	1046	0	0	0
+insertion	3 to 5	3 to 5	two alleles	0	too few strains	4	83	38	0
+insertion	3 to 5	3 to 5	two alleles	0	unclear	48	2743	912	258
+insertion	3 to 5	3 to 5	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	3 to 5	two alleles	2	unclear	1	38	14	1
+insertion	3 to 5	3 to 5	two alleles	6	D	1	64	62	1
+insertion	3 to 5	3 to 5	two alleles	6	unclear	1	26	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	0	D	21	1285	1272	13
+insertion	3 to 5	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	3	0	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	0	another allele here is on D	1	0	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	0	not in the BXD file	5	0	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	0	unclear	1	79	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	1	D	1	77	75	0
+insertion	3 to 5	6 to 10	sure, differs from B	1	an indel within 10 bp is on D	6	72	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	1	not in the BXD file	7	0	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	1	unclear	30	1971	813	16
+insertion	3 to 5	6 to 10	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	3 to 5	6 to 10	sure, differs from B	2	unclear	1	27	12	4
+insertion	3 to 5	6 to 10	sure, differs from B	3	not in the BXD file	1	0	0	0
+insertion	3 to 5	6 to 10	two alleles	0	D	151	9491	9379	102
+insertion	3 to 5	6 to 10	two alleles	0	D, with heterozygous calls	5	301	215	83
+insertion	3 to 5	6 to 10	two alleles	0	an indel within 10 bp is on D	40	141	0	57
+insertion	3 to 5	6 to 10	two alleles	0	another allele here is on D	4	0	0	0
+insertion	3 to 5	6 to 10	two alleles	0	both	1	67	62	5
+insertion	3 to 5	6 to 10	two alleles	0	neither	2	113	1	3
+insertion	3 to 5	6 to 10	two alleles	0	not in the BXD file	26	0	0	0
+insertion	3 to 5	6 to 10	two alleles	0	too few strains	1	9	9	0
+insertion	3 to 5	6 to 10	two alleles	0	unclear	11	594	202	136
+insertion	3 to 5	6 to 10	two alleles	1	D	2	110	100	0
+insertion	3 to 5	6 to 10	two alleles	1	D, with heterozygous calls	2	152	112	27
+insertion	3 to 5	6 to 10	two alleles	1	an indel within 10 bp is on D	16	185	28	2
+insertion	3 to 5	6 to 10	two alleles	1	not in the BXD file	32	0	0	0
+insertion	3 to 5	6 to 10	two alleles	1	too few strains	11	127	36	7
+insertion	3 to 5	6 to 10	two alleles	1	unclear	212	12838	4934	197
+insertion	3 to 5	6 to 10	two alleles	2	D	8	490	468	6
+insertion	3 to 5	6 to 10	two alleles	2	D, with heterozygous calls	2	113	98	5
+insertion	3 to 5	6 to 10	two alleles	2	an indel within 10 bp is on D	3	64	0	0
+insertion	3 to 5	6 to 10	two alleles	2	not in the BXD file	5	0	0	0
+insertion	3 to 5	6 to 10	two alleles	2	unclear	6	330	98	57
+insertion	3 to 5	6 to 10	two alleles	3	D	4	257	249	8
+insertion	3 to 5	6 to 10	two alleles	3	D only, mostly heterozygous calls	1	70	16	54
+insertion	3 to 5	6 to 10	two alleles	3	not in the BXD file	2	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	0	not in the BXD file	1	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	1	an indel within 10 bp is on D	3	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	1	not in the BXD file	7	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	1	too few strains	2	28	1	0
+insertion	3 to 5	11 to 20	sure, differs from B	1	unclear	18	1128	177	39
+insertion	3 to 5	11 to 20	sure, differs from B	2	not in the BXD file	3	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	2	unclear	1	77	11	10
+insertion	3 to 5	11 to 20	sure, differs from B	3	D	1	65	62	3
+insertion	3 to 5	11 to 20	sure, differs from B	3	D, with heterozygous calls	1	68	61	6
+insertion	3 to 5	11 to 20	sure, differs from B	3	not in the BXD file	1	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	3	too few strains	1	16	15	0
+insertion	3 to 5	11 to 20	sure, differs from B	4	D	2	108	101	4
+insertion	3 to 5	11 to 20	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	4	not in the BXD file	1	0	0	0
+insertion	3 to 5	11 to 20	sure, differs from B	5	not in the BXD file	1	0	0	0
+insertion	3 to 5	11 to 20	two alleles	0	D	22	1393	1358	31
+insertion	3 to 5	11 to 20	two alleles	0	D, with heterozygous calls	1	37	30	5
+insertion	3 to 5	11 to 20	two alleles	0	an indel within 10 bp is on D	4	0	0	0
+insertion	3 to 5	11 to 20	two alleles	0	both	1	49	48	1
+insertion	3 to 5	11 to 20	two alleles	0	not in the BXD file	4	0	0	0
+insertion	3 to 5	11 to 20	two alleles	1	an indel within 10 bp is on D	7	0	0	0
+insertion	3 to 5	11 to 20	two alleles	1	not in the BXD file	30	0	0	0
+insertion	3 to 5	11 to 20	two alleles	1	too few strains	2	18	2	1
+insertion	3 to 5	11 to 20	two alleles	1	unclear	142	8499	1816	260
+insertion	3 to 5	11 to 20	two alleles	2	D	3	218	210	3
+insertion	3 to 5	11 to 20	two alleles	2	D, with heterozygous calls	2	98	86	3
+insertion	3 to 5	11 to 20	two alleles	2	an indel within 10 bp is on D	4	0	0	0
+insertion	3 to 5	11 to 20	two alleles	2	neither	2	114	0	4
+insertion	3 to 5	11 to 20	two alleles	2	not in the BXD file	19	0	0	0
+insertion	3 to 5	11 to 20	two alleles	2	too few strains	3	43	26	7
+insertion	3 to 5	11 to 20	two alleles	2	unclear	64	4020	2241	289
+insertion	3 to 5	11 to 20	two alleles	3	D	41	2609	2491	111
+insertion	3 to 5	11 to 20	two alleles	3	D only, mostly heterozygous calls	1	64	29	35
+insertion	3 to 5	11 to 20	two alleles	3	D, with heterozygous calls	13	857	713	140
+insertion	3 to 5	11 to 20	two alleles	3	not in the BXD file	11	0	0	0
+insertion	3 to 5	11 to 20	two alleles	3	unclear	5	260	75	72
+insertion	3 to 5	11 to 20	two alleles	4	D	64	4003	3827	167
+insertion	3 to 5	11 to 20	two alleles	4	D, with heterozygous calls	21	1208	1011	190
+insertion	3 to 5	11 to 20	two alleles	4	an indel within 10 bp is on D	5	0	0	0
+insertion	3 to 5	11 to 20	two alleles	4	another allele here is on D	2	29	0	0
+insertion	3 to 5	11 to 20	two alleles	4	both	1	62	60	2
+insertion	3 to 5	11 to 20	two alleles	4	mixed reads	1	55	0	32
+insertion	3 to 5	11 to 20	two alleles	4	neither	1	20	0	0
+insertion	3 to 5	11 to 20	two alleles	4	not in the BXD file	13	0	0	0
+insertion	3 to 5	11 to 20	two alleles	4	too few strains	1	6	0	2
+insertion	3 to 5	11 to 20	two alleles	4	unclear	10	495	211	52
+insertion	3 to 5	11 to 20	two alleles	5	D	23	1490	1426	61
+insertion	3 to 5	11 to 20	two alleles	5	D, with heterozygous calls	1	60	36	22
+insertion	3 to 5	11 to 20	two alleles	5	not in the BXD file	1	0	0	0
+insertion	3 to 5	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	21 to 40	sure, differs from B	2	unclear	1	62	14	10
+insertion	3 to 5	21 to 40	sure, differs from B	3	another allele here is on D	1	53	0	0
+insertion	3 to 5	21 to 40	sure, differs from B	4	D, with heterozygous calls	1	42	32	9
+insertion	3 to 5	21 to 40	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+insertion	3 to 5	21 to 40	two alleles	2	an indel within 10 bp is on D	3	25	0	0
+insertion	3 to 5	21 to 40	two alleles	2	not in the BXD file	23	0	0	0
+insertion	3 to 5	21 to 40	two alleles	2	too few strains	9	139	21	9
+insertion	3 to 5	21 to 40	two alleles	2	unclear	128	7316	1522	1234
+insertion	3 to 5	21 to 40	two alleles	3	D	1	55	52	2
+insertion	3 to 5	21 to 40	two alleles	3	D only, mostly heterozygous calls	1	70	27	40
+insertion	3 to 5	21 to 40	two alleles	3	D, with heterozygous calls	15	897	720	166
+insertion	3 to 5	21 to 40	two alleles	3	not in the BXD file	3	0	0	0
+insertion	3 to 5	21 to 40	two alleles	3	unclear	13	747	376	223
+insertion	3 to 5	21 to 40	two alleles	4	D	40	2502	2362	136
+insertion	3 to 5	21 to 40	two alleles	4	D only, mostly heterozygous calls	1	39	9	30
+insertion	3 to 5	21 to 40	two alleles	4	D, with heterozygous calls	102	6101	4816	1191
+insertion	3 to 5	21 to 40	two alleles	4	an indel within 10 bp is on D	4	32	0	0
+insertion	3 to 5	21 to 40	two alleles	4	another allele here is on D	1	0	0	0
+insertion	3 to 5	21 to 40	two alleles	4	neither	1	56	0	0
+insertion	3 to 5	21 to 40	two alleles	4	not in the BXD file	11	0	0	0
+insertion	3 to 5	21 to 40	two alleles	4	too few strains	2	31	1	0
+insertion	3 to 5	21 to 40	two alleles	4	unclear	7	387	230	73
+insertion	3 to 5	21 to 40	two alleles	5	D	26	1561	1479	76
+insertion	3 to 5	21 to 40	two alleles	5	D, with heterozygous calls	20	1136	946	180
+insertion	3 to 5	21 to 40	two alleles	5	an indel within 10 bp is on D	3	63	0	4
+insertion	3 to 5	21 to 40	two alleles	5	not in the BXD file	1	0	0	0
+insertion	3 to 5	21 to 40	two alleles	5	unclear	1	77	60	8
+insertion	3 to 5	over 40	sure, differs from B	4	D, with heterozygous calls	1	43	28	13
+insertion	3 to 5	over 40	sure, differs from B	4	not in the BXD file	1	0	0	0
+insertion	3 to 5	over 40	two alleles	2	an indel within 10 bp is on D	1	76	0	0
+insertion	3 to 5	over 40	two alleles	2	not in the BXD file	10	0	0	0
+insertion	3 to 5	over 40	two alleles	2	too few strains	4	56	4	5
+insertion	3 to 5	over 40	two alleles	2	unclear	81	4096	513	930
+insertion	3 to 5	over 40	two alleles	3	not in the BXD file	2	0	0	0
+insertion	3 to 5	over 40	two alleles	3	unclear	10	573	254	266
+insertion	3 to 5	over 40	two alleles	4	D only, mostly heterozygous calls	2	61	27	32
+insertion	3 to 5	over 40	two alleles	4	D, with heterozygous calls	42	2280	1571	651
+insertion	3 to 5	over 40	two alleles	4	an indel within 10 bp is on D	1	68	38	28
+insertion	3 to 5	over 40	two alleles	4	neither	3	126	1	0
+insertion	3 to 5	over 40	two alleles	4	not in the BXD file	4	0	0	0
+insertion	3 to 5	over 40	two alleles	4	too few strains	8	99	29	11
+insertion	3 to 5	over 40	two alleles	4	unclear	54	2678	1278	791
+insertion	3 to 5	over 40	two alleles	5	D, with heterozygous calls	18	988	776	192
+insertion	3 to 5	over 40	two alleles	5	an indel within 10 bp is on D	1	48	0	0
+insertion	3 to 5	over 40	two alleles	5	neither	2	90	0	1
+insertion	3 to 5	over 40	two alleles	5	too few strains	1	26	3	2
+insertion	3 to 5	over 40	two alleles	5	unclear	6	228	131	30
+insertion	6 to 10	0	sure, differs from B	0	D	54	3360	3326	26
+insertion	6 to 10	0	sure, differs from B	0	D, with heterozygous calls	3	184	155	21
+insertion	6 to 10	0	sure, differs from B	0	an indel within 10 bp is on D	32	184	10	1
+insertion	6 to 10	0	sure, differs from B	0	another allele here is on D	22	0	0	0
+insertion	6 to 10	0	sure, differs from B	0	not in the BXD file	24	0	0	0
+insertion	6 to 10	0	sure, differs from B	0	too few strains	1	5	1	4
+insertion	6 to 10	0	sure, differs from B	0	unclear	23	1413	604	36
+insertion	6 to 10	0	sure, differs from B	1	an indel within 10 bp is on D	2	0	0	0
+insertion	6 to 10	0	sure, differs from B	2	unclear	1	41	30	0
+insertion	6 to 10	0	sure, differs from B	4	unclear	1	51	26	14
+insertion	6 to 10	0	two alleles	0	D	51	3166	3137	17
+insertion	6 to 10	0	two alleles	0	D only, mostly heterozygous calls	1	56	21	35
+insertion	6 to 10	0	two alleles	0	an indel within 10 bp is on D	113	165	2	13
+insertion	6 to 10	0	two alleles	0	another allele here is on D	25	0	0	0
+insertion	6 to 10	0	two alleles	0	neither	2	95	2	2
+insertion	6 to 10	0	two alleles	0	not in the BXD file	167	0	0	0
+insertion	6 to 10	0	two alleles	0	too few strains	7	66	18	6
+insertion	6 to 10	0	two alleles	0	unclear	22	1220	306	57
+insertion	6 to 10	0	two alleles	2	an indel within 10 bp is on D	1	57	6	0
+insertion	6 to 10	0	two alleles	2	not in the BXD file	2	0	0	0
+insertion	6 to 10	0	two alleles	2	unclear	1	50	5	31
+insertion	6 to 10	1 to 2	sure, differs from B	0	D	40	2614	2581	25
+insertion	6 to 10	1 to 2	sure, differs from B	0	D, with heterozygous calls	5	270	227	36
+insertion	6 to 10	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	10	54	1	2
+insertion	6 to 10	1 to 2	sure, differs from B	0	another allele here is on D	6	0	0	0
+insertion	6 to 10	1 to 2	sure, differs from B	0	not in the BXD file	15	0	0	0
+insertion	6 to 10	1 to 2	sure, differs from B	0	too few strains	2	25	3	5
+insertion	6 to 10	1 to 2	sure, differs from B	0	unclear	20	1192	521	136
+insertion	6 to 10	1 to 2	sure, differs from B	1	an indel within 10 bp is on D	1	62	0	0
+insertion	6 to 10	1 to 2	sure, differs from B	1	unclear	1	64	37	5
+insertion	6 to 10	1 to 2	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	6 to 10	1 to 2	sure, differs from B	2	unclear	5	295	81	15
+insertion	6 to 10	1 to 2	sure, differs from B	5	unclear	1	50	24	13
+insertion	6 to 10	1 to 2	two alleles	0	D	196	12550	12438	84
+insertion	6 to 10	1 to 2	two alleles	0	D only, mostly heterozygous calls	1	58	7	51
+insertion	6 to 10	1 to 2	two alleles	0	D, with heterozygous calls	3	173	133	38
+insertion	6 to 10	1 to 2	two alleles	0	an indel within 10 bp is on D	207	353	2	69
+insertion	6 to 10	1 to 2	two alleles	0	another allele here is on D	12	0	0	0
+insertion	6 to 10	1 to 2	two alleles	0	neither	3	152	0	3
+insertion	6 to 10	1 to 2	two alleles	0	not in the BXD file	313	0	0	0
+insertion	6 to 10	1 to 2	two alleles	0	too few strains	10	91	24	8
+insertion	6 to 10	1 to 2	two alleles	0	unclear	37	1987	647	219
+insertion	6 to 10	1 to 2	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	1 to 2	two alleles	2	not in the BXD file	1	0	0	0
+insertion	6 to 10	1 to 2	two alleles	2	too few strains	3	38	0	9
+insertion	6 to 10	1 to 2	two alleles	2	unclear	2	70	8	23
+insertion	6 to 10	1 to 2	two alleles	4	not in the BXD file	1	0	0	0
+insertion	6 to 10	3 to 5	sure, differs from B	0	D	18	1096	1083	6
+insertion	6 to 10	3 to 5	sure, differs from B	0	D, with heterozygous calls	2	149	129	20
+insertion	6 to 10	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	16	77	0	0
+insertion	6 to 10	3 to 5	sure, differs from B	0	another allele here is on D	7	0	0	0
+insertion	6 to 10	3 to 5	sure, differs from B	0	not in the BXD file	11	0	0	0
+insertion	6 to 10	3 to 5	sure, differs from B	0	too few strains	2	25	3	0
+insertion	6 to 10	3 to 5	sure, differs from B	0	unclear	16	907	419	88
+insertion	6 to 10	3 to 5	sure, differs from B	1	unclear	1	61	37	1
+insertion	6 to 10	3 to 5	sure, differs from B	3	D, with heterozygous calls	1	63	55	8
+insertion	6 to 10	3 to 5	sure, differs from B	6	unclear	1	48	31	12
+insertion	6 to 10	3 to 5	two alleles	0	D	175	11073	10965	90
+insertion	6 to 10	3 to 5	two alleles	0	D only, mostly heterozygous calls	5	299	86	204
+insertion	6 to 10	3 to 5	two alleles	0	D, with heterozygous calls	2	118	100	18
+insertion	6 to 10	3 to 5	two alleles	0	an indel within 10 bp is on D	228	579	1	88
+insertion	6 to 10	3 to 5	two alleles	0	another allele here is on D	9	57	0	0
+insertion	6 to 10	3 to 5	two alleles	0	neither	2	119	0	2
+insertion	6 to 10	3 to 5	two alleles	0	not in the BXD file	456	0	0	0
+insertion	6 to 10	3 to 5	two alleles	0	too few strains	7	86	21	10
+insertion	6 to 10	3 to 5	two alleles	0	unclear	42	2314	725	231
+insertion	6 to 10	3 to 5	two alleles	2	D, with heterozygous calls	1	34	26	8
+insertion	6 to 10	3 to 5	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	3 to 5	two alleles	2	unclear	1	61	11	40
+insertion	6 to 10	3 to 5	two alleles	4	another allele here is on D	1	0	0	0
+insertion	6 to 10	6 to 10	sure, differs from B	0	D	14	845	826	14
+insertion	6 to 10	6 to 10	sure, differs from B	0	D, with heterozygous calls	1	57	49	5
+insertion	6 to 10	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	2	0	0	0
+insertion	6 to 10	6 to 10	sure, differs from B	0	not in the BXD file	4	0	0	0
+insertion	6 to 10	6 to 10	sure, differs from B	0	too few strains	1	15	15	0
+insertion	6 to 10	6 to 10	sure, differs from B	0	unclear	7	385	117	119
+insertion	6 to 10	6 to 10	sure, differs from B	1	not in the BXD file	3	0	0	0
+insertion	6 to 10	6 to 10	sure, differs from B	2	D, with heterozygous calls	1	66	48	15
+insertion	6 to 10	6 to 10	sure, differs from B	2	not in the BXD file	3	0	0	0
+insertion	6 to 10	6 to 10	sure, differs from B	2	unclear	2	130	89	0
+insertion	6 to 10	6 to 10	two alleles	0	D	125	7914	7788	106
+insertion	6 to 10	6 to 10	two alleles	0	D only, mostly heterozygous calls	5	317	92	221
+insertion	6 to 10	6 to 10	two alleles	0	D, with heterozygous calls	2	93	76	17
+insertion	6 to 10	6 to 10	two alleles	0	an indel within 10 bp is on D	160	433	1	115
+insertion	6 to 10	6 to 10	two alleles	0	another allele here is on D	2	0	0	0
+insertion	6 to 10	6 to 10	two alleles	0	neither	2	135	0	7
+insertion	6 to 10	6 to 10	two alleles	0	not in the BXD file	294	0	0	0
+insertion	6 to 10	6 to 10	two alleles	0	too few strains	2	25	3	2
+insertion	6 to 10	6 to 10	two alleles	0	unclear	27	1622	647	329
+insertion	6 to 10	6 to 10	two alleles	1	an indel within 10 bp is on D	5	58	0	3
+insertion	6 to 10	6 to 10	two alleles	1	not in the BXD file	6	0	0	0
+insertion	6 to 10	6 to 10	two alleles	1	too few strains	1	18	5	1
+insertion	6 to 10	6 to 10	two alleles	1	unclear	27	1545	326	14
+insertion	6 to 10	6 to 10	two alleles	2	D	2	116	108	0
+insertion	6 to 10	6 to 10	two alleles	2	D, with heterozygous calls	1	68	61	2
+insertion	6 to 10	6 to 10	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	6 to 10	two alleles	2	not in the BXD file	5	0	0	0
+insertion	6 to 10	6 to 10	two alleles	2	unclear	8	493	254	24
+insertion	6 to 10	6 to 10	two alleles	3	D	2	131	128	1
+insertion	6 to 10	6 to 10	two alleles	7	unclear	1	54	39	6
+insertion	6 to 10	11 to 20	sure, differs from B	0	another allele here is on D	1	42	0	0
+insertion	6 to 10	11 to 20	sure, differs from B	0	not in the BXD file	1	0	0	0
+insertion	6 to 10	11 to 20	sure, differs from B	1	not in the BXD file	1	0	0	0
+insertion	6 to 10	11 to 20	sure, differs from B	1	unclear	2	111	29	1
+insertion	6 to 10	11 to 20	sure, differs from B	2	not in the BXD file	3	0	0	0
+insertion	6 to 10	11 to 20	sure, differs from B	3	D, with heterozygous calls	1	47	42	2
+insertion	6 to 10	11 to 20	sure, differs from B	3	an indel within 10 bp is on D	2	0	0	0
+insertion	6 to 10	11 to 20	sure, differs from B	6	unclear	1	67	47	4
+insertion	6 to 10	11 to 20	sure, differs from B	7	D	1	59	59	0
+insertion	6 to 10	11 to 20	two alleles	0	D	47	2956	2901	51
+insertion	6 to 10	11 to 20	two alleles	0	D, with heterozygous calls	5	276	231	37
+insertion	6 to 10	11 to 20	two alleles	0	an indel within 10 bp is on D	11	115	0	5
+insertion	6 to 10	11 to 20	two alleles	0	neither	2	84	1	5
+insertion	6 to 10	11 to 20	two alleles	0	not in the BXD file	19	0	0	0
+insertion	6 to 10	11 to 20	two alleles	0	too few strains	2	23	15	0
+insertion	6 to 10	11 to 20	two alleles	0	unclear	4	245	114	8
+insertion	6 to 10	11 to 20	two alleles	1	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	11 to 20	two alleles	1	not in the BXD file	14	0	0	0
+insertion	6 to 10	11 to 20	two alleles	1	unclear	11	466	80	18
+insertion	6 to 10	11 to 20	two alleles	2	an indel within 10 bp is on D	3	0	0	0
+insertion	6 to 10	11 to 20	two alleles	2	neither	1	40	0	2
+insertion	6 to 10	11 to 20	two alleles	2	not in the BXD file	11	0	0	0
+insertion	6 to 10	11 to 20	two alleles	2	too few strains	2	23	4	1
+insertion	6 to 10	11 to 20	two alleles	2	unclear	64	3988	1597	158
+insertion	6 to 10	11 to 20	two alleles	3	D	12	722	687	15
+insertion	6 to 10	11 to 20	two alleles	3	D only, mostly heterozygous calls	1	46	4	41
+insertion	6 to 10	11 to 20	two alleles	3	D, with heterozygous calls	2	121	101	14
+insertion	6 to 10	11 to 20	two alleles	3	not in the BXD file	2	0	0	0
+insertion	6 to 10	11 to 20	two alleles	3	unclear	1	72	54	2
+insertion	6 to 10	11 to 20	two alleles	4	D	16	990	954	15
+insertion	6 to 10	11 to 20	two alleles	4	D, with heterozygous calls	2	111	99	6
+insertion	6 to 10	11 to 20	two alleles	4	not in the BXD file	4	0	0	0
+insertion	6 to 10	11 to 20	two alleles	4	unclear	5	278	203	5
+insertion	6 to 10	11 to 20	two alleles	5	D	9	562	544	11
+insertion	6 to 10	11 to 20	two alleles	5	D, with heterozygous calls	2	105	85	17
+insertion	6 to 10	11 to 20	two alleles	5	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	11 to 20	two alleles	6	D	10	602	581	19
+insertion	6 to 10	11 to 20	two alleles	6	D, with heterozygous calls	1	60	48	7
+insertion	6 to 10	11 to 20	two alleles	6	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	11 to 20	two alleles	6	unclear	1	54	44	3
+insertion	6 to 10	11 to 20	two alleles	7	D	5	295	281	12
+insertion	6 to 10	11 to 20	two alleles	7	D, with heterozygous calls	1	79	49	30
+insertion	6 to 10	11 to 20	two alleles	7	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	11 to 20	two alleles	7	not in the BXD file	2	0	0	0
+insertion	6 to 10	21 to 40	sure, differs from B	2	not in the BXD file	2	0	0	0
+insertion	6 to 10	21 to 40	sure, differs from B	2	too few strains	1	10	0	0
+insertion	6 to 10	21 to 40	sure, differs from B	2	unclear	5	302	78	10
+insertion	6 to 10	21 to 40	sure, differs from B	3	not in the BXD file	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	1	not in the BXD file	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	2	an indel within 10 bp is on D	2	51	0	0
+insertion	6 to 10	21 to 40	two alleles	2	neither	1	25	0	1
+insertion	6 to 10	21 to 40	two alleles	2	not in the BXD file	33	0	0	0
+insertion	6 to 10	21 to 40	two alleles	2	too few strains	17	252	44	36
+insertion	6 to 10	21 to 40	two alleles	2	unclear	226	13075	2864	742
+insertion	6 to 10	21 to 40	two alleles	3	D	1	43	39	2
+insertion	6 to 10	21 to 40	two alleles	3	D, with heterozygous calls	2	135	116	9
+insertion	6 to 10	21 to 40	two alleles	3	neither	1	46	1	0
+insertion	6 to 10	21 to 40	two alleles	3	not in the BXD file	2	0	0	0
+insertion	6 to 10	21 to 40	two alleles	3	too few strains	3	13	3	0
+insertion	6 to 10	21 to 40	two alleles	3	unclear	17	979	665	61
+insertion	6 to 10	21 to 40	two alleles	4	D	24	1490	1388	50
+insertion	6 to 10	21 to 40	two alleles	4	D, with heterozygous calls	22	1242	1066	103
+insertion	6 to 10	21 to 40	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	4	neither	2	87	1	5
+insertion	6 to 10	21 to 40	two alleles	4	not in the BXD file	10	0	0	0
+insertion	6 to 10	21 to 40	two alleles	4	too few strains	1	16	12	3
+insertion	6 to 10	21 to 40	two alleles	4	unclear	27	1592	1278	66
+insertion	6 to 10	21 to 40	two alleles	5	D	11	708	669	33
+insertion	6 to 10	21 to 40	two alleles	5	D, with heterozygous calls	4	258	216	31
+insertion	6 to 10	21 to 40	two alleles	5	not in the BXD file	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	5	unclear	1	60	45	4
+insertion	6 to 10	21 to 40	two alleles	6	D	14	860	809	46
+insertion	6 to 10	21 to 40	two alleles	6	D only, mostly heterozygous calls	1	50	17	30
+insertion	6 to 10	21 to 40	two alleles	6	D, with heterozygous calls	6	327	275	47
+insertion	6 to 10	21 to 40	two alleles	6	another allele here is on D	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	6	not in the BXD file	1	0	0	0
+insertion	6 to 10	21 to 40	two alleles	6	unclear	2	99	52	9
+insertion	6 to 10	21 to 40	two alleles	7	D	9	579	564	14
+insertion	6 to 10	21 to 40	two alleles	7	D only, mostly heterozygous calls	1	67	28	39
+insertion	6 to 10	21 to 40	two alleles	7	D, with heterozygous calls	3	178	150	27
+insertion	6 to 10	21 to 40	two alleles	7	neither	1	48	0	0
+insertion	6 to 10	21 to 40	two alleles	7	not in the BXD file	3	0	0	0
+insertion	6 to 10	21 to 40	two alleles	7	unclear	2	113	16	19
+insertion	6 to 10	over 40	sure, differs from B	2	unclear	2	135	11	3
+insertion	6 to 10	over 40	sure, differs from B	5	D	1	60	55	0
+insertion	6 to 10	over 40	two alleles	2	not in the BXD file	10	0	0	0
+insertion	6 to 10	over 40	two alleles	2	too few strains	9	77	10	4
+insertion	6 to 10	over 40	two alleles	2	unclear	78	3819	660	375
+insertion	6 to 10	over 40	two alleles	3	not in the BXD file	1	0	0	0
+insertion	6 to 10	over 40	two alleles	3	too few strains	1	49	20	3
+insertion	6 to 10	over 40	two alleles	3	unclear	6	327	131	26
+insertion	6 to 10	over 40	two alleles	4	D	1	32	30	0
+insertion	6 to 10	over 40	two alleles	4	D, with heterozygous calls	5	310	262	24
+insertion	6 to 10	over 40	two alleles	4	neither	2	75	0	4
+insertion	6 to 10	over 40	two alleles	4	not in the BXD file	7	0	0	0
+insertion	6 to 10	over 40	two alleles	4	too few strains	2	8	0	0
+insertion	6 to 10	over 40	two alleles	4	unclear	23	1144	792	86
+insertion	6 to 10	over 40	two alleles	5	D	2	117	107	5
+insertion	6 to 10	over 40	two alleles	5	D, with heterozygous calls	1	72	55	13
+insertion	6 to 10	over 40	two alleles	5	not in the BXD file	2	0	0	0
+insertion	6 to 10	over 40	two alleles	5	unclear	2	90	60	5
+insertion	6 to 10	over 40	two alleles	6	D	1	71	67	4
+insertion	6 to 10	over 40	two alleles	6	D, with heterozygous calls	3	125	93	25
+insertion	6 to 10	over 40	two alleles	6	another allele here is on D	1	0	0	0
+insertion	6 to 10	over 40	two alleles	6	not in the BXD file	1	0	0	0
+insertion	6 to 10	over 40	two alleles	6	unclear	2	113	72	19
+insertion	6 to 10	over 40	two alleles	7	D	2	142	131	11
+insertion	11 to 20	0	sure, differs from B	0	D	19	1181	1170	10
+insertion	11 to 20	0	sure, differs from B	0	D, with heterozygous calls	3	199	160	28
+insertion	11 to 20	0	sure, differs from B	0	an indel within 10 bp is on D	13	184	0	0
+insertion	11 to 20	0	sure, differs from B	0	another allele here is on D	8	0	0	0
+insertion	11 to 20	0	sure, differs from B	0	not in the BXD file	2	0	0	0
+insertion	11 to 20	0	sure, differs from B	0	too few strains	1	14	3	1
+insertion	11 to 20	0	sure, differs from B	0	unclear	1	68	55	2
+insertion	11 to 20	0	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	11 to 20	0	two alleles	0	D	39	2440	2400	31
+insertion	11 to 20	0	two alleles	0	D, with heterozygous calls	2	126	79	46
+insertion	11 to 20	0	two alleles	0	an indel within 10 bp is on D	48	233	36	3
+insertion	11 to 20	0	two alleles	0	another allele here is on D	26	0	0	0
+insertion	11 to 20	0	two alleles	0	not in the BXD file	42	0	0	0
+insertion	11 to 20	0	two alleles	0	too few strains	2	20	11	0
+insertion	11 to 20	0	two alleles	0	unclear	9	519	242	9
+insertion	11 to 20	0	two alleles	5	unclear	1	66	13	1
+insertion	11 to 20	1 to 2	sure, differs from B	0	D	7	473	472	1
+insertion	11 to 20	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	6	124	0	0
+insertion	11 to 20	1 to 2	sure, differs from B	0	another allele here is on D	2	62	0	0
+insertion	11 to 20	1 to 2	sure, differs from B	0	not in the BXD file	3	0	0	0
+insertion	11 to 20	1 to 2	sure, differs from B	0	unclear	13	674	227	57
+insertion	11 to 20	1 to 2	sure, differs from B	2	not in the BXD file	2	0	0	0
+insertion	11 to 20	1 to 2	sure, differs from B	2	unclear	1	31	3	9
+insertion	11 to 20	1 to 2	two alleles	0	D	130	8244	8136	76
+insertion	11 to 20	1 to 2	two alleles	0	D only, mostly heterozygous calls	1	72	8	64
+insertion	11 to 20	1 to 2	two alleles	0	D, with heterozygous calls	2	102	89	7
+insertion	11 to 20	1 to 2	two alleles	0	an indel within 10 bp is on D	84	64	1	10
+insertion	11 to 20	1 to 2	two alleles	0	another allele here is on D	2	0	0	0
+insertion	11 to 20	1 to 2	two alleles	0	not in the BXD file	81	0	0	0
+insertion	11 to 20	1 to 2	two alleles	0	too few strains	7	94	39	5
+insertion	11 to 20	1 to 2	two alleles	0	unclear	23	1271	563	126
+insertion	11 to 20	1 to 2	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+insertion	11 to 20	1 to 2	two alleles	2	not in the BXD file	1	0	0	0
+insertion	11 to 20	1 to 2	two alleles	2	unclear	1	62	13	8
+insertion	11 to 20	1 to 2	two alleles	3	another allele here is on D	1	0	0	0
+insertion	11 to 20	3 to 5	sure, differs from B	0	D	1	75	74	1
+insertion	11 to 20	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	5	0	0	0
+insertion	11 to 20	3 to 5	sure, differs from B	0	another allele here is on D	3	0	0	0
+insertion	11 to 20	3 to 5	sure, differs from B	0	not in the BXD file	4	0	0	0
+insertion	11 to 20	3 to 5	sure, differs from B	0	unclear	4	223	105	1
+insertion	11 to 20	3 to 5	sure, differs from B	2	unclear	3	172	60	17
+insertion	11 to 20	3 to 5	sure, differs from B	4	unclear	1	31	12	2
+insertion	11 to 20	3 to 5	two alleles	0	D	127	7927	7806	86
+insertion	11 to 20	3 to 5	two alleles	0	D only, mostly heterozygous calls	1	40	15	24
+insertion	11 to 20	3 to 5	two alleles	0	D, with heterozygous calls	1	50	41	7
+insertion	11 to 20	3 to 5	two alleles	0	an indel within 10 bp is on D	53	106	51	1
+insertion	11 to 20	3 to 5	two alleles	0	another allele here is on D	10	0	0	0
+insertion	11 to 20	3 to 5	two alleles	0	neither	1	62	1	0
+insertion	11 to 20	3 to 5	two alleles	0	not in the BXD file	71	0	0	0
+insertion	11 to 20	3 to 5	two alleles	0	too few strains	3	25	12	1
+insertion	11 to 20	3 to 5	two alleles	0	unclear	25	1378	577	171
+insertion	11 to 20	6 to 10	sure, differs from B	0	an indel within 10 bp is on D	2	0	0	0
+insertion	11 to 20	6 to 10	sure, differs from B	0	too few strains	1	12	9	1
+insertion	11 to 20	6 to 10	sure, differs from B	0	unclear	6	405	100	57
+insertion	11 to 20	6 to 10	two alleles	0	D	49	3158	3089	54
+insertion	11 to 20	6 to 10	two alleles	0	D only, mostly heterozygous calls	1	54	22	32
+insertion	11 to 20	6 to 10	two alleles	0	D, with heterozygous calls	2	125	102	17
+insertion	11 to 20	6 to 10	two alleles	0	an indel within 10 bp is on D	39	172	0	18
+insertion	11 to 20	6 to 10	two alleles	0	another allele here is on D	1	0	0	0
+insertion	11 to 20	6 to 10	two alleles	0	not in the BXD file	52	0	0	0
+insertion	11 to 20	6 to 10	two alleles	0	too few strains	1	15	2	0
+insertion	11 to 20	6 to 10	two alleles	0	unclear	12	648	255	27
+insertion	11 to 20	6 to 10	two alleles	1	not in the BXD file	2	0	0	0
+insertion	11 to 20	6 to 10	two alleles	1	unclear	1	62	13	0
+insertion	11 to 20	6 to 10	two alleles	2	an indel within 10 bp is on D	1	0	0	0
+insertion	11 to 20	6 to 10	two alleles	2	not in the BXD file	1	0	0	0
+insertion	11 to 20	6 to 10	two alleles	2	unclear	6	362	139	20
+insertion	11 to 20	11 to 20	sure, differs from B	0	D, with heterozygous calls	1	66	50	16
+insertion	11 to 20	11 to 20	sure, differs from B	0	not in the BXD file	3	0	0	0
+insertion	11 to 20	11 to 20	sure, differs from B	0	too few strains	2	20	17	0
+insertion	11 to 20	11 to 20	sure, differs from B	1	unclear	1	23	2	2
+insertion	11 to 20	11 to 20	sure, differs from B	2	unclear	1	64	45	3
+insertion	11 to 20	11 to 20	sure, differs from B	4	an indel within 10 bp is on D	1	0	0	0
+insertion	11 to 20	11 to 20	sure, differs from B	4	not in the BXD file	1	0	0	0
+insertion	11 to 20	11 to 20	two alleles	0	D	52	3266	3174	72
+insertion	11 to 20	11 to 20	two alleles	0	D only, mostly heterozygous calls	2	103	44	53
+insertion	11 to 20	11 to 20	two alleles	0	D, with heterozygous calls	3	169	147	19
+insertion	11 to 20	11 to 20	two alleles	0	an indel within 10 bp is on D	31	0	0	0
+insertion	11 to 20	11 to 20	two alleles	0	another allele here is on D	2	0	0	0
+insertion	11 to 20	11 to 20	two alleles	0	not in the BXD file	105	0	0	0
+insertion	11 to 20	11 to 20	two alleles	0	too few strains	1	7	1	0
+insertion	11 to 20	11 to 20	two alleles	0	unclear	28	1574	544	319
+insertion	11 to 20	11 to 20	two alleles	1	not in the BXD file	2	0	0	0
+insertion	11 to 20	11 to 20	two alleles	1	unclear	2	95	10	2
+insertion	11 to 20	11 to 20	two alleles	2	not in the BXD file	9	0	0	0
+insertion	11 to 20	11 to 20	two alleles	2	unclear	24	1391	378	27
+insertion	11 to 20	11 to 20	two alleles	3	D	4	265	256	6
+insertion	11 to 20	11 to 20	two alleles	3	not in the BXD file	1	0	0	0
+insertion	11 to 20	11 to 20	two alleles	3	unclear	3	169	87	7
+insertion	11 to 20	11 to 20	two alleles	4	D	10	636	616	9
+insertion	11 to 20	11 to 20	two alleles	4	D, with heterozygous calls	2	125	110	5
+insertion	11 to 20	11 to 20	two alleles	4	another allele here is on D	1	0	0	0
+insertion	11 to 20	11 to 20	two alleles	4	not in the BXD file	5	0	0	0
+insertion	11 to 20	11 to 20	two alleles	4	unclear	3	195	166	3
+insertion	11 to 20	11 to 20	two alleles	5	D	1	52	52	0
+insertion	11 to 20	11 to 20	two alleles	7	D	1	77	77	0
+insertion	11 to 20	21 to 40	sure, differs from B	2	an indel within 10 bp is on D	1	0	0	0
+insertion	11 to 20	21 to 40	sure, differs from B	2	not in the BXD file	1	0	0	0
+insertion	11 to 20	21 to 40	sure, differs from B	2	unclear	2	107	15	3
+insertion	11 to 20	21 to 40	two alleles	0	D	6	381	370	10
+insertion	11 to 20	21 to 40	two alleles	0	D, with heterozygous calls	2	123	110	12
+insertion	11 to 20	21 to 40	two alleles	0	not in the BXD file	3	0	0	0
+insertion	11 to 20	21 to 40	two alleles	0	unclear	1	66	16	38
+insertion	11 to 20	21 to 40	two alleles	1	not in the BXD file	1	0	0	0
+insertion	11 to 20	21 to 40	two alleles	2	not in the BXD file	22	0	0	0
+insertion	11 to 20	21 to 40	two alleles	2	too few strains	10	165	16	3
+insertion	11 to 20	21 to 40	two alleles	2	unclear	109	6208	1319	230
+insertion	11 to 20	21 to 40	two alleles	3	unclear	4	230	165	5
+insertion	11 to 20	21 to 40	two alleles	4	D	13	765	716	8
+insertion	11 to 20	21 to 40	two alleles	4	D, with heterozygous calls	12	665	580	46
+insertion	11 to 20	21 to 40	two alleles	4	an indel within 10 bp is on D	2	0	0	0
+insertion	11 to 20	21 to 40	two alleles	4	neither	1	63	0	6
+insertion	11 to 20	21 to 40	two alleles	4	not in the BXD file	4	0	0	0
+insertion	11 to 20	21 to 40	two alleles	4	too few strains	2	20	6	0
+insertion	11 to 20	21 to 40	two alleles	4	unclear	31	1842	1246	71
+insertion	11 to 20	21 to 40	two alleles	5	D	11	680	644	26
+insertion	11 to 20	21 to 40	two alleles	5	D only, mostly heterozygous calls	1	63	22	41
+insertion	11 to 20	21 to 40	two alleles	5	D, with heterozygous calls	2	147	127	11
+insertion	11 to 20	21 to 40	two alleles	5	another allele here is on D	1	0	0	0
+insertion	11 to 20	21 to 40	two alleles	5	not in the BXD file	1	0	0	0
+insertion	11 to 20	21 to 40	two alleles	5	unclear	3	156	103	25
+insertion	11 to 20	21 to 40	two alleles	6	D	3	208	202	6
+insertion	11 to 20	21 to 40	two alleles	6	D, with heterozygous calls	3	161	141	14
+insertion	11 to 20	21 to 40	two alleles	6	neither	1	35	1	0
+insertion	11 to 20	21 to 40	two alleles	6	not in the BXD file	2	0	0	0
+insertion	11 to 20	21 to 40	two alleles	7	D	6	332	320	10
+insertion	11 to 20	21 to 40	two alleles	7	D, with heterozygous calls	1	50	44	6
+insertion	11 to 20	21 to 40	two alleles	7	not in the BXD file	2	0	0	0
+insertion	11 to 20	21 to 40	two alleles	7	unclear	1	48	27	1
+insertion	11 to 20	over 40	two alleles	2	not in the BXD file	1	0	0	0
+insertion	11 to 20	over 40	two alleles	2	too few strains	1	11	0	0
+insertion	11 to 20	over 40	two alleles	2	unclear	6	226	39	7
+insertion	11 to 20	over 40	two alleles	4	an indel within 10 bp is on D	1	0	0	0
+insertion	11 to 20	over 40	two alleles	4	not in the BXD file	5	0	0	0
+insertion	11 to 20	over 40	two alleles	4	too few strains	4	28	7	1
+insertion	11 to 20	over 40	two alleles	4	unclear	14	692	446	60
+insertion	11 to 20	over 40	two alleles	5	too few strains	1	54	40	4
+insertion	11 to 20	over 40	two alleles	6	D, with heterozygous calls	1	72	60	7
+insertion	11 to 20	over 40	two alleles	7	D	1	65	61	4
+insertion	11 to 20	over 40	two alleles	7	D, with heterozygous calls	1	55	49	6
+insertion	11 to 20	over 40	two alleles	7	not in the BXD file	1	0	0	0
+insertion	21 to 60	0	sure, differs from B	0	D	1	66	65	1
+insertion	21 to 60	0	two alleles	0	D	5	294	288	4
+insertion	21 to 60	0	two alleles	0	an indel within 10 bp is on D	4	60	0	0
+insertion	21 to 60	0	two alleles	0	another allele here is on D	2	0	0	0
+insertion	21 to 60	0	two alleles	0	not in the BXD file	1	0	0	0
+insertion	21 to 60	0	two alleles	0	unclear	1	41	17	2
+insertion	21 to 60	1 to 2	sure, differs from B	0	D	2	112	107	0
+insertion	21 to 60	1 to 2	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+insertion	21 to 60	1 to 2	sure, differs from B	0	not in the BXD file	2	0	0	0
+insertion	21 to 60	1 to 2	sure, differs from B	0	unclear	2	126	18	1
+insertion	21 to 60	1 to 2	two alleles	0	D	22	1432	1417	11
+insertion	21 to 60	1 to 2	two alleles	0	D, with heterozygous calls	1	59	37	17
+insertion	21 to 60	1 to 2	two alleles	0	an indel within 10 bp is on D	2	0	0	0
+insertion	21 to 60	1 to 2	two alleles	0	not in the BXD file	2	0	0	0
+insertion	21 to 60	1 to 2	two alleles	0	unclear	4	177	48	11
+insertion	21 to 60	3 to 5	sure, differs from B	0	an indel within 10 bp is on D	1	0	0	0
+insertion	21 to 60	3 to 5	sure, differs from B	0	too few strains	1	5	0	0
+insertion	21 to 60	3 to 5	sure, differs from B	0	unclear	1	62	47	3
+insertion	21 to 60	3 to 5	two alleles	0	D	13	815	806	3
+insertion	21 to 60	3 to 5	two alleles	0	an indel within 10 bp is on D	3	0	0	0
+insertion	21 to 60	3 to 5	two alleles	0	another allele here is on D	1	0	0	0
+insertion	21 to 60	3 to 5	two alleles	0	not in the BXD file	1	0	0	0
+insertion	21 to 60	3 to 5	two alleles	0	unclear	3	173	107	24
+insertion	21 to 60	6 to 10	two alleles	0	an indel within 10 bp is on D	2	0	0	0
+insertion	21 to 60	6 to 10	two alleles	0	not in the BXD file	3	0	0	0
+insertion	21 to 60	6 to 10	two alleles	0	unclear	6	401	131	62
+insertion	21 to 60	11 to 20	two alleles	0	D	5	300	293	5
+insertion	21 to 60	11 to 20	two alleles	0	D, with heterozygous calls	1	64	54	10
+insertion	21 to 60	11 to 20	two alleles	0	neither	2	104	2	3
+insertion	21 to 60	11 to 20	two alleles	0	unclear	5	299	135	46
+insertion	21 to 60	11 to 20	two alleles	2	unclear	1	67	42	6
+insertion	21 to 60	11 to 20	two alleles	4	D, with heterozygous calls	1	77	69	1
+insertion	21 to 60	11 to 20	two alleles	4	unclear	2	130	108	3
+insertion	21 to 60	21 to 40	two alleles	0	D	5	316	302	13
+insertion	21 to 60	21 to 40	two alleles	0	too few strains	1	5	4	1
+insertion	21 to 60	21 to 40	two alleles	2	too few strains	1	32	0	1
+insertion	21 to 60	21 to 40	two alleles	2	unclear	1	27	5	0
+insertion	21 to 60	21 to 40	two alleles	3	not in the BXD file	1	0	0	0
+insertion	21 to 60	21 to 40	two alleles	7	D	1	68	65	3
+insertion	21 to 60	over 40	two alleles	5	not in the BXD file	1	0	0	0
