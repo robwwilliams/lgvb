@@ -1,0 +1,122 @@
+3_large_variants_in_long_reads.py
+Run on 2026-12-28 13:03, 64 seconds, 8 processes
+Python 3.9.6, numpy 2.0.2, pysam 0.24.1
+Database: data/local/founder_db/UMHET3_founder_variants_v5.14_mm39.sqlite
+Reads: data/local/UMHET3_MacArthur_drive_2026-12-28/HET3_MEFs_Nanopore (1914 BAM files of barcodes; unclassified reads left out)
+Settings: mapping quality >= 20, base quality >= 10, 3 SNPs to place a read, events >= 20 bp, flank 100 bp
+
+Reads used: 6,295,716; long insertions and deletions in their alignments: 1,067,630
+Reads by founder set:
+  none  4,352,107   69.1%
+  CHD     335,203    5.3%
+  CBH     214,711    3.4%
+  B       190,064    3.0%
+  HD      153,125    2.4%
+  CH      143,106    2.3%
+  BHD     140,024    2.2%
+  CB      131,722    2.1%
+  CBD     125,708    2.0%
+  D       105,536    1.7%
+  BD      103,858    1.6%
+  C        84,495    1.3%
+  H        75,054    1.2%
+  CD       67,775    1.1%
+  BH       56,828    0.9%
+  CBHD     16,400    0.3%
+
+Variants checked: 90,964 insertions and deletions
+By kind and length (variants):
+  kind length              all  seen in a carrier  only non-carriers  contradicted  no read
+  DEL  50 to 299 bp     26,897             10,698              7,518           257    8,424
+  DEL  300 to 999 bp     6,568              2,505              1,698            23    2,342
+  DEL  1 to 5 kb         4,964              1,549              1,141             4    2,270
+  DEL  5 to 20 kb        3,438              1,025                429            11    1,973
+  DEL  20 kb and over       41                  0                  1             0       40
+  INS  50 to 299 bp     31,580             11,172              8,744           521   11,143
+  INS  300 to 999 bp     7,907              2,483              2,107            98    3,219
+  INS  1 to 5 kb         5,463              1,290              1,751            44    2,378
+  INS  5 to 20 kb        4,083                537              1,539            21    1,986
+  INS  20 kb and over       23                  0                  3             4       16
+
+Reads that span a variant and have an expected allele (reads, all founder sets):
+  kind length          tandem  expected    agree  disagree  unclear  agree %
+  DEL  50 to 299 bp        no   variant   25,836       144      375    99.4%
+  DEL  50 to 299 bp        no reference   28,089        75      230    99.7%
+  DEL  50 to 299 bp       yes   variant   57,482       620    1,642    98.9%
+  DEL  50 to 299 bp       yes reference   61,160     2,707    3,585    95.8%
+  DEL  300 to 999 bp       no   variant   10,047        44      112    99.6%
+  DEL  300 to 999 bp       no reference   12,037        21      113    99.8%
+  DEL  300 to 999 bp      yes   variant    7,547        18      119    99.8%
+  DEL  300 to 999 bp      yes reference    8,170       120      573    98.6%
+  DEL  1 to 5 kb           no   variant    4,576         6       50    99.9%
+  DEL  1 to 5 kb           no reference    4,926         6      133    99.9%
+  DEL  1 to 5 kb          yes   variant    5,707        11       63    99.8%
+  DEL  1 to 5 kb          yes reference    5,330        18      490    99.7%
+  DEL  5 to 20 kb          no   variant      686         0        1   100.0%
+  DEL  5 to 20 kb          no reference      387         2       32    99.5%
+  DEL  5 to 20 kb         yes   variant    5,311         0       24   100.0%
+  DEL  5 to 20 kb         yes reference    2,731        68      275    97.6%
+  DEL  20 kb and over     yes   variant        1         0        0   100.0%
+  DEL  20 kb and over     yes reference        1         0        1   100.0%
+  INS  50 to 299 bp        no   variant   44,088       558      771    98.8%
+  INS  50 to 299 bp        no reference   57,793       611      558    99.0%
+  INS  50 to 299 bp       yes   variant   34,887     2,590    2,459    93.1%
+  INS  50 to 299 bp       yes reference   49,076     2,304    2,683    95.5%
+  INS  300 to 999 bp       no   variant   12,870       200      143    98.5%
+  INS  300 to 999 bp       no reference   20,401        41      185    99.8%
+  INS  300 to 999 bp      yes   variant    3,714       436      342    89.5%
+  INS  300 to 999 bp      yes reference    4,542       445      740    91.1%
+  INS  1 to 5 kb           no   variant    6,680       456      116    93.6%
+  INS  1 to 5 kb           no reference   16,553        33      328    99.8%
+  INS  1 to 5 kb          yes   variant      598       150      151    79.9%
+  INS  1 to 5 kb          yes reference    1,262        86      253    93.6%
+  INS  5 to 20 kb          no   variant    1,948       258       68    88.3%
+  INS  5 to 20 kb          no reference   12,547        26      913    99.8%
+  INS  5 to 20 kb         yes   variant       71        33       27    68.3%
+  INS  5 to 20 kb         yes reference      391         3       68    99.2%
+  INS  20 kb and over      no   variant        0        21        9     0.0%
+  INS  20 kb and over      no reference       54         0        2   100.0%
+  INS  20 kb and over     yes reference        2         0        2   100.0%
+
+Founder calls, from sure reads (variant-by-founder):
+  founder kind  database call  supported  contradicted  unclear
+  C       DEL      carries it      5,451            12       45
+  C       DEL       reference      1,523            92      129
+  C       INS      carries it      4,994            47      243
+  C       INS       reference      2,599            57      105
+  B       DEL       reference     14,225            28      120
+  B       INS       reference     16,595           353      462
+  H       DEL      carries it      4,750             7       53
+  H       DEL       reference      1,166            61       79
+  H       INS      carries it      4,709            38      209
+  H       INS       reference      2,049            58       84
+  D       DEL      carries it      6,780            12       58
+  D       DEL       reference      1,279            88      123
+  D       INS      carries it      6,658            74      323
+  D       INS       reference      2,223            66      114
+
+D against B, the two haplotypes of the BXD family (variants; verdict for D, then for B):
+  INS  D differs from B  D not tested   B not tested    12,992
+  INS  D like B          D not tested   B not tested    11,832
+  DEL  D like B          D not tested   B not tested    10,827
+  INS  D differs from B  D not tested   B supported     10,642
+  DEL  D differs from B  D not tested   B not tested    10,506
+  DEL  D differs from B  D not tested   B supported      9,786
+  DEL  D differs from B  D supported    B not tested     4,964
+  INS  D differs from B  D supported    B not tested     4,851
+  INS  D like B          D not tested   B supported      3,132
+  DEL  D like B          D not tested   B supported      1,957
+  DEL  D differs from B  D supported    B supported      1,802
+  INS  D differs from B  D supported    B supported      1,715
+  INS  D like B          D supported    B not tested     1,313
+  INS  D like B          D supported    B supported        901
+  DEL  D like B          D supported    B not tested       771
+  DEL  D like B          D supported    B supported        505
+  INS  D differs from B  D not tested   B unclear          341
+  INS  D differs from B  D not tested   B contradicted     268
+  INS  D differs from B  D unclear      B not tested       235
+  INS  D differs from B  D unclear      B supported         78
+  DEL  D differs from B  D not tested   B unclear           75
+  INS  D like B          D unclear      B not tested        67
+  DEL  D like B          D unclear      B supported         65
+  INS  D differs from B  D contradicted B not tested        58

@@ -31,6 +31,16 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
+## Checked in long reads of UM-HET3 animals
+
+The folder `umhet3_family_evidence` checks the database's founder calls in Nanopore reads of 36 UM-HET3 animals.
+
+- **90,964 large insertions and deletions checked, founder by founder.** 75,001 founder calls are supported and 993 contradicted. The table `3_large_variants_in_long_reads.tsv.gz` gives the reads and a verdict for each variant.
+- **For the BXD family:** of the large variants where DBA/2J differs from C57BL/6J, reads on the D haplotype show 13,438 and contradict 86.
+- **The mitochondrial genome** of all 36 animals is the published BALB/cByJ genome, as the usual cross predicts.
+
+These results are not in the database yet. The data come from a collaboration led by Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
+
 ## Making one for your own paper
 
 The code is a working instance, not yet a framework. Nothing is hidden, though: every script states its model and its settings in a block at the top, takes no command-line arguments, and writes a run record with checksums. To point it at a different population you edit those blocks. In rough order of effort:

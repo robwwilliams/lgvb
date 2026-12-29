@@ -1,0 +1,39 @@
+# Mitochondrial genome of the 36 Nanopore animals against the pooled sequence of all of them
+# Positions are 1-based on NC_005089.1. Written by 5_mitochondrial_genomes_nanopore.py
+line	sex	mitochondrial_reads	mean_depth	positions_with_4_reads_or_more	differs_from_pool	run_near_9821_most_common_T_A	reads_with_that_run	reads_that_span_the_run
+1	M	237	22.7	16296	none	3 T, 9 A	10	20
+2	M	182	14.3	16244	none	3 T, 9 A	5	11
+3	M	128	8.9	15667	none	3 T, 8 A	3	6
+4	F	107	8.4	15532	none	3 T, 9 A	7	9
+5	M	297	16.5	16264	none	3 T, 9 A	10	15
+6	F	141	8.1	15045	none	3 T, 9 A	4	8
+7	F	138	6.3	12258	none	3 T, 9 A	1	1
+8	F	136	8.7	15582	none	3 T, 8 A	2	6
+9	F	82	6.6	14518	none	3 T, 9 A	4	6
+10	M	103	6.2	14276	none	3 T, 9 A	5	5
+11	M	208	9.7	14449	none	3 T, 9 A	3	3
+12	M	166	8.8	15244	none	3 T, 9 A	2	4
+13	M	281	11.7	15219	none	3 T, 9 A	3	4
+14	F	249	10.2	15271	none	3 T, 9 A	3	4
+15	F	164	8.1	15400	none	3 T, 9 A	3	7
+16	M	198	14.8	16252	none	3 T, 9 A	10	14
+17	F	58	5.6	13048	none	3 T, 8 A	2	5
+18	F	224	29.8	16297	none	3 T, 9 A	11	25
+19	F	92	12.4	15970	none	3 T, 9 A	10	13
+20	F	192	15.0	16259	none	3 T, 9 A	7	14
+21	F	97	8.8	15235	none	3 T, 9 A	7	9
+22	F	93	6.1	12473	none	3 T, 9 A	7	9
+23	F	158	11.5	16048	none	3 T, 9 A	8	11
+24	M	122	11.2	15914	none	3 T, 9 A	9	16
+25	M	211	9.7	15251	none	3 T, 9 A	4	5
+26	F	123	7.6	15614	none	3 T, 9 A	6	7
+27	F	123	16.7	16276	none	3 T, 9 A	11	14
+28	M	79	10.4	16073	none	3 T, 9 A	9	12
+29	M	84	9.5	16045	none	3 T, 9 A	5	8
+30	F	123	21.5	16262	none	3 T, 9 A	17	25
+31	F	122	14.6	16205	none	3 T, 8 A	6	16
+32	M	75	12.2	16052	none	3 T, 9 A	10	13
+33	F	177	10.4	16098	none	3 T, 9 A	8	11
+34	F	153	11.2	16060	none	3 T, 9 A	2	5
+35	F	117	7.0	12745	none	3 T, 8 A	1	3
+36	F	108	10.9	15816	none	3 T, 9 A	4	9

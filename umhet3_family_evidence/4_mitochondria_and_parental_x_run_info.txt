@@ -1,0 +1,109 @@
+4_mitochondria_and_parental_x.py
+Run on 2026-12-28 13:48, 44 seconds, 8 processes
+Python 3.9.6, numpy 2.0.2, pysam 0.24.1
+Settings: mapping quality >= 20, base quality >= 10, a position is called at depth >= 4 with 75% of reads on one base
+
+Part A. Mitochondria of the 36 Nanopore animals
+  mitochondrial reads: 5,348; mean depth per animal from 5.6 to 29.8, median 10.4
+  Published sites (1-based position: base in C57BL/6J, BALB/cByJ, C3H/HeJ, DBA/2J):
+    8889: G, G, A, G
+    9348: G, A, A, G
+    9461: T, C, C, C
+  Mitochondria named from the reads at those sites:
+    BALB/cByJ: 35 animals
+    unclear: 1 animals
+  line sex reads  8889 (A C G T)      9348 (A C G T)      9461 (A C G T)     mitochondria
+     1 M     237    0   0  20   0      18   0   0   1       0  23   0   0    BALB/cByJ
+     2 M     182    0   0   8   0       7   0   0   0       0  12   0   0    BALB/cByJ
+     3 M     128    0   0   7   0       7   0   0   0       0   7   0   0    BALB/cByJ
+     4 F     107    0   1   5   0       9   0   0   0       0   7   0   1    BALB/cByJ
+     5 M     297    0   2  12   0      14   0   0   0       0  14   0   0    BALB/cByJ
+     6 F     141    0   0   5   0       7   0   0   0       0   6   0   0    BALB/cByJ
+     7 F     138    0   0   3   0       2   0   0   0       0   2   0   0    BALB/cByJ
+     8 F     136    0   0   3   0       6   0   0   0       0   4   0   0    BALB/cByJ
+     9 F      82    0   0   3   0       5   0   0   0       0   6   0   0    BALB/cByJ
+    10 M     103    0   1   5   0       7   0   0   0       0   7   0   0    BALB/cByJ
+    11 M     208    0   0   2   0       4   0   0   0       0   3   0   0    BALB/cByJ
+    12 M     166    0   1   3   0       4   0   0   0       0   6   0   0    BALB/cByJ
+    13 M     281    0   0   6   0       5   0   0   0       0   6   0   0    BALB/cByJ
+    14 F     249    0   0   5   0       4   0   0   0       0   4   0   0    BALB/cByJ
+    15 F     164    0   1   6   0       8   0   0   0       0   8   0   0    BALB/cByJ
+    16 M     198    0   2  11   0      14   0   0   0       0  13   0   1    BALB/cByJ
+    17 F      58    0   1   4   0       5   0   0   0       0   6   0   0    BALB/cByJ
+    18 F     224    1   0  32   0      26   1   0   1       0  31   0   0    BALB/cByJ
+    19 F      92    0   0  11   0      14   0   0   0       0  13   0   1    BALB/cByJ
+    20 F     192    0   0  13   0      11   0   0   0       0  10   0   0    BALB/cByJ
+    21 F      97    0   0   7   0       9   0   0   0       0  10   0   0    BALB/cByJ
+    22 F      93    0   0   6   0       4   0   0   0       0   5   0   0    BALB/cByJ
+    23 F     158    0   0   9   0       8   0   0   0       0  11   0   0    BALB/cByJ
+    24 M     122    0   0  15   0      13   0   0   0       0  18   0   0    BALB/cByJ
+    25 M     211    0   0   4   0       4   1   0   0       0   4   0   0    BALB/cByJ
+    26 F     123    0   1   6   0       1   0   0   0       0   8   0   0    unclear
+    27 F     123    0   2  15   0      17   0   0   0       0  18   0   0    BALB/cByJ
+    28 M      79    0   1   9   1       9   0   0   0       0  12   0   0    BALB/cByJ
+    29 M      84    0   0   7   1       8   0   0   0       0   9   0   0    BALB/cByJ
+    30 F     123    0   2  23   0      18   0   0   0       0  25   0   0    BALB/cByJ
+    31 F     122    0   2  14   0      15   0   0   0       0  16   0   0    BALB/cByJ
+    32 M      75    0   1   9   0      10   0   0   0       0  14   1   0    BALB/cByJ
+    33 F     177    0   1   7   0      10   0   0   0       0   9   0   0    BALB/cByJ
+    34 F     153    0   2   7   0       9   0   0   0       0   7   0   1    BALB/cByJ
+    35 F     117    0   0   3   0       2   0   0   1       0   3   0   0    BALB/cByJ
+    36 F     108    0   0   7   0      10   0   0   0       0   6   0   0    BALB/cByJ
+
+  Other positions where an animal was called unlike the reference or unlike another animal: 12
+  Pooled over the 36 animals, by strand (a true variant shows on both strands):
+  position ref           forward A C G T           reverse A C G T  animals called (base: n)
+       899   G     57     0    23     0       2     0   115     0   G: 14, A: 1
+      3869   C      0    12     2     5       0    31     5   115   T: 13, C: 1
+      5955   C      0   201     0     6       1    36     1     7   C: 30, T: 1
+      9241   C     19    53     0     0       0    73     0     4   C: 11, A: 1
+     10899   C      0   140    21     1       0    58     0     5   C: 27, G: 1
+     11169   G     35     0    68     0       6     1   107     1   G: 20, A: 2
+     12526   G     13    11    45     1       5    69     3     0   C: 3
+     12798   G     52     1    59     0       2     2    88     1   G: 16, A: 2
+     14438   C      0   137     8     0       0    53     2    29   C: 25, T: 1
+     14955   G     23     0    78     0      53     0    26     2   G: 7, A: 1
+     15159   G      0     0   101     2       0     1   103    15   G: 25, T: 1
+     15261   G      5     0    37     0       1     8   105     0   G: 17, C: 1
+
+Part B. Chr X of the 36 Nanopore animals (shares of each founder's base at its private SNPs)
+  line sex   C      B      H      D     bases counted at D's SNPs
+     1 M    0.867  0.135  0.000  0.008      992
+     2 M    0.004  0.993  0.044  0.011      807
+     3 M    0.066  0.133  0.000  0.011      716
+     4 F    0.457  0.039  0.517  0.005     1145
+     5 M    0.712  0.711  0.000  0.010      809
+     6 F    0.009  0.601  0.339  0.015     1191
+     7 F    0.493  0.347  0.630  0.011      914
+     8 F    0.437  0.038  0.387  0.004      699
+     9 F    0.028  0.158  0.400  0.006      472
+    10 M    0.903  0.755  0.000  0.025      398
+    11 M    0.912  0.040  0.000  0.009      456
+    12 M    0.504  0.878  0.034  0.028      502
+    13 M    0.005  0.986  0.024  0.003      882
+    14 F    0.486  0.141  0.524  0.010      934
+    15 F    0.413  0.490  0.385  0.009      848
+    16 M    0.019  0.986  0.070  0.056      818
+    17 F    0.046  0.103  0.444  0.000      326
+    18 F    0.025  0.158  0.397  0.005      982
+    19 F    0.009  0.518  0.464  0.014      623
+    20 F    0.351  0.100  0.306  0.006      695
+    21 F    0.384  0.353  0.538  0.005      398
+    22 F    0.022  0.230  0.500  0.023      349
+    23 F    0.410  0.061  0.545  0.015      471
+    24 M    0.044  0.991  0.050  0.021      336
+    25 M    0.005  0.993  0.038  0.006      337
+    26 F    0.395  0.047  0.484  0.004      926
+    27 F    0.016  0.506  0.621  0.015      596
+    28 M    0.006  0.990  0.000  0.042      259
+    29 M    0.939  0.046  0.000  0.045      201
+    30 F    0.038  0.527  0.481  0.019      836
+    31 F    0.362  0.378  0.419  0.027      374
+    32 M    0.011  0.994  0.091  0.042      190
+    33 F    0.503  0.050  0.317  0.015      526
+    34 F    0.028  0.107  0.579  0.012      764
+    35 F    0.380  0.421  0.439  0.014      730
+    36 F    0.428  0.143  0.565  0.005      432
+  daughters: 22; share of D's base on Chr X from 0.000 to 0.027
+  sons: 14; share of D's base from 0.003 to 0.056, of H's base from 0.000 to 0.091
+  (H has only 244 private SNPs on Chr X, so its share is noisy; D has 4,839.)

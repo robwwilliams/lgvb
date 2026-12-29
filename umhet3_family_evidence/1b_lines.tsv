@@ -1,0 +1,39 @@
+# EXPLORATORY. MEF lines among the Nanopore barcodes: barcodes joined by the correlation of their 10 Mb haplotype scores
+# Written by 1b_lines_among_nanopore_barcodes.py
+line	barcodes	barcodes_joined	aligned_Gb	autosome_depth	x_to_autosome_depth	sex	mean_score_size	one_animal	lowest_r_within_line
+1	HET3_Lib3 barcode01	1	1.17	0.459	0.46	M	0.454	one animal	
+2	HET3_Lib3 barcode02	1	1.03	0.407	0.47	M	0.481	one animal	
+3	HET3_Lib3 barcode03	1	0.69	0.273	0.47	M	0.444	one animal	
+4	HET3_Lib3 barcode04	1	0.75	0.287	0.94	F	0.462	one animal	
+5	HET3_Lib3 barcode05	1	1.08	0.425	0.48	M	0.444	one animal	
+6	HET3_Lib3 barcode06	1	0.77	0.294	0.93	F	0.450	one animal	
+7	HET3_Lib3 barcode07	1	0.62	0.237	0.94	F	0.463	one animal	
+8	HET3_Lib3 barcode08	1	0.53	0.201	0.90	F	0.468	one animal	
+9	HET3_Lib3 barcode09	1	0.40	0.152	0.93	F	0.437	one animal	
+10	HET3_Lib3 barcode10	1	0.52	0.205	0.50	M	0.477	one animal	
+11	HET3_Lib3 barcode11	1	0.57	0.227	0.46	M	0.456	one animal	
+12	HET3_Lib3 barcode12	1	0.71	0.278	0.46	M	0.454	one animal	
+13	HET3_Lib3 barcode13	1	1.12	0.442	0.46	M	0.482	one animal	
+14	HET3_Lib3 barcode14	1	0.66	0.253	0.89	F	0.458	one animal	
+15	HET3_Lib3 barcode15	1	0.59	0.226	0.94	F	0.463	one animal	
+16	HET3_Lib3 barcode16	1	1.02	0.401	0.49	M	0.466	one animal	
+17	HET3_Lib1 barcode01; HET3_Lib4_2 barcode01; HET_Lib4 barcode01	3	0.26	0.099	0.94	F	0.445	one animal	0.761
+18	HET3_Lib1 barcode02; HET3_Lib4_2 barcode02; HET_Lib4 barcode02	3	0.83	0.318	0.92	F	0.456	one animal	0.872
+19	HET3_Lib1 barcode03; HET3_Lib4_2 barcode03; HET_Lib4 barcode03	3	0.46	0.177	0.86	F	0.450	one animal	0.794
+20	HET3_Lib1 barcode04; HET3_Lib4_2 barcode04; HET_Lib4 barcode04	3	0.50	0.190	0.90	F	0.457	one animal	0.840
+21	HET3_Lib1 barcode05; HET3_Lib4_2 barcode05; HET_Lib4 barcode05	3	0.34	0.130	0.83	F	0.467	one animal	0.825
+22	HET3_Lib1 barcode06; HET3_Lib4_2 barcode06; HET_Lib4 barcode06	3	0.37	0.142	0.88	F	0.469	one animal	0.818
+23	HET3_Lib1 barcode07; HET3_Lib4_2 barcode07; HET_Lib4 barcode07	3	0.40	0.155	0.87	F	0.441	one animal	0.837
+24	HET3_Lib1 barcode08; HET3_Lib4_2 barcode08; HET_Lib4 barcode08	3	0.46	0.181	0.48	M	0.439	one animal	0.758
+25	HET3_Lib1 barcode09; HET3_Lib4_2 barcode09; HET_Lib4 barcode09	3	0.52	0.204	0.45	M	0.457	one animal	0.861
+26	HET3_Lib1 barcode10; HET3_Lib4_2 barcode10; HET_Lib4 barcode10	3	0.50	0.192	0.92	F	0.461	one animal	0.837
+27	HET3_Lib4_2 barcode11; HET3_lib2 barcode11; HET_Lib4 barcode11	3	0.45	0.173	0.91	F	0.474	one animal	0.847
+28	HET3_Lib4_2 barcode12; HET3_lib2 barcode12; HET_Lib4 barcode12	3	0.29	0.116	0.50	M	0.456	one animal	0.778
+29	HET3_Lib4_2 barcode13; HET3_lib2 barcode13; HET_Lib4 barcode13	3	0.30	0.120	0.46	M	0.467	one animal	0.814
+30	HET3_Lib4_2 barcode14; HET3_lib2 barcode14; HET_Lib4 barcode14	3	0.61	0.234	0.90	F	0.473	one animal	0.849
+31	HET3_Lib4_2 barcode15; HET3_lib2 barcode15; HET_Lib4 barcode15	3	0.29	0.110	0.92	F	0.439	one animal	0.816
+32	HET3_Lib4_2 barcode16; HET3_lib2 barcode16; HET_Lib4 barcode16	3	0.23	0.090	0.42	M	0.471	one animal	0.792
+33	HET3_Lib4_2 barcode17; HET3_lib2 barcode17; HET_Lib4 barcode17	3	0.52	0.201	0.87	F	0.464	one animal	0.786
+34	HET3_Lib4_2 barcode18; HET3_lib2 barcode18; HET_Lib4 barcode18	3	0.57	0.217	0.89	F	0.443	one animal	0.825
+35	HET3_Lib4_2 barcode19; HET3_lib2 barcode19; HET_Lib4 barcode19	3	0.51	0.197	0.92	F	0.469	one animal	0.776
+36	HET3_Lib4_2 barcode20; HET3_lib2 barcode20; HET_Lib4 barcode20	3	0.36	0.140	0.85	F	0.432	one animal	0.801

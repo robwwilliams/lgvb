@@ -1,0 +1,45 @@
+5_mitochondrial_genomes_nanopore.py
+Run on 2026-12-28 13:59, 48 seconds, 8 processes
+Python 3.9.6, numpy 2.0.2, pysam 0.24.1
+Settings: mapping quality >= 20, base quality >= 10
+
+Mitochondrial reads: 5,348 in the 36 animals, 432 unclassified or in empty barcodes
+Pooled depth: median 467, lowest 95 (at 305); positions with 5 or more reads on each strand: 16,299 of 16,299
+
+Pooled sequence against the C57BL/6J reference (both strands agree):
+  9348: G > A   forward [225, 0, 0, 1]  reverse [148, 2, 0, 2]  (A C G T)
+  9461: T > C   forward [0, 247, 3, 2]  reverse [0, 158, 2, 4]  (A C G T)
+  positions where the two strands disagree on the most common base, taken as read errors: 21
+
+Published differences from the reference (GenBank, Yu et al. 2009):
+  BALB/cByJ (EF108333): 9348 G>A; 9461 T>C; 9821 ->A
+  C3H/HeJ (EF108335): 8889 G>A; 9348 G>A; 9461 T>C; 9821 ->TA
+  DBA/2J (EF108337): 9461 T>C; 9821 ->A
+  The pooled single-base differences are the same as the published BALB/cByJ single-base differences.
+
+Mixed positions in the pool (a second base at 10% or more on both strands): 8
+  3151: G with C at 18% forward, 15% reverse; context ctttac[G]agccgt
+  3570: C with T at 12% forward, 10% reverse; context tggatc[C]gagcat
+  3571: G with A at 11% forward, 21% reverse; context ggatcc[G]agcatc
+  3869: C with T at 24% forward, 76% reverse; context agctat[C]gggccc
+  10084: G with A at 19% forward, 13% reverse; context gcctgc[G]aagcag
+  12526: G with C at 16% forward, 88% reverse; context tggtcc[G]attcca
+  14955: G with A at 23% forward, 63% reverse; context aaaccc[G]aatgat
+  16003: C with G at 27% forward, 10% reverse; context aagaat[C]attagt
+
+Animals that differ from the pooled sequence (3 or more reads on each strand, 70% or more of reads): 0
+
+The run of T and A near 9821 (reference 3 T, 8 A; BALB/cByJ and DBA/2J 3 T, 9 A; C3H/HeJ 4 T, 9 A):
+  reads that span it: 530; readable: 399
+    3 T, 9 A:   241   60.4%
+    3 T, 8 A:    69   17.3%
+    3 T, 10 A:    44   11.0%
+    3 T, 7 A:    28    7.0%
+    2 T, 9 A:     4    1.0%
+    3 T, 6 A:     4    1.0%
+    2 T, 8 A:     2    0.5%
+    3 T, 11 A:     2    0.5%
+  most common run in each animal: 3 T, 9 A: 31 animals; 3 T, 8 A: 5 animals
+
+Depth per animal: 5.6 to 29.8 (median 10.4). At this depth a variant in a minority
+of an animal's mitochondria cannot be told from read errors.

@@ -1,0 +1,176 @@
+1_founder_alleles_in_nanopore_reads.py
+Run on 2026-12-28 12:57, 49 seconds, 8 processes
+Python 3.9.6, numpy 2.0.2, pysam 0.24.1
+Database: data/local/founder_db/UMHET3_founder_variants_v5.14_mm39.sqlite
+Reads: data/local/UMHET3_MacArthur_drive_2026-12-28/HET3_MEFs_Nanopore (2085 BAM files)
+Settings: mapping quality >= 20, base quality >= 10, bins of 10 Mb,
+  verdict needs 2000 bases per founder, fingerprint bins need 60, same line at r >= 0.8
+
+Founder-private SNPs on the autosomes: C 716,069, B 1,823,774, H 787,639, D 1,248,003
+
+Barcodes with reads: 110
+  UM-HET3: 80
+  too few reads: 29
+  other: 1
+
+library       run       barcode    files    reads  Gb     depth  X:A    C      B      H      D      verdict
+HET3_Lib1     39a90326  barcode01      4    10080   0.04   0.01  0.66   0.221  0.198  0.207  0.213  UM-HET3
+HET3_Lib1     39a90326  barcode02     17    55489   0.29   0.11  0.92   0.227  0.310  0.272  0.248  UM-HET3
+HET3_Lib1     39a90326  barcode03     10    29403   0.12   0.05  0.78   0.315  0.207  0.362  0.144  UM-HET3
+HET3_Lib1     39a90326  barcode04      8    25202   0.10   0.04  0.71   0.244  0.249  0.203  0.264  UM-HET3
+HET3_Lib1     39a90326  barcode05      9    29640   0.13   0.05  0.72   0.214  0.314  0.299  0.185  UM-HET3
+HET3_Lib1     39a90326  barcode06      8    24539   0.09   0.03  0.72   0.234  0.306  0.301  0.161  UM-HET3
+HET3_Lib1     39a90326  barcode07      6    18196   0.09   0.03  0.75   0.291  0.212  0.226  0.219  UM-HET3
+HET3_Lib1     39a90326  barcode08      5    16387   0.07   0.03  0.40   0.287  0.229  0.222  0.204  UM-HET3
+HET3_Lib1     39a90326  barcode09      7    20032   0.08   0.03  0.38   0.312  0.240  0.217  0.276  UM-HET3
+HET3_Lib1     39a90326  barcode10      6    17509   0.07   0.03  0.75   0.251  0.226  0.223  0.249  UM-HET3
+HET3_Lib1     39a90326  unclassified    28    89201   0.40   0.16  0.72   0.269  0.260  0.234  0.211  UM-HET3
+HET3_Lib3     958e7d7a  barcode01     83   283538   1.16   0.46  0.46   0.224  0.318  0.235  0.223  UM-HET3
+HET3_Lib3     958e7d7a  barcode02     70   240540   1.03   0.41  0.47   0.223  0.313  0.214  0.288  UM-HET3
+HET3_Lib3     958e7d7a  barcode03     46   157824   0.69   0.27  0.47   0.332  0.188  0.183  0.226  UM-HET3
+HET3_Lib3     958e7d7a  barcode04     50   173987   0.75   0.29  0.94   0.209  0.253  0.264  0.185  UM-HET3
+HET3_Lib3     958e7d7a  barcode05     96   326870   1.08   0.43  0.48   0.146  0.344  0.290  0.175  UM-HET3
+HET3_Lib3     958e7d7a  barcode06     62   212371   0.77   0.29  0.93   0.243  0.242  0.266  0.242  UM-HET3
+HET3_Lib3     958e7d7a  barcode07     47   159518   0.62   0.24  0.94   0.200  0.350  0.142  0.307  UM-HET3
+HET3_Lib3     958e7d7a  barcode08     38   127906   0.53   0.20  0.90   0.172  0.287  0.192  0.239  UM-HET3
+HET3_Lib3     958e7d7a  barcode09     30   100639   0.40   0.15  0.93   0.259  0.310  0.281  0.192  UM-HET3
+HET3_Lib3     958e7d7a  barcode10     38   126368   0.52   0.20  0.50   0.278  0.258  0.235  0.255  UM-HET3
+HET3_Lib3     958e7d7a  barcode11     62   206594   0.58   0.23  0.46   0.248  0.238  0.238  0.204  UM-HET3
+HET3_Lib3     958e7d7a  barcode12     57   193898   0.71   0.28  0.46   0.311  0.179  0.213  0.205  UM-HET3
+HET3_Lib3     958e7d7a  barcode13    105   353359   1.12   0.44  0.46   0.118  0.426  0.263  0.180  other
+HET3_Lib3     958e7d7a  barcode14     78   258167   0.66   0.25  0.89   0.216  0.256  0.266  0.233  UM-HET3
+HET3_Lib3     958e7d7a  barcode15     69   228500   0.59   0.23  0.94   0.169  0.378  0.173  0.249  UM-HET3
+HET3_Lib3     958e7d7a  barcode16     86   291162   1.02   0.40  0.49   0.289  0.264  0.258  0.233  UM-HET3
+HET3_Lib3     958e7d7a  unclassified    71   239693   0.64   0.25  0.64   0.216  0.299  0.240  0.221  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode01     11    34582   0.11   0.04  0.99   0.308  0.221  0.284  0.212  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode02     32   108213   0.26   0.10  0.93   0.225  0.283  0.257  0.242  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode03     13    43418   0.16   0.06  0.93   0.328  0.186  0.322  0.169  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode04     23    74959   0.19   0.07  0.94   0.252  0.245  0.210  0.218  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode05     10    31584   0.10   0.04  0.88   0.212  0.320  0.363  0.176  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode06     13    43594   0.14   0.05  0.98   0.223  0.292  0.266  0.149  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode07     17    56000   0.15   0.06  0.91   0.292  0.217  0.248  0.228  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode08     17    55803   0.19   0.07  0.47   0.290  0.247  0.205  0.243  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode09     36   119623   0.21   0.08  0.48   0.251  0.248  0.204  0.247  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode10     18    59773   0.21   0.08  0.96   0.266  0.230  0.225  0.275  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode11     17    56778   0.15   0.06  0.88   0.199  0.319  0.170  0.251  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode12      8    25192   0.10   0.04  0.48   0.171  0.346  0.137  0.271  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode13      9    27662   0.11   0.04  0.47   0.246  0.275  0.185  0.212  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode14     18    60067   0.21   0.08  0.92   0.221  0.296  0.183  0.312  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode15     13    40534   0.11   0.04  0.89   0.229  0.233  0.285  0.229  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode16      5    16900   0.05   0.02  0.38   0.218  0.397  0.353  0.111  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode17     26    87056   0.21   0.08  0.91   0.325  0.199  0.347  0.156  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode18     32   105722   0.22   0.08  0.91   0.245  0.287  0.163  0.209  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode19     27    91237   0.23   0.09  0.94   0.198  0.306  0.217  0.261  UM-HET3
+HET3_Lib4_2   bfe31af6  barcode20     18    60162   0.14   0.05  0.90   0.240  0.315  0.264  0.185  UM-HET3
+HET3_Lib4_2   bfe31af6  unclassified    28    96000   0.17   0.06  0.84   0.238  0.291  0.245  0.215  UM-HET3
+HET3_lib2     7f91c9f0  barcode11      9    30008   0.14   0.05  0.92   0.208  0.314  0.144  0.280  UM-HET3
+HET3_lib2     7f91c9f0  barcode12      7    24206   0.09   0.04  0.52   0.175  0.330  0.217  0.270  UM-HET3
+HET3_lib2     7f91c9f0  barcode13      6    19039   0.08   0.03  0.43   0.215  0.277  0.194  0.209  UM-HET3
+HET3_lib2     7f91c9f0  barcode14     12    40756   0.19   0.07  0.85   0.223  0.290  0.207  0.288  UM-HET3
+HET3_lib2     7f91c9f0  barcode15      6    19177   0.07   0.03  0.87   0.266  0.265  0.243  0.215  UM-HET3
+HET3_lib2     7f91c9f0  barcode16      8    27395   0.13   0.05  0.43   0.217  0.333  0.393  0.137  UM-HET3
+HET3_lib2     7f91c9f0  barcode17      6    19641   0.10   0.04  0.76   0.301  0.192  0.317  0.168  UM-HET3
+HET3_lib2     7f91c9f0  barcode18      7    23974   0.12   0.05  0.75   0.186  0.298  0.166  0.222  UM-HET3
+HET3_lib2     7f91c9f0  barcode19      3     9599   0.04   0.02  0.74   0.211  0.299  0.197  0.269  UM-HET3
+HET3_lib2     7f91c9f0  barcode20      4    13607   0.08   0.03  0.72   0.273  0.315  0.236  0.204  UM-HET3
+HET3_lib2     7f91c9f0  unclassified    29    93065   0.43   0.17  0.73   0.214  0.303  0.229  0.234  UM-HET3
+HET_Lib4      6b9225f3  barcode01     10    33632   0.12   0.04  0.99   0.275  0.202  0.240  0.191  UM-HET3
+HET_Lib4      6b9225f3  barcode02     32   106263   0.28   0.11  0.92   0.236  0.294  0.254  0.240  UM-HET3
+HET_Lib4      6b9225f3  barcode03     13    43470   0.18   0.07  0.84   0.310  0.192  0.293  0.146  UM-HET3
+HET_Lib4      6b9225f3  barcode04     22    73796   0.20   0.08  0.95   0.282  0.261  0.210  0.227  UM-HET3
+HET_Lib4      6b9225f3  barcode05     10    31178   0.11   0.04  0.91   0.215  0.310  0.298  0.177  UM-HET3
+HET_Lib4      6b9225f3  barcode06     13    42926   0.15   0.06  0.88   0.208  0.316  0.245  0.136  UM-HET3
+HET_Lib4      6b9225f3  barcode07     17    55034   0.16   0.06  0.89   0.253  0.227  0.259  0.229  UM-HET3
+HET_Lib4      6b9225f3  barcode08     17    56103   0.20   0.08  0.52   0.316  0.230  0.220  0.249  UM-HET3
+HET_Lib4      6b9225f3  barcode09     35   116825   0.22   0.09  0.45   0.279  0.237  0.197  0.259  UM-HET3
+HET_Lib4      6b9225f3  barcode10     18    59575   0.23   0.09  0.93   0.237  0.248  0.233  0.271  UM-HET3
+HET_Lib4      6b9225f3  barcode11     17    55614   0.16   0.06  0.92   0.191  0.287  0.163  0.272  UM-HET3
+HET_Lib4      6b9225f3  barcode12      8    25097   0.11   0.04  0.50   0.204  0.333  0.163  0.233  UM-HET3
+HET_Lib4      6b9225f3  barcode13      9    27394   0.12   0.05  0.47   0.221  0.264  0.218  0.213  UM-HET3
+HET_Lib4      6b9225f3  barcode14     18    59437   0.22   0.08  0.91   0.203  0.296  0.195  0.303  UM-HET3
+HET_Lib4      6b9225f3  barcode15     12    40163   0.11   0.04  0.97   0.248  0.223  0.215  0.247  UM-HET3
+HET_Lib4      6b9225f3  barcode16      5    16762   0.05   0.02  0.45   0.279  0.336  0.325  0.142  UM-HET3
+HET_Lib4      6b9225f3  barcode17     26    85901   0.22   0.08  0.87   0.321  0.178  0.300  0.163  UM-HET3
+HET_Lib4      6b9225f3  barcode18     31   103876   0.23   0.09  0.95   0.222  0.294  0.166  0.206  UM-HET3
+HET_Lib4      6b9225f3  barcode19     26    88690   0.24   0.09  0.93   0.189  0.316  0.225  0.288  UM-HET3
+HET_Lib4      6b9225f3  barcode20     18    59662   0.15   0.06  0.86   0.281  0.317  0.271  0.213  UM-HET3
+HET_Lib4      6b9225f3  unclassified    15    49220   0.13   0.05  0.81   0.234  0.269  0.245  0.189  UM-HET3
+
+Pairs of barcodes compared: 3240; same line (r >= 0.8): 8
+  r among same-line pairs: 0.801 to 0.844
+  r among the other pairs: -0.358 to 0.793
+Distinct lines: 74
+  line  1: HET3_Lib4_2 barcode11; HET3_lib2 barcode11; HET_Lib4 barcode11
+  line  2: HET3_Lib4_2 barcode12; HET3_lib2 barcode12; HET_Lib4 barcode12
+  line  3: HET3_Lib4_2 barcode02; HET_Lib4 barcode02
+  line  4: HET3_Lib4_2 barcode04; HET_Lib4 barcode04
+  line  5: HET3_Lib4_2 barcode14; HET_Lib4 barcode14
+  line  6: HET3_Lib1 barcode01
+  line  7: HET3_Lib1 barcode02
+  line  8: HET3_Lib1 barcode03
+  line  9: HET3_Lib1 barcode04
+  line 10: HET3_Lib1 barcode05
+  line 11: HET3_Lib1 barcode06
+  line 12: HET3_Lib1 barcode07
+  line 13: HET3_Lib1 barcode08
+  line 14: HET3_Lib1 barcode09
+  line 15: HET3_Lib1 barcode10
+  line 16: HET3_Lib1 unclassified
+  line 17: HET3_Lib3 barcode01
+  line 18: HET3_Lib3 barcode02
+  line 19: HET3_Lib3 barcode03
+  line 20: HET3_Lib3 barcode04
+  line 21: HET3_Lib3 barcode05
+  line 22: HET3_Lib3 barcode06
+  line 23: HET3_Lib3 barcode07
+  line 24: HET3_Lib3 barcode08
+  line 25: HET3_Lib3 barcode09
+  line 26: HET3_Lib3 barcode10
+  line 27: HET3_Lib3 barcode11
+  line 28: HET3_Lib3 barcode12
+  line 29: HET3_Lib3 barcode13
+  line 30: HET3_Lib3 barcode14
+  line 31: HET3_Lib3 barcode15
+  line 32: HET3_Lib3 barcode16
+  line 33: HET3_Lib3 unclassified
+  line 34: HET3_Lib4_2 barcode01
+  line 35: HET3_Lib4_2 barcode03
+  line 36: HET3_Lib4_2 barcode05
+  line 37: HET3_Lib4_2 barcode06
+  line 38: HET3_Lib4_2 barcode07
+  line 39: HET3_Lib4_2 barcode08
+  line 40: HET3_Lib4_2 barcode09
+  line 41: HET3_Lib4_2 barcode10
+  line 42: HET3_Lib4_2 barcode13
+  line 43: HET3_Lib4_2 barcode15
+  line 44: HET3_Lib4_2 barcode16
+  line 45: HET3_Lib4_2 barcode17
+  line 46: HET3_Lib4_2 barcode18
+  line 47: HET3_Lib4_2 barcode19
+  line 48: HET3_Lib4_2 barcode20
+  line 49: HET3_Lib4_2 unclassified
+  line 50: HET3_lib2 barcode13
+  line 51: HET3_lib2 barcode14
+  line 52: HET3_lib2 barcode15
+  line 53: HET3_lib2 barcode16
+  line 54: HET3_lib2 barcode17
+  line 55: HET3_lib2 barcode18
+  line 56: HET3_lib2 barcode19
+  line 57: HET3_lib2 barcode20
+  line 58: HET3_lib2 unclassified
+  line 59: HET_Lib4 barcode01
+  line 60: HET_Lib4 barcode03
+  line 61: HET_Lib4 barcode05
+  line 62: HET_Lib4 barcode06
+  line 63: HET_Lib4 barcode07
+  line 64: HET_Lib4 barcode08
+  line 65: HET_Lib4 barcode09
+  line 66: HET_Lib4 barcode10
+  line 67: HET_Lib4 barcode13
+  line 68: HET_Lib4 barcode15
+  line 69: HET_Lib4 barcode16
+  line 70: HET_Lib4 barcode17
+  line 71: HET_Lib4 barcode18
+  line 72: HET_Lib4 barcode19
+  line 73: HET_Lib4 barcode20
+  line 74: HET_Lib4 unclassified
