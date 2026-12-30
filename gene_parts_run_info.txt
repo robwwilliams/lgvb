@@ -1,0 +1,17 @@
+Step 2zb: database 5.19 from 5.18, with the exon or intron of every variant inside a gene
+Run on 30 December 2026 12:39 with Python 3.9.6 and SQLite 3.54.0
+Gene models: 55401 canonical transcripts, the number of exons of 142604 transcripts
+
+mm10: variant: exon 403,359, intron 4,092,890; left without: 477,603 intron variants outside the canonical transcript, 0 in an exon of a transcript without a count
+mm10: structural_variant: exon 2,306, intron 38,101
+mm10: checks: structural variant 51902 is intron 1 of 15 of ENSMUST00000063042; rs28209138 is exon 7 of 10 of ENSMUST00000018985
+mm10: check against the browser's rows in Glb1 and 100 kb on each side: 1279 rows compared, 0 differ
+
+mm39: variant: exon 403,144, intron 4,092,509; left without: 477,497 intron variants outside the canonical transcript, 0 in an exon of a transcript without a count
+mm39: structural_variant: exon 2,306, intron 38,101
+mm39: checks: structural variant 51902 is intron 1 of 15 of ENSMUST00000063042; rs28209138 is exon 7 of 10 of ENSMUST00000018985
+
+The two files, row for row by id: 10,817,993 variants in both, 0 with a different gene_part
+mm10: UMHET3_founder_variants_v5.19_mm10.sqlite, 3.26 GB
+mm39: UMHET3_founder_variants_v5.19_mm39.sqlite, 3.35 GB
+Minutes: 0.5

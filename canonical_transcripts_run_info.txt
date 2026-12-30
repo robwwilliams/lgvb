@@ -1,0 +1,10 @@
+Canonical transcripts for the exon and intron numbers of the browser's table (2za_canonical_transcripts.py)
+Run on 30 December 2026 12:05, 4 seconds
+Input: Mus_musculus.GRCm38.102.gtf.gz, md5 845dcd105141f6135d7ea0008946fe6a
+Transcripts read: 142604; genes: 55401
+Canonical transcripts by the rule that chose them: CCDS 20306, basic but not CCDS 35095, neither 3
+Genes with one exon: 22644; median number of exons of the others: 4
+Output: canonical_transcripts.tsv.gz, 3178408 bytes, md5 38fef8e2e1f912f9c6cb244992954a98
+Checks:
+  Glb1, Chr 9 at 114,416,631: intron 1 of 15 (ENSMUST00000063042); expected intron 1 of 15: agrees
+  Rad51d, Chr 11 at 82,881,803: exon 7 of 10 (ENSMUST00000018985); expected exon 7 of 10: agrees

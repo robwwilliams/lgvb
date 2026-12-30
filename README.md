@@ -31,6 +31,17 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
+## Database 5.19: the exon or intron of every variant inside a gene
+
+Version 5.19 (30 December 2026) is version 5.18 with a numbering that Rob Williams asked for while looking for a 5.4 kb insertion in *Glb1*: "I do find it but I do not know is which intron number (can we also add some kind of cannonical exon and intron numbering scheme?)". No call, position or count is changed.
+
+- **One canonical transcript for each gene** (step `2za`), from Ensembl release 102: a Consensus CDS transcript, then one of GENCODE's basic set, then a protein-coding one, then the longest coding sequence, the longest transcript, the lowest ID. Release 102 has no "Ensembl canonical" tag for mouse, so the rule is ours. The table `canonical_transcript` holds 55,401 of them with their exons (positions on mm10 in both files, in columns named `mm10_...`).
+- **Two columns in `variant` and `structural_variant`** (step `2zb`): `gene_part` ("exon 7 of 10", "intron 1 of 15") and `gene_part_transcript`. Exons and introns are counted from the 5' end; intron 1 lies between exons 1 and 2. In `variant`, 403,359 rows are in an exon and 4,092,890 in an intron; 477,603 intron variants lie outside their gene's canonical transcript and have none.
+- **Checks:** the insertion that prompted it (`nsv449754`, DBA/2J alone) is intron 1 of 15 of *Glb1*; the GRCm39 file agrees with the mm10 file in every one of 10,817,993 rows.
+- **A question it answers in one line of SQL:** 485 insertions of 1 kb or more that a single founder carries in the first intron of a gene.
+- **Three Curator's Notes** (`curator_notes.tsv`; step `2zc` carries them to the GRCm39 file): the 5,428 bp IAP of DBA/2J in intron 1 of *Glb1*, a candidate for the classical locus *Bgs* (Meisler 1976, doi:10.1007/BF00485125); a 12 bp difference 885 bp before *Nnmt*; and *Nnt*.
+- **A known gap, named in that note:** the deletion of *Nnt* exons 7 to 11 that C57BL/6J carries (Freeman et al. 2006, doi:10.2337/db06-0358) is not a row of the database. The reference genome is C57BL/6J's, so those exons are absent from it, and the long-read callset lists no matching insertion in the other founders. Other large differences that the reference itself lacks may be missing in the same way.
+
 ## Database 5.18: the variants from the BXD strains join the main table
 
 Version 5.17 kept the DBA/2J variants that the BXD strains added in a table of their own. Version 5.18 (29 December 2026) moves them into the main table. Rob Williams: "Given the evident lack of an epoch effect I think we can merge these 'BXD' variants into the main DBA/2J founder database."
@@ -68,7 +79,7 @@ Version 5.16 of the database (28 December 2026) adds evidence from UM-HET3 anima
 - **The founders' mitochondrial variants,** a new table. All 36 Nanopore animals carry BALB/cByJ mitochondria.
 - **Haplotype bins counted again** from the filled calls (step `2s` on GRCm39). The groups of founders change in 152 of 25,589 bins, each time toward more genotypes told apart.
 
-The page in this repository still reads an earlier database. The current page, version 23.58, reads database 5.18 and says all this row by row in its Flags column; Rob shares it with the database.
+The page in this repository still reads an earlier database. The current page, version 23.64, reads database 5.19 and says all this row by row in its Flags column; Rob shares it with the database.
 
 These data come from a collaboration of Rob Williams with Michael MacArthur, Sarah Mitchell, Suheeta Roy, Amandeep Bajwa and Khyobeni Mozhui.
 
@@ -100,6 +111,9 @@ Steps 1 and 2 are the slow part and run once. Step 3 takes minutes and is the on
 | `2x_new_variants_by_epoch.py` | A check: are the variants the strains added carried alike in every epoch of the BXD family? Writes nothing to the database. |
 | `2y_sort_new_variants_by_sequence.py` | Compare the callset's and the strains' descriptions of DBA/2J as sequences, and sort each added variant: adds, replaces a doubtful call, written differently, differs from a sure call. |
 | `2z_merge_bxd_variants.py` | Make database 5.18 from 5.17: the variants that add or replace become rows of `variant`; the rest stay in `bxd_variant` with their class. |
+| `2za_canonical_transcripts.py` | Choose one canonical transcript for each gene of Ensembl release 102 and write `canonical_transcripts.tsv.gz`. Changes no database. |
+| `2zb_gene_parts.py` | Make database 5.19 from 5.18: the table `canonical_transcript`, and the columns `gene_part` and `gene_part_transcript` in `variant` and `structural_variant`. One of its checks compares them with the browser's rows and needs the current `browser_rows.py`, which is in the browser's package. |
+| `2zc_curator_notes_to_grcm39.py` | Carry the Curator's Notes of the mm10 file to the GRCm39 file of the same version. |
 | `10_reads_at_doubtful_indels.py` | Read the Sanger DBA/2J reads over sampled indels and SNPs of Chr 19 (a slice of the project's alignment file) and class each read: placed with the gap, or without. |
 | `10a_indels_by_length_and_window.py` | Every indel call of DBA/2J on Chr 19 by its length, by how far it can slide, and by the state of its call. |
 | `10b_score_reads_against_both_sequences.py` | Score each of those reads against the reference and against the reference with the indel, and call each indel by one rule from reads counted both ways. |
