@@ -409,6 +409,56 @@ The total falls by 15,803: version 5.17 counted alleles that turn out to rewrite
 - **The comparison is local.** Alleles are compared in clusters chained at 10 bp. Two descriptions of one change that lie farther apart are not recognized as the same.
 - **The table `consequence`** (one row per transcript a variant touches) has no rows for the merged variants. Their main effect is in `variant` itself.
 
+### DBA/2J's calls settled by a second DBA/2J sample, the reads of 2008 (steps 13 to 13c and 2zd, database 5.20)
+
+Rob Williams, 29 December 2026: "we can use the 100x coverage in Wang et al. 2016 to independently validate and perhaps extend our DBA/2J sequence". On 30 December 2026, asked whether to score every doubtful place with these reads and build database 5.20 from the result: "Yes, build 5.20".
+
+- **The sample.** Two F224 females of the DBA/2J foundation stock of The Jackson Laboratory, born in 2008 and sequenced at the University of Tennessee Health Science (Wang et al. 2016; SRA009489). The 16 Illumina runs (1.61 billion reads, 87% placed, about 51 times the genome) were placed on GRCm38 with minimap2 (step 13). They are a third source for DBA/2J's alleles: not the Sanger sample of the founders' callset, and not a BXD strain. The SOLiD reads of the same animals are not used yet.
+- **The comparison (step 13c).** At each place every read is compared with every sequence the database could mean there: the reference; the reference with DBA/2J's neighboring alleles put in; each of these without and with the allele in question; and each with every other allele listed at the same place. A read counts for the allele if every sequence it fits best holds the allele, against it if none does, and for neither otherwise. The verdict follows from the counts by a likelihood rule: *homozygous for the allele*, *two alleles*, *not carried*, or *another allele*. A place needs 8 reads that tell.
+- **Why not two sequences.** A first pass (step 13a, 64,000 places, plan and predictions committed first) compared each read with the reference and with the reference holding the allele. It showed that the merge of database 5.18 holds, and step 13b showed where two sequences fail: one indel allele cannot be told from another at the same place. Limited to two sequences, step 13c gives step 13a's counts exactly (64,000 places, none differs).
+
+**What the reads show** (2,011,290 alleles; shares are of the alleles with enough reads):
+
+| What database 5.19 said of DBA/2J | SNPs scored | Homozygous for the allele | Short indels scored | Homozygous for the allele |
+|---|---|---|---|---|
+| Sure in the Sanger sample (the yardstick) | 4,000 | 99.4% | 4,000 | 91.8%; 99.7% of those alone |
+| Surely the reference (the control) | 4,000 | 0.0% | 4,000 | 0.4% |
+| Made sure by the BXD strains | 43,325 | 93.9% | 256,828 | 97.8% |
+| Added from the BXD strains | 88,964 | 96.0% | 116,794 | 93.4% |
+| In doubt: two alleles | 430,166 | 8.8% | 716,123 | 38.7% |
+| In doubt: few reads | 92,041 | 64.8% | 5,175 | 71.6% |
+| In doubt: no call | 63,073 | 19.4% | 14,593 | 29.6% |
+| Kept apart: differs from a sure call | 18,202 | 81.1% | 36,921 | 23.7% |
+
+An allele is *alone* if no other allele that DBA/2J may carry lies within 30 bases.
+
+- **The variants taken from the strains are DBA/2J's.** Of the 451,512 calls from the strains that these reads could judge, 96.4% are homozygous in this third sample and 1.6% are not carried.
+- **Most two-allele SNPs are not SNPs.** 53.6% show two alleles again in a second inbred sample, and 43% of those lie in known segmental duplications; 35.9% are not carried. Only 8.8% are homozygous.
+- **Two-allele indels split four ways:** 38.7% are homozygous for the listed allele, 24.8% show two alleles again, 20.1% are not carried, and 14.3% are another allele listed at the place. The first pass, with two sequences, had put 67.6% as homozygous: the difference is what the other alleles and the neighbors explain.
+- **The founders' callset lists some indels more than once.** Of the yardstick indels with another DBA/2J allele within 30 bases, 84% are homozygous, against 99.7% of those alone. Looked at one by one, the others are one change written two or three times in different words, each "sure": an insertion and the same insertion with one base different, two bases apart; one extra A written as an insertion, as a SNP and as a second insertion. Put in together they describe more than the reads show. This database does not yet clean them.
+
+**What database 5.20 changes** (step 2zd). The rule was written in the header of step 13c and committed before the full pass.
+
+| Change | Rows | Condition |
+|---|---|---|
+| A doubtful call becomes a sure call of an allele | 292,812 (48,758 SNPs, 244,054 short indels) | The reads are homozygous for the allele; the BXD strains did not test it and find it absent from D; no allele that cannot be there with it stays sure; the reads do not need a sure neighbor left out |
+| A doubtful reference call becomes sure | 12,578 | Every alternate allele of the row is *not carried*, and the strains place none on D |
+| An allele of the strains that was kept apart becomes a row of `variant` | 13,317 (8,895 SNPs, 4,422 short indels) | The reads are homozygous for it, with the same conditions |
+| A sure call of the callset is withdrawn | 5,370 | The reads fit another allele at the place, that allele is made sure or moved in, and the strains do not bear the call out |
+
+- **Counts.** DBA/2J surely differs from C57BL/6J at 6,374,640 SNPs and short indels (6,073,881 in version 5.19), and 8,017,810 variants are confident for all four founders (7,940,602).
+- **Left as they were.** Calls from the strains, whatever the reads show (153 strains outweigh one sample). Two-allele calls that the reads show as *not carried* (128,282 SNPs and 131,122 short indels): they stay in doubt, with the verdict in `dba2j_2008_reads`. And 16,284 alleles that are homozygous in the reads but fail a condition above.
+- **Predictions.** The yardstick and the control held (SNPs 99.4% and 99.85%; indels 99.7% of those alone and 98.8%). One prediction did not: SNPs made sure by the strains were predicted at 95% or more homozygous and came to 93.9% (97.9% of those alone).
+- **One change after results.** The first build withdrew 150 calls of the callset that the strains themselves bear out; a guard was added and the database built again, with 168 fewer calls withdrawn and 154 fewer set. The header of step 2zd says so.
+- **Limits.** These are two animals read together to about 51 times the genome: about 29% of the SNPs from the strains have too few reads to judge. 274 of the settled calls lie where more than 150 reads pile up. BALB/cByJ and C3H/HeJ have not been read this way, so most of the newly sure DBA/2J calls do not yet make a row confident for all four founders.
+
+**In SQL.** `variant.dba2j_2008_reads` is the verdict for the leading allele of a row, with `dba2j_2008_allele`, `dba2j_2008_with` and `dba2j_2008_without` (reads with and without it); `bxd_variant` has the same four columns. Table `dba2j_2008_allele` has one row per allele scored (2,011,290), with every count and `change_made`. `call_d_source` is `2008 reads` where a call was set and `2008 reads: another allele` where one was withdrawn; `call_before_fill` keeps the old call.
+
+```sql
+SELECT symbol, chromosome, position, ref, alt, call_before_fill, dba2j_2008_with, dba2j_2008_without FROM variant
+WHERE call_d_source = '2008 reads' AND call_D <> call_B AND function IN ('Frameshift', 'Stop gained') ORDER BY chromosome + 0, position;
+```
+
 ## What is in the package
 
 | File | What it is |
@@ -550,6 +600,11 @@ The scripts are written to run from the top folder of Rob's repository, `robwwil
 | 2m | `.venv/bin/python -I UMHET3/variant_browser/2m_add_tandem_repeats.py` (copies v5.6 to v5.7; needs `mm39.2bit`) | 35 seconds |
 | 2n | `.venv/bin/python -I UMHET3/variant_browser/2n_add_bxd_strs.py` (copies v5.9 to v5.11; needs the two EVA PRJEB61080 files, 4.2 GB and 1 MB) | 30 seconds |
 | 2o | `.venv/bin/python -I UMHET3/variant_browser/2o_annotate_bxd_strs.py` (copies v5.11 to v5.12; reads the Ensembl 102 GTF) | 20 seconds |
+| 11 | `.venv/bin/python -I UMHET3/variant_browser/11_fetch_dba2j_2008_reads.py` (the 2008 DBA/2J reads from ENA to an external disk: 135 GB of Illumina reads, 313 GB of SOLiD reads; checks every piece and every file's MD5) | hours |
+| 13 | `nice -n 10 .venv/bin/python -I UMHET3/variant_browser/13_align_dba2j_2008_reads.py` (the 16 Illumina runs placed on GRCm38 with minimap2; needs `minimap2` and `samtools`) | about a day |
+| 13a, 13b | `13a_score_2008_reads.py` (64,000 sampled places, two sequences; plan and predictions first) and `13b_why_predictions_missed.py` (exploratory) | 5 minutes |
+| 13c | `nice -n 10 .venv/bin/python -I UMHET3/variant_browser/13c_score_every_doubtful_place.py` (every doubtful or strain-derived allele, every listed sequence; needs `pysam` and `edlib`) | 49 minutes on 8 processes |
+| 2zd | `nice -n 10 .venv/bin/python -I UMHET3/variant_browser/2zd_settle_with_2008_reads.py` (copies v5.19 to v5.20 on both assemblies and applies the rule), then step 3 with `WRITE_TABLES = True`, 2s, 2p, 2e, 2zc and step 3 with `WRITE_TABLES = False` | 2 minutes, then 5 |
 | 2i | `.venv/bin/python -I UMHET3/variant_browser/2i_flag_b6j_private.py` (copies v5.2_mm10 to v5.3_mm10) | 10 seconds |
 | 3b | `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/python -I UMHET3/variant_browser/3b_cut_locus_figures.py` (needs `pymupdf` and `cairosvg`) | 2 seconds |
 | 3 | `python3 UMHET3/variant_browser/3_export_for_browser.py` (needs `openpyxl`) | 16 seconds |
@@ -746,14 +801,15 @@ Step 6, `6_lift_to_grcm39.py`, makes it from the mm10 file and the GRCm39 genome
 - **Wetsel RA, Fleischer DT, Haviland DL (1990).** Deficiency of the murine fifth complement component (C5). A 2-base pair gene deletion in a 5'-exon. *J Biol Chem* 265:2435–2440. [PMID 2303408](https://pubmed.ncbi.nlm.nih.gov/2303408/).
 - **Yokoyama T, Silversides DW, Waymire KG, et al. (1990).** Conserved cysteine to serine mutation in tyrosinase is responsible for the classical albino mutation in laboratory mice. *Nucleic Acids Res* 18:7293–7298. [doi:10.1093/nar/18.24.7293](https://doi.org/10.1093/nar/18.24.7293).
 
-### Related sequence, not used in this version
+### Related sequence
 
-- **Wang X, Agarwala R, Capra JA, et al., Williams RW (2010).** High-throughput sequencing of the DBA/2J mouse genome. *BMC Bioinformatics* 11(Suppl 4):O7. [biomedcentral.com/1471-2105/11/S4/O7](http://www.biomedcentral.com/1471-2105/11/S4/O7). UTHSC's DBA/2J genome, from SOLiD and Illumina reads.
+- **Wang X, Agarwala R, Capra JA, et al., Williams RW (2010).** High-throughput sequencing of the DBA/2J mouse genome. *BMC Bioinformatics* 11(Suppl 4):O7. [biomedcentral.com/1471-2105/11/S4/O7](http://www.biomedcentral.com/1471-2105/11/S4/O7). The DBA/2J genome of the University of Tennessee Health Science, from SOLiD and Illumina reads. From database 5.20 its Illumina reads (SRA009489) settle DBA/2J's doubtful calls; the SOLiD reads are not used yet.
 - **Wang X, Pandey AK, Mulligan MK, et al., Williams RW (2016).** Joint mouse–human phenome-wide association to test gene function and disease risk. *Nat Commun* 7:10464. [doi:10.1038/ncomms10464](https://doi.org/10.1038/ncomms10464). The DBA/2J variants behind the BXD family's ~5 million segregating sequence variants.
 - **Sasani TA, Ashbrook DG, Beichman AC, et al. (2022).** A natural mutator allele shapes mutation spectrum variation in mice. *Nature* 605:497–502. [doi:10.1038/s41586-022-04701-5](https://doi.org/10.1038/s41586-022-04701-5). Whole genomes of the BXD strains, with the new mutations that arose in each; a future source for the BXD view.
 
 ## Versions
 
+- **Database 5.20, 30 December 2026** (with page version 23.69, which is not in this repository). DBA/2J's doubtful calls settled by a second DBA/2J sample: see *DBA/2J's calls settled by a second DBA/2J sample*. Rob Williams, 30 December 2026: "Yes, build 5.20". 292,812 doubtful calls became sure calls of an allele, 12,578 doubtful reference calls became sure, 13,317 alleles of the strains that had been kept apart became rows of `variant`, and 5,370 calls of the callset were withdrawn. New: table `dba2j_2008_allele`, and columns `dba2j_2008_reads`, `dba2j_2008_allele`, `dba2j_2008_with` and `dba2j_2008_without` in `variant` and `bxd_variant`. Confident for all four founders: 8,017,810 variants; DBA/2J surely differs from C57BL/6J at 6,374,640 SNPs and short indels.
 - **Database 5.18, 29 December 2026** (with page version 23.58, which is not in this repository). The DBA/2J variants that the sequenced BXD strains added are rows of the main table: see *The strains' variants join the main table*. Rob Williams, 29 December 2026: "Given the evident lack of an epoch effect I think we can merge these 'BXD' variants into the main DBA/2J founder database." 205,758 variants moved into `variant` (`in_callset = 0`) after a comparison of sequences; 78,245 alleles stay apart. Confident variants between C57BL/6J and DBA/2J: 6.13 million.
 - **Database 5.17, 28 December 2026** (with page version 23.57, which is not in this repository). The sequenced BXD strains settle DBA/2J's alleles: see *DBA/2J's alleles, settled by the BXD strains*. DBA/2J's call made sure in 300,153 rows; 109,255 SNPs and 112,306 short indels added that the founders' callset lacks; confident variants between C57BL/6J and DBA/2J rise from 5.63 to 6.15 million. The design is Rob Williams's.
 - **Version 23.46, 13 December 2026; database 5.12.** The BXD STRs on the gene models, and the new ones as rows of their own (Rob: "how many will impact coding sequence or splice sites or promoter sequence? Those are the ones to highlight in some different color ... we should probably have some quality metric for Is this Really a Coding Exon?").

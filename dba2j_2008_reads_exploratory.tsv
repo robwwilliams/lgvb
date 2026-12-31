@@ -1,0 +1,80 @@
+# Written by 13b_why_predictions_missed.py. EXPLORATORY: added after the results of step 13a were seen.
+question	set	kind	group	places	median_reads_fit_one_better	median_reads_low_mapping_quality	median_share_fit_variant	share_in_duplication	share_homozygous_variant	share_heterozygous	share_homozygous_reference
+1	A	SNP	homozygous variant	3829	43.0	2.0	1.000	0.0261			
+1	A	SNP	heterozygous	12	27.0	8.5	0.816	0.1667			
+1	A	SNP	homozygous reference	2	32.0	64.0	0.077	0.5000			
+1	B	SNP	homozygous variant	2671	30.0	2.0	1.000	0.0389			
+1	B	SNP	heterozygous	210	32.0	5.0	0.690	0.0524			
+1	B	SNP	homozygous reference	7	20.0	4.0	0.000	0.0000			
+1	C	SNP	homozygous variant	5305	28.0	2.0	1.000	0.0219			
+1	C	SNP	heterozygous	188	21.5	3.0	0.688	0.0053			
+1	C	SNP	homozygous reference	34	15.0	3.0	0.000	0.0000			
+1	E1	SNP	homozygous variant	342	21.0	9.0	0.978	0.1754			
+1	E1	SNP	heterozygous	1855	54.0	18.0	0.372	0.3968			
+1	E1	SNP	homozygous reference	1096	45.0	17.0	0.027	0.4033			
+1	E2	SNP	homozygous variant	495	17.0	4.0	1.000	0.0747			
+1	E2	SNP	heterozygous	54	18.0	6.5	0.680	0.0370			
+1	E2	SNP	homozygous reference	4	9.0	44.5	0.050	0.5000			
+1	E3	SNP	homozygous variant	240	18.0	3.0	1.000	0.0375			
+1	E3	SNP	heterozygous	62	19.5	4.0	0.623	0.0484			
+1	E3	SNP	homozygous reference	42	16.5	2.0	0.000	0.0238			
+1	F	SNP	heterozygous	6	26.0	2.5	0.246	0.0000			
+1	F	SNP	homozygous reference	3974	49.0	1.0	0.000	0.0237			
+1	G	SNP	homozygous variant	3355	32.0	2.0	1.000	0.0191			
+1	G	SNP	heterozygous	208	24.0	4.0	0.681	0.0144			
+1	G	SNP	homozygous reference	55	19.0	2.0	0.000	0.0000			
+1	A	indel	homozygous variant	3898	40.0	2.0	1.000	0.0246			
+1	A	indel	heterozygous	44	23.5	2.0	0.750	0.0227			
+1	A	indel	homozygous reference	4	37.0	3.0	0.071	0.0000			
+1	B	indel	homozygous variant	3926	40.0	2.0	1.000	0.0222			
+1	B	indel	heterozygous	11	34.0	4.0	0.742	0.0000			
+1	C	indel	homozygous variant	5960	27.0	3.0	1.000	0.0183			
+1	C	indel	heterozygous	278	23.0	3.0	0.686	0.0144			
+1	C	indel	homozygous reference	80	20.0	2.0	0.000	0.0125			
+1	E1	indel	homozygous variant	2557	32.0	3.0	1.000	0.0293			
+1	E1	indel	heterozygous	1171	34.0	3.0	0.667	0.0444			
+1	E1	indel	homozygous reference	55	22.0	6.0	0.048	0.0545			
+1	E2	indel	homozygous variant	757	17.0	3.0	1.000	0.0502			
+1	E2	indel	heterozygous	78	16.0	3.5	0.693	0.0256			
+1	E2	indel	homozygous reference	3	14.0	15.0	0.071	0.3333			
+1	E3	indel	homozygous variant	155	14.0	2.0	1.000	0.0323			
+1	E3	indel	heterozygous	69	12.0	1.0	0.500	0.0290			
+1	E3	indel	homozygous reference	136	13.0	1.0	0.000	0.0221			
+1	F	indel	homozygous variant	94	27.0	2.0	1.000	0.0106			
+1	F	indel	heterozygous	50	25.5	2.0	0.383	0.0400			
+1	F	indel	homozygous reference	3755	45.0	1.0	0.000	0.0152			
+1	G	indel	homozygous variant	2902	30.0	3.0	1.000	0.0138			
+1	G	indel	heterozygous	428	30.0	3.0	0.631	0.0093			
+1	G	indel	homozygous reference	126	24.0	4.0	0.000	0.0000			
+2	A	SNP	no other allele near	1785					0.99608	0.00336	0.00056
+2	A	SNP	another allele near	2058					0.99660	0.00292	0.00049
+2	B	SNP	no other allele near	420					0.98810	0.01190	0.00000
+2	B	SNP	another allele near	2468					0.91410	0.08306	0.00284
+2	C	SNP	no other allele near	233					0.97854	0.02146	0.00000
+2	C	SNP	another allele near	5294					0.95901	0.03457	0.00642
+2	E1	SNP	no other allele near	584					0.09589	0.63356	0.27055
+2	E1	SNP	another allele near	2709					0.10557	0.54817	0.34625
+2	E2	SNP	no other allele near	76					0.92105	0.07895	0.00000
+2	E2	SNP	another allele near	477					0.89099	0.10063	0.00839
+2	E3	SNP	no other allele near	47					0.61702	0.06383	0.31915
+2	E3	SNP	another allele near	297					0.71044	0.19865	0.09091
+2	F	SNP	no other allele near	3730					0.00000	0.00080	0.99920
+2	F	SNP	another allele near	250					0.00000	0.01200	0.98800
+2	G	SNP	no other allele near	8					0.87500	0.12500	0.00000
+2	G	SNP	another allele near	3610					0.92742	0.05734	0.01524
+2	A	indel	no other allele near	2005					0.99751	0.00249	0.00000
+2	A	indel	another allele near	1941					0.97785	0.02009	0.00206
+2	B	indel	no other allele near	1338					1.00000	0.00000	0.00000
+2	B	indel	another allele near	2599					0.99577	0.00423	0.00000
+2	C	indel	no other allele near	553					0.97649	0.02170	0.00181
+2	C	indel	another allele near	5765					0.94016	0.04614	0.01370
+2	E1	indel	no other allele near	802					0.77805	0.18828	0.03367
+2	E1	indel	another allele near	2981					0.64844	0.34217	0.00939
+2	E2	indel	no other allele near	327					0.92661	0.06422	0.00917
+2	E2	indel	another allele near	511					0.88845	0.11155	0.00000
+2	E3	indel	no other allele near	241					0.38174	0.15768	0.46058
+2	E3	indel	another allele near	119					0.52941	0.26050	0.21008
+2	F	indel	no other allele near	3550					0.00225	0.00394	0.99380
+2	F	indel	another allele near	349					0.24642	0.10315	0.65043
+2	G	indel	no other allele near	31					0.80645	0.19355	0.00000
+2	G	indel	another allele near	3425					0.84000	0.12321	0.03679

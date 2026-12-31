@@ -32,10 +32,10 @@
 #
 import datetime, hashlib, os, sqlite3, sys, time
 
-DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.18_mm10.sqlite",   # 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
-             "data/local/founder_db/UMHET3_founder_variants_v5.18_mm39.sqlite"]   # 5.17 (28 December 2026): again, after step 2w
+DATABASES = ["data/local/founder_db/UMHET3_founder_variants_v5.20_mm10.sqlite",   # 5.20 (30 December 2026): again, after step 2zd; 5.15 (28 December 2026): run again after steps 3 and 2s wrote the bins again from the filled calls
+             "data/local/founder_db/UMHET3_founder_variants_v5.20_mm39.sqlite"]   # 5.17 (28 December 2026): again, after step 2w
 RUN_RECORD = "UMHET3/variant_browser/bin_readability_run_info.txt"
-VERSION = "5.18"                    # the database version these columns make
+VERSION = "5.20"                    # the database version these columns make
 BIN = 100000                        # bp, the bin of haplotype_bin
 SPARSE_RECORDS = 50                 # a bin with fewer records than this is thinly covered, whatever its calls look like
 UNREADABLE_UNCERTAIN = 0.90         # with SPARSE_RECORDS or more records, a bin at or above this unconfident fraction cannot be read

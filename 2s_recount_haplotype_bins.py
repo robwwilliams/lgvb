@@ -19,6 +19,8 @@
 #   into variant. BALB/cByJ and C3H/HeJ have no call there, so no bin should change; the run is the check of that.
 #   A first run counted the new rows as records, and two bins went from "no data" to "C=B=H=D" for it. Steps 3, 2s and 2p
 #   now count only the rows of the founders' callset (in_callset = 1).
+#   Run again for version 5.20 (30 December 2026), against 5.19: step 2zd set DBA/2J's doubtful calls from the reads of the
+#   2008 DBA/2J mouse, so rows became confident for all founders and bins can gain records.
 #
 # Inputs (not in git):  the two databases of version 5.15 (step 2r; the mm10 one after step 3 with WRITE_TABLES = True),
 #                       and the two of version 5.14, read only, for the comparison
@@ -28,7 +30,7 @@
 #
 import collections, datetime, os, pathlib, sqlite3, sys, time
 
-VERSION, PREVIOUS = "5.18", "5.17"                                                     # 5.17 (28 December 2026): run again after step 2w set DBA/2J calls from the BXD strains; first run for 5.15 against 5.14
+VERSION, PREVIOUS = "5.20", "5.19"                                                     # 5.17 (28 December 2026): run again after step 2w set DBA/2J calls from the BXD strains; first run for 5.15 against 5.14
 NEW = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % VERSION,
        "mm39": "data/local/founder_db/UMHET3_founder_variants_v%s_mm39.sqlite" % VERSION}
 OLD = {"mm10": "data/local/founder_db/UMHET3_founder_variants_v%s_mm10.sqlite" % PREVIOUS,

@@ -1,0 +1,39 @@
+13a_score_2008_reads.py, run 30 December 2026 19:18 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6, numpy 2.0.2, pysam 0.24.1)
+The reads of the 2008 DBA/2J mouse (step 13, 16 of 16 runs) scored against the reference and against the reference with the allele, at places sampled from database 5.18.
+The plan, the sets, the rule and the predictions are in the header of the step and were committed before any read was scored. Seed 20261229; MIN_MAPQ 30; MIN_READS 8; ERROR 0.01.
+
+set  what 5.18 says of DBA/2J               kind     in 5.18  scored   too few | hom variant  heterozygous     hom ref |     reads   a place
+A    sure in the Sanger sample itself       SNP    5,097,387    4000       157 |      99.64%         0.31%       0.05% |   162,543      40.6
+B    made sure by the BXD strains           SNP       42,887    4000      1112 |      92.49%         7.27%       0.24% |    90,896      22.7
+C    added from the BXD strains             SNP       88,964    8000      2473 |      95.98%         3.40%       0.62% |   160,342      20.0
+E1   still in doubt: two alleles            SNP      420,923    4000       707 |      10.39%        56.33%      33.28% |   190,793      47.7
+E2   still in doubt: few reads              SNP       91,634    2000      1447 |      89.51%         9.76%       0.72% |    13,349       6.7
+E3   still in doubt: no call                SNP       62,721    2000      1656 |      69.77%        18.02%      12.21% |     8,056       4.0
+F    control: DBA/2J surely reference       SNP    2,380,264    4000        20 |       0.00%         0.15%      99.85% |   193,379      48.3
+G    kept apart: differs from a sure call   SNP       18,202    4000       382 |      92.73%         5.75%       1.52% |   115,199      28.8
+
+A    sure in the Sanger sample itself       indel    440,055    4000        54 |      98.78%         1.12%       0.10% |   155,835      39.0
+B    made sure by the BXD strains           indel    249,360    4000        63 |      99.72%         0.28%       0.00% |   157,273      39.3
+C    added from the BXD strains             indel    116,794    8000      1682 |      94.33%         4.40%       1.27% |   181,347      22.7
+E1   still in doubt: two alleles            indel    593,575    4000       217 |      67.59%        30.95%       1.45% |   128,983      32.2
+E2   still in doubt: few reads              indel      4,780    2000      1162 |      90.33%         9.31%       0.36% |    19,904      10.0
+E3   still in doubt: no call                indel     12,868    2000      1640 |      43.06%        19.17%      37.78% |     7,700       3.9
+F    control: DBA/2J surely reference       indel    206,037    4000       101 |       2.41%         1.28%      96.31% |   172,748      43.2
+G    kept apart: differs from a sure call   indel     36,921    4000       544 |      83.97%        12.38%       3.65% |   107,916      27.0
+
+The predictions (Claude, before any read was scored):
+  A  SNP    homozygous variant predicted 97% to 100%; found 99.64%: held
+  A  indel  homozygous variant predicted 97% to 100%; found 98.78%: held
+  B  SNP    homozygous variant predicted 95% to 100%; found 92.49%: DID NOT HOLD
+  B  indel  homozygous variant predicted 95% to 100%; found 99.72%: held
+  C  SNP    homozygous variant predicted 85% to 100%; found 95.98%: held
+  C  indel  homozygous variant predicted 80% to 100%; found 94.33%: held
+  E1 SNP    homozygous variant predicted 20% to 70%; found 10.39%: DID NOT HOLD
+  E1 indel  homozygous variant predicted 60% to 95%; found 67.59%: held
+  F  SNP    homozygous reference predicted 98% to 100%; found 99.85%: held
+  F  indel  homozygous reference predicted 98% to 100%; found 96.31%: DID NOT HOLD
+
+Left out of the sets: 308,997 SNP rows and 702,913 indel rows of table variant (more than one alternate allele, the allele is not the one in question, or in no set);
+passed over while sampling because not a plain insertion or deletion: none.
+
+Time: 5 minutes on 8 processes.

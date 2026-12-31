@@ -1,0 +1,89 @@
+13b_why_predictions_missed.py, run 30 December 2026 19:22 on METISM5M.local (Python 3.9.6)
+EXPLORATORY: written after the results of step 13a were seen. It describes the 64,000 places that step 13a scored; it tests nothing.
+
+Question 1. Are the places called heterozygous in an inbred mouse duplicated stretches?
+set  kind   genotype (step 13a)    places median reads  median low MQ median share v  in_duplication
+A    SNP    homozygous variant       3829           43              2           1.00            2.6%
+A    SNP    heterozygous               12           27              8           0.82           16.7%
+A    SNP    homozygous reference        2           32             64           0.08           50.0%
+B    SNP    homozygous variant       2671           30              2           1.00            3.9%
+B    SNP    heterozygous              210           32              5           0.69            5.2%
+B    SNP    homozygous reference        7           20              4           0.00            0.0%
+C    SNP    homozygous variant       5305           28              2           1.00            2.2%
+C    SNP    heterozygous              188           22              3           0.69            0.5%
+C    SNP    homozygous reference       34           15              3           0.00            0.0%
+E1   SNP    homozygous variant        342           21              9           0.98           17.5%
+E1   SNP    heterozygous             1855           54             18           0.37           39.7%
+E1   SNP    homozygous reference     1096           45             17           0.03           40.3%
+E2   SNP    homozygous variant        495           17              4           1.00            7.5%
+E2   SNP    heterozygous               54           18              6           0.68            3.7%
+E2   SNP    homozygous reference        4            9             44           0.05           50.0%
+E3   SNP    homozygous variant        240           18              3           1.00            3.8%
+E3   SNP    heterozygous               62           20              4           0.62            4.8%
+E3   SNP    homozygous reference       42           16              2           0.00            2.4%
+F    SNP    heterozygous                6           26              2           0.25            0.0%
+F    SNP    homozygous reference     3974           49              1           0.00            2.4%
+G    SNP    homozygous variant       3355           32              2           1.00            1.9%
+G    SNP    heterozygous              208           24              4           0.68            1.4%
+G    SNP    homozygous reference       55           19              2           0.00            0.0%
+A    indel  homozygous variant       3898           40              2           1.00            2.5%
+A    indel  heterozygous               44           24              2           0.75            2.3%
+A    indel  homozygous reference        4           37              3           0.07            0.0%
+B    indel  homozygous variant       3926           40              2           1.00            2.2%
+B    indel  heterozygous               11           34              4           0.74            0.0%
+C    indel  homozygous variant       5960           27              3           1.00            1.8%
+C    indel  heterozygous              278           23              3           0.69            1.4%
+C    indel  homozygous reference       80           20              2           0.00            1.2%
+E1   indel  homozygous variant       2557           32              3           1.00            2.9%
+E1   indel  heterozygous             1171           34              3           0.67            4.4%
+E1   indel  homozygous reference       55           22              6           0.05            5.5%
+E2   indel  homozygous variant        757           17              3           1.00            5.0%
+E2   indel  heterozygous               78           16              4           0.69            2.6%
+E2   indel  homozygous reference        3           14             15           0.07           33.3%
+E3   indel  homozygous variant        155           14              2           1.00            3.2%
+E3   indel  heterozygous               69           12              1           0.50            2.9%
+E3   indel  homozygous reference      136           13              1           0.00            2.2%
+F    indel  homozygous variant         94           27              2           1.00            1.1%
+F    indel  heterozygous               50           26              2           0.38            4.0%
+F    indel  homozygous reference     3755           45              1           0.00            1.5%
+G    indel  homozygous variant       2902           30              3           1.00            1.4%
+G    indel  heterozygous              428           30              3           0.63            0.9%
+G    indel  homozygous reference      126           24              4           0.00            0.0%
+
+Question 2. Does another allele of DBA/2J's at the same place explain the control indels called variant?
+"Another allele near": another row of table variant within 30 bases where 5.18 gives DBA/2J a call other than the reference, sure or in doubt.
+set  kind   group                    scored | hom variant  heterozygous     hom ref
+A    SNP    no other allele near       1785 |      99.61%         0.34%       0.06%
+A    SNP    another allele near        2058 |      99.66%         0.29%       0.05%
+B    SNP    no other allele near        420 |      98.81%         1.19%       0.00%
+B    SNP    another allele near        2468 |      91.41%         8.31%       0.28%
+C    SNP    no other allele near        233 |      97.85%         2.15%       0.00%
+C    SNP    another allele near        5294 |      95.90%         3.46%       0.64%
+E1   SNP    no other allele near        584 |       9.59%        63.36%      27.05%
+E1   SNP    another allele near        2709 |      10.56%        54.82%      34.63%
+E2   SNP    no other allele near         76 |      92.11%         7.89%       0.00%
+E2   SNP    another allele near         477 |      89.10%        10.06%       0.84%
+E3   SNP    no other allele near         47 |      61.70%         6.38%      31.91%
+E3   SNP    another allele near         297 |      71.04%        19.87%       9.09%
+F    SNP    no other allele near       3730 |       0.00%         0.08%      99.92%
+F    SNP    another allele near         250 |       0.00%         1.20%      98.80%
+G    SNP    no other allele near          8 |      87.50%        12.50%       0.00%
+G    SNP    another allele near        3610 |      92.74%         5.73%       1.52%
+A    indel  no other allele near       2005 |      99.75%         0.25%       0.00%
+A    indel  another allele near        1941 |      97.78%         2.01%       0.21%
+B    indel  no other allele near       1338 |     100.00%         0.00%       0.00%
+B    indel  another allele near        2599 |      99.58%         0.42%       0.00%
+C    indel  no other allele near        553 |      97.65%         2.17%       0.18%
+C    indel  another allele near        5765 |      94.02%         4.61%       1.37%
+E1   indel  no other allele near        802 |      77.81%        18.83%       3.37%
+E1   indel  another allele near        2981 |      64.84%        34.22%       0.94%
+E2   indel  no other allele near        327 |      92.66%         6.42%       0.92%
+E2   indel  another allele near         511 |      88.85%        11.15%       0.00%
+E3   indel  no other allele near        241 |      38.17%        15.77%      46.06%
+E3   indel  another allele near         119 |      52.94%        26.05%      21.01%
+F    indel  no other allele near       3550 |       0.23%         0.39%      99.38%
+F    indel  another allele near         349 |      24.64%        10.32%      65.04%
+G    indel  no other allele near         31 |      80.65%        19.35%       0.00%
+G    indel  another allele near        3425 |      84.00%        12.32%       3.68%
+
+Of the 94 control indels called homozygous variant, 86 have another allele of DBA/2J's near.

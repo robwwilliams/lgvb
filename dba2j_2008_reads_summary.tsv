@@ -1,0 +1,18 @@
+# Written by 13a_score_2008_reads.py. Shares are of the places with 8 or more reads that fit one sequence better.
+set	what	kind	places_in_5.18	sampled	too_few_reads	homozygous_variant	heterozygous	homozygous_reference	share_homozygous_variant	share_heterozygous	share_homozygous_reference
+A	sure in the Sanger sample itself	SNP	5097387	4000	157	3829	12	2	0.99636	0.00312	0.00052
+B	made sure by the BXD strains	SNP	42887	4000	1112	2671	210	7	0.92486	0.07271	0.00242
+C	added from the BXD strains	SNP	88964	8000	2473	5305	188	34	0.95983	0.03401	0.00615
+E1	still in doubt: two alleles	SNP	420923	4000	707	342	1855	1096	0.10386	0.56332	0.33283
+E2	still in doubt: few reads	SNP	91634	2000	1447	495	54	4	0.89512	0.09765	0.00723
+E3	still in doubt: no call	SNP	62721	2000	1656	240	62	42	0.69767	0.18023	0.12209
+F	control: DBA/2J surely reference	SNP	2380264	4000	20	0	6	3974	0.00000	0.00151	0.99849
+G	kept apart: differs from a sure call	SNP	18202	4000	382	3355	208	55	0.92731	0.05749	0.01520
+A	sure in the Sanger sample itself	indel	440055	4000	54	3898	44	4	0.98784	0.01115	0.00101
+B	made sure by the BXD strains	indel	249360	4000	63	3926	11	0	0.99721	0.00279	0.00000
+C	added from the BXD strains	indel	116794	8000	1682	5960	278	80	0.94334	0.04400	0.01266
+E1	still in doubt: two alleles	indel	593575	4000	217	2557	1171	55	0.67592	0.30954	0.01454
+E2	still in doubt: few reads	indel	4780	2000	1162	757	78	3	0.90334	0.09308	0.00358
+E3	still in doubt: no call	indel	12868	2000	1640	155	69	136	0.43056	0.19167	0.37778
+F	control: DBA/2J surely reference	indel	206037	4000	101	94	50	3755	0.02411	0.01282	0.96307
+G	kept apart: differs from a sure call	indel	36921	4000	544	2902	428	126	0.83970	0.12384	0.03646

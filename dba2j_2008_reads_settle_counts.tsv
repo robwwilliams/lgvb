@@ -1,0 +1,152 @@
+# Written by 2zd_settle_with_2008_reads.py: the alleles scored in the 2008 reads, by what database 5.19 said of DBA/2J there, the verdict of the reads, and what the step did.
+asked_as	kind	verdict	change_made	alleles
+added from the BXD strains	SNP	homozygous for the allele		60823
+added from the BXD strains	SNP	too few reads		25581
+added from the BXD strains	SNP	two alleles		2001
+added from the BXD strains	SNP	not carried		336
+added from the BXD strains	SNP	another allele		196
+added from the BXD strains	SNP	not carried or another allele		26
+added from the BXD strains	SNP	without the allele		1
+added from the BXD strains	indel	homozygous for the allele		88466
+added from the BXD strains	indel	too few reads		22041
+added from the BXD strains	indel	two alleles		2653
+added from the BXD strains	indel	another allele		2602
+added from the BXD strains	indel	not carried		846
+added from the BXD strains	indel	not carried or another allele		173
+added from the BXD strains	indel	without the allele		13
+control: DBA/2J surely reference	SNP	not carried		3978
+control: DBA/2J surely reference	SNP	too few reads		16
+control: DBA/2J surely reference	SNP	two alleles		6
+control: DBA/2J surely reference	indel	not carried		3798
+control: DBA/2J surely reference	indel	another allele		104
+control: DBA/2J surely reference	indel	too few reads		43
+control: DBA/2J surely reference	indel	two alleles		32
+control: DBA/2J surely reference	indel	homozygous for the allele		16
+control: DBA/2J surely reference	indel	not carried or another allele		6
+control: DBA/2J surely reference	indel	without the allele		1
+in doubt: few reads, an alternate allele	SNP	too few reads		66709
+in doubt: few reads, an alternate allele	SNP	homozygous for the allele	DBA/2J's call set to this allele	15615
+in doubt: few reads, an alternate allele	SNP	another allele		4528
+in doubt: few reads, an alternate allele	SNP	two alleles		2868
+in doubt: few reads, an alternate allele	SNP	not carried		1428
+in doubt: few reads, an alternate allele	SNP	homozygous for the allele		802
+in doubt: few reads, an alternate allele	SNP	not carried or another allele		89
+in doubt: few reads, an alternate allele	SNP	without the allele		2
+in doubt: few reads, an alternate allele	indel	too few reads		3124
+in doubt: few reads, an alternate allele	indel	homozygous for the allele	DBA/2J's call set to this allele	1393
+in doubt: few reads, an alternate allele	indel	two alleles		220
+in doubt: few reads, an alternate allele	indel	another allele		204
+in doubt: few reads, an alternate allele	indel	not carried		152
+in doubt: few reads, an alternate allele	indel	homozygous for the allele		76
+in doubt: few reads, an alternate allele	indel	not carried or another allele		6
+in doubt: few reads, the reference	SNP	too few reads		12676
+in doubt: few reads, the reference	SNP	not carried	DBA/2J's call set to the reference	8143
+in doubt: few reads, the reference	SNP	another allele		1741
+in doubt: few reads, the reference	SNP	two alleles		1183
+in doubt: few reads, the reference	SNP	homozygous for the allele		570
+in doubt: few reads, the reference	SNP	not carried or another allele		222
+in doubt: few reads, the reference	SNP	not carried		11
+in doubt: few reads, the reference	SNP	without the allele		6
+in doubt: few reads, the reference	indel	too few reads		12904
+in doubt: few reads, the reference	indel	not carried	DBA/2J's call set to the reference	4680
+in doubt: few reads, the reference	indel	homozygous for the allele		1456
+in doubt: few reads, the reference	indel	another allele		1227
+in doubt: few reads, the reference	indel	two alleles		1194
+in doubt: few reads, the reference	indel	not carried or another allele		259
+in doubt: few reads, the reference	indel	without the allele		32
+in doubt: few reads, the reference	indel	not carried		21
+in doubt: no call	SNP	too few reads		49785
+in doubt: no call	SNP	another allele		7661
+in doubt: no call	SNP	homozygous for the allele	DBA/2J's call set to this allele	2302
+in doubt: no call	SNP	not carried		2033
+in doubt: no call	SNP	two alleles		875
+in doubt: no call	SNP	homozygous for the allele		273
+in doubt: no call	SNP	not carried or another allele		133
+in doubt: no call	SNP	without the allele		11
+in doubt: no call	indel	too few reads		12075
+in doubt: no call	indel	not carried		947
+in doubt: no call	indel	homozygous for the allele	DBA/2J's call set to this allele	707
+in doubt: no call	indel	two alleles		410
+in doubt: no call	indel	another allele		346
+in doubt: no call	indel	not carried or another allele		59
+in doubt: no call	indel	homozygous for the allele		36
+in doubt: no call	indel	without the allele		9
+in doubt: no call	indel	not compared		4
+in doubt: two alleles	SNP	two alleles		191457
+in doubt: two alleles	SNP	not carried		128326
+in doubt: two alleles	SNP	too few reads		72710
+in doubt: two alleles	SNP	homozygous for the allele	DBA/2J's call set to this allele	30841
+in doubt: two alleles	SNP	another allele		5015
+in doubt: two alleles	SNP	not carried or another allele		1019
+in doubt: two alleles	SNP	homozygous for the allele		724
+in doubt: two alleles	SNP	without the allele		73
+in doubt: two alleles	SNP	not compared		1
+in doubt: two alleles	indel	homozygous for the allele	DBA/2J's call set to this allele	241954
+in doubt: two alleles	indel	two alleles		162519
+in doubt: two alleles	indel	not carried		131775
+in doubt: two alleles	indel	another allele		93963
+in doubt: two alleles	indel	too few reads		59486
+in doubt: two alleles	indel	not carried or another allele		14026
+in doubt: two alleles	indel	homozygous for the allele		11742
+in doubt: two alleles	indel	without the allele		373
+in doubt: two alleles	indel	not compared		285
+kept apart: differs from a sure call	SNP	homozygous for the allele	moved into table variant	8895
+kept apart: differs from a sure call	SNP	too few reads		6255
+kept apart: differs from a sure call	SNP	not carried		927
+kept apart: differs from a sure call	SNP	homozygous for the allele		798
+kept apart: differs from a sure call	SNP	two alleles		763
+kept apart: differs from a sure call	SNP	another allele		521
+kept apart: differs from a sure call	SNP	not carried or another allele		43
+kept apart: differs from a sure call	indel	too few reads		10438
+kept apart: differs from a sure call	indel	another allele		8975
+kept apart: differs from a sure call	indel	not carried		6034
+kept apart: differs from a sure call	indel	homozygous for the allele	moved into table variant	4422
+kept apart: differs from a sure call	indel	two alleles		4336
+kept apart: differs from a sure call	indel	homozygous for the allele		1839
+kept apart: differs from a sure call	indel	not carried or another allele		669
+kept apart: differs from a sure call	indel	without the allele		204
+kept apart: differs from a sure call	indel	not compared		4
+made sure by the BXD strains	SNP	homozygous for the allele		28675
+made sure by the BXD strains	SNP	too few reads		12781
+made sure by the BXD strains	SNP	two alleles		1611
+made sure by the BXD strains	SNP	not carried		154
+made sure by the BXD strains	SNP	another allele		98
+made sure by the BXD strains	SNP	not carried or another allele		6
+made sure by the BXD strains	indel	homozygous for the allele		243933
+made sure by the BXD strains	indel	too few reads		7297
+made sure by the BXD strains	indel	two alleles		2966
+made sure by the BXD strains	indel	not carried		1581
+made sure by the BXD strains	indel	another allele		953
+made sure by the BXD strains	indel	not carried or another allele		67
+made sure by the BXD strains	indel	not compared		16
+made sure by the BXD strains	indel	without the allele		15
+sure in the callset, cannot be there with another allele asked about	SNP	homozygous for the allele		4424
+sure in the callset, cannot be there with another allele asked about	SNP	two alleles		3755
+sure in the callset, cannot be there with another allele asked about	SNP	another allele	DBA/2J's call withdrawn	2636
+sure in the callset, cannot be there with another allele asked about	SNP	another allele		2440
+sure in the callset, cannot be there with another allele asked about	SNP	too few reads		2302
+sure in the callset, cannot be there with another allele asked about	SNP	not carried or another allele		59
+sure in the callset, cannot be there with another allele asked about	SNP	not carried		32
+sure in the callset, cannot be there with another allele asked about	SNP	without the allele		2
+sure in the callset, cannot be there with another allele asked about	indel	homozygous for the allele		21856
+sure in the callset, cannot be there with another allele asked about	indel	too few reads		9107
+sure in the callset, cannot be there with another allele asked about	indel	another allele		5935
+sure in the callset, cannot be there with another allele asked about	indel	two alleles		5792
+sure in the callset, cannot be there with another allele asked about	indel	not carried		5112
+sure in the callset, cannot be there with another allele asked about	indel	another allele	DBA/2J's call withdrawn	2709
+sure in the callset, cannot be there with another allele asked about	indel	not carried or another allele		420
+sure in the callset, cannot be there with another allele asked about	indel	without the allele		169
+sure in the callset, cannot be there with another allele asked about	indel	not compared		10
+yardstick: sure in the Sanger sample	SNP	homozygous for the allele		3823
+yardstick: sure in the Sanger sample	SNP	too few reads		155
+yardstick: sure in the Sanger sample	SNP	two alleles		12
+yardstick: sure in the Sanger sample	SNP	another allele		4
+yardstick: sure in the Sanger sample	SNP	another allele	DBA/2J's call withdrawn	3
+yardstick: sure in the Sanger sample	SNP	not carried		3
+yardstick: sure in the Sanger sample	indel	homozygous for the allele		3474
+yardstick: sure in the Sanger sample	indel	too few reads		214
+yardstick: sure in the Sanger sample	indel	not carried		132
+yardstick: sure in the Sanger sample	indel	another allele		82
+yardstick: sure in the Sanger sample	indel	two alleles		69
+yardstick: sure in the Sanger sample	indel	another allele	DBA/2J's call withdrawn	22
+yardstick: sure in the Sanger sample	indel	not carried or another allele		7

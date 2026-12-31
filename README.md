@@ -31,6 +31,21 @@ The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 struct
 
 The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
 
+## Database 5.20: DBA/2J's doubtful calls settled by a second DBA/2J sample
+
+Version 5.20 (30 December 2026) uses reads that this database had not used: two females of the DBA/2J foundation stock, born in 2008 and sequenced to about 51 times the genome (Wang et al. 2016, *Nat Commun* 7:10464; SRA009489). Rob Williams: "we can use the 100x coverage in Wang et al. 2016 to independently validate and perhaps extend our DBA/2J sequence".
+
+- **A third source.** The sample is neither the Sanger sample of the founders' callset nor a BXD strain. Step `13` places its reads on GRCm38; step `13c` scores 2,011,290 alleles, at every place where DBA/2J's call was in doubt or came from the BXD strains.
+- **Every listed sequence, not two.** Each read is compared with the reference, with DBA/2J's neighboring alleles, with and without the allele in question, and with every other allele listed at the place. A first pass with two sequences (steps `13a` and `13b`) had shown that one indel allele cannot be told from another that way.
+- **The variants taken from the strains are DBA/2J's:** 96.4% of the 451,512 that these reads could judge are homozygous in this third sample.
+- **What changed** (step `2zd`, by a rule committed before the reads were scored): 292,812 doubtful calls are sure calls of an allele now (48,758 SNPs, 244,054 short indels); 12,578 doubtful reference calls are sure; 13,317 alleles of the strains that had been kept apart are rows of `variant`; 5,370 calls of the callset are withdrawn where the sample carries another allele.
+- **Most two-allele SNPs are not SNPs:** 53.6% show two alleles again in a second inbred sample (43% of those in known duplications), 35.9% are not carried, and 8.8% are homozygous. They stay in doubt, with the verdict in `dba2j_2008_reads`.
+- **Confident variants:** 6.43 million between C57BL/6J and DBA/2J (6.13 million in 5.19), and 8.02 million for all four founders (7.94 million).
+- **Controls and a miss.** Calls the Sanger sample is sure of are homozygous in 99.4% of SNPs and in 99.7% of indels with no other DBA/2J allele within 30 bases; rows where DBA/2J surely carries the reference are without the allele in 99.85% and 98.8%. One prediction failed: SNPs made sure by the strains came to 93.9% homozygous, not 95%.
+- **Found on the way:** the founders' callset lists some indels two or three times in different words, each "sure". This version does not clean them.
+
+`MANUAL.md` has the details under *DBA/2J's calls settled by a second DBA/2J sample*.
+
 ## Database 5.19: the exon or intron of every variant inside a gene
 
 Version 5.19 (30 December 2026) is version 5.18 with a numbering that Rob Williams asked for while looking for a 5.4 kb insertion in *Glb1*: "I do find it but I do not know is which intron number (can we also add some kind of cannonical exon and intron numbering scheme?)". No call, position or count is changed.

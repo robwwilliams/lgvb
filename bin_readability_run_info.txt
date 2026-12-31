@@ -1,0 +1,16 @@
+Run record of 2p_add_bin_readability.py
+written: 2026-12-30 22:45
+python: 3.9.6 on darwin
+unreadable: 0.50 or more of the base pairs in a segmental duplication, or 50 or more records and 0.90 or more unconfident; sparse: under 50 records
+
+UMHET3_founder_variants_v5.20_mm10.sqlite
+  bins 25589; readable 17789, sparse 6626, unreadable 1174
+  of the bins called C=B=H=D: readable 1040, sparse 6564, unreadable 639
+UMHET3_founder_variants_v5.20_mm39.sqlite
+  bins 25569; readable 17779, sparse 6612, unreadable 1178
+  of the bins called C=B=H=D: readable 1020, sparse 6561, unreadable 648
+
+c0963db9da19e06bddb83c1d9f5193b0953fc389a4fbff11fcc214e3c5a3185f  UMHET3_founder_variants_v5.20_mm10.sqlite
+158badd803de331742f6b4d40a2b06fb8fff5b5424907582785c2e6e46cc59a7  UMHET3_founder_variants_v5.20_mm39.sqlite
+
+minutes: 0.2

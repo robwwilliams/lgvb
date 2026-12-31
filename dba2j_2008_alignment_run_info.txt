@@ -1,0 +1,26 @@
+13_align_dba2j_2008_reads.py, started 30 December 2026 16:56 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6)
+The Illumina reads of the DBA/2J mouse of Wang et al. 2016 (SRA009489), placed on the primary assembly of GRCm38 by minimap2 2.31-r1302, preset sr, 8 threads.
+The source of minimap2: minimap2-2.31.tar.bz2 from github.com/lh3/minimap2/releases, SHA-256 c1351de6319c123369c2f4f37ba0ccf18c7ace47e2b1c0a35e30056b4a3bd9c9.
+
+Reference: the file of an earlier run was used.
+Index: the file of an earlier run was used.
+
+run        library           reads     placed  properly paired   minutes
+SRR030723  0904         22,006,058     92.72%           81.24%         0
+SRR030724  0904         22,160,210     93.15%           82.11%         0
+SRR030725  0904         21,475,544     93.26%           82.33%         0
+SRR030726  0904         21,004,964     93.30%           82.34%         0
+SRR030727  0904         20,284,168     93.43%           82.62%         0
+SRR030728  0904         19,720,664     93.42%           82.50%         0
+SRR031081  0906         51,681,924     84.53%           74.62%         0
+SRR031082  0906         51,989,480     85.19%           75.66%         0
+SRR031083  0906         51,226,764     85.61%           76.37%         0
+SRR031084  0906         51,394,740     85.38%           76.10%         0
+SRR031085  0906         52,297,346     84.91%           75.60%         0
+SRR031086  0906         52,223,446     83.59%           73.57%         0
+SRR090423  1211        294,904,008     87.40%           81.12%        46
+SRR090424  1211        291,758,028     87.45%           81.20%        45
+SRR090425  1211        288,905,112     87.69%           81.55%         0
+SRR090426  1211        294,814,664     86.55%           79.93%        45
+
+16 of 16 runs placed: 1,607,847,120 reads, 87.27% placed, about 51 times the genome (100 bases a read, 2.73 Gb). 2.3 hours.

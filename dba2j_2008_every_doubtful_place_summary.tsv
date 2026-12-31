@@ -1,0 +1,42 @@
+# Written by 13c_score_every_doubtful_place.py. Shares are of the alleles with 8 or more reads with or without the allele. 'alone': no other allele that DBA/2J may carry within 30 bases.
+which	set	what	kind	alleles	too_few_reads	not_compared	homozygous_for_the_allele	two_alleles	not_carried	another_allele	not_carried_or_another_allele	without_the_allele	share_homozygous_for_the_allele	share_two_alleles	share_not_carried	share_another_allele	share_not_carried_or_another_allele	share_without_the_allele
+all	A	yardstick: sure in the Sanger sample (13a's places)	SNP	4000	155	0	3823	12	3	7	0	0	0.99428	0.00312	0.00078	0.00182	0.00000	0.00000
+all	F	control: DBA/2J surely reference (13a's places)	SNP	4000	16	0	0	6	3978	0	0	0	0.00000	0.00151	0.99849	0.00000	0.00000	0.00000
+all	B	made sure by the BXD strains	SNP	43325	12781	0	28675	1611	154	98	6	0	0.93881	0.05274	0.00504	0.00321	0.00020	0.00000
+all	C	added from the BXD strains	SNP	88964	25581	0	60823	2001	336	196	26	1	0.95961	0.03157	0.00530	0.00309	0.00041	0.00002
+all	E1	still in doubt: two alleles	SNP	430166	72710	1	31565	191457	128326	5015	1019	73	0.08830	0.53561	0.35900	0.01403	0.00285	0.00020
+all	E2	still in doubt: few reads, an alternate allele	SNP	92041	66709	0	16417	2868	1428	4528	89	2	0.64807	0.11322	0.05637	0.17875	0.00351	0.00008
+all	E2r	still in doubt: few reads, the reference	SNP	24552	12676	0	570	1183	8154	1741	222	6	0.04800	0.09961	0.68659	0.14660	0.01869	0.00051
+all	E3	still in doubt: no call	SNP	63073	49785	0	2575	875	2033	7661	133	11	0.19378	0.06585	0.15300	0.57654	0.01001	0.00083
+all	G	kept apart: differs from a sure call	SNP	18202	6255	0	9693	763	927	521	43	0	0.81133	0.06387	0.07759	0.04361	0.00360	0.00000
+all	S	sure in the callset, cannot be there with an allele above	SNP	15650	2302	0	4424	3755	32	5076	59	2	0.33144	0.28132	0.00240	0.38028	0.00442	0.00015
+all	A	yardstick: sure in the Sanger sample (13a's places)	indel	4000	214	0	3474	69	132	104	7	0	0.91759	0.01823	0.03487	0.02747	0.00185	0.00000
+all	F	control: DBA/2J surely reference (13a's places)	indel	4000	43	0	16	32	3798	104	6	1	0.00404	0.00809	0.95982	0.02628	0.00152	0.00025
+all	B	made sure by the BXD strains	indel	256828	7297	16	243933	2966	1581	953	67	15	0.97763	0.01189	0.00634	0.00382	0.00027	0.00006
+all	C	added from the BXD strains	indel	116794	22041	0	88466	2653	846	2602	173	13	0.93365	0.02800	0.00893	0.02746	0.00183	0.00014
+all	E1	still in doubt: two alleles	indel	716123	59486	285	253696	162519	131775	93963	14026	373	0.38652	0.24761	0.20077	0.14316	0.02137	0.00057
+all	E2	still in doubt: few reads, an alternate allele	indel	5175	3124	0	1469	220	152	204	6	0	0.71624	0.10726	0.07411	0.09946	0.00293	0.00000
+all	E2r	still in doubt: few reads, the reference	indel	21773	12904	0	1456	1194	4701	1227	259	32	0.16417	0.13463	0.53005	0.13835	0.02920	0.00361
+all	E3	still in doubt: no call	indel	14593	12075	4	743	410	947	346	59	9	0.29554	0.16309	0.37669	0.13763	0.02347	0.00358
+all	G	kept apart: differs from a sure call	indel	36921	10438	4	6261	4336	6034	8975	669	204	0.23645	0.16375	0.22788	0.33895	0.02527	0.00770
+all	S	sure in the callset, cannot be there with an allele above	indel	51110	9107	10	21856	5792	5112	8644	420	169	0.52047	0.13793	0.12173	0.20584	0.01000	0.00402
+alone	A	yardstick: sure in the Sanger sample (13a's places)	SNP	1773	28	0	1740	4	1	0	0	0	0.99713	0.00229	0.00057	0.00000	0.00000	0.00000
+alone	F	control: DBA/2J surely reference (13a's places)	SNP	3735	9	0	0	2	3724	0	0	0	0.00000	0.00054	0.99946	0.00000	0.00000	0.00000
+alone	B	made sure by the BXD strains	SNP	5735	1198	0	4442	95	0	0	0	0	0.97906	0.02094	0.00000	0.00000	0.00000	0.00000
+alone	C	added from the BXD strains	SNP	4202	1855	0	2245	91	9	2	0	0	0.95654	0.03877	0.00383	0.00085	0.00000	0.00000
+alone	E1	still in doubt: two alleles	SNP	79425	16961	0	5275	39780	17344	30	24	11	0.08445	0.63685	0.27766	0.00048	0.00038	0.00018
+alone	E2	still in doubt: few reads, an alternate allele	SNP	22172	18385	0	3324	387	58	17	1	0	0.87774	0.10219	0.01532	0.00449	0.00026	0.00000
+alone	E2r	still in doubt: few reads, the reference	SNP	11639	6969	0	153	351	4132	17	16	1	0.03276	0.07516	0.88480	0.00364	0.00343	0.00021
+alone	E3	still in doubt: no call	SNP	43651	41837	0	898	210	674	28	3	1	0.49504	0.11577	0.37155	0.01544	0.00165	0.00055
+alone	G	kept apart: differs from a sure call	SNP	3	1	0	1	1	0	0	0	0	0.50000	0.50000	0.00000	0.00000	0.00000	0.00000
+alone	S	sure in the callset, cannot be there with an allele above	SNP	6	4	0	1	0	0	1	0	0	0.50000	0.00000	0.00000	0.50000	0.00000	0.00000
+alone	A	yardstick: sure in the Sanger sample (13a's places)	indel	1882	23	0	1854	5	0	0	0	0	0.99731	0.00269	0.00000	0.00000	0.00000	0.00000
+alone	F	control: DBA/2J surely reference (13a's places)	indel	3561	23	0	8	13	3517	0	0	0	0.00226	0.00367	0.99406	0.00000	0.00000	0.00000
+alone	B	made sure by the BXD strains	indel	78752	784	1	77786	161	0	20	0	0	0.99768	0.00206	0.00000	0.00026	0.00000	0.00000
+alone	C	added from the BXD strains	indel	7013	976	0	5822	147	17	51	0	0	0.96439	0.02435	0.00282	0.00845	0.00000	0.00000
+alone	E1	still in doubt: two alleles	indel	151355	10603	2	103076	26796	9810	569	492	7	0.73233	0.19038	0.06970	0.00404	0.00350	0.00005
+alone	E2	still in doubt: few reads, an alternate allele	indel	2269	1386	0	796	69	6	12	0	0	0.90147	0.07814	0.00680	0.01359	0.00000	0.00000
+alone	E2r	still in doubt: few reads, the reference	indel	15831	9780	0	948	766	3776	361	169	31	0.15667	0.12659	0.62403	0.05966	0.02793	0.00512
+alone	E3	still in doubt: no call	indel	12096	10279	0	542	312	781	131	43	8	0.29829	0.17171	0.42983	0.07210	0.02367	0.00440
+alone	G	kept apart: differs from a sure call	indel	18	7	0	7	1	1	2	0	0	0.63636	0.09091	0.09091	0.18182	0.00000	0.00000
+alone	S	sure in the callset, cannot be there with an allele above	indel	1353	91	0	1189	61	3	9	0	0	0.94216	0.04834	0.00238	0.00713	0.00000	0.00000

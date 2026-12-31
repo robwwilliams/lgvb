@@ -16,7 +16,7 @@ import os, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.join(HERE, "..", "..", "data", "local", "founder_db")
-VERSION = "5.19"
+VERSION = "5.20"
 
 
 def main():
