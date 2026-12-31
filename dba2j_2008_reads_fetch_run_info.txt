@@ -1,0 +1,114 @@
+11_fetch_dba2j_2008_reads.py, started 30 December 2026 17:16 on METISM5M.local (macOS-27.2.1-arm64-arm-64bit, Python 3.9.6)
+A download: the reads of the DBA/2J mouse of Wang et al. 2016 (SRA009489 = SRP001135), into /Volumes/SANDISK SSD/DBA2J_2008_reads_SRA009489
+
+ENA lists 46 runs: ABI_SOLID 30 runs, 239.9 Gb, 312.6 GB of FASTQ; ILLUMINA 16 runs, 161.2 Gb, 135.2 GB of FASTQ.
+Wanted now: ILLUMINA, ABI_SOLID; 90 files, 447.8 GB.
+
+file                         run          instrument                           GB  result
+SRR029485_1.fastq.gz         SRR029485    AB SOLiD System 2.0                1.87  already here, MD5 checked earlier
+SRR029485_2.fastq.gz         SRR029485    AB SOLiD System 2.0                1.89  already here, MD5 checked earlier
+SRR029486_1.fastq.gz         SRR029486    AB SOLiD System 2.0                1.91  already here, MD5 checked earlier
+SRR029486_2.fastq.gz         SRR029486    AB SOLiD System 2.0                1.92  already here, MD5 checked earlier
+SRR029487_1.fastq.gz         SRR029487    AB SOLiD System 2.0                2.24  already here, MD5 checked earlier
+SRR029487_2.fastq.gz         SRR029487    AB SOLiD System 2.0                2.26  already here, MD5 checked earlier
+SRR029488_1.fastq.gz         SRR029488    AB SOLiD System 2.0                2.32  already here, MD5 checked earlier
+SRR029488_2.fastq.gz         SRR029488    AB SOLiD System 2.0                2.38  already here, MD5 checked earlier
+SRR029489_1.fastq.gz         SRR029489    AB SOLiD System 2.0                2.35  already here, MD5 checked earlier
+SRR029489_2.fastq.gz         SRR029489    AB SOLiD System 2.0                2.37  already here, MD5 checked earlier
+SRR029490_1.fastq.gz         SRR029490    AB SOLiD System 2.0                2.02  already here, MD5 checked earlier
+SRR029490_2.fastq.gz         SRR029490    AB SOLiD System 2.0                2.02  MD5 as ENA lists it
+SRR029491_1.fastq.gz         SRR029491    AB SOLiD System 2.0                2.08  already here, MD5 checked earlier
+SRR029491_2.fastq.gz         SRR029491    AB SOLiD System 2.0                2.07  MD5 as ENA lists it
+SRR029492_1.fastq.gz         SRR029492    AB SOLiD System 2.0                2.30  already here, MD5 checked earlier
+SRR029492_2.fastq.gz         SRR029492    AB SOLiD System 2.0                2.31  already here, MD5 checked earlier
+SRR029493_1.fastq.gz         SRR029493    AB SOLiD System 2.0                1.96  already here, MD5 checked earlier
+SRR029493_2.fastq.gz         SRR029493    AB SOLiD System 2.0                2.01  already here, MD5 checked earlier
+SRR029494_1.fastq.gz         SRR029494    AB SOLiD System 2.0                2.00  already here, MD5 checked earlier
+SRR029494_2.fastq.gz         SRR029494    AB SOLiD System 2.0                2.00  already here, MD5 checked earlier
+SRR029495_1.fastq.gz         SRR029495    AB SOLiD System 2.0                1.01  already here, MD5 checked earlier
+SRR029495_2.fastq.gz         SRR029495    AB SOLiD System 2.0                1.01  already here, MD5 checked earlier
+SRR029496_1.fastq.gz         SRR029496    AB SOLiD System 2.0                2.06  MD5 as ENA lists it
+SRR029496_2.fastq.gz         SRR029496    AB SOLiD System 2.0                2.08  MD5 as ENA lists it
+SRR029498_1.fastq.gz         SRR029498    AB SOLiD System 2.0                1.64  already here, MD5 checked earlier
+SRR029498_2.fastq.gz         SRR029498    AB SOLiD System 2.0                1.62  already here, MD5 checked earlier
+SRR029500_1.fastq.gz         SRR029500    AB SOLiD System 2.0                1.30  already here, MD5 checked earlier
+SRR029500_2.fastq.gz         SRR029500    AB SOLiD System 2.0                1.61  already here, MD5 checked earlier
+SRR029501_1.fastq.gz         SRR029501    AB SOLiD System 2.0                0.97  already here, MD5 checked earlier
+SRR029501_2.fastq.gz         SRR029501    AB SOLiD System 2.0                1.06  already here, MD5 checked earlier
+SRR029502_1.fastq.gz         SRR029502    AB SOLiD System 2.0                1.26  already here, MD5 checked earlier
+SRR029502_2.fastq.gz         SRR029502    AB SOLiD System 2.0                1.58  already here, MD5 checked earlier
+SRR029503_1.fastq.gz         SRR029503    AB SOLiD System 2.0                1.63  already here, MD5 checked earlier
+SRR029503_2.fastq.gz         SRR029503    AB SOLiD System 2.0                2.07  already here, MD5 checked earlier
+SRR029504_1.fastq.gz         SRR029504    AB SOLiD System 2.0                9.97  MD5 as ENA lists it
+SRR029504_2.fastq.gz         SRR029504    AB SOLiD System 2.0                9.89  MD5 as ENA lists it
+SRR029505.fastq.gz           SRR029505    AB SOLiD System 2.0                7.07  MD5 as ENA lists it
+SRR029506.fastq.gz           SRR029506    AB SOLiD System 2.0                2.32  already here, MD5 checked earlier
+SRR029561_1.fastq.gz         SRR029561    AB SOLiD System 2.0               11.04  MD5 as ENA lists it
+SRR029561_2.fastq.gz         SRR029561    AB SOLiD System 2.0               10.91  already here, MD5 checked earlier
+SRR029562_1.fastq.gz         SRR029562    AB SOLiD System 2.0               10.07  already here, MD5 checked earlier
+SRR029562_2.fastq.gz         SRR029562    AB SOLiD System 2.0                9.96  MD5 as ENA lists it
+SRR029563_1.fastq.gz         SRR029563    AB SOLiD System 2.0               15.37  MD5 as ENA lists it
+SRR029563_2.fastq.gz         SRR029563    AB SOLiD System 2.0               15.65  MD5 as ENA lists it
+SRR029565_1.fastq.gz         SRR029565    AB SOLiD System 2.0               17.89  MD5 as ENA lists it
+SRR029565_2.fastq.gz         SRR029565    AB SOLiD System 2.0               17.76  MD5 as ENA lists it
+SRR029566_1.fastq.gz         SRR029566    AB SOLiD System 2.0               18.72  MD5 as ENA lists it
+SRR029566_2.fastq.gz         SRR029566    AB SOLiD System 2.0               18.50  MD5 as ENA lists it
+SRR029567_1.fastq.gz         SRR029567    AB SOLiD System 2.0               14.07  MD5 as ENA lists it
+SRR029567_2.fastq.gz         SRR029567    AB SOLiD System 2.0               14.12  MD5 as ENA lists it
+SRR030393_1.fastq.gz         SRR030393    AB SOLiD System 2.0                2.10  already here, MD5 checked earlier
+SRR030393_2.fastq.gz         SRR030393    AB SOLiD System 2.0                2.16  already here, MD5 checked earlier
+SRR030723_1.fastq.gz         SRR030723    Illumina Genome Analyzer           0.82  already here, MD5 checked earlier
+SRR030723_2.fastq.gz         SRR030723    Illumina Genome Analyzer           0.93  already here, MD5 checked earlier
+SRR030724_1.fastq.gz         SRR030724    Illumina Genome Analyzer           0.88  already here, MD5 checked earlier
+SRR030724_2.fastq.gz         SRR030724    Illumina Genome Analyzer           1.00  already here, MD5 checked earlier
+SRR030725_1.fastq.gz         SRR030725    Illumina Genome Analyzer           0.83  already here, MD5 checked earlier
+SRR030725_2.fastq.gz         SRR030725    Illumina Genome Analyzer           0.94  already here, MD5 checked earlier
+SRR030726_1.fastq.gz         SRR030726    Illumina Genome Analyzer           0.81  already here, MD5 checked earlier
+SRR030726_2.fastq.gz         SRR030726    Illumina Genome Analyzer           0.92  already here, MD5 checked earlier
+SRR030727_1.fastq.gz         SRR030727    Illumina Genome Analyzer           0.76  already here, MD5 checked earlier
+SRR030727_2.fastq.gz         SRR030727    Illumina Genome Analyzer           0.86  already here, MD5 checked earlier
+SRR030728_1.fastq.gz         SRR030728    Illumina Genome Analyzer           0.72  already here, MD5 checked earlier
+SRR030728_2.fastq.gz         SRR030728    Illumina Genome Analyzer           0.82  already here, MD5 checked earlier
+SRR031081_1.fastq.gz         SRR031081    Illumina Genome Analyzer           2.31  already here, MD5 checked earlier
+SRR031081_2.fastq.gz         SRR031081    Illumina Genome Analyzer           2.35  already here, MD5 checked earlier
+SRR031082_1.fastq.gz         SRR031082    Illumina Genome Analyzer           2.36  already here, MD5 checked earlier
+SRR031082_2.fastq.gz         SRR031082    Illumina Genome Analyzer           2.36  already here, MD5 checked earlier
+SRR031083_1.fastq.gz         SRR031083    Illumina Genome Analyzer           2.30  already here, MD5 checked earlier
+SRR031083_2.fastq.gz         SRR031083    Illumina Genome Analyzer           2.32  already here, MD5 checked earlier
+SRR031084_1.fastq.gz         SRR031084    Illumina Genome Analyzer           2.32  already here, MD5 checked earlier
+SRR031084_2.fastq.gz         SRR031084    Illumina Genome Analyzer           2.34  already here, MD5 checked earlier
+SRR031085_1.fastq.gz         SRR031085    Illumina Genome Analyzer           2.37  already here, MD5 checked earlier
+SRR031085_2.fastq.gz         SRR031085    Illumina Genome Analyzer           2.39  already here, MD5 checked earlier
+SRR031086_1.fastq.gz         SRR031086    Illumina Genome Analyzer           2.35  already here, MD5 checked earlier
+SRR031086_2.fastq.gz         SRR031086    Illumina Genome Analyzer           2.36  already here, MD5 checked earlier
+SRR031267_1.fastq.gz         SRR031267    AB SOLiD System 2.0               17.22  MD5 as ENA lists it
+SRR031267_2.fastq.gz         SRR031267    AB SOLiD System 2.0               17.02  MD5 as ENA lists it
+SRR031689_1.fastq.gz         SRR031689    AB SOLiD System 2.0                2.08  already here, MD5 checked earlier
+SRR031689_2.fastq.gz         SRR031689    AB SOLiD System 2.0                2.08  already here, MD5 checked earlier
+SRR031690_1.fastq.gz         SRR031690    AB SOLiD System 2.0                1.70  MD5 as ENA lists it
+SRR031690_2.fastq.gz         SRR031690    AB SOLiD System 2.0                1.75  already here, MD5 checked earlier
+SRR090423_1.fastq.gz         SRR090423    Illumina Genome Analyzer II       12.09  already here, MD5 checked earlier
+SRR090423_2.fastq.gz         SRR090423    Illumina Genome Analyzer II       12.28  already here, MD5 checked earlier
+SRR090424_1.fastq.gz         SRR090424    Illumina Genome Analyzer II       11.92  already here, MD5 checked earlier
+SRR090424_2.fastq.gz         SRR090424    Illumina Genome Analyzer II       12.10  already here, MD5 checked earlier
+SRR090425_1.fastq.gz         SRR090425    Illumina Genome Analyzer II       11.84  already here, MD5 checked earlier
+SRR090425_2.fastq.gz         SRR090425    Illumina Genome Analyzer II       12.02  already here, MD5 checked earlier
+SRR090426_1.fastq.gz         SRR090426    Illumina Genome Analyzer II       12.08  already here, MD5 checked earlier
+SRR090426_2.fastq.gz         SRR090426    Illumina Genome Analyzer II       12.47  already here, MD5 checked earlier
+
+Pieces that arrived with the server's error text in them and were fetched again at once: 35, in files of 13373 pieces in all
+   SRR029561_1.fastq.gz         1
+   SRR029562_2.fastq.gz         1
+   SRR029563_1.fastq.gz         5
+   SRR029563_2.fastq.gz         3
+   SRR029565_1.fastq.gz         1
+   SRR029565_2.fastq.gz         1
+   SRR029566_1.fastq.gz         2
+   SRR029567_1.fastq.gz         10
+   SRR029567_2.fastq.gz         5
+   SRR031267_1.fastq.gz         3
+   SRR031267_2.fastq.gz         3
+
+Pieces fetched again in step 4 (0): file, piece, why, what differed between the old copy and the new
+
+90 of 90 files are here with the MD5 that ENA lists; 223.5 GB fetched in this run, in 6.0 hours.
