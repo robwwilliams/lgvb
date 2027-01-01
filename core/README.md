@@ -4,6 +4,8 @@ Here you will find a newer page and program that work for any family of any spec
 
 The mouse BXD family is the worked example.
 
+**This folder is the base version.** The page and program here are the one master copy for every family. A change is made here, once, and every family gets it.
+
 ## What is new
 
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".
@@ -19,6 +21,7 @@ The mouse BXD family is the worked example.
 | `serve.py` | The program that reads a family's database and answers the page. Python 3.7 or later, with nothing to install |
 | `qc.py` | The check of a trait |
 | `families/bxd/` | The example family: the mouse BXD family on GRCm38 |
+| `docs/` | `How_to_Add_Your_Own_Loci`: adding loci and traits, and what the check asks of them. `LGVB_core_contract`: what a family must supply |
 
 ## How to start
 

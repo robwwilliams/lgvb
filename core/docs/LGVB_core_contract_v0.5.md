@@ -1,0 +1,114 @@
+# What a family must supply to run on the common LGVB core
+
+Version 0.5, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+
+Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
+
+## The idea, and where it stands
+
+One page (`index.html`) and one program (`serve.py`, with `qc.py`) for every family of every species. Nothing about a species, a strain or a genome is written into them. Two families run on them today, with no change to either file between the two:
+
+| Family | Genome | Strains | Sites where the founders differ | Started with |
+|---|---|---|---|---|
+| Rat HXB/BXH | mRatBN7.2 | 30 | 5.48 million, and 0.80 million priors | `LGVB_FAMILY=<the rat family's folder> python3 serve.py` |
+| Mouse BXD | GRCm38 | 196 | 7.31 million | `LGVB_FAMILY=<the BXD family's folder> python3 serve.py` |
+
+The test of page 0.16: the rat family's 24 saved views (each locus, the census, the help, a gene, a place) read word for word as they did on page 0.14, where the rat's names were written into the page.
+
+A family is three things in one folder:
+
+| Part | What it is | Who makes it |
+|---|---|---|
+| The settings | `family.json`: the family's name, genome, founders, letters, colors, examples, and the few sentences that are its own | Whoever builds the family |
+| The database | One SQLite file with the tables below (a DuckDB copy beside it for analysis) | Whoever builds the family |
+| The QTL set | `loci.tsv`, `traits.tsv` and the `QC_report.txt` made from them (see `How_to_Add_Your_Own_Loci`) | The authors of a paper |
+
+The program finds the folder from the environment variable `LGVB_FAMILY`; without it, the folder it lies in.
+
+## The settings (`family.json`)
+
+| Setting | Example (HXB/BXH) | Used for |
+|---|---|---|
+| `family`, `species`, `species_plural`, `title` | HXB/BXH, rat, rats, Rat HXB/BXH Family | The title and the sentences |
+| `assembly`, `assembly_long`, `file_stem` | mRatBN7.2, mRatBN7.2 (rn7) | Every position shown; names of exported files |
+| `founders` | two entries, each with `name`, `short`, `letter`, `color` | Columns of alleles, colors of rows, every sentence that names a founder |
+| `other_haplotypes` | het, Bref, other, each with a meaning and a color | Rows of strains |
+| `sides` | Bref counts as B | Which letters are tested against which |
+| `not_strains` | the founders' own samples | Names in `traits.tsv` that are not rows |
+| `row_label`, `name_order` | Strain ID | The heading over the rows |
+| `gene_link` | an address with `{symbol}` | The link on every gene |
+| `host_name`, `port` | rat, 8767 | The address: `rat.localhost:8767` |
+| `databases`, `database_folders` | file-name patterns, newest first | Which database is opened |
+| `environs` | 3 strains, 3 Mb | How far the QTL environs reach |
+| `columns`, `differs_values` | `allele_1` is `allele_bn_lx` | The family's own column names, where its database is older than the neutral names |
+| `examples` | a gene, a locus, a place, pasted values | Every "for example" on the page |
+| `reference`, `effects`, `tiers`, `priors`, `texts` | what the reference strain is, who rated the effects, what makes a call sure, what a prior is, the credits | The sentences that are a family's own |
+
+A setting a family has no use for is left out (`priors` for the BXD family), and the page leaves out the controls, the legend keys and the sentences that go with it.
+
+## The tables the program reads
+
+The program asks every database for the same neutral names. A database built with them (the BXD family's) is read as it is; an older one (the rat's 0.4) is read through the `columns` map of its settings.
+
+| Table | What it holds | Needed? |
+|---|---|---|
+| `chromosome` | name, length, where its calls come from, how it is inherited | Yes |
+| `gene` | symbol, chromosome, start, end, strand, transcripts, coding | Yes |
+| `strain` | name, kind, letter, switches | Yes |
+| `haplotype_segment` | strain, chromosome, haplotype, start, end, the crossover's limits | Yes |
+| `pattern`, `pattern_call` | each strain distribution pattern, its stretch, its marker, and each strain's letter | Yes |
+| `variant` | one row a variant: `allele_1`, `allele_2`, depths, the effect's words, the impact grade, `tier`, `basis`, `differs_from_reference` ("1", "2" or "both") | Yes |
+| `variant_count` | the counts of `variant`, for the page's top line | Yes |
+| `structural_variant` | large variants called in the family | Optional |
+| `large_prior` | large variants of close relatives of a founder | Optional |
+| `depth_deletion`, `depth_deletion_strain` | stretches that one haplotype lacks, from read depth | Optional |
+| `hotspot` | places where meiotic breaks are made: `chromosome`, `start_bp`, `end_bp`, `strength`, `stronger_than` (the share of hotspots that are weaker) | Optional |
+| `source`, `column_dictionary`, `build_info` | where everything comes from, what every column means, when it was built | Yes |
+
+With table `hotspot` the page draws a row Hotspots under the genes. Every family gets a row Crossovers, drawn from `haplotype_segment`: a tick where a strain changes haplotype, and, where there are hotspots, whether it lies in one. The BXD family's database 0.2 has the hotspots of C57BL/6J (Smagulova et al. 2016).
+
+An optional table may be absent. The page then offers no large variants in its menus, draws no gaps, and says nothing of priors. The BXD family's first database has none of the three.
+
+## Traits at places (optional)
+
+Rob Williams, 1 January 2027, on what the LGVB is for: "to enable users to 1. efficiently review loci that the are interested in analysis, or tracking up from a variant like Comt to the most interesting possible linked phenotypes." The second use needs one more file beside the family's database: every trait's LOD at every pattern, computed once by the family's build. The settings name it (`traits_at_places`, a list of file names, the first found is used) and give the address of a record at its source (`trait_link`, with `{record}`).
+
+| Table | What it holds |
+|---|---|
+| `trait` | one row a record: its number, description, study, scale, strains with a value, whether it is sound, its highest LOD and where, and a guide to the genome-wide threshold for its number of strains |
+| `trait_at_pattern` | one row a record and pattern with a LOD of 2 or more: the LOD, the strains used, `strains_1`, `strains_2`, `mean_1`, `mean_2` |
+| `trait_value` | one row a record and strain: the value, its standard error, the number of animals |
+| `threshold_guide`, `source`, `column_dictionary`, `build_info` | the guide by number of strains; where everything comes from |
+
+With it, the page shows under the check of the trait a line "Traits that map here": the records with a LOD of 3 or more (or 2, or 4) at a pattern of the stretch in view, each with its LOD here, which haplotype is higher, and whether this is the record's highest LOD in the genome. A button orders the strains by a record, and the record then gets the whole check. Without the file the page says nothing of it. The BXD family has one (10,475 published records of GeneNetwork at 7,326 patterns; `bxd_database/8_traits_at_places.py` of the LGD Toolkit); the rat family does not yet.
+
+The scores are a screen that points: strain means against the haplotype, with no kinship. Mapping stays with GeneNetwork; ranking what is found stays with the Locus-Gene Dissector.
+
+## The check (`qc.py`)
+
+The same for every family: it takes the two founders' letters and the patterns from the caller. With about 200 strains and 7,000 patterns, 1,000 deals in plain Python would take minutes, so the deals use numpy when this computer's Python has it (0.1 s for the rat family, under 1 s for BXD; the thresholds are the same to six decimals, checked on the rat family). Without numpy a large family gets 200 deals, and the check says so in its text.
+
+One rule changed on meeting a second family, and the file's header says so: a spread of 1.5 LOD between scales is flagged only if it is also a quarter of the LOD, or if the locus fails its test on one of the scales. (Coat color at *Tyrp1* in the BXD family has a LOD of 43 to 49 on every scale; a spread of 6 there changes nothing.)
+
+## What is not yet true
+
+- **The rat database still holds its founders' names** in its columns (`allele_bn_lx`, `allele_shr`); the `columns` map bridges them. Its next build (0.5) writes the neutral names, and the map goes.
+- **Table `strain`** has `share_b`, `share_h`, `share_bref` in the rat database. Wanted: one row a strain and a haplotype.
+- **One program, many families.** Today one program serves one family, on its own port (`rat.localhost:8767`, `bxd.localhost:8768`). Wanted: one program that finds every family folder and chooses by the name in the address.
+- **Two founders are assumed throughout.** The UM-HET3 family has four, the Collaborative Cross eight, and the rows of the UM-HET3 family are single animals: a trait there is one value an animal, and the check's unit of inference changes with it.
+- **The BXD family's database (0.1) is SNPs and indels only.** Large variants, tandem repeats, transposon variants, inversions, copy number, Chr Y and the mitochondrial genome are in the founder variant database (5.20) and on the mouse page, not yet here. BXD155 and BXD194 are left out until their genotypes are restored. Its impact grades are the build's own, from the founder database's words, not SnpEff's.
+- **The mouse page** (`UMHET3/variant_browser`, browser 23.72) is a separate page still. A feature added to one page is owed to the other until the mouse page's features are in the core and it is retired.
+- From the code review of 1 January 2027, still open: three readers of a typed place in the page where one would do; the page notes a locus as chosen before its data has come; rules of style left over from the mouse page.
+
+## The order of work from here
+
+1. The BXD family's large variants, repeats and inversions as the optional tables; Chr Y and Mt.
+2. QTL sets for the BXD family (the first is built), their loci drawn from the database of traits at places. A database of traits at places may hold records that their source shows only after a login: a copy that is shared keeps the published records and the recipient's own, and nothing else. The same database for the rat family, from GeneNetwork's HXB/BXH records.
+3. One program, many families, chosen by host name.
+4. Neutral column names in the rat database (0.5).
+5. Four and eight founders, and single animals (UM-HET3, the Collaborative Cross).
+6. The mouse page retired.
+
+## What a future session needs to add family number 1,000
+
+This file, `How_to_Add_Your_Own_Loci`, and two families as models: the rat's build (`hxb_bxh/1` to `3` in this repository, from joint calls of founders and strains) and the BXD's (`bxd_database/7_build_lgvb_database.py` in the LGD Toolkit, from a founder variant database and the strains' haplotype segments). The steps: read each strain's haplotypes, build the database of this layout with the neutral names, write `family.json` with the family's own sentences, start the program with `LGVB_FAMILY`, and read every view of the page for a word that belongs to another family.

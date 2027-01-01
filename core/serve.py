@@ -3,8 +3,13 @@
 #
 # Written by Claude (Fable 5.2) for Rob Williams, 31 December 2026.
 #
-#   What it does. It serves the page (index.html, beside this file) and these answers, all read from the database of
-#   step 3 (hxb_bxh/3_build_database.py). It listens on this computer only (127.0.0.1) and changes nothing.
+#   THE BASE VERSION. This folder, core in the repository lgvb, holds the one master copy of the page and its program for every family
+#   of every species. Rob Williams, 1 January 2027: "To avoid future confusion the 'base version' of the LGVB should probably have a
+#   generic name rather than a species tag." Until page 0.33 the master lay in the rat family's repository. A family is a folder of its
+#   own (family.json, loci.tsv, traits.tsv and its database), named to this program in LGVB_FAMILY; a change to the page is made here, once.
+#
+#   What it does. It serves the page (index.html, beside this file) and these answers, all read from a family's
+#   database (docs/LGVB_core_contract says what it must hold). It listens on this computer only (127.0.0.1) and changes nothing.
 #     /api/status                      what the database is, the family, the chromosomes, the strains, the loci and the traits
 #   The loci are read from loci.tsv beside this file each time the page asks, so a locus added there shows after a reload of
 #   the page. If there is no loci.tsv, the loci of the database are shown. The file's own first lines say how to add one.
@@ -62,13 +67,14 @@
 #   almost obligator QC step to prevent newbies from making mistakes having to do with outliers, transforms, thresholds of
 #   significance". /api/qc?locus=<name> gives the check of a locus's own trait at its peak; a POST to /api/qc checks values that
 #   were pasted into the page. The page shows the check with every trait, and it cannot be turned off.
-#   "python3 browser/serve.py qc" runs the check for every locus of loci.tsv that names a trait and writes QC_report.txt beside
+#   "python3 serve.py qc" runs the check for every locus of loci.tsv that names a trait and writes QC_report.txt beside
 #   this file. That is the one thing this program ever writes.
 #   A locus says which test is fair for it in the optional column test of loci.tsv: cis, for a gene's own expression or protein
 #   at the gene's own place (one test, chosen beforehand); anything else, or nothing, is a scan of the genome.
 #
-# Run:   python3 browser/serve.py     then open http://127.0.0.1:8767 in a web browser. Stop it with Control-C.
-#        python3 browser/serve.py qc  to write QC_report.txt and stop.
+# Run:   LGVB_FAMILY=<the family's folder> python3 serve.py      then open the address it prints. Stop it with Control-C.
+#        LGVB_FAMILY=<the family's folder> python3 serve.py qc   to write QC_report.txt and stop.
+#        In a family's package the family's files lie beside this program, in the folder browser: there  python3 browser/serve.py  is enough.
 #
 import datetime, http.server, json, math, os, pathlib, re, sqlite3, sys, urllib.parse, urllib.request, webbrowser
 
@@ -78,7 +84,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.33, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.34, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -460,7 +466,7 @@ def writeQcReport():
     db = connect()
     loci, problems = readLoci(db)
     traits = {trait["name"].lower(): trait for trait in readTraits(db)[0]}
-    lines = ["QC_report.txt - the check of every locus that names a trait (written by: python3 browser/serve.py qc)", "%s; database %s; %s" % (datetime.datetime.now().strftime("%d %B %Y %H:%M").lstrip("0"), os.path.basename(PATH), FAMILY["family"]),
+    lines = ["QC_report.txt - the check of every locus that names a trait (written by the page's program: serve.py qc)", "%s; database %s; %s" % (datetime.datetime.now().strftime("%d %B %Y %H:%M").lstrip("0"), os.path.basename(PATH), FAMILY["family"]),
              "Each trait is one value a strain. LOD: simple regression of the values on the haplotype at the locus's peak, with no correction for kinship.", "The rules and the numbers that trip them are at the top of browser/qc.py.", qc.CANNOT_SEE, ""]
     sound = looked = 0
     for locus in sorted(loci, key=lambda item: item["name"]):
@@ -677,7 +683,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 path, kind = readmePath(), "text/plain; charset=utf-8"
                 if path:
                     with open(path, "rb") as text: body = text.read()
-                else: body = ("There is no READ_ME_FIRST file beside this program. It comes with the package (LGVB_Rat_HXB_BXH_..., made by step 4), "
+                else: body = ("There is no READ_ME_FIRST file beside this program. It comes with a family's package, "
                               "where it lies in the folder above browser/. In the repository, read README.md.\n").encode()
             else: self.send_error(404); return
         except Exception as error:                                                     # the page shows the message; the program goes on

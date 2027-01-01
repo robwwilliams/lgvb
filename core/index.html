@@ -638,7 +638,7 @@ async function drawQc() {                                                       
   line.innerHTML = (flags.length ? '<span class="look">Check of this trait: ' + flags.length + (flags.length === 1 ? " warning" : " warnings") + "</span> (" + how + ")" +
       "<ul>" + flags.map(text => "<li>" + allelesHtml(escapeHtml(text)) + "</li>").join("") + "</ul>"
     : '<span class="sound">Check of this trait: no warnings</span> (' + escapeHtml(String(answer.strains)) + " strains; " + how + "). ") +
-    "<details><summary><b>Full check</b> every number behind the result above</summary><ul>" + sentences.map(text => "<li>" + allelesHtml(escapeHtml(text)) + "</li>").join("") + "</ul>" + escapeHtml(answer.cannot_see || "") + " The rules are at the top of browser/qc.py.</details>";
+    "<details><summary><b>Full check</b> every number behind the result above</summary><ul>" + sentences.map(text => "<li>" + allelesHtml(escapeHtml(text)) + "</li>").join("") + "</ul>" + escapeHtml(answer.cannot_see || "") + " The rules are at the top of qc.py, the file beside the page's program.</details>";
 }
 function drawTraitLine() {                                                                         // under the buttons: what orders the rows, and how the trait divides at the peak
   const ordering = currentTrait(), trait = shownTrait(), line = $("traitLine");

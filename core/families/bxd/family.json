@@ -1,5 +1,5 @@
 {
-  "_what_this_is": "The settings of the BXD family for the Locus & Genome Variant Browser's common core (rat-variant-browser-resources/browser: index.html, serve.py, qc.py). Start it with the folder of this file named in the environment as LGVB_FAMILY. docs/LGVB_core_contract in that repository says what each setting is for.",
+  "_what_this_is": "The settings of the BXD family for the Locus & Genome Variant Browser's common core (the folder core of the repository lgvb: index.html, serve.py, qc.py). Start it with the folder of this file named in the environment as LGVB_FAMILY. core/docs/LGVB_core_contract says what each setting is for.",
   "family": "BXD",
   "species": "mouse",
   "species_plural": "mice",

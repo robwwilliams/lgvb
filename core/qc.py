@@ -4,7 +4,7 @@
 # Written by Claude (Fable 5.2) for Rob Williams, 1 January 2027.
 # Rob Williams, 1 January 2027: "there needs to be an almost obligator QC step to prevent newbies from making mistakes having to do
 # with outliers, transforms, thresholds of significance". So the page shows this check with every trait it shows, and it cannot be
-# turned off; "python3 browser/serve.py qc" writes the same check of every locus to a file, for a paper's supplement.
+# turned off; "python3 serve.py qc" writes the same check of every locus to a file, for a paper's supplement.
 #
 #   The model. A trait is one value a strain (a strain mean). At a pattern (a stretch over which no strain switches haplotype) the
 #   strains divide by the haplotype they carry: the first founder's or the second's; a strain with neither, or with no value, is
