@@ -285,9 +285,9 @@
       <span class="chooser"><button id="columnsButton" class="quiet">Choose and order columns</button><div class="list" id="columnList" hidden></div></span>
       <label id="unsureLabel">Uncertain calls <select id="unsure"><option value="small">show small variants, in gray</option><option value="all">show all, with large variants that follow no haplotype</option><option value="none">hide all</option></select></label>
       <label><input type="checkbox" id="noted"> Only rows with my notes</label>
+      <button id="export" class="quiet" title="Save the rows listed as a CSV file. If rows are picked, only the picked rows are saved.">Export to CSV</button>   <!-- page 0.37 (Rob Williams, 1 January 2027): before the box Only picked rows, which "modifies the Export function like a suffix" -->
       <label title="Rows picked in the left-most column: click a box, or drag down the boxes to pick a run of rows; hold Command (Ctrl on Windows) to add to the rows already picked; Shift-click picks every row up to the last one clicked"><input type="checkbox" id="onlyPicked"> Only picked rows</label>
       <span id="pickInfo"></span> <button id="clearPicks" class="quiet" hidden>Clear picks</button>
-      <button id="export" class="quiet">Export to CSV</button>
       <span id="countShort"></span>
     </div>
   </div>
