@@ -84,7 +84,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.37, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.38, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -621,7 +621,7 @@ def search(query):
     return {"genes": genes, "loci": loci}
 
 
-def region(query):
+def region(query, every=False):
     chromosome = chromosomeName(query.get("chr", [""])[0])
     try: start, end = int(float(query.get("from", ["0"])[0])), int(float(query.get("to", ["0"])[0]))
     except (ValueError, OverflowError): return {"error": "The positions must be numbers."}
@@ -657,8 +657,9 @@ def region(query):
         answer.update({"structural_variants": [], "variants": [], "variant_columns": VARIANT_COLUMNS, "narrowed": False, "variants_in_stretch": 0, "without_variants": True, "large_priors": [], "large_prior_columns": LARGE_PRIOR_COLUMNS})
         db.close()
         return answer
-    narrowed = end - start > EVERY_VARIANT_UP_TO
+    narrowed = end - start > EVERY_VARIANT_UP_TO and not every                         # a locus packet takes every variant, whatever the length
     where = "chromosome = ? AND position BETWEEN ? AND ?" + (" AND impact IN ('HIGH', 'MODERATE', 'LOW')" if narrowed else "")
+    most = PACKET_MOST_ROWS if every else MOST_ROWS
     by_basis = dict(db.execute("SELECT basis, COUNT(*) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? GROUP BY basis", (chromosome, start, end)))
     answer["variants_in_stretch"] = by_basis.get(BASIS_CALLS, 0)                       # the known differences: the rows that rest on the parents' own calls
     # the large priors that share some of the stretch (an insertion has its end at its start)
@@ -666,10 +667,79 @@ def region(query):
     answer["large_prior_columns"] = LARGE_PRIOR_COLUMNS
     confirms = LARGE_PRIOR_COLUMNS.index("verdict")
     answer["priors_in_stretch"] = {"confirmed": by_basis.get(BASIS_CONFIRMED, 0), "only": by_basis.get(BASIS_PRIOR, 0), "large": len(answer["large_priors"]), "large_confirmed": sum(1 for row in answer["large_priors"] if row[confirms] == DEPTH_CONFIRMS)}
-    answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", VARIANT_COLUMNS), where, MOST_ROWS), (chromosome, start, end))]
+    answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", VARIANT_COLUMNS), where, most), (chromosome, start, end))]
     answer["variant_columns"], answer["narrowed"] = VARIANT_COLUMNS, narrowed
     db.close()
     return answer
+
+
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.0"
+PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
+
+
+def locusPacket(query):
+    """Everything this browser holds about one locus, in one answer: the packet that a tool takes to go on from the locus to the gene.
+    Rob Williams, 1 January 2027: "When we export a locus we will be exporting it to a tool like the LGD for dissection. I wonder if we want
+    to make that connect explicit and if so, what does LGD need from LGVB?" What the Locus-Gene Dissector needs of this browser: where the
+    locus is and who says so; the trait, with its values, the parents and the whole check; the scan across the stretch (the LOD at every
+    strain distribution pattern, every strain's haplotype there, the crossovers); the genes and every variant; the other traits that map
+    there. All of it with a margin on each side, marked as margin, because a cause can lie beyond the limits of a locus. The packet also
+    says what it does NOT hold, so that nothing looks finished that is not. /api/locus_packet?locus=<name>[&margin=<bp>]"""
+    name = query.get("locus", [""])[0]
+    try: margin = min(PACKET_MOST_MARGIN, max(0, int(float(query.get("margin", [str(PACKET_MARGIN)])[0]))))
+    except ValueError: margin = PACKET_MARGIN
+    db = connect()
+    try:
+        loci = [locus for locus in readLoci(db)[0] if locus["name"] == name]
+        if not loci: return {"error": "There is no locus named %s." % name}
+        locus = loci[0]; chromosome = locus["chromosome"]
+        traits = [trait for trait in readTraits(db)[0] if trait["name"].lower() == locus["trait"].lower()] if locus["trait"] else []
+        trait = traits[0] if traits else None
+        length = db.execute("SELECT length FROM chromosome WHERE name = ?", (chromosome,)).fetchone()[0]
+        start, end = max(1, locus["start"] - margin), min(length, locus["end"] + margin)
+        zone = lambda first, last: "locus" if last >= locus["start"] and first <= locus["end"] else "proximal margin" if last < locus["start"] else "distal margin"
+        letters = {}                                                                   # every strain's haplotype at each pattern of the stretch
+        for pattern, strain, letter in db.execute("SELECT c.pattern, c.strain, c.haplotype FROM pattern p JOIN pattern_call c ON c.pattern = p.pattern WHERE p.chromosome = ? AND p.last_bp >= ? AND p.first_bp <= ?", (chromosome, start, end)):
+            letters.setdefault(pattern, {})[strain] = letter
+        scan = []
+        for pattern, first_bp, last_bp in db.execute("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ? ORDER BY first_bp", (chromosome, start, end)):
+            row = {"pattern": pattern, "first_bp": first_bp, "last_bp": last_bp, "zone": zone(first_bp, last_bp), "haplotypes": letters.get(pattern, {})}
+            if trait:
+                groups = [[trait["values"][strain] for strain, letter in row["haplotypes"].items() if SIDES.get(letter) == side and strain in trait["values"]] for side in (FIRST, SECOND)]
+                score = qc.lodOf(groups[0], groups[1])
+                row["trait_at_pattern"] = None if not score else {"strains": score["n"], "strains_first": score["n_first"], "strains_second": score["n_second"], "mean_first": score["mean_first"], "mean_second": score["mean_second"],
+                                                                  "share_of_variance": round(score["r2"], 6), "perfect_fit": bool(score["perfect"]), "lod": None if score["perfect"] else round(score["lod"], 4)}
+            scan.append(row)
+        source, build = dict(db.execute("SELECT item, value FROM source")), [list(row) for row in db.execute("SELECT step, ran_at, what, rows FROM build_info")] if has(db, "build_info") else []
+    finally: db.close()
+    stretch = region({"chr": [chromosome], "from": [str(start)], "to": [str(end)]}, every=True)
+    if "error" in stretch: return stretch
+    family = readFamily()
+    packet = {
+        "format": PACKET_FORMAT, "format_version": PACKET_VERSION,
+        "what_this_is": "Everything the Locus & Genome Variant Browser holds about one locus, for a tool that goes on from the locus to the gene, such as the Locus-Gene Dissector. Positions are base pairs on the assembly named under family. Each item says whether it lies in the locus or in a margin.",
+        "made": datetime.datetime.now().strftime("%d%b%Y %H:%M"), "page_version": PAGE_VERSION, "database": os.path.basename(PATH), "database_source": source, "database_build": build,
+        "family": {key: family.get(key) for key in ("family", "species", "species_latin", "assembly", "assembly_long", "founders", "other_haplotypes", "sides", "reference")},
+        "set": setFacts(),
+        "locus": dict({key: value for key, value in locus.items() if key != "shoulders"}, length_bp=locus["end"] - locus["start"]),
+        "stretch": {"chromosome": chromosome, "from": start, "to": end, "margin_bp": margin, "why_a_margin": "A variant outside the limits of a locus can act on a gene inside them, and each limit rests on few strains. Below about 500 kb, position does not exclude a candidate."},
+        "trait": trait,
+        "check_of_the_trait": qcOfLocus({"locus": [name]}) if trait else None,
+        "scan": {"what": "One row a strain distribution pattern of the stretch, in order: every strain's haplotype letter there, and the trait's LOD (strain means, the first founder's strains against the second's, no correction for kinship).", "first": FIRST, "second": SECOND, "patterns": scan},
+        "haplotype_segments": {"columns": ["strain", "haplotype", "start_bp", "end_bp", "previous_end_bp", "next_start_bp", "calls"], "what": "A crossover of a strain lies between end_bp of one of its segments and next_start_bp.", "rows": stretch["segments"]},
+        "genes": {"columns": ["symbol", "start", "end", "strand", "coding", "differences_inside", "zone"], "rows": [gene[:6] + [zone(gene[1], gene[2])] if len(gene) >= 6 else gene[:5] + [None, zone(gene[1], gene[2])] for gene in stretch["genes"]]},
+        "variants": {"columns": stretch["variant_columns"] + ["zone"], "complete": len(stretch["variants"]) < PACKET_MOST_ROWS, "rows": [row + [zone(row[1], row[1])] for row in stretch["variants"]]},
+        "large_variants": {"columns": stretch["large_columns"], "rows": stretch["structural_variants"]} if stretch["structural_variants"] else None,
+        "large_priors": {"columns": stretch["large_prior_columns"], "rows": stretch["large_priors"]} if stretch.get("large_priors") else None,
+        "stretches_lacked_by_one_haplotype": {"columns": stretch["depth_columns"], "rows": stretch["depth_deletions"], "strains": stretch["depth_strains"]} if stretch["depth_deletions"] else None,
+        "hotspots": {"columns": ["start_bp", "end_bp", "strength", "stronger_than"], "rows": stretch["hotspots"]} if stretch.get("hotspots") else None,
+        "other_traits_at_the_stretch": traitsHere({"chr": [chromosome], "from": [str(start)], "to": [str(end)], "floor": ["2"]}) if TRAITS_PATH else None,
+        "not_in_this_packet": ["the expression of each gene: tissue, age, cell type, and local effects on expression (cis-eQTL)", "regulatory DNA: open chromatin, enhancer marks, contact domains",
+                               "what the same place does in people: GWAS, eQTL, Mendelian disorders at the orthologs", "engineered alleles and the literature on each gene",
+                               "a mapping with a mixed model: every LOD here is a quick one from strain means"],
+        "what_to_send_back": "A table with one row a gene (symbol, rank, score, and the evidence in a sentence), and notes keyed to a variant's id or place. The browser can then show them at the locus.",
+    }
+    return packet
 
 
 def ownName(host):
@@ -695,6 +765,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif parts.path == "/api/region": body, kind = sendable(region(query)), "application/json"
             elif parts.path == "/api/loci": body, kind = sendable(lociIn(query)), "application/json"
             elif parts.path == "/api/qc": body, kind = sendable(qcOfLocus(query)), "application/json"
+            elif parts.path == "/api/locus_packet": body, kind = sendable(locusPacket(query)), "application/json"
             elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
             elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
             elif parts.path.startswith("/set/") and parts.path[5:] in SET_FILES and os.path.exists(os.path.join(FAMILY_FOLDER, parts.path[5:])):   # the set's own files, to read or to save

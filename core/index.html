@@ -78,6 +78,7 @@
   .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; align-items: end; }
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
   .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
+  #packetRow { margin: 8px 0; } #packetRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; }   /* page 0.38: the locus as one file for a tool that dissects it */
   #setBeside { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
   label[for="locus"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* in a narrow window the line is cut with three dots, never drawn over the next control */
   @media (min-width: 520px) { .controls > div:first-child { grid-column: span 2; } }       /* the Locus menu takes two columns: room for the set's name, and for the long names of loci */
@@ -304,6 +305,7 @@
     <div id="alsoHere" hidden></div>
     <div id="locusFacts"></div>
     <div id="addList"></div>
+    <div id="packetRow" hidden><button id="packet" class="quiet" title="Save one file with everything this page holds about the locus: the trait with its values and its check, every strain's haplotype and the LOD across the stretch, the crossovers, the genes, every variant, and the other traits that map here, with a margin of 0.5 Mb on each side. The file is made for a tool that goes on from the locus to the gene, such as the Locus-Gene Dissector; it also lists what it does not hold.">Export locus for dissection</button> <span class="by" id="packetSays">one file for the Locus-Gene Dissector: the trait and its check, the scan, the crossovers, the genes and every variant, with 0.5 Mb on each side</span></div>
     <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
     <details id="browse"><summary><b>Browse all loci by chromosome</b></summary><div id="browseBody"></div></details>
     <div id="detailBox">
@@ -416,6 +418,22 @@ async function ask(path) { const reply = await fetch(path); return reply.json();
 // ---- Names and numbers, as they are written ---------------------------------------------------------------------------------------------
 function displayName(name) { return String(name).replace(/\s*\(Chr\s*[0-9XY]+\)\s*$/, ""); }       // "Cd36 (Chr 4)" is said as "Cd36 on Chr 4"
 function locusLabel(entry) { return escapeHtml(displayName(entry.name)); }                         // a locus's name as HTML. Gene symbols are upright from page 0.22 (Rob Williams, 1 January 2027: "I do not think we need to italicize gene symbols as it reduces legibility"); alleles are in italics
+async function exportPacket() {                                                                    // the locus in view as one file, for a tool that goes on to the gene (page 0.38)
+  // Rob Williams, 1 January 2027: "When we export a locus we will be exporting it to a tool like the LGD for dissection. I wonder if we want to make that
+  // connect explicit". The program makes the packet (/api/locus_packet), so a tool that asks the program gets the same file as this button.
+  if (!locus || locus.region) return;
+  const button = $("packet"), words = button.textContent; button.disabled = true; button.textContent = "Making the file...";
+  try {
+    const answer = await fetch("/api/locus_packet?locus=" + encodeURIComponent(locus.entry.name)), text = await answer.text(), packet = JSON.parse(text);
+    if (packet.error) { tell(escapeHtml(packet.error)); return; }
+    const today = new Date(), stamp = String(today.getDate()).padStart(2, "0") + today.toLocaleString("en-US", { month: "short" }) + today.getFullYear();
+    const clean = text => String(text).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, ""), name = clean(meta.qtl_set || meta.family) + "_" + clean(locus.entry.name) + "_locus_packet_" + stamp + ".json";
+    const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    tell("Saved the locus as <b>" + escapeHtml(name) + "</b>, in your browser's downloads folder: " + number(packet.variants.rows.length) + " variants, " + packet.genes.rows.length + " genes and " + packet.scan.patterns.length + " patterns, from " +
+      (packet.stretch.from / 1e6).toFixed(3) + " to " + (packet.stretch.to / 1e6).toFixed(3) + " Mb (the locus and " + (packet.stretch.margin_bp / 1e6) + " Mb on each side)." + (packet.variants.complete ? "" : " The list of variants was cut at " + number(packet.variants.rows.length) + " rows."), true);
+  } catch (error) { tell("The file could not be made: " + escapeHtml(String(error))); }
+  finally { button.disabled = false; button.textContent = words; }
+}
 function traitOverview(entry) {                                                                    // for the Locus summary: the trait's values as a picture, and the numbers a reader wants before mapping
   // Page 0.36 (Rob Williams, 1 January 2027): the Locus summary is first a description of the phenotype, and its second part repeated the line above.
   // "Perhaps what would be non-redundate would be a bit about distribution of the trait values ... What would the ideal overview of the phenotype be
@@ -1568,7 +1586,7 @@ function drawWords() {                                                          
       lead = "<b>" + geneLink(shownGene.symbol) + " is on " + chromosomeLabel(view.chromosome) + ", at " + spanText(view.chromosome, shownGene.start, shownGene.end, 3) + ".</b> Shown: " + listedText() +
         (side > 0 && Math.abs(side - Math.round((view.to - shownGene.end) / 1e4) / 100) < 0.011 ? " (the gene and " + side + " Mb on each side)" : "");
     } else lead = "<b>" + chromosomeLabel(view.chromosome) + ": " + listedText() + "</b>";
-    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("addList").innerHTML = ""; $("divisionLine").hidden = true;
+    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("addList").innerHTML = ""; $("divisionLine").hidden = true; $("packetRow").hidden = true;
     return;
   }
   const entry = locus.entry, peakPattern = patternAt(Math.round(locus.peak * 1e6));
@@ -1576,7 +1594,7 @@ function drawWords() {                                                          
   $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb") +
     (entry.gene ? " (" + geneLink(entry.gene) + ")" : "") + ". " + (single ? (patternGroups.length ? "The strains divide: <b>" + divisionWords(patternGroups[0], true) + "</b>. " : "")
                                                                                : peakPattern >= 0 && !ownTrait() ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
-  $("addList").innerHTML = addListHtml(entry);
+  $("addList").innerHTML = addListHtml(entry); $("packetRow").hidden = false;
   const family = !single && peakPattern >= 0 && ownTrait() ? "At the peak, all " + meta.strains.length + " strains of the family divide: " + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + ". Only some of them have a value for the trait." : "";
   $("divisionLine").hidden = !family; $("divisionLine").innerHTML = family;
   const own = ownTrait(), overview = traitOverview(entry), record = own && meta.trait_link ? /record (\d+)/.exec(own.source || "") : null;
@@ -1784,6 +1802,7 @@ async function start() {
   $("zoomOut").addEventListener("click", () => { const s = shown(), size = s.to - s.from; setWindow(Math.max(1, s.from - size), s.to + size); });
   $("panLeft").addEventListener("click", () => { const s = shown(), size = s.to - s.from, from = Math.max(1, s.from - size / 2); setWindow(from, from + size); });
   $("panRight").addEventListener("click", () => { const s = shown(), size = s.to - s.from, to = Math.min(view.length, s.to + size / 2); setWindow(to - size, to); });
+  $("packet").addEventListener("click", exportPacket);
   rowsSet = kept("rowsSet") === "full" ? "full" : "phenotype"; $("rowsSet").value = rowsSet;
   $("rowsSet").addEventListener("change", () => { rowsSet = $("rowsSet").value; keep("rowsSet", rowsSet); if (view) drawTracks(); });
   $("order").addEventListener("change", () => {                                                    // the order of the strains' rows; "Values I paste" opens the box and changes nothing yet

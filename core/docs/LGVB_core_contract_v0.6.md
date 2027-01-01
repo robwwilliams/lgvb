@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.5, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.6, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -99,6 +99,37 @@ One rule changed on meeting a second family, and the file's header says so: a sp
 - **The BXD family's database (0.1) is SNPs and indels only.** Large variants, tandem repeats, transposon variants, inversions, copy number, Chr Y and the mitochondrial genome are in the founder variant database (5.20) and on the mouse page, not yet here. BXD155 and BXD194 are left out until their genotypes are restored. Its impact grades are the build's own, from the founder database's words, not SnpEff's.
 - **The mouse page** (`UMHET3/variant_browser`, browser 23.72) is a separate page still. A feature added to one page is owed to the other until the mouse page's features are in the core and it is retired.
 - From the code review of 1 January 2027, still open: three readers of a typed place in the page where one would do; the page notes a locus as chosen before its data has come; rules of style left over from the mouse page.
+
+## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
+
+Rob Williams, 1 January 2027: "When we export a locus we will be exporting it to a tool like the LGD for dissection. I wonder if we want to make that connect explicit and if so, what does LGD need from LGVB?"
+
+The browser's part ends at the locus; a tool such as the Locus-Gene Dissector goes on to the gene. The packet is what passes between them: one JSON file for one locus, made by the program, so that the button **Export locus for dissection** and a tool that asks a running browser get the same thing.
+
+```
+/api/locus_packet?locus=<the locus's name>[&margin=<bp on each side; 500000 if not given, 5000000 at most>]
+```
+
+| In the packet | What it holds |
+|---|---|
+| `format`, `format_version` | `LGVB locus packet`, `1.0`. A reader should refuse a format it does not know |
+| `made`, `page_version`, `database`, `database_source`, `database_build` | When and from what the packet was made |
+| `family`, `set` | The family (genome, founders, haplotype letters), and the set of loci: its name, who made it and when |
+| `locus`, `stretch` | The locus as its author gave it, and the stretch the packet covers: the locus and a margin on each side |
+| `trait`, `check_of_the_trait` | Description, source, units, the strains' values with standard errors and numbers of animals, the parents and F1 if given; and the whole result of the page's check |
+| `scan` | One row a strain distribution pattern, in order: every strain's haplotype letter, and the trait's quick LOD there, or that the fit is perfect |
+| `haplotype_segments` | Each strain's segments, from which its crossovers are read |
+| `genes`, `variants` | Every gene and every variant of the stretch; `variants.complete` is false if the list was cut |
+| `large_variants`, `large_priors`, `stretches_lacked_by_one_haplotype`, `hotspots` | The optional tables, where the family has them; otherwise null |
+| `other_traits_at_the_stretch` | The other records that map there with a quick LOD of 2 or more, where the family has a database of traits at places |
+| `not_in_this_packet` | What the dissector must fetch elsewhere: expression, regulatory DNA, human genetics, engineered alleles and the literature, a mixed-model mapping |
+| `what_to_send_back` | What the browser hopes to get back: a table of genes with rank, score and evidence, and notes keyed to variants |
+
+Rows of genes, variants and patterns carry a `zone`: `locus`, `proximal margin` or `distal margin`. The margin is there because a variant outside a locus's limits can act on a gene inside them; it is not a second, wider locus.
+
+Two cautions. Every LOD in a packet is a quick one from strain means. And a packet made from a database of traits at places carries descriptions of the records that map nearby: share it only with people who may see those records.
+
+Not built yet: the way back. The browser cannot yet show a table of ranked genes at a locus.
 
 ## The order of work from here
 
