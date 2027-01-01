@@ -77,7 +77,8 @@
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; align-items: end; }
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
-  #setBeside { font-weight: 400; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
+  .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
+  #setBeside { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
   label[for="locus"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* in a narrow window the line is cut with three dots, never drawn over the next control */
   @media (min-width: 520px) { .controls > div:first-child { grid-column: span 2; } }       /* the Locus menu takes two columns: room for the set's name, and for the long names of loci */
   select, input[type=text], input[type=number] { width: 100%; padding: 5px 6px; font: inherit; border: 1px solid #b9bfc6; border-radius: 4px; background: #fff; }
@@ -138,7 +139,8 @@
   .chooser .list .hint { color: #6b6f76; font-size: 12px; margin-bottom: 4px; } .chooser .list #defaultColumns { margin-top: 6px; }
   .figs { display: block; margin-top: 6px; } .figs a { display: inline-block; margin: 0 8px 4px 0; text-align: center; font-size: 11px; color: #6b6f76; text-decoration: none; }
   .figs img { display: block; height: 120px; border: 1px solid var(--line); } .figs a:hover img { border-color: var(--accent); }
-  .facts { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; } .facts .by, #allFacts .by { color: #6b6f76; font-weight: normal; }
+  .facts { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; }
+  .traitPlot { display: block; width: 100%; max-width: 860px; height: auto; margin: 8px 0 2px; } .traitPlot text { font: 11px Arial, Helvetica, sans-serif; fill: #333; } .traitPlot .head { font-weight: 700; } .traitPlot .soft { fill: #6b6f76; }   /* page 0.36: the trait's values in the Locus summary */ .facts .by, #allFacts .by { color: #6b6f76; font-weight: normal; }
   #allFacts { margin: 6px 0 2px; font-size: 13px; } #allFacts summary { cursor: pointer; color: var(--accent); }
   #allFacts .scroll { overflow-x: auto; max-height: 60vh; overflow-y: auto; margin-top: 6px; } #allFacts table { border-collapse: collapse; }
   #allFacts th, #allFacts td { border-bottom: 1px solid var(--line); padding: 3px 8px; text-align: left; white-space: nowrap; vertical-align: top; } #allFacts th { background: #33638f; color: #fff; cursor: default; position: sticky; top: 0; }
@@ -285,7 +287,7 @@
       <label><input type="checkbox" id="noted"> Only rows with my notes</label>
       <label title="Rows picked in the left-most column: click a box, or drag down the boxes to pick a run of rows; hold Command (Ctrl on Windows) to add to the rows already picked; Shift-click picks every row up to the last one clicked"><input type="checkbox" id="onlyPicked"> Only picked rows</label>
       <span id="pickInfo"></span> <button id="clearPicks" class="quiet" hidden>Clear picks</button>
-      <button id="export">Export to CSV</button>
+      <button id="export" class="quiet">Export to CSV</button>
       <span id="countShort"></span>
     </div>
   </div>
@@ -414,6 +416,57 @@ async function ask(path) { const reply = await fetch(path); return reply.json();
 // ---- Names and numbers, as they are written ---------------------------------------------------------------------------------------------
 function displayName(name) { return String(name).replace(/\s*\(Chr\s*[0-9XY]+\)\s*$/, ""); }       // "Cd36 (Chr 4)" is said as "Cd36 on Chr 4"
 function locusLabel(entry) { return escapeHtml(displayName(entry.name)); }                         // a locus's name as HTML. Gene symbols are upright from page 0.22 (Rob Williams, 1 January 2027: "I do not think we need to italicize gene symbols as it reduces legibility"); alleles are in italics
+function traitOverview(entry) {                                                                    // for the Locus summary: the trait's values as a picture, and the numbers a reader wants before mapping
+  // Page 0.36 (Rob Williams, 1 January 2027): the Locus summary is first a description of the phenotype, and its second part repeated the line above.
+  // "Perhaps what would be non-redundate would be a bit about distribution of the trait values ... What would the ideal overview of the phenotype be
+  // BEFORE mapping (or in our case here AFTER mapping?" The answer drawn here. Before mapping: how many strains, how the values are spread (range, shape,
+  // gaps, outliers), whether the strains differ by more than the error of a strain's mean, and where the parents lie. After mapping: the same values by
+  // the haplotype at the peak. Left, every strain in order of value, with its standard error, colored by its haplotype at the peak; right, by haplotype.
+  const trait = ownTrait(); if (!trait || !shown() || !shown().segments) return null;
+  const letters = lettersAt(orderPlace().bp), colorOf = {}; meta.haplotypes.forEach(h => { colorOf[h.letter] = h.color; });
+  const rows = meta.strains.map(strain => strain[0]).filter(name => trait.values[name] !== undefined).map(name => ({ name: name, value: trait.values[name], se: (trait.se || {})[name], n: (trait.n || {})[name], letter: letters[name] }))
+    .sort((one, two) => one.value - two.value);
+  const count = rows.length; if (count < 4) return null;
+  const others = trait.others || {}, beside = Object.keys(others).map(name => ({ name: name, value: others[name], kind: besideKind(name) }));
+  const values = rows.map(row => row.value), sum = list => list.reduce((total, value) => total + value, 0), mean = sum(values) / count;
+  const variance = sum(values.map(value => (value - mean) * (value - mean))) / (count - 1), sd = Math.sqrt(variance), median = (values[Math.floor((count - 1) / 2)] + values[Math.floor(count / 2)]) / 2;
+  const skew = sd > 0 ? sum(values.map(value => Math.pow((value - mean) / sd, 3))) / count : 0, units = trait.units ? " " + trait.units : "";
+  // the picture
+  const W = 860, H = 236, left = 58, right = 14, top = 26, bottom = 34, gap = 64, plotW = W - left - right, wideA = Math.round((plotW - gap) * 0.62), startB = left + wideA + gap, wideB = W - right - startB;
+  const reach = rows.map(row => [row.value - (row.se || 0), row.value + (row.se || 0)]), low0 = Math.min.apply(null, reach.map(pair => pair[0]).concat(beside.map(row => row.value))), high0 = Math.max.apply(null, reach.map(pair => pair[1]).concat(beside.map(row => row.value)));
+  const span0 = high0 - low0 || Math.abs(high0) || 1, rough = span0 / 5, power = Math.pow(10, Math.floor(Math.log10(rough))), step = [1, 2, 2.5, 5, 10].map(m => m * power).find(size => size >= rough) || rough;
+  const low = Math.floor((low0 - span0 * 0.02) / step) * step, high = Math.ceil((high0 + span0 * 0.02) / step) * step, y = value => top + (high - value) / (high - low) * (H - top - bottom);
+  const decimals = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)) + (String(step / power).indexOf(".") >= 0 ? 1 : 0), tick = value => (Math.abs(value) < step / 1e6 ? 0 : value).toFixed(Math.min(decimals, 6));
+  const parts = ['<svg class="traitPlot" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="The values of ' + escapeHtml(trait.name) + ' by strain">'];
+  for (let value = low; value <= high + step / 1e6; value += step) parts.push('<line x1="' + left + '" y1="' + y(value).toFixed(1) + '" x2="' + (W - right) + '" y2="' + y(value).toFixed(1) + '" stroke="#e3e6ea" stroke-width="1"/><text x="' + (left - 6) + '" y="' + (y(value) + 3.5).toFixed(1) + '" text-anchor="end" class="soft">' + tick(value) + "</text>");
+  parts.push('<text x="' + left + '" y="14" class="head">All ' + count + " strains with a value, in order of value" + escapeHtml(trait.units ? " (" + trait.units + ")" : "") + '</text><text x="' + startB + '" y="14" class="head">By haplotype at the peak</text>');
+  const radius = count > 120 ? 1.8 : count > 60 ? 2.4 : 3.2, dot = (cx, row) => (row.se ? '<line x1="' + cx.toFixed(1) + '" y1="' + y(row.value - row.se).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + y(row.value + row.se).toFixed(1) + '" stroke="#aab2bd" stroke-width="1"/>' : "") +
+    '<circle cx="' + cx.toFixed(1) + '" cy="' + y(row.value).toFixed(1) + '" r="' + radius + '" fill="' + (colorOf[row.letter] || "#e2e4e8") + '" stroke="#444" stroke-width="0.6"><title>' + escapeHtml(row.name + ": " + valueText(row.value) + (row.se ? " \u00b1 " + valueText(row.se) + " (SE)" : "") + (row.n ? ", " + row.n + " animals" : "") + "; haplotype " + (row.letter || "not defined") + " at the peak") + "</title></circle>";
+  rows.forEach((row, at) => parts.push(dot(left + 8 + (wideA - 16) * (count === 1 ? 0.5 : at / (count - 1)), row)));
+  beside.forEach(row => { const at = y(row.value).toFixed(1), name = row.kind >= 0 ? SHORT[row.kind] : row.name;                                  // a parent or an F1: a dashed line across the strains, named at its right end
+    parts.push('<line x1="' + left + '" y1="' + at + '" x2="' + (left + wideA) + '" y2="' + at + '" stroke="#333" stroke-width="0.9" stroke-dasharray="5 3"><title>' + escapeHtml(row.name + ": " + valueText(row.value) + " (a parent or an F1; used in no test)") + '</title></line><text x="' + (left + wideA + 4) + '" y="' + (Number(at) + 3.5) + '" style="font-weight:700">' + escapeHtml(name) + "</text>"); });
+  const groups = [LETTER[0], LETTER[1]].map(letter => ({ letter: letter, rows: rows.filter(row => ((meta.sides || {})[row.letter] || row.letter) === letter) })), rest = rows.filter(row => groups.every(group => group.rows.indexOf(row) < 0));
+  if (rest.length) { const named = rest.map(row => row.letter).filter((letter, at, all) => letter && all.indexOf(letter) === at); groups.push({ letter: named.length === 1 && rest.every(row => row.letter) ? named[0] : "other", rows: rest, third: true }); }
+  groups.forEach((group, which) => { const cx = startB + wideB * (which + 0.5) / groups.length, spread = Math.min(34, wideB / groups.length / 2 - 8);
+    group.rows.forEach((row, at) => parts.push(dot(cx + (group.rows.length === 1 ? 0 : ((at * 7) % 11 - 5) / 5 * spread), row)));
+    if (group.rows.length && !(group.third && group.rows.length < 3)) { const middle = sum(group.rows.map(row => row.value)) / group.rows.length, at = y(middle).toFixed(1);
+      parts.push('<line x1="' + (cx - spread - 8) + '" y1="' + at + '" x2="' + (cx + spread + 8) + '" y2="' + at + '" stroke="#111" stroke-width="1.6"><title>' + escapeHtml("Mean of the strains with " + group.letter + ": " + valueText(middle)) + "</title></line>"); }
+    parts.push('<text x="' + cx + '" y="' + (H - bottom + 16) + '" text-anchor="middle">' + (group.letter === "other" ? "other" : "<tspan font-style=\"italic\" font-weight=\"700\">" + escapeHtml(group.letter) + "</tspan>") + " (" + group.rows.length + ")</text>"); });
+  parts.push('<text x="' + (left + wideA / 2) + '" y="' + (H - bottom + 16) + '" text-anchor="middle" class="soft">lowest value at the left, highest at the right; a bar is one standard error each way</text></svg>');
+  // the numbers, in sentences
+  const said = [count + " strains have a value, from " + valueText(values[0]) + " (" + rows[0].name + ") to " + valueText(values[count - 1]) + " (" + rows[count - 1].name + ")" + units + "; median " + valueText(median) + ", mean " + valueText(mean) + ", standard deviation " + valueText(sd) + "."];
+  const withSe = rows.filter(row => row.se > 0);
+  if (withSe.length >= 5 && variance > 0) { const share = Math.max(0, 1 - sum(withSe.map(row => row.se * row.se)) / withSe.length / variance);
+    said.push("About " + Math.round(100 * share) + "% of the variance among the strain means is difference among strains, and the rest is the error of the means (from the standard errors of " + withSe.length + " strains)" + (share < 0.5 ? ": little to map" : "") + "."); }
+  else said.push("The source gives too few standard errors to say how much of the spread is error.");
+  const animals = rows.map(row => row.n).filter(value => value > 0).sort((one, two) => one - two);
+  if (animals.length >= 5) said.push("A strain's mean is of " + animals[Math.floor((animals.length - 1) / 2)] + " animals (median; " + animals[0] + " to " + animals[animals.length - 1] + ").");
+  said.push(Math.abs(skew) < 0.5 ? "The values are roughly symmetric (skewness " + skew.toFixed(1) + ")." : "The values are skewed to the " + (skew > 0 ? "high" : "low") + " side (skewness " + skew.toFixed(1) + ")" + (Math.abs(skew) >= 1 ? ": see what the check says about the scale." : "."));
+  const parents = beside.filter(row => row.kind >= 0);
+  if (parents.length === 2) { const top2 = Math.max(parents[0].value, parents[1].value), bottom2 = Math.min(parents[0].value, parents[1].value), above = values.filter(value => value > top2).length, below = values.filter(value => value < bottom2).length;
+    said.push(above + (above === 1 ? " strain is" : " strains are") + " above both parents and " + below + " below both" + (above + below > count / 2 ? ". Most strains lie outside the parents. This happens when several loci act in opposite directions, and also when the parents were measured apart from the strains." : ".")); }
+  return { picture: parts.join(""), numbers: said.join(" ") };
+}
 function whatHtml(entry) { return escapeHtml(entry.what || "").replace(/\*([^*<>\s][^*<>]{0,30}?)\*/g, "<i>$1</i>"); }   // what maps at a locus, as HTML. An allele written between asterisks in loci.tsv (*b*, *D*) is set in italics
 function allelesHtml(html) {                                                                       // the family's haplotype letters in italics, in the sentences the page itself writes about them (text that is already safe as HTML)
   const letters = meta.haplotypes.map(h => h.letter).filter(letter => /^[A-Za-z]{1,5}$/.test(letter)).join("|");
@@ -653,7 +706,7 @@ function drawTraitLine() {                                                      
   if (!trait) { line.innerHTML = byHaplotype; return; }
   const score = lodAt(trait, groupsAt(place.bp)), without = meta.strains.filter(strain => trait.values[strain[0]] === undefined).length;
   line.innerHTML = (ordering ? "Strains ordered by <b>" + escapeHtml(trait.name) + "</b>, the highest value at the top; the values are at the right" : byHaplotype + "The values at the right are <b>" + escapeHtml(trait.name) + "</b>, the trait of this locus") + (without && phenotypeOnly() ? " (" + without + (without === 1 ? " other strain has no value and is not drawn" : " other strains have no value and are not drawn") + ": choose Show full set to see " + (without === 1 ? "it" : "them") + ")" : without && !ordering ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value)" : without ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value: at the bottom, in gray)" : "") + ". " +
-    (trait.what ? escapeHtml(trait.what) + ". " : "") + (trait.source ? '<span class="by">' + linked(trait.source) + ".</span> " : "") +
+    (trait === ownTrait() ? "" : (trait.what ? escapeHtml(trait.what) + ". " : "") + (trait.source ? '<span class="by">' + linked(trait.source) + ".</span> " : "")) +
     (score ? escapeHtml(place.words) + ": <b>" + allelesHtml(escapeHtml(lodWords(score))) + "</b>; <span title=\"" + EFFECT_TITLE + "\">" + allelesHtml(escapeHtml(additiveWords(trait, score, false))) + "</span>. " : "") +
     '<span class="by">The row LOD is a simple regression of the strain means on the haplotype (<i>' + LETTER.join("</i> or <i>") + '</i>) at each pattern, with no correction for kinship: a guide for the eye, not a mapping result.</span>';
 }
@@ -1526,8 +1579,12 @@ function drawWords() {                                                          
   $("addList").innerHTML = addListHtml(entry);
   const family = !single && peakPattern >= 0 && ownTrait() ? "At the peak, all " + meta.strains.length + " strains of the family divide: " + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + ". Only some of them have a value for the trait." : "";
   $("divisionLine").hidden = !family; $("divisionLine").innerHTML = family;
-  if (entry.what || entry.source) $("locusFacts").innerHTML = '<details id="factsHere"' + (kept("factsOpen") === false ? "" : " open") + "><summary><b>Locus summary: " + locusLabel(entry) + '</b></summary><span class="facts">' +
-    whatHtml(entry) + (entry.source ? ' <span class="by">(' + linked(entry.source) + ")</span>" : "") + "</span></details>";
+  const own = ownTrait(), overview = traitOverview(entry), record = own && meta.trait_link ? /record (\d+)/.exec(own.source || "") : null;
+  const traitPart = own ? '<span class="facts"><b>The trait.</b> ' + escapeHtml(own.what || own.name) + (/[.!?]$/.test(own.what || "") ? "" : ".") + (own.source ? ' <span class="by">(' + linked(own.source) +
+      (record ? '; <a target="_blank" rel="noopener" href="' + escapeHtml(meta.trait_link.replace("{record}", encodeURIComponent(record[1]))) + '">open the record</a>' : "") + ")</span>" : "") + "</span>" +
+    (overview ? overview.picture + '<span class="facts">' + allelesHtml(escapeHtml(overview.numbers)) + "</span>" : "") : "";
+  if (entry.what || entry.source || own) $("locusFacts").innerHTML = '<details id="factsHere"' + (kept("factsOpen") === false ? "" : " open") + "><summary><b>Locus summary: " + locusLabel(entry) + "</b></summary>" + traitPart +
+    (entry.what || entry.source ? '<span class="facts">' + (own ? "<b>The locus.</b> " : "") + whatHtml(entry) + (entry.source && !(own && own.source === entry.source) ? ' <span class="by">(' + linked(entry.source) + ")</span>" : "") + "</span>" : "") + "</details>";
 }
 function overlapping(chromosome, from, to, except) {                                               // every locus of the page that shares some of this stretch (Mb)
   return meta.loci.filter(entry => entry.name !== except && entry.chromosome === chromosome && entry.start / 1e6 < to && entry.end / 1e6 > from).sort((one, two) => one.start - two.start);
