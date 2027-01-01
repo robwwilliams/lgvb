@@ -160,8 +160,8 @@
   th .hide { visibility: hidden; margin-left: 4px; padding: 0 3px; border-radius: 3px; font-weight: normal; color: #cfe0f0; cursor: pointer; }
   th:hover .hide { visibility: visible; } th .hide:hover { background: #fff; color: #33638f; }
   th.founder.first { z-index: 4; padding-top: 26px; } th.founder:not(.first) { padding-top: 26px; }
-  #paintSwitch { position: absolute; top: 3px; left: 2px; display: flex; justify-content: center; gap: 2px; font-size: 10.5px; white-space: nowrap; }
-  #paintSwitch button { border: 1px solid #cfe0f0; background: transparent; color: #fff; padding: 1px 6px; border-radius: 9px; font-size: 10.5px; cursor: pointer; }
+  #paintSwitch { position: absolute; top: 3px; left: 0; width: 200%; display: flex; justify-content: center; gap: 5px; font-size: 10.5px; white-space: nowrap; }   /* centered over the two founders' columns (page 0.32) */
+  #paintSwitch button { border: 1px solid #cfe0f0; background: transparent; color: #fff; padding: 1px 8px; border-radius: 9px; font-size: 10.5px; cursor: pointer; min-width: 58px; }
   #paintSwitch button.on { background: #fff; color: #33638f; font-weight: bold; }
   #pickBar { position: fixed; left: 16px; bottom: 16px; z-index: 39; background: #fffbea; border: 1px solid #e8b400; border-radius: 6px; padding: 8px 12px; box-shadow: 0 3px 12px rgba(0,0,0,.18); font-size: 13.5px; max-width: calc(100vw - 520px); min-width: 260px; }
   #pickBar button { margin: 0 4px; } #pickBar .key { color: var(--soft); font-size: 12px; display: block; margin-top: 4px; }
@@ -780,6 +780,12 @@ function alleleText(row, which) {                                               
   return allele;
 }
 function otherAlleles(row) { if (row.rests && !row.large) return row.prior; const others = []; row.alleles.forEach(allele => { if (allele !== row.ref && others.indexOf(allele) < 0) others.push(allele); }); return others.join(","); }
+function refAltTitle() {                                                                          // the hint of the button Ref / Alt: what the two words mean, and which genome the reference is
+  // Page 0.32 (Rob Williams, 1 January 2027): "'same as ref?' is a bit too informal and long ... only makes sense if you know what genome is Ref."
+  const is = (meta.reference || {}).is || "", first = [0, 1].find(which => is.indexOf(FOUNDER[which]) >= 0);
+  return "Color each cell by its allele, not by its base. Ref (white): the allele of the reference genome. Alt (blue): any other allele. The reference genome, " + meta.assembly + ", is " + (is || "the assembly named") + "." +
+    (first !== undefined ? " So the " + SHORT[first] + " column is Ref at almost every site, and the color shows where " + SHORT[1 - first] + " differs." : " A founder's column is blue wherever that founder differs from it.");
+}
 function effectWords(effect) { return String(effect).replace(/_/g, " ").replace(/&/g, ", "); }
 function partOf(row) {                                                                             // the part of a gene that a variant lies in, read from the words of its function: exon (with UTRs and splice sites), intron, or between genes
   const effect = String(row.effect || "").toLowerCase();
@@ -1040,7 +1046,7 @@ function drawTableNow() {
         const first = column === founderColumns[0], founder = meta.haplotypes[column.founder];
         return '<th class="founder' + (first ? " first" : "") + '" title="' + escapeHtml(founder.parent + ": the " + founder.letter + " haplotype") + '">' +
                (first ? '<span id="paintSwitch"><button data-paint="base" title="Color each cell by its base: A, C, G or T"' + (byBase ? ' class="on"' : "") + ">A C G T</button>" +
-                        '<button data-paint="allele" title="Color each cell by whether it carries the same allele as the reference genome, ' + escapeHtml(meta.assembly) + '"' + (byBase ? "" : ' class="on"') + ">same as ref?</button></span>" : "") +
+                        '<button data-paint="allele" title="' + escapeHtml(refAltTitle()) + '"' + (byBase ? "" : ' class="on"') + ">Ref / Alt</button></span>" : "") +
                SHORT[column.founder] + hide + "</th>";
       }
       return '<th data-sort="' + column.id + '">' + column.label.replace("|", '<br><span class="unit">') + (column.label.indexOf("|") >= 0 ? "</span>" : "") + (sortBy === column.id ? (descending ? " &#9660;" : " &#9650;") : "") + hide + "</th>";
