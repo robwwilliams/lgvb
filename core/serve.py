@@ -76,7 +76,7 @@
 #        LGVB_FAMILY=<the family's folder> python3 serve.py qc   to write QC_report.txt and stop.
 #        In a family's package the family's files lie beside this program, in the folder browser: there  python3 browser/serve.py  is enough.
 #
-import datetime, http.server, json, math, os, pathlib, re, shutil, sqlite3, sys, urllib.error, urllib.parse, urllib.request, webbrowser
+import datetime, http.server, io, json, math, os, pathlib, re, shutil, sqlite3, sys, urllib.error, urllib.parse, urllib.request, webbrowser, zipfile
 from html import unescape
 
 if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. You have %s." % sys.version.split()[0])
@@ -85,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.44, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.45, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -524,12 +524,23 @@ def setFacts(folder=None):
                 if found and found.group(1).strip().lower() in SET_KEYS and not facts[SET_KEYS[found.group(1).strip().lower()]]: facts[SET_KEYS[found.group(1).strip().lower()]] = found.group(2).strip()[:200]
         facts["date_from"] = "the set's own note" if facts["date"] else "the day loci.tsv was last saved"
         facts["date"] = shortDate(facts["date"]) if facts["date"] else datetime.datetime.fromtimestamp(os.path.getmtime(table)).strftime("%d%b%Y")
+        report, tables = os.path.join(folder, "QC_report.txt"), [os.path.join(folder, name) for name in ("loci.tsv", "traits.tsv") if os.path.exists(os.path.join(folder, name))]
+        facts["report_older"] = bool(tables) and (not os.path.exists(report) or os.path.getmtime(report) < max(os.path.getmtime(path) for path in tables))   # page 0.45: the check was written before the tables last changed
         facts["rows"] = max(0, rows - 1)                                               # the lines that are not notes, less the line of column names
     except OSError: pass
     return facts
 
 
 def setName(): return setFacts()["name"][:120]
+
+
+def setArchive():
+    """The set in use as one ZIP file, for the page's button Export this set: its tables as they are now, and the report of the check."""
+    held, inside = io.BytesIO(), re.sub(r"[^A-Za-z0-9._-]+", "_", setName() or "set").strip("_") or "set"
+    with zipfile.ZipFile(held, "w", zipfile.ZIP_DEFLATED) as bundle:
+        for name in SET_FILES:
+            if os.path.exists(os.path.join(SET_FOLDER, name)): bundle.write(os.path.join(SET_FOLDER, name), inside + "/" + name)
+    return held.getvalue()
 
 
 def connectTraits(): return sqlite3.connect(pathlib.Path(os.path.abspath(TRAITS_PATH)).as_uri() + "?mode=ro", uri=True)
@@ -1011,6 +1022,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif parts.path == "/api/locus_packet": body, kind = sendable(locusPacket(query)), "application/json"
             elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
             elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
+            elif parts.path == "/set/export.zip": body, kind = setArchive(), "application/zip"   # page 0.45
             elif parts.path.startswith("/set/") and parts.path[5:] in SET_FILES and os.path.exists(os.path.join(SET_FOLDER, parts.path[5:])):   # the set's own files, to read or to save
                 kind = "text/plain; charset=utf-8"
                 with open(os.path.join(SET_FOLDER, parts.path[5:]), "rb") as text: body = text.read()

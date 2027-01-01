@@ -78,7 +78,7 @@
   .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; align-items: end; }
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
   .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
-  #packetRow { margin: 8px 0; } #packetRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; }   /* page 0.38: the locus as one file for a tool that dissects it */
+  #packetRow, #setRow { margin: 8px 0; } #packetRow .by, #setRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; } #exportsBody { margin: 4px 12px 10px; } #exportsNote { font-weight: 400; color: var(--soft); margin-left: 10px; }   /* page 0.38: the locus as one file for a tool that dissects it */
   #addClose { float: right; margin: 0 0 6px 14px; }
   #gnWay { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #d8dee6; } #gnFound { margin-top: 6px; } #gnFound .look { color: #c2410c; font-weight: 700; } #gnFound .sound { color: #166534; font-weight: 700; }
   #gnFound ul { margin: 2px 0 4px 20px; } #gnFound table { margin: 6px 0; } #gnFound input.gnName { width: 250px; }
@@ -312,9 +312,12 @@
     <div id="alsoHere" hidden></div>
     <div id="locusFacts"></div>
     <div id="addList"></div>
-    <div id="packetRow" hidden><button id="packet" class="quiet" title="Save one file with everything this page holds about the locus: the trait with its values and its check, every strain's haplotype and the LOD across the stretch, the crossovers, the genes, every variant, and the other traits that map here, with a margin of 0.5 Mb on each side. The file is made for a tool that goes on from the locus to the gene, such as the Locus-Gene Dissector; it also lists what it does not hold.">Export locus for dissection</button> <span class="by" id="packetSays">one file for the Locus-Gene Dissector: the trait and its check, the scan, the crossovers, the genes and every variant, with 0.5 Mb on each side</span></div>
     <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
     <details id="browse"><summary><b>Browse all loci by chromosome</b></summary><div id="browseBody"></div></details>
+    <details id="exports"><summary><b>Export</b><span id="exportsNote">the locus for dissection, or the whole set</span></summary><div id="exportsBody">
+      <div id="packetRow" hidden><button id="packet" class="quiet" title="Save one file with everything this page holds about the locus: the trait with its values and its check, every strain's haplotype and the LOD across the stretch, the crossovers, the genes, every variant, and the other traits that map here, with a margin of 0.5 Mb on each side. The file is made for a tool that goes on from the locus to the gene, such as the Locus-Gene Dissector; it also lists what it does not hold.">Export locus for dissection</button> <span class="by" id="packetSays">one file for the Locus-Gene Dissector: the trait and its check, the scan, the crossovers, the genes and every variant, with 0.5 Mb on each side</span></div>
+      <div id="setRow"><button id="setExport" class="quiet" title="Save one ZIP file with the set's own tables as they are now, loci added from this page included: loci.tsv, traits.tsv and the report of the check (QC_report.txt)">Export this set</button> <span class="by" id="setExportSays"></span></div>
+    </div></details>
     <div id="detailBox">
       <h2 class="section">Strains and their haplotypes</h2>
       <div id="detailHead"><span id="detailTitle"></span>
@@ -425,6 +428,18 @@ async function ask(path) { const reply = await fetch(path); return reply.json();
 // ---- Names and numbers, as they are written ---------------------------------------------------------------------------------------------
 function displayName(name) { return String(name).replace(/\s*\(Chr\s*[0-9XY]+\)\s*$/, ""); }       // "Cd36 (Chr 4)" is said as "Cd36 on Chr 4"
 function locusLabel(entry) { return escapeHtml(displayName(entry.name)); }                         // a locus's name as HTML. Gene symbols are upright from page 0.22 (Rob Williams, 1 January 2027: "I do not think we need to italicize gene symbols as it reduces legibility"); alleles are in italics
+async function exportSet() {                                                                       // the set in use as one ZIP file: its two tables as they are now, and the report of the check (page 0.45)
+  // Rob Williams, 1 January 2027: the export "could become a very similar tabbed section at the bottom that would allow more export functions (e.g., whole new set after additions)".
+  const button = $("setExport"); button.disabled = true;
+  try {
+    const reply = await fetch("/set/export.zip"); if (!reply.ok) throw new Error("the program answered " + reply.status);
+    const today = new Date(), stamp = String(today.getDate()).padStart(2, "0") + today.toLocaleString("en-US", { month: "short" }) + today.getFullYear();
+    const name = String(meta.qtl_set || meta.family).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") + "_" + stamp + ".zip";
+    const link = document.createElement("a"); link.href = URL.createObjectURL(await reply.blob()); link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    $("setExportSays").textContent = "Saved as " + name + ", in your browser's downloads folder: " + meta.loci.length + (meta.loci.length === 1 ? " locus" : " loci") + ", with the set's traits and the report of the check.";
+  } catch (error) { $("setExportSays").textContent = "The file could not be made: " + String(error); }
+  finally { button.disabled = false; }
+}
 async function exportPacket() {                                                                    // the locus in view as one file, for a tool that goes on to the gene (page 0.38)
   // Rob Williams, 1 January 2027: "When we export a locus we will be exporting it to a tool like the LGD for dissection. I wonder if we want to make that
   // connect explicit". The program makes the packet (/api/locus_packet), so a tool that asks the program gets the same file as this button.
@@ -1580,6 +1595,8 @@ function drawSourceLine() {                                                     
     " Click to open loci.tsv, the set's table of loci: its first lines say more. How_to_Add_Your_Own_Loci says how to make your own set.";
   const setLink = meta.qtl_set ? (hasFile("loci.tsv") ? '<a href="/set/loci.tsv" target="_blank" title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</a>" : '<span title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</span>") : "";
   const set = meta.qtl_set ? " &middot; QTL set: " + setLink + (hasFile("traits.tsv") ? ' (<a href="/set/traits.tsv" target="_blank" title="The set\'s table of traits: one column a trait, one row a strain">traits</a>' + (hasFile("QC_report.txt") ? ', <a href="/set/QC_report.txt" target="_blank" title="The check of every locus of the set and its trait">check</a>' : "") + ")" : "") : "";
+  $("setExportSays").textContent = "one ZIP file with the set's tables as they are now, loci added from this page included: loci.tsv, traits.tsv and QC_report.txt." +
+    (facts.report_older ? " The report of the check is older than the tables: write it again before you share the set (How_to_Add_Your_Own_Loci says how)." : "");
   $("setBeside").innerHTML = (meta.qtl_set ? "set " + setLink + " &middot; " : "") + meta.loci.length + (meta.loci.length === 1 ? " locus" : " loci") + (facts.date ? " &middot; " + escapeHtml(facts.date) : "");
   $("sourceLine").innerHTML = "The alleles of the two founders of the " + escapeHtml(meta.family) + " family of " + escapeHtml(meta.species_plural || meta.species) + ", and the haplotypes of its " + meta.strains.length + " strains, at " + meta.loci.length + " loci and at any gene or stretch of the genome. " +
     "Positions are in megabases (Mb: millions of DNA bases) on " + escapeHtml(meta.species) + " genome assembly " + escapeHtml(assembly) + ". " + census + " &middot; " + documents + behind + set;
@@ -1939,7 +1956,7 @@ async function start() {
   $("zoomOut").addEventListener("click", () => { const s = shown(), size = s.to - s.from; setWindow(Math.max(1, s.from - size), s.to + size); });
   $("panLeft").addEventListener("click", () => { const s = shown(), size = s.to - s.from, from = Math.max(1, s.from - size / 2); setWindow(from, from + size); });
   $("panRight").addEventListener("click", () => { const s = shown(), size = s.to - s.from, to = Math.min(view.length, s.to + size / 2); setWindow(to - size, to); });
-  $("packet").addEventListener("click", exportPacket);
+  $("packet").addEventListener("click", exportPacket); $("setExport").addEventListener("click", exportSet);
   rowsSet = kept("rowsSet") === "full" ? "full" : "phenotype"; $("rowsSet").value = rowsSet;
   $("rowsSet").addEventListener("change", () => { rowsSet = $("rowsSet").value; keep("rowsSet", rowsSet); if (view) drawTracks(); });
   $("order").addEventListener("change", () => {                                                    // the order of the strains' rows; "Values I paste" opens the box and changes nothing yet
