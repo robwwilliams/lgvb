@@ -1,32 +1,55 @@
 # LGVB: the Locus & Genome Variant Browser
 
-A companion browser for a QTL mapping paper. You give it the loci your paper mapped and the sequence differences among the founders of your population. It gives you one self-contained HTML page that shows, locus by locus, which founder carries which variant, and a local server that answers the same question for any gene or region in the genome.
+Written by Claude (Fable 5.2 and Opus 5.5) and Rob Williams at the University of Tennessee Health Science, Memphis. Updated 1 January 2027.
 
-The page needs no network and no install. The whole genome needs Python 3 and one SQLite file.
+LGVB is a companion browser for gene mapping studies, and runs on your own computer. Open a locus and you see which founder strain carries which sequence variant. From there you can pick out, and rank, the differences most likely to explain your trait.
 
-Written by Claude (Fable 5.2 and Opus 5.5) for Rob Williams at the University of Tennessee Health Science, Memphis. Treat everything it shows as a claim to validate before publication: `MANUAL.md` has a section, *Checks you can run yourself*, that says how.
+Here is what you can do with LGVB:
 
-## What it looks like
+- **Explore our loci, or swap in your own.** Each version comes loaded with published loci. Adding the loci of your own study takes one small table.
+- **Look anywhere else in the genome.** Type a gene or a stretch of a chromosome, and the same view opens there.
+- **See what else maps nearby.** For the BXD family of mice, the new version lists other published traits that map close to your locus.
+- **Adapt the code.** Mouse families are here today, and the HXB/BXH family of rats is next. Forking the code for another species or population should be easy. Please send us suggestions.
 
-One locus of the UM-HET3 family. The strip under the controls is the genome of the interval, one row per founder, colored by which founders share a haplotype in each 100 kb bin.
+## What you need
+
+To browse the loci that come loaded, a web browser is enough. The page is one self-contained file: no network and no install.
+
+To look anywhere in the genome, you also need Python 3 and one SQLite file on your computer.
+
+## Please check before you publish
+
+We do our best to list sequence variants correctly, both the well validated and the merely likely. Even so, please confirm any variant that matters to your conclusions before you publish. The section *Checks you can run yourself* in [`MANUAL.md`](MANUAL.md) shows how.
+
+## What LGVB looks like
+
+These pictures come from the version for the mouse UM-HET3 and BXD families. That version is loaded with the *Vita* loci from a 2026 paper on the genetics of mortality in the UM-HET3 family ([doi:10.1038/s41586-026-10407-9](https://doi.org/10.1038/s41586-026-10407-9)), and with loci mapped in the BXD family.
+
+The page opens on the *Vita2b* locus. Under the Selection tools at the top, the colored stripes show the haplotypes across the locus: one row for each founder strain, in bins of 100 kb. Founders with the same color in a bin share a haplotype there.
 
 ![A Vita locus in the UM-HET3 family](images/lgvb_umhet3_locus.jpg)
 
-Every variant of the interval, with the allele each founder carries, its consequence for the protein, and phyloP and SIFT scores.
+Below the stripes comes the table of variants. Each row is one variant, with the allele that each founder carries, the consequence for the protein, and phyloP and SIFT scores.
 
 ![The variant table](images/lgvb_variant_table.jpg)
 
-The same locus in the BXD family, where only two founders segregate and the question becomes which 100 kb bins differ at all.
+Here is the same locus in the BXD family. Only two founders are involved, so the question becomes simpler: which 100 kb bins differ at all?
 
 ![The BXD view](images/lgvb_bxd_view.jpg)
 
-## The common core (new, 1 January 2027)
+## The new version: one page for every family
 
-The folder [`core/`](core/) holds a newer page and program that name no family: one page and one program for every family of every species, with a family's own words and data beside them. It runs the mouse BXD family as its example, and adds a check of every trait, a list of the traits that map at a place, and rows for recombination hotspots and crossovers. See [`core/README.md`](core/README.md). The page in this top folder is the older one and still has more kinds of variant.
+The folder [`core/`](core/) holds a newer page and program that work for any family of any species. Each family brings a small settings file and a database, and the page and program stay the same. The mouse BXD family is the worked example. New in this version:
 
-## The instance in this repository
+- a check of every trait you look at (outliers, scale, thresholds by permutation),
+- a list of other published traits that map close to your locus,
+- rows for recombination hotspots and for the family's own crossovers.
 
-The code here is configured for two mouse families:
+[`core/README.md`](core/README.md) says how to start. The page in this top folder is the older one, and still shows more kinds of variant.
+
+## The mouse version in this repository
+
+The code in this top folder is set up for two mouse families:
 
 - **UM-HET3**, the four-way cross used by the NIA Interventions Testing Program. Its four founders are BALB/cByJ, C57BL/6J, C3H/HeJ and DBA/2J. The loci are the 59 *Vita* and *Soma* loci of Arends et al. 2026, *Nature* 654:437.
 - **The BXD family**, whose two founders are C57BL/6J and DBA/2J, with 35 draft loci.

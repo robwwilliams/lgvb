@@ -23,7 +23,7 @@ The page opens in your browser and covers 94 loci: the 59 of UM-HET3 mice and 35
 6. Open `http://127.0.0.1:8765/` in your browser. The line under the page's title should end "The database is behind this page ...".
 7. To stop, press Ctrl-C in the Terminal window, or close it.
 
-If the program stops while the page is open, the page cannot fetch new loci or genes. It then says so in a red box under the controls; start the program again and click **Go**.
+If the program stops while the page is open, the page cannot fetch new loci or genes. It then says so in a red box under the Selection tools; start the program again and click **Go**.
 
 - **Python 3 on a Mac:** the first time, macOS may offer to install its "command line developer tools". Accept, wait, and repeat step 5.
 - **On Windows:** install Python 3 from python.org and type `py code\5_serve.py` in step 5. This has not been tested on Windows.
@@ -892,7 +892,7 @@ Step 6, `6_lift_to_grcm39.py`, makes it from the mm10 file and the GRCm39 genome
   - **On the page:** a badge after the gene's name, dark green if the gene (or an ortholog) is in GenAge, light green for the other resources only; point at it for the entries. Function has two new choices: *In a gene of GenAge (HAGR)* and *In any aging-related gene (HAGR)*. The list is `data/aging.js`, built by step `2l_add_aging_genes.py`.
   - **Database 5.6** adds the same list as table `aging_gene` (symbol, resource, build, release date, source species and symbol, via, detail, reference). The browser does not need it; it is for SQL.
 - **Version 23.11, 13 December 2026.** Stage 1 of an agent-ready browser (`notes/Plan_VB_Agent_Ready_13Dec2026_v1.1.md` in the repository), for newcomers as well as experts. Rob: "Imagine a VB that has to support 1000 QTLs. The pull-down then will fail"; "if I am looking around the Vita2b locus I want to know if there is any signal there in the BXDs almost as an ALERT"; and of a search box, "That will work for a domain expert, but how about for a newbie?"
-  - **New here? Start with a question.** Seven questions above the controls (open on a first visit). Each sets the page, says what to look at and what to try next, and flashes the place to look; words such as LOD, T-age, founders and haplotype show their meaning on hover. The question on the BXD family comes last, as extra credit.
+  - **New here? Start with a question.** Seven questions above the Selection tools (open on a first visit). Each sets the page, says what to look at and what to try next, and flashes the place to look; words such as LOD, T-age, founders and haplotype show their meaning on hover. The question on the BXD family comes last, as extra credit.
   - **One search box.** The gene box also takes a locus name (Vita2b, BXD Vita1a), and its suggestions list loci before genes.
   - **An alert under the locus line.** It names every locus of the other cross that overlaps the one in view ("BXD signal here too"), and loci of the same cross ("Also here"), with how many Mb they share. A click goes there, switching the cross.
   - **Browse all loci by chromosome.** Under the locus title: every locus of a chromosome, of both crosses, as bars to scale.
