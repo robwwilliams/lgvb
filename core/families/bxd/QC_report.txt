@@ -1,10 +1,10 @@
-QC_report.txt - the check of every locus that names a trait (written by: python3 browser/serve.py qc)
-1 January 2027 13:25; database BXD_variants_v0.2_GRCm38.sqlite; BXD
+QC_report.txt - the check of every locus that names a trait (written by the page's program: serve.py qc)
+1 January 2027 16:21; database BXD_variants_v0.2_GRCm38.sqlite; BXD
 Each trait is one value a strain. LOD: simple regression of the values on the haplotype at the locus's peak, with no correction for kinship.
 The rules and the numbers that trip them are at the top of browser/qc.py.
 This check cannot detect: how many traits were examined before this one was chosen; effects of batch, sex, age and litter; animals that were not the labeled strain; and relatedness among strains. Map the trait with a mixed model (GEMMA in GeneNetwork) before you report a locus.
 
-4 loci checked: 2 with no warnings, 2 with warnings.
+5 loci checked: 3 with no warnings, 2 with warnings.
 
 Cdm, cadmium and the testis (Chr 3)  |  trait: Cadmium, testis  |  test: a scan of the genome
   Result: no warnings
@@ -23,6 +23,16 @@ Gabra2 (Chr 5): no trait is named, so nothing was checked.
 Gpnmb (Chr 6): no trait is named, so nothing was checked.
 
 Hc (Chr 2): no trait is named, so nothing was checked.
+
+Lifespan on a high-fat diet, an example with full data (Chr 1)  |  trait: Lifespan, high fat  |  test: a scan of the genome
+  Result: no warnings
+  84 strains have a value. At the locus, 38 strains have haplotype B and 45 have haplotype D.
+  No outliers were found among all strains or within the haplotype groups at the locus (rule: robust z above 3.5 and at least halfway to the other group, or closer to the other group than to its own).
+  LOD at the locus by scale: as given 4.5; log2 4.2; square root 4.4; ranks 3.8.
+  Scale: the standard errors do not increase with the means (skewness -0.2), so keep the present scale.
+  Genome-wide thresholds from 1000 permutations (the values were shuffled among the strains and tested at 3684 patterns): LOD 3.8 for P = 0.05, 3.4 for P = 0.10 and 2.3 for P = 0.63. The locus has LOD 4.5 (-log10 P of a single test: 5.1): significant (at or above the threshold for P = 0.05); genome-wide P 0.025.
+  When each strain is removed in turn, the LOD ranges from 4.1 (without BXD13) to 4.9 (without BXD170).
+  This locus has the highest LOD of this trait in the genome.
 
 Myo5a, dilute (Chr 9)  |  trait: Coat color  |  test: a scan of the genome
   Result: 1 warning

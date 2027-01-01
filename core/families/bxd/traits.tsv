@@ -8,6 +8,7 @@
 #
 # The five columns below are copied without change from GeneNetwork's public pages by step 3c of the mouse browser (31 December 2026).
 # The column Cadmium, testis was added on 1 January 2027: the values of record 13036 as GeneNetwork gives them (26 strains; Dalton and colleagues 2000).
+# Rows for the parents (C57BL/6J, DBA/2J) and the F1 hybrids (B6D2F1, D2B6F1) were added on 1 January 2027 from the same GeneNetwork records: the page draws them among the strains and uses them in no test.
 #
 strain	Coat color	Lifespan, chow	Lifespan, chow [SE]	Lifespan, chow [N]	Lifespan, high fat	Lifespan, high fat [SE]	Lifespan, high fat [N]	Retinal ganglion cells	Cerebellum weight	Cerebellum weight [SE]	Cadmium, testis
 what	Skin, pigmentation: Hair coat color, ordinal scale version 2 where black=4, grey=3, brown=2, dba dilute=1 (updated 2016) [color intensity]	Aging, metabolism: Lifespan, mean longevity of females on standard chow diet (Envigo Teklad LM-485 7912, 17% calories from fat (fatty acids comprise 0.8% saturated, 1.3% monounsaturated and 2.9% polyunsaturated fats), 25% from protein, 58% from carbohydrates, caloric content of 3.1 kcal/g) at UTHSC on a 12 hr light cycle in polypropylene cages (145 in2) with up to 10 animals/cage, Harlan Teklad 7087 soft cob bedding (updated Dec 2024 at n deaths = 1056) [days]			Aging, metabolism: Lifespan, mean longevity of females at UTHSC on high fat diet (HFD, Envigo Teklad TD06414, 60.3% calories from fat (fatty acid profile comprises 37% saturated, 47% monounsaturated, 16% polyunsaturated fats), 18.4% from protein, 21.3% from carbohydrates caloric content of 5.1 kcal/g), 12 hr light cycle in polypropylene cages (145 sq-in with up to 10 animals/cage, Harlan Teklad 7087 soft cob bedding), 12 hr light cycle with up to 10 animals/cage, updated Dec 2024 (n = 896) [days]			Central nervous system, morphology, eye, visual system: Retinal ganglion cell number residuals, unilateral, corrected for variation in brain and body size, sex, and age [residual n x10^3]	Central nervous system, morphology: Cerebellum weight, whole, bilateral in adults of both sexes [mg]		Reproductive system, toxicology: Cadmium toxicity (0.03 mM/kg CdCl2 subcutaneous in 0.1 ml), susceptibility to cadmium-induced testicular necrosis at 48 hrs, recessive cadmium resistance locus cdm (Slc39a8) [-1= resistant, 1 = susceptible]
@@ -211,3 +212,7 @@ BXD217	4
 BXD218	4										
 BXD219	4										
 BXD220	1										
+C57BL/6J	4	803	28.24		704	21		-4.5			-1
+DBA/2J	1	637	24.97		646	21.97		4.5			1
+B6D2F1	4	765	72.5		644	46.22					
+D2B6F1	4	771	54.07		838	70.82					
