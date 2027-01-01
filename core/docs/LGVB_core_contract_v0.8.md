@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.7, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.8, 1 January 2027 (0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -102,9 +102,26 @@ One rule changed on meeting a second family, and the file's header says so: a sp
 
 ## Several sets of loci for one family (0.7, page 0.40)
 
-A set is a folder with `loci.tsv`, `traits.tsv` and, once the check has been written, `QC_report.txt`. The family's own folder holds the first set. `family.json` may name more under `"sets"`, each a folder (given from the family's folder, or in full). The page then offers **Change set** in the bar *Summary table of all loci*; the program reads the other folder's files, writes nothing, and the page loads again. The same bar has **Add loci**: it explains that a locus is one line of `loci.tsv` and gives the line for the stretch in view, to copy. The program does not write into a set's tables. The choice of set belongs to the running program: every open tab of that program shows the same set.
+A set is a folder with `loci.tsv`, `traits.tsv` and, once the check has been written, `QC_report.txt`. The family's own folder holds the first set. `family.json` may name more under `"sets"`, each a folder (given from the family's folder, or in full). The page then offers **Change set** in the bar *Summary table of all loci*; the program reads the other folder's files, writes nothing, and the page loads again. The same bar has **Add loci**: it explains that a locus is one line of `loci.tsv` and gives the line for the stretch in view, to copy. The program writes into a set's tables only when the user presses **Add to this set** (next section), and at no other time. The choice of set belongs to the running program: every open tab of that program shows the same set.
 
 A set says what it is in notes at the top of its `loci.tsv`: `# QTL set:`, `# Made by:`, `# Date:`, and if wished `# Version:` and `# Made with:`. The page shows the name, the number of loci and the date beside the word Locus; the opened bar gives the set's facts in full (from page 0.41 the bar itself does not repeat the name), and the name there links to the table (`/set/loci.tsv`; also `/set/traits.tsv` and `/set/QC_report.txt`).
+
+## A trait read from GeneNetwork, mapped, and added to the set (0.8, page 0.43)
+
+The box **Add loci** has two ways. *By hand* gives the line for the stretch in view, to copy into `loci.tsv`. *From GeneNetwork* is offered when `family.json` has `trait_link`, the address of a trait's public page at genenetwork.org with `{record}` where the record's number goes.
+
+1. The user gives the number of a published record and presses **Read and map**. The program reads that one page (`/api/gn_record?record=`). It keeps the values of the family's strains, their standard errors and numbers of animals where the page has them, and the parents and F1 hybrids beside. It reads from no other place.
+2. The program maps the trait on the strain distribution patterns with the check's own LOD, from strain means. On each chromosome a locus is the stretch round the highest pattern in which the LOD stays within 1.5 of that height. The box shows the highest locus of the genome and up to two more with a LOD of 3 or more, with the check of the trait at the highest one and the LOD that chance reaches in 5% of scans.
+3. The user names a locus and presses **Add to this set** (`POST /api/add_locus`). The program adds one line to the set's `loci.tsv` and, if they are not there yet, the trait's columns to its `traits.tsv` (values, `[SE]`, `[N]`, and rows for the parents and F1). Before it writes, it puts a copy of each table as it was in the set's folder `history`. No copy is ever written over. The page loads again with the new locus in view, and the check of the trait is shown there as for any locus.
+
+Limits. A record that needs a login gives no values this way: that needs GeneNetwork's API with the user's own token, which the program does not hold. The LOD is a quick one: map the trait in GeneNetwork with a mixed model before relying on a locus. `QC_report.txt` is not written again by an addition: run the check for the whole set before sharing it.
+
+Safety. A request that changes anything (`/api/use_set`, `/api/add_locus`) is taken only from the program's own page: it must be sent as JSON and, if it names an origin, the origin must be this program. The program writes only `loci.tsv`, `traits.tsv` and the folder `history` of the set in use.
+
+## Two smaller points of the page (0.8)
+
+- **The two ends of a gene (page 0.42).** With `strand` of `+` or `-` in the table `gene`, a gene's bar carries 5′ at the end where transcription starts and an arrowhead at its 3′ end, and the locus line says where the peak lies with respect to the nearest gene that has coding sequence.
+- **Trait values beside the strains (page 0.44).** The largest value of a column is written with four digits in all and every other value with the same number of decimals, in a monospace font. A column whose values reach a million is written in thousands, millions or billions, and its heading says so.
 
 ## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
 

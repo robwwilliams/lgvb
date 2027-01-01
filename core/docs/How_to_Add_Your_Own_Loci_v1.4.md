@@ -1,6 +1,6 @@
 # How to add your own loci to a Locus & Genome Variant Browser
 
-Version 1.3, 1 January 2027 (the notes that say who made a set and when; 1.2 added rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
+Version 1.4, 1 January 2027 (the short way for a published record of GeneNetwork: the page reads it, maps it and adds it; 1.3 added the notes that say who made a set and when; 1.2 added rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
 
 ## What this is for
 
@@ -32,6 +32,10 @@ We assume you will do this with an AI assistant. The section "Working with an AI
 ## Route A: a trait that is already in GeneNetwork
 
 Use this when the strain means are a record of GeneNetwork (genenetwork.org), such as a published phenotype or the expression of a gene.
+
+**The short way, for a published phenotype.** On the page, open *Summary table of all loci* and press **Add loci**. Under *From GeneNetwork*, type the record's number and press **Read and map**. The program reads the record's public page, maps the trait on the strains' haplotypes, and shows the loci it finds, with the check of the trait. Read the check. If the locus is worth keeping, give it a name and press **Add to this set**. The program adds one line to `loci.tsv` and the trait's columns to `traits.tsv`, and first puts a copy of both tables in the set's folder `history`. The page then opens the new locus. Afterwards, open `loci.tsv` and improve the sentence in the column `what`: it holds the record's description, and you know better what maps there.
+
+This way does not work for a record that needs a login, for the expression of a gene, or for data of your own. For those, follow the steps below.
 
 1. **Find the record** and write down its ID and its data set. Take the strain means from the record's own page. Take the standard errors and the numbers of animals too if the record gives them.
 2. **Add a column to `traits.tsv`.** The first row is the trait's name. Then one value for each strain. Put the standard errors in a column named as the trait with ` [SE]` after it, and the numbers of animals in one with ` [N]`.

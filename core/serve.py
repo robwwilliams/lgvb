@@ -76,7 +76,8 @@
 #        LGVB_FAMILY=<the family's folder> python3 serve.py qc   to write QC_report.txt and stop.
 #        In a family's package the family's files lie beside this program, in the folder browser: there  python3 browser/serve.py  is enough.
 #
-import datetime, http.server, json, math, os, pathlib, re, sqlite3, sys, urllib.parse, urllib.request, webbrowser
+import datetime, http.server, json, math, os, pathlib, re, shutil, sqlite3, sys, urllib.error, urllib.parse, urllib.request, webbrowser
+from html import unescape
 
 if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. You have %s." % sys.version.split()[0])
 
@@ -84,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.42, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.44, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -591,6 +592,8 @@ def status():
         info = dict(connectTraits().execute("SELECT key, value FROM build_info"))
         answer["traits_at_places"] = {"database": os.path.basename(TRAITS_PATH), "records": int(info.get("records", 0)), "built": info.get("built", ""), "floor": HERE_FLOOR}
     answer["page_version"] = PAGE_VERSION
+    answer["can_import"] = canImport()                                                 # page 0.43: whether the box Add loci can read a record from GeneNetwork, and whether the set's tables can be written
+    answer["set_writable"] = os.path.exists(LOCI_FILE) and os.access(LOCI_FILE, os.W_OK) and os.access(SET_FOLDER, os.W_OK)
     answer["haplotypes"] = [{"letter": founder["letter"], "parent": founder["name"], "color": founder["color"]} for founder in answer["founders"]] + [
         {"letter": other["letter"], "parent": other["meaning"], "color": other["color"]} for other in answer.get("other_haplotypes", [])]   # every letter a strain's row can show, with its color: the founders' first
     answer["database"] = os.path.basename(PATH)
@@ -762,6 +765,225 @@ def locusPacket(query):
     return packet
 
 
+# ---- A trait from GeneNetwork, mapped and added to the set (page 0.43) -------------------------------------------------------------------
+# Rob Williams, 1 January 2027, on the box Add loci: "Should we, can we import from GN? What would require using the API perhaps."
+# A published record needs no API and no login: its public page holds the values by strain. The program reads that one page, maps the
+# trait on the strain distribution patterns with the check's own LOD, and offers the loci it finds. Only when the user presses
+# "Add to this set" does the program write: one line in loci.tsv and the trait's columns in traits.tsv, after a copy of each table as
+# it was has been put in the set's folder history/. A record that needs a login gives no values here: that takes GeneNetwork's API
+# with the user's own token, which this program does not hold.
+GN_LINK = str(FAMILY.get("trait_link", ""))                                             # the address of a trait's public page, with {record} where the record's number goes
+GN_HOST = "https://genenetwork.org/"                                                    # the one place this program ever reads from
+GN_NAME = re.compile(r"^[A-Za-z0-9._-]{1,60}$")
+GN_CLIENT = "LGVB (Locus and Genome Variant Browser; a local program that reads one trait page)"
+GN_MOST = 20_000_000                                                                    # bytes of a page that are read
+GN_KEPT = {}                                                                            # the records read in this run, by number: what "Add to this set" adds
+IMPORT_DROP, IMPORT_PEAKS, IMPORT_LEAST = 1.5, 3, 3.0                                   # a locus ends where the LOD has fallen this far; at most this many loci are offered; beside the highest, only those with this LOD or more
+IMPORT_GROUP = "Added from GeneNetwork"
+
+
+def canImport(): return GN_LINK.startswith(GN_HOST) and "{record}" in GN_LINK
+
+
+def tidy(text): return re.sub(r"\s+", " ", str(text)).strip()
+
+
+def gnRecord(db, typed):
+    """One record of the family's phenotypes in GeneNetwork, read from its public page: the values of the family's strains, their
+    standard errors and numbers of cases where the page has them, the parents and F1 hybrids beside, and what the record says it is.
+    Raises ValueError, with words for the user, when the record cannot be read."""
+    if not canImport(): raise ValueError("This family's settings name no GeneNetwork page for a trait (trait_link in family.json), so nothing can be read from GeneNetwork.")
+    found = re.search(r"trait_id=([^&\s]+)", typed)
+    record = urllib.parse.unquote(found.group(1)) if found else re.sub(r"^[A-Za-z]+_", "", typed.strip())   # 18435, BXD_18435, or the address of the record's page
+    if not GN_NAME.match(record): raise ValueError("Give the number of a record, for example 18435.")
+    address = GN_LINK.replace("{record}", urllib.parse.quote(record))
+    try:
+        reply = urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": GN_CLIENT}), timeout=40)
+        text = reply.read(GN_MOST).decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as problem:                                           # GeneNetwork answered, and has no page for this record
+        raise ValueError("GeneNetwork has no public page for record %s (it answered with error %d). Check the record's number." % (record, problem.code))
+    except Exception as problem:
+        raise ValueError("GeneNetwork could not be reached for record %s (%s). Check the network." % (record, type(problem).__name__))
+    try:
+        data = json.JSONDecoder().raw_decode(text[text.index("js_data = ") + len("js_data = "):])[0]
+        samples = [sample for group in data["sample_lists"] for sample in group if isinstance(sample, dict)]
+    except (ValueError, KeyError, TypeError): samples = []
+    def number(cell):                                                                   # GeneNetwork gives some standard errors and numbers of cases as text
+        try: value = float(cell)
+        except (TypeError, ValueError): return None
+        return value if math.isfinite(value) else None
+    strains = {strainKey(row[0]): row[0] for row in db.execute("SELECT name FROM strain WHERE kind <> 'parent'")}
+    beside = {name.lower(): name for name in [row[0] for row in db.execute("SELECT name FROM strain WHERE kind = 'parent'")] + list(FAMILY.get("not_strains", []))}
+    trait = {"values": {}, "se": {}, "n": {}, "others": {}, "others_se": {}, "others_n": {}}
+    left_out = []
+    for sample in samples:
+        name, value = str(sample.get("name", "")).strip(), number(sample.get("value"))
+        if value is None: continue
+        if name.lower() in beside: own, prefix = beside[name.lower()], "others_"       # a parent or an F1: kept beside the trait, used in no test
+        elif strainKey(name) in strains: own, prefix = strains[strainKey(name)], ""
+        else: left_out.append(name); continue
+        trait["others" if prefix else "values"][own] = value
+        for field, key in (("se", "variance"), ("n", "num_cases")):                     # GeneNetwork's field "variance" holds the standard error of a strain's mean
+            if number(sample.get(key)) is not None: trait[prefix + field][own] = number(sample.get(key))
+    if not trait["values"]:
+        raise ValueError("GeneNetwork's page for record %s gave no values for the strains of this family. A record that needs a login cannot be read this way. "
+                         "For such a record, paste its values under \"Order strains by\", or add the trait to traits.tsv by hand." % record)
+    plain = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>|<style.*?</style>", " ", text))))
+    phenotype, pubmed = re.search(r" Phenotype (.+?) Authors ", plain), re.search(r"list_uids=(\d+)", text)
+    what = tidy(phenotype.group(1))[:600] if phenotype else ""
+    units = re.search(r"\[([^\[\]]{1,40})\]\s*$", what)
+    data_set = re.search(r"dataset=([A-Za-z0-9_.-]+)", GN_LINK)
+    data_set = data_set.group(1) if data_set else ""
+    prefix = data_set[:-len("Publish")] if data_set.endswith("Publish") else data_set
+    trait.update(record=record, name=(prefix + "_" if prefix else "") + record, what=what, units=units.group(1).strip() if units else "", page=address, left_out=left_out,
+                 source="GeneNetwork, %s, record %s" % (data_set or "a record", record) + ("; PMID %s" % pubmed.group(1) if pubmed else ""))
+    return trait
+
+
+def gnPeaks(db, trait):
+    """The loci of a trait: on each chromosome the pattern with the highest LOD (the check's own LOD, from strain means), with the
+    stretch round it in which the LOD stays within IMPORT_DROP of that height. Returned: the highest locus of the genome, and up to
+    IMPORT_PEAKS in all of those with a LOD of IMPORT_LEAST or more. One locus a chromosome."""
+    patterns, value_of = qcPatterns(db), trait["values"]
+    scores = [qc.lodOf([value_of[name] for name in pattern["first"] if name in value_of], [value_of[name] for name in pattern["second"] if name in value_of]) for pattern in patterns]
+    along = {}
+    for index, pattern in enumerate(patterns): along.setdefault(pattern["chromosome"], []).append(index)
+    peaks = []
+    for chromosome, members in along.items():
+        members.sort(key=lambda index: patterns[index]["first_bp"])
+        scored = [place for place, index in enumerate(members) if scores[index]]
+        if not scored: continue
+        top = max(scored, key=lambda place: scores[members[place]]["lod"])
+        floor, low, high = scores[members[top]]["lod"] - IMPORT_DROP, top, top
+        within = lambda place: scores[members[place]] is None or scores[members[place]]["lod"] >= floor   # a pattern that cannot be scored does not end a locus
+        while low > 0 and within(low - 1): low -= 1
+        while high < len(members) - 1 and within(high + 1): high += 1
+        while scores[members[low]] is None: low += 1
+        while scores[members[high]] is None: high -= 1
+        best, score = patterns[members[top]], scores[members[top]]
+        start, end, peak = max(1, patterns[members[low]]["first_bp"]), patterns[members[high]]["last_bp"], (best["first_bp"] + best["last_bp"]) // 2
+        cut = end - start > LARGEST_REGION                                               # longer than the page can show: the part round the peak is kept
+        if cut: start, end = max(start, peak - LARGEST_REGION // 2 + 1), min(end, peak + LARGEST_REGION // 2 - 1)
+        if end <= start: continue
+        peaks.append({"chromosome": chromosome, "start": start, "end": end, "peak": min(max(peak, start), end), "lod": score["lod"], "perfect": score["perfect"], "cut": cut,
+                      "strains": score["n"], "n_first": score["n_first"], "n_second": score["n_second"], "mean_first": score["mean_first"], "mean_second": score["mean_second"]})
+    peaks.sort(key=lambda peak: -peak["lod"])
+    return [peak for place, peak in enumerate(peaks[:IMPORT_PEAKS]) if place == 0 or peak["lod"] >= IMPORT_LEAST]
+
+
+def gnImport(query):
+    """A record of GeneNetwork read and mapped, for the box Add loci: what the trait is, the loci found, and the check of the trait
+    at the highest of them. Nothing is written."""
+    db = connect()
+    try:
+        trait = gnRecord(db, query.get("record", [""])[0])
+        if len(trait["values"]) < 2 * qc.MIN_GROUP + 1: raise ValueError("Only %d strains of this family have a value in record %s. This is too few to map." % (len(trait["values"]), trait["record"]))
+        peaks = gnPeaks(db, trait)
+        if not peaks: raise ValueError("No pattern has %d strains with a value on each side, so record %s cannot be mapped." % (qc.MIN_GROUP, trait["record"]))
+        check = qcCheck(db, trait, peaks[0]["chromosome"], peaks[0]["peak"], "genome")
+        if len(GN_KEPT) >= 20: GN_KEPT.clear()
+        GN_KEPT[trait["record"]] = trait
+        in_set = any(known["name"].lower() == trait["name"].lower() for known in readTraits(db)[0])
+        return {"record": trait["record"], "name": trait["name"], "what": trait["what"], "units": trait["units"], "source": trait["source"], "page": trait["page"],
+                "strains": len(trait["values"]), "with_se": len(trait["se"]), "with_n": len(trait["n"]), "others": trait["others"], "left_out": len(trait["left_out"]),
+                "peaks": peaks, "check": {"grade": check.get("grade"), "flags": check.get("flags", []), "thresholds": check.get("thresholds")},
+                "in_set": in_set, "set": setName(), "drop": IMPORT_DROP}
+    except ValueError as problem: return {"error": str(problem)}
+    finally: db.close()
+
+
+def tableLines(path, first_lines):
+    """A set's table as lines, with whether the file begins with a byte-order mark and which line ending it uses. A table that is not
+    there yet begins with first_lines."""
+    if not os.path.exists(path): return list(first_lines), False, "\n"
+    with open(path, "rb") as table: raw = table.read()
+    try: text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError: raise ValueError("%s is not saved as UTF-8, so the program will not write into it. Save it as tab-delimited text in UTF-8." % os.path.basename(path))
+    return text.splitlines(), raw.startswith(b"\xef\xbb\xbf"), "\r\n" if "\r\n" in text else "\n"
+
+
+def writeTable(path, lines, mark, ending):
+    """Writes a set's table whole, beside the old one, and then puts it in the old one's place."""
+    with open(path + ".writing", "w", encoding="utf-8-sig" if mark else "utf-8", newline="") as out: out.write(ending.join(lines) + ending)
+    os.replace(path + ".writing", path)
+
+
+def withTrait(lines, trait):
+    """The lines of traits.tsv with the trait's columns added at the right: its values, and its standard errors and numbers of cases
+    where the record has them. None if a column of that name is there already."""
+    start = next((place for place, line in enumerate(lines) if not isNote(line)), None)
+    if start is None: lines.append("strain"); start = len(lines) - 1
+    width = len(lines[start].rstrip("\r\n").split("\t"))
+    if trait["name"].lower() in [cell.lower() for cell in cellsOf(lines[start])[1:]]: return None
+    fields = ["values"] + [field for field in ("se", "n") if trait[field]]
+    text = lambda value: "" if value is None else format(value, ".10g")
+    family = {strainKey(name): name for name in trait["values"]}
+    others = {name.lower(): name for name in trait["others"]}
+    def added(line, cells):                                                             # the line as it is, made as wide as the first row, with the new cells after it
+        old = line.rstrip("\r\n").split("\t")
+        return "\t".join(old[:width] + [""] * (width - len(old)) + cells + old[width:])
+    out, seen, said = lines[:start], set(), set()
+    out.append(added(lines[start], [trait["name"]] + [trait["name"] + (" [SE]" if field == "se" else " [N]") for field in fields[1:]]))
+    facts = {"what": trait["what"], "source": trait["source"], "units": trait["units"]}
+    for line in lines[start + 1:]:
+        if isNote(line): out.append(line); continue
+        first = cellsOf(line)[0]
+        if first.lower() in facts: said.add(first.lower()); out.append(added(line, [tidy(facts[first.lower()])] + [""] * (len(fields) - 1)))
+        elif first.lower() in others:
+            name = others[first.lower()]; seen.add(name)
+            out.append(added(line, [text(trait["others"].get(name))] + [text(trait["others_" + field].get(name)) for field in fields[1:]]))
+        elif strainKey(first) in family:
+            name = family[strainKey(first)]; seen.add(name)
+            out.append(added(line, [text(trait["values"].get(name))] + [text(trait[field].get(name)) for field in fields[1:]]))
+        else: out.append(added(line, [""] * len(fields)))
+    missing = [label for label in ("what", "source", "units") if label not in said and facts[label]]   # a table without these rows gets them, under the first row
+    head = len(lines[:start]) + 1
+    out[head:head] = ["\t".join([label] + [""] * (width - 1) + [tidy(facts[label])] + [""] * (len(fields) - 1)) for label in missing]
+    for name in sorted(trait["values"], key=naturalKey):                                 # strains and parents that the table did not have yet
+        if name not in seen: out.append("\t".join([name] + [""] * (width - 1) + [text(trait["values"][name])] + [text(trait[field].get(name)) for field in fields[1:]]))
+    for name in trait["others"]:
+        if name not in seen: out.append("\t".join([name] + [""] * (width - 1) + [text(trait["others"][name])] + [text(trait["others_" + field].get(name)) for field in fields[1:]]))
+    return out
+
+
+def addImported(payload):
+    """Adds a locus of a record read from GeneNetwork to the set in use: one line of loci.tsv, and the trait's columns in traits.tsv if
+    they are not there yet. A copy of each table as it was is kept in the set's folder history/."""
+    trait = GN_KEPT.get(str(payload.get("record", "")))
+    if not trait: return {"error": "Read the record again first (Read and map), then add the locus."}
+    name = tidy(payload.get("name", ""))[:120]
+    if not name: return {"error": "Give the locus a name."}
+    if not os.path.exists(LOCI_FILE): return {"error": "This set has no loci.tsv to add a line to."}
+    db = connect()
+    try:
+        if any(locus["name"].lower() == name.lower() for locus in readLoci(db)[0]): return {"error": "A locus named %s is in the set already. Give this one a name of its own." % name}
+        lengths = dict(db.execute("SELECT name, length FROM chromosome"))
+        chromosome = chromosomeName(str(payload.get("chromosome", "")))
+        try: start, end, peak = int(payload.get("start")), int(payload.get("end")), int(payload.get("peak"))
+        except (TypeError, ValueError): return {"error": "The locus has no place."}
+        if chromosome not in lengths or not 1 <= start < end <= lengths[chromosome] or not start <= peak <= end or end - start > LARGEST_REGION: return {"error": "The place of the locus is not on chromosome %s of this genome." % chromosome}
+    finally: db.close()
+    try:
+        loci_lines, loci_mark, loci_ending = tableLines(LOCI_FILE, [])
+        trait_lines, trait_mark, trait_ending = tableLines(TRAITS_FILE, ["# traits.tsv - values by strain. One row a strain, one column a trait, with a TAB between columns (tab-delimited text in UTF-8).", "strain"])
+    except ValueError as problem: return {"error": str(problem)}
+    header = next((cellsOf(line) for line in loci_lines if not isNote(line)), None)
+    if not header or "name" not in [cell.lower() for cell in header]: return {"error": "The first row of loci.tsv does not name its columns, so the program cannot tell where to write."}
+    row = {"name": name, "chromosome": chromosome, "start": str(start), "end": str(end), "peak": str(peak), "what": tidy(trait["what"]), "source": trait["source"], "group": IMPORT_GROUP, "trait": trait["name"]}
+    with_trait = withTrait(trait_lines, trait)
+    try:
+        history = os.path.join(SET_FOLDER, "history"); os.makedirs(history, exist_ok=True)
+        stamp, again = datetime.datetime.now().strftime("%Y%m%d_%H%M%S"), 1
+        while any(os.path.exists(os.path.join(history, "%s_before_%s.tsv" % (table, stamp))) for table in ("loci", "traits")):   # a copy is never written over: a second addition in the same second gets a stamp of its own
+            again += 1; stamp = stamp.split("-")[0] + "-%d" % again
+        for path in (LOCI_FILE, TRAITS_FILE):                                            # the tables as they were, before anything is written
+            if os.path.exists(path): shutil.copy2(path, os.path.join(history, "%s_before_%s.tsv" % (os.path.basename(path)[:-4], stamp)))
+        if with_trait is not None: writeTable(TRAITS_FILE, with_trait, trait_mark, trait_ending)
+        writeTable(LOCI_FILE, loci_lines + ["\t".join(row.get(cell.lower(), "") for cell in header)], loci_mark, loci_ending)
+    except OSError as problem: return {"error": "The set's tables could not be written (%s). If one is open in a spreadsheet, close it there and try again." % problem}
+    return {"added": name, "trait": trait["name"], "columns_added": with_trait is not None, "history": "history/*_before_%s.tsv" % stamp}
+
+
 def ownName(host):
     """Whether a request's Host header names this computer: 127.0.0.1, localhost, or any name that ends in .localhost (rat.localhost),
     on this program's port. Any other name means that another site's page, pointed at this computer by a trick of the name service,
@@ -785,6 +1007,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif parts.path == "/api/region": body, kind = sendable(region(query)), "application/json"
             elif parts.path == "/api/loci": body, kind = sendable(lociIn(query)), "application/json"
             elif parts.path == "/api/qc": body, kind = sendable(qcOfLocus(query)), "application/json"
+            elif parts.path == "/api/gn_record": body, kind = sendable(gnImport(query)), "application/json"
             elif parts.path == "/api/locus_packet": body, kind = sendable(locusPacket(query)), "application/json"
             elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
             elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
@@ -807,7 +1030,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not ownName(self.headers.get("Host")): self.send_error(403, "This program answers only to this computer's own names."); return
         try:
             asked_for = urllib.parse.urlparse(self.path).path
-            if asked_for not in ("/api/qc", "/api/use_set"): self.send_error(404); return
+            if asked_for not in ("/api/qc", "/api/use_set", "/api/add_locus"): self.send_error(404); return
+            origin = self.headers.get("Origin")                                         # page 0.43: the program now writes on request, so a request must come from its own page. A page of another site names itself in Origin, and cannot send this content type without asking first.
+            if not (self.headers.get("Content-Type") or "").lower().startswith("application/json") or (origin and not ownName(urllib.parse.urlparse(origin).netloc)):
+                self.send_error(403, "This program takes such requests only from its own page."); return
             length = int(self.headers.get("Content-Length") or 0)
             if length > MOST_POSTED: self.send_error(413); return
             posted = json.loads(self.rfile.read(length).decode("utf-8"))
@@ -815,6 +1041,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 index = int(posted.get("index", -1))
                 if not 0 <= index < len(SET_FOLDERS): body = json.dumps({"error": "There is no such set."}).encode()
                 else: useSet(index); body = sendable({"set": setFacts()})
+            elif asked_for == "/api/add_locus": body = sendable(addImported(posted))   # one line into loci.tsv and the trait's columns into traits.tsv, with copies kept
             else: body = sendable(qcOfPosted(posted))
         except Exception as error: body = json.dumps({"error": "The program met a problem: %s" % error}).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()

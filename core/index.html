@@ -80,7 +80,10 @@
   .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
   #packetRow { margin: 8px 0; } #packetRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; }   /* page 0.38: the locus as one file for a tool that dissects it */
   #addClose { float: right; margin: 0 0 6px 14px; }
-  svg text.end5 { font-size: 8.5px; fill: #5b6670; } svg path.end3 { fill: #3d4a57; }
+  #gnWay { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #d8dee6; } #gnFound { margin-top: 6px; } #gnFound .look { color: #c2410c; font-weight: 700; } #gnFound .sound { color: #166534; font-weight: 700; }
+  #gnFound ul { margin: 2px 0 4px 20px; } #gnFound table { margin: 6px 0; } #gnFound input.gnName { width: 250px; }
+  #tracks text.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; }
+  #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
   #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
   #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px ui-monospace, Menlo, monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
   #setBeside { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
@@ -574,11 +577,25 @@ function strainOrderAll() {                                                     
 }
 function valueText(value) { return String(+Number(value).toPrecision(4)); }
 // Rob, 31 December 2026: "Buffer the right y-axis numbers to have matched precision ... Ideally every number would have a hover for strain, value, SE, and N of cases."
-function traitDecimals(trait) {                                                                    // the decimals that a trait's values need at four significant digits: every value of the column is written with that many
-  if (trait.decimals === undefined) trait.decimals = Math.min(4, Math.max.apply(null, [0].concat(Object.keys(trait.values).map(name => { const text = valueText(trait.values[name]), point = text.indexOf("."); return point < 0 || text.indexOf("e") >= 0 ? 0 : text.length - point - 1; }))));
-  return trait.decimals;
+// Page 0.44 (Rob Williams, 1 January 2027): "A 'free' monospace font might work better for these phenotype values. I think you can trim at 4 digits total ... In general
+// I request the phenotype values be no more than 5 or 6 digits total. No millions and billions." So the largest value of the column is written with four digits in all,
+// every other value with the same number of decimals, and a column whose values reach a million is written in thousands, millions or billions, which the heading says.
+const VALUE_DIGITS = 4, VALUE_WORDS = { 3: "thousands", 6: "millions", 9: "billions" };
+function traitScale(trait) {                                                                       // how a trait's column is written: the power of ten it is divided by, the decimals of every value, and the word for the power
+  if (trait.scale) return trait.scale;
+  const sizes = Object.keys(trait.values).map(name => Math.abs(Number(trait.values[name]))).filter(size => isFinite(size)), most = Math.max.apply(null, [0].concat(sizes));
+  let power = 0; if (most >= 1e6) while (most / Math.pow(10, power) >= 1e4) power += 3;
+  const top = most / Math.pow(10, power), whole = top >= 1 ? Math.floor(Math.log10(top)) + 1 : 1;   // the digits of the largest value before its decimal point
+  const zeros = top > 0 && top < 1 ? -Math.floor(Math.log10(top)) - 1 : 0;                          // a column of small fractions: the zeros after the point do not count as digits
+  const needed = Math.max.apply(null, [0].concat(sizes.map(size => { const text = valueText(size / Math.pow(10, power)), point = text.indexOf("."); return point < 0 || text.indexOf("e") >= 0 ? 0 : text.length - point - 1; })));
+  trait.scale = { power: power, decimals: Math.min(needed, Math.max(0, VALUE_DIGITS - whole) + zeros, 8), word: power ? VALUE_WORDS[power] || "10^" + power : "" };
+  return trait.scale;
 }
-function valueInColumn(trait, value) { return Number(value).toFixed(traitDecimals(trait)); }
+function valueInColumn(trait, value) {
+  const scale = traitScale(trait), text = (Number(value) / Math.pow(10, scale.power)).toFixed(scale.decimals);
+  return /^-0(\.0+)?$/.test(text) ? text.slice(1) : text;                                           // never "-0.00"
+}
+function widthOfNumber(text) { return String(text).length * 6.05; }                                   // px of a number in the column's 10 px monospace font
 function textWide(text) { return String(text).split("").reduce((sum, letter) => sum + (letter >= "0" && letter <= "9" ? 5.56 : letter === "." ? 2.78 : letter === "-" ? 3.33 : 5.6), 0); }   // px in 10 px Arial
 function valueWords(trait, name) {                                                                 // what the cursor reads on a value: strain, value, SE and number of cases
   const se = trait.se ? trait.se[name] : undefined, cases = trait.n ? trait.n[name] : undefined;
@@ -1183,7 +1200,8 @@ function drawTracks() {
   if (!view) return;
   const s = shown(), groups = shownGroups(), trait = shownTrait(), ordering = currentTrait(), order = strainOrder();
   const numbers = trait ? order.filter(strain => strain.value !== null).map(strain => valueInColumn(trait, strain.value)) : [];
-  const numberWide = Math.max.apply(null, [0].concat(numbers.map(textWide))), columnWide = Math.max(34, numberWide);   // the column of values: as wide as its widest number, and at least as its heading
+  const scaleWord = trait ? traitScale(trait).word : "";
+  const numberWide = Math.max.apply(null, [0].concat(numbers.map(widthOfNumber))), columnWide = Math.max(34, numberWide, scaleWord ? textWide(scaleWord) + 8 : 0);   // the column of values: as wide as its widest number, and at least as its heading
   const svg = $("tracks"), width = svg.clientWidth || 1000, span = s.to - s.from, right = width - (trait ? columnWide + 12 : RIGHT), valuesLeft = right + 7;   // the values begin 7 px after the rows
   const x = bp => LEFT + (Math.min(Math.max(bp, s.from), s.to) - s.from) / span * (right - LEFT);
   const colorOf = {}; meta.haplotypes.forEach(h => { colorOf[h.letter] = h.color; });
@@ -1290,7 +1308,7 @@ function drawTracks() {
     if (pattern[1] >= s.from && pattern[1] <= s.to) parts.push('<path d="M' + (x(pattern[1]) - 3) + " " + y + 'h6l-3 6z" fill="#111" pointer-events="none"/>'); });
   // the heading of the names, in bold under the row Patterns, level with "Values" at the right. Rob, 1 January 2027: 'Not sure "Pattern" is the corect label for the y-axis on the left side. In this case it should be Strain ID for BXD and HXB or Sample ID for the UM-HET3 and other non-replicable genometypes.'
   parts.push('<text x="4" y="' + (y + 14) + '">Patterns</text><text x="4" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(ROW_LABEL_TITLE) + "</title>" + escapeHtml(meta.row_label || "Strain ID") + "</text>" +
-    (trait ? '<text x="' + valuesLeft + '" y="' + (y + 19) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + '</title>Trait</text><text x="' + valuesLeft + '" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + "</title>Values</text>" : "")); y += 34;
+    (trait ? '<text x="' + valuesLeft + '" y="' + (y + 19) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + '</title>' + (scaleWord ? "Values in" : "Trait") + '</text><text x="' + valuesLeft + '" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + "</title>" + (scaleWord || "Values") + "</text>" : "")); y += 34;
   // each strain's haplotypes, in the order chosen; with a trait, each strain's value at the right
   const byStrain = {}; s.segments.forEach(segment => (byStrain[segment[0]] = byStrain[segment[0]] || []).push(segment));
   const strainsTop = y, gaps = depthGaps(s); let ruled = false;
@@ -1302,12 +1320,12 @@ function drawTracks() {
         (kind >= 0 ? '<rect x="' + LEFT + '" y="' + (y + 1) + '" width="' + (right - LEFT) + '" height="' + (ROW - 2) + '" fill="' + (colorOf[LETTER[kind]] || "#eee") + '"/>'
                    : '<rect x="' + LEFT + '" y="' + (y + 1) + '" width="' + (right - LEFT) + '" height="' + ((ROW - 2) / 2) + '" fill="' + (colorOf[LETTER[0]] || "#eee") + '"/><rect x="' + LEFT + '" y="' + (y + 1 + (ROW - 2) / 2) + '" width="' + (right - LEFT) + '" height="' + ((ROW - 2) / 2) + '" fill="' + (colorOf[LETTER[1]] || "#eee") + '"/>') +
         '<rect x="' + LEFT + '" y="' + (y + 0.5) + '" width="' + (right - LEFT) + '" height="' + (ROW - 1) + '" fill="none" stroke="#333" stroke-width="0.8"/>' +
-        '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end" style="font-weight:700">' + valueInColumn(trait, strain.value) + "</text></g>");
+        '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end" class="num" style="font-weight:700">' + valueInColumn(trait, strain.value) + "</text></g>");
       y += ROW; return;
     }
     if (ordering && lacks && !ruled) { ruled = true; if (y > strainsTop) parts.push('<line x1="4" y1="' + y + '" x2="' + (width - 4) + '" y2="' + y + '" stroke="#9aa3ad" stroke-width="0.6" stroke-dasharray="3 3"/>'); }
     parts.push('<line x1="' + LEFT + '" y1="' + middle + '" x2="' + right + '" y2="' + middle + '" stroke="#777" stroke-width="0.5"/><text x="4" y="' + (middle + 3.5) + '"' + (lacks ? ' fill="#9aa3ad"' : "") + ">" + escapeHtml(strain.name) + "</text>" +
-      (trait && strain.value !== null ? '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end"><title>' + escapeHtml(valueWords(trait, strain.name)) + "</title>" + valueInColumn(trait, strain.value) + "</text>" : ""));
+      (trait && strain.value !== null ? '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end" class="num"><title>' + escapeHtml(valueWords(trait, strain.name)) + "</title>" + valueInColumn(trait, strain.value) + "</text>" : ""));
     (byStrain[strain.name] || []).forEach(segment => { const from = x(segment[2]), to = Math.max(x(segment[3]), from + 0.6);
       parts.push('<rect x="' + from + '" y="' + (y + 1) + '" width="' + (to - from) + '" height="' + (ROW - 2) + '" fill="' + (colorOf[segment[1]] || "#eee") + '"' + (segment[6] === 0 ? ' fill-opacity="0.45"' : "") + "><title>" + escapeHtml(strain.name) + (trait && strain.value !== null ? " (" + escapeHtml(trait.name) + " " + valueText(strain.value) + ")" : "") + ": " + segment[1] + " from " + number(segment[2]) + " to " + number(segment[3]) +
         (segment[4] ? "; the crossover before lies between " + number(segment[4]) + " and " + number(segment[2]) : "") + (segment[5] ? "; the one after between " + number(segment[3]) + " and " + number(segment[5]) : "") +
@@ -1670,10 +1688,60 @@ function setToolsHtml() {                                                       
   return '<div id="setTools"><span><b>Set:</b> ' + (file ? '<a href="/set/loci.tsv" target="_blank" title="Open loci.tsv, the set\'s table of loci">' + escapeHtml(meta.qtl_set || "not named") + "</a>" : escapeHtml(meta.qtl_set || "not named")) +
     (facts.made_by ? ". Made by " + escapeHtml(facts.made_by) : "") + (facts.date ? ", " + escapeHtml(facts.date) : "") + (facts.version ? ", version " + escapeHtml(facts.version) : "") + ".</span>" + menu +
     ' <button id="addLocus" class="quiet" title="How to add a locus to this set, with the line for the stretch now in view">Add loci</button>' +
-    '<div id="addBox" hidden><button id="addClose" class="quiet" title="Close this box">Close</button>A locus is one line of <b>loci.tsv</b>, the set\'s table of loci. Add a line, save the file, and load this page again: the new locus is then in the Locus menu, and the page checks its trait. ' +
+    '<div id="addBox" hidden><button id="addClose" class="quiet" title="Close this box">Close</button>' + gnBoxHtml() + '<b>By hand.</b> A locus is one line of <b>loci.tsv</b>, the set\'s table of loci. Add a line, save the file, and load this page again: the new locus is then in the Locus menu, and the page checks its trait. ' +
     "How_to_Add_Your_Own_Loci says what each column is. Here is the line for the stretch now in view; give it a name, copy it, and paste it as the last line of loci.tsv." +
     '<div class="row"><input id="addName" placeholder="Name of the new locus"> <button id="addCopy" class="quiet">Copy the line</button> <span id="addSays" class="by"></span></div><textarea id="addLine" rows="2" readonly spellcheck="false"></textarea>' +
     '<span class="by">The columns, with a tab between them: name, chromosome, start, end, peak, gene, what, source, group, trait, test. Fill in what maps there, the source and the trait in the file.</span></div></div>';
+}
+function gnBoxHtml() {                                                                            // page 0.43: the first way to add a locus, a record of GeneNetwork that the program reads and maps
+  // Rob Williams, 1 January 2027: "Should we, can we import from GN? What would require using the API perhaps." A published record needs no API: its public page holds the values.
+  if (!meta.can_import) return "";
+  return '<div id="gnWay"><b>From ' + escapeHtml((meta.texts || {}).trait_source || "GeneNetwork") + ".</b> Give the number of a published record of this family's phenotypes, for example 10001. " +
+    "The program reads the record's public page, maps the trait on the strains' haplotypes, and shows the loci it finds. Nothing is added until you press Add to this set. A record that needs a login cannot be read this way." +
+    '<div class="row"><input id="gnRecord" placeholder="Record, for example 10001"> <button id="gnRead" class="quiet">Read and map</button> <span id="gnSays" class="by"></span></div><div id="gnFound"></div></div>';
+}
+function gnFoundHtml(found) {                                                                     // what was read and the loci found, each with a name to give it and a button to add it
+  const others = Object.keys(found.others || {}).map(name => escapeHtml(name) + " " + valueText(found.others[name])).join(", ");
+  const check = found.check || {}, flags = check.flags || [], limit = check.thresholds && check.thresholds.p05;
+  const after = found.what.indexOf(": ") >= 0 ? found.what.slice(found.what.indexOf(": ") + 2) : found.what;
+  const short = after.split(/[,;(\[]/)[0].trim().slice(0, 50) || found.name;
+  const one = found.left_out === 1;
+  return "<div><b>" + escapeHtml(found.name) + "</b>: " + escapeHtml(found.what || "the page gives no description") + ' <span class="by">(' + linked(found.source) + '; <a target="_blank" rel="noopener" href="' + escapeHtml(found.page) + '">open the record</a>)</span><br>' +
+    found.strains + " strains of the family have a value" + (found.with_se ? "; " + found.with_se + " with a standard error" : "") + (found.with_n ? "; " + found.with_n + " with the number of animals" : "") + "." +
+    (others ? " Also measured: " + others + "." : "") + (found.left_out ? " " + found.left_out + (one ? " sample of the record is" : " samples of the record are") + " not among the strains of this database and " + (one ? "is" : "are") + " left out." : "") + "<br>" +
+    (flags.length ? '<span class="look">Check of this trait at its highest locus: ' + flags.length + (flags.length === 1 ? " warning" : " warnings") + "</span><ul>" + flags.map(flag => "<li>" + escapeHtml(flag) + "</li>").join("") + "</ul>"
+                  : '<span class="sound">Check of this trait at its highest locus: no warnings.</span> ') +
+    (limit ? "By chance alone, 5% of scans of the genome reach a LOD of " + limit.toFixed(1) + " with these strains." : "") + "</div>" +
+    '<div class="scroll"><table><tr><th>Locus found</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Peak, Mb</th><th>LOD</th><th>Strains</th><th>Name in the set</th><th></th></tr>' +
+    found.peaks.map((peak, which) => "<tr><td>" + chromosomeLabel(peak.chromosome) + "</td><td>" + (peak.start / 1e6).toFixed(3) + "</td><td>" + (peak.end / 1e6).toFixed(3) + "</td><td>" + sizeText(peak.end - peak.start) + (peak.cut ? " (cut)" : "") +
+      "</td><td>" + (peak.peak / 1e6).toFixed(3) + "</td><td>" + (peak.perfect ? "perfect fit" : peak.lod.toFixed(1)) + "</td><td>" + peak.strains + '</td><td><input class="gnName" data-peak="' + which + '" value="' + escapeHtml(short + " (" + chromosomeLabel(peak.chromosome) + ")") +
+      '"></td><td>' + (meta.set_writable ? '<button class="quiet" data-add="' + which + '">Add to this set</button>' : "") + "</td></tr>").join("") + "</table></div>" +
+    '<div class="by">A locus ends where the LOD has fallen ' + found.drop + " below its highest value on the chromosome. Every LOD here is a quick one, from strain means: before you rely on a locus, map the trait in GeneNetwork with a mixed model. " +
+    (meta.set_writable ? "Add to this set writes one line into loci.tsv of the set " + escapeHtml(found.set || "in use") + (found.in_set ? " (the trait " + escapeHtml(found.name) + " is in traits.tsv already, so that table is left as it is)" : " and the trait's columns into its traits.tsv") +
+      ". A copy of each table as it was is first put in the set's folder history."
+      : "The program cannot write into this set's folder, so a locus cannot be added from here: add the line to loci.tsv by hand.") + "</div>";
+}
+function bindGn() {                                                                               // the buttons Read and map, and Add to this set
+  if (!$("gnRead")) return;
+  let now = null;                                                                                 // what was read last
+  const read = async () => {
+    const typed = $("gnRecord").value.trim(); if (!typed) return;
+    $("gnSays").textContent = "Reading the record and mapping it. This takes a few seconds ..."; $("gnFound").innerHTML = ""; now = null;
+    let found; try { found = await ask("/api/gn_record?record=" + encodeURIComponent(typed)); } catch (error) { found = { error: "The program did not answer." }; }
+    if (found.error) { $("gnSays").textContent = found.error; return; }
+    $("gnSays").textContent = ""; now = found; $("gnFound").innerHTML = gnFoundHtml(found);
+  };
+  $("gnRead").addEventListener("click", read);
+  $("gnRecord").addEventListener("keydown", event => { if (event.key === "Enter") read(); });
+  $("gnFound").addEventListener("click", async event => {
+    const button = event.target.closest("button[data-add]"); if (!button || !now) return;
+    const peak = now.peaks[Number(button.dataset.add)], name = $("gnFound").querySelector('input[data-peak="' + button.dataset.add + '"]').value.trim();
+    button.disabled = true;
+    let answer; try { answer = await (await fetch("/api/add_locus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: now.record, name: name, chromosome: peak.chromosome, start: peak.start, end: peak.end, peak: peak.peak }) })).json(); }
+    catch (error) { answer = { error: "The program did not answer." }; }
+    if (answer.error) { $("gnSays").textContent = answer.error; button.disabled = false; return; }
+    keep("goTo", answer.added); location.reload();                                                // the page loads again with the new locus in view
+  });
 }
 function bindSetTools() {                                                                        // the menu Change set and the box Add loci, after the table is drawn
   const choice = $("setChoice");
@@ -1691,6 +1759,7 @@ function bindSetTools() {                                                       
   $("addCopy").addEventListener("click", async () => { $("addLine").value = line();
     try { await navigator.clipboard.writeText($("addLine").value); $("addSays").textContent = "Copied. Paste it as the last line of loci.tsv, save, and load the page again."; }
     catch (error) { $("addLine").select(); $("addSays").textContent = "Select the line and copy it (the browser did not allow copying for you)."; } });
+  bindGn();
 }
 function drawAllFacts() {                                                                          // one table per group of loci; a locus's name goes to it
   const groups = []; meta.loci.forEach(entry => { const name = entry.group || "Loci"; if (groups.indexOf(name) < 0) groups.push(name); });
@@ -2019,7 +2088,8 @@ async function start() {
   });
   $("answer").addEventListener("click", event => { if (event.target.closest("button.close")) { $("answer").hidden = true; $("answer").classList.remove("wide"); } });
 
-  if (meta.loci.length) await openLocus(meta.loci[0]); else await openRegion("1", 1000000, 2000000);
+  const wanted = kept("goTo"); if (wanted) keep("goTo", null);                                     // page 0.43: a locus just added from the box Add loci comes up first
+  if (meta.loci.length) await openLocus((wanted && locusEntry(wanted)) || meta.loci[0]); else await openRegion("1", 1000000, 2000000);
   const problems = [];
   if (meta.loci_problems && meta.loci_problems.length) problems.push("In " + escapeHtml(meta.loci_file) + ": " + meta.loci_problems.map(escapeHtml).join("; ") + ".");
   if (meta.traits_problems && meta.traits_problems.length) problems.push("In " + escapeHtml(meta.traits_file) + ": " + meta.traits_problems.map(escapeHtml).join("; ") + ".");
