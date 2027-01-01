@@ -14,13 +14,13 @@
   "founders": [
     {
       "name": "C57BL/6J",
-      "short": "C57BL/6J",
+      "short": "B6",
       "letter": "B",
       "color": "#9cc9e8"
     },
     {
       "name": "DBA/2J",
-      "short": "DBA/2J",
+      "short": "D2",
       "letter": "D",
       "color": "#cf9478"
     }

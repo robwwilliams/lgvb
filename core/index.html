@@ -58,7 +58,12 @@
   #variants th { top: var(--tools, 0px); }
   html { scroll-padding-top: calc(var(--tools, 0px) + 44px); }
   a.gene { color: inherit; text-decoration: none; border-bottom: 1px dotted #9aa3ad; } a.gene:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
-  tr.peak td { border-top: 2px solid #111; }
+  tr.peak td { border-top: 2px solid #a51c1c; }                /* the first variant at or after the peak of the locus: a red line, as the red mark of the peak in the plot, and a small label on it (page 0.31) */
+  tr.peak td.pick::before { content: "peak of the locus"; position: absolute; left: 2px; top: -9px; font: 700 10px/14px Arial, Helvetica, sans-serif; color: #fff; background: #a51c1c; padding: 0 6px; border-radius: 3px; white-space: nowrap; z-index: 3; pointer-events: none; }
+  /* Page 0.31 (Rob Williams, 1 January 2027): "light gray for intergenic, light something for introns, and light something else for exons (including UTRs)".
+     Only the cells Gene, Transcript, Impact and Function carry the tint, so that it does not fight the colors of the bases or the gray of an uncertain row. Blue against amber can be told apart with any color vision. */
+  td.part-between { background: #f1f2f4; } td.part-intron { background: #e4eefa; } td.part-exon { background: #fdeec2; }
+  .key.part-between { background: #f1f2f4; } .key.part-intron { background: #e4eefa; } .key.part-exon { background: #fdeec2; }
   #jumps { display: block; white-space: nowrap; margin: 0 0 4px; }
   #jumps button { background: none; border: none; color: #fff; font-size: 12px; line-height: 1; padding: 4px 5px; margin: 0; border-radius: 3px; cursor: pointer; }
   #jumps button:hover { background: rgba(255,255,255,.3); }
@@ -262,6 +267,7 @@
       <div><label for="type">Type</label><select id="type"><option value="">All: SNPs, indels and large variants</option><option value="SNP">SNPs</option><option value="indel">Indels</option><option value="several bases">Several bases changed</option><option value="large">Large variants, all</option><option value="DEL">Large: deletions</option><option value="INS">Large: insertions (priors)</option><option value="DUP">Large: duplications</option><option value="INV">Large: inversions</option><option value="TRA">Large: joints to another chromosome</option></select></div>
       <div><label for="impact" id="impactLabel">Impact</label><select id="impact"><option value="">Any</option><option value="HIGH">High</option><option value="MODERATE">Moderate</option><option value="LOW">Low</option><option value="MODIFIER">Modifier (all the rest)</option></select></div>
       <div><label for="function">Function</label><select id="function"><option value="">Any</option></select></div>
+      <div><label for="part" title="The part of a gene that a variant lies in. The cells Gene, Impact and Function of each row are tinted by it: amber in an exon, blue in an intron, gray between genes.">Part of gene</label><select id="part"><option value="">Any</option><option value="exon">Exon, UTR or splice site</option><option value="intron">Intron</option><option value="between">Between genes</option></select></div>
       <div><label for="pattern" id="patternLabel">Differs from the reference</label><select id="pattern">
         <option value="">Any</option><option value="2" id="differs2"></option><option value="1" id="differs1"></option><option value="both">Both founders</option></select></div>
       <div id="evidenceBox"><label for="evidence" id="evidenceLabel">Evidence</label><select id="evidence">
@@ -775,6 +781,13 @@ function alleleText(row, which) {                                               
 }
 function otherAlleles(row) { if (row.rests && !row.large) return row.prior; const others = []; row.alleles.forEach(allele => { if (allele !== row.ref && others.indexOf(allele) < 0) others.push(allele); }); return others.join(","); }
 function effectWords(effect) { return String(effect).replace(/_/g, " ").replace(/&/g, ", "); }
+function partOf(row) {                                                                             // the part of a gene that a variant lies in, read from the words of its function: exon (with UTRs and splice sites), intron, or between genes
+  const effect = String(row.effect || "").toLowerCase();
+  if (!effect) return row.gene ? "" : "between";
+  if (/intergenic|upstream|downstream/.test(effect)) return "between";
+  if (/intron/.test(effect) && !/splice[ _](donor|acceptor)/.test(effect)) return "intron";
+  return "exon";
+}
 function differsWords(row) { return row.differs === "both" ? "both" : row.differs ? SHORT[row.differs - 1] + " alone" : ""; }
 function confident(row) { return row.tier === 1 || row.rests === "confirmed"; }   // a prior that the strains confirm is not gray
 const BASIS = ["calls of the parents", "prior, confirmed by the strains", "prior only"];             // column basis of the database (0.3)
@@ -900,7 +913,7 @@ function bpOf(typed, otherwise) {                                               
   return Math.round(value < 1000 ? value * 1e6 : value);
 }
 function filters() {
-  return { region: $("region").value, type: $("type").value, impact: $("impact").value, fn: $("function").value, pattern: $("pattern").value, unsure: $("unsure").value, evidence: $("evidence").value,
+  return { region: $("region").value, type: $("type").value, impact: $("impact").value, fn: $("function").value, part: $("part").value, pattern: $("pattern").value, unsure: $("unsure").value, evidence: $("evidence").value,
            noted: $("noted").checked, onlyPicked: $("onlyPicked").checked, gene: onlyGene && shownGene ? shownGene.key : "" };
 }
 function passes(row, f) {
@@ -913,6 +926,7 @@ function passes(row, f) {
   if (f.type && (f.type === "large" ? !row.large : row.kind !== f.type)) return false;
   if (f.impact && row.impact !== f.impact) return false;
   if (f.fn && (f.fn === "protein" ? !(row.impact === "HIGH" || row.impact === "MODERATE") : row.effect !== f.fn)) return false;
+  if (f.part && partOf(row) !== f.part) return false;
   if (f.pattern && row.differs !== f.pattern) return false;
   if (f.gene && row.gene.toLowerCase() !== f.gene) return false;
   if (f.noted && !notes[noteKey(row)]) return false;
@@ -962,7 +976,7 @@ function headWords() {                                                          
 }
 function drawToolsSummary() {                                                                      // the bar says what is selected, so the closed tools still tell what the table shows
   const chosen = id => { const menu = $(id); return menu.selectedIndex < 0 ? "" : menu.options[menu.selectedIndex].textContent.trim(); }, parts = [];
-  [["type", "Type"], ["impact", "Impact"], ["function", "Function"], ["pattern", "Differs from the reference"], ["evidence", "Evidence"]].forEach(pair => { if ($(pair[0]).value !== "") parts.push(pair[1] + ": " + chosen(pair[0])); });
+  [["type", "Type"], ["impact", "Impact"], ["function", "Function"], ["part", "Part of gene"], ["pattern", "Differs from the reference"], ["evidence", "Evidence"]].forEach(pair => { if ($(pair[0]).value !== "") parts.push(pair[1] + ": " + chosen(pair[0])); });
   if ($("region").value === "peak" && !view.narrowed) parts.push("every variant");
   if ($("unsure").value !== "small") parts.push("Uncertain calls: " + chosen("unsure"));
   if (onlyGene && shownGene) parts.push("only rows of " + shownGene.symbol);
@@ -1033,7 +1047,7 @@ function drawTableNow() {
     }).join("") + "</tr>";
   $("body").innerHTML = shown.map((row, offset) => {
     const index = firstShown + offset, painted = alleleCells(row, founderColumns, byBase); let next = 0;
-    const rowClass = (confident(row) ? "" : "dim") + (row.large ? " sv" : "") + (picked[noteKey(row)] ? " picked" : "") + (index === peakAt ? " peak" : "");
+    const rowClass = (confident(row) ? "" : "dim") + (row.large ? " sv" : "") + (picked[noteKey(row)] ? " picked" : "") + (index === peakAt ? " peak" : ""), part = partOf(row) ? " part-" + partOf(row) : "";
     return '<tr data-i="' + index + '"' + (index === peakAt ? ' title="The peak of the locus, at ' + locus.peak.toFixed(3) + ' Mb, lies at this row: it is the first variant listed at or after it"' : "") + (rowClass.trim() ? ' class="' + rowClass.trim() + '"' : "") +
       '><td class="pick">' + (index + 1) + '<input type="checkbox" tabindex="-1"' + (picked[noteKey(row)] ? " checked" : "") + "></td>" + columns.map(column => {
         if (column.founder !== undefined) return painted[next++];
@@ -1041,11 +1055,12 @@ function drawTableNow() {
         if (column.id === "detail" || column.id === "flags") return text ? clipped(escapeHtml(text), text, column.id === "flags" ? "flag" : "") : "<td></td>";
         if (column.id === "evidence") return '<td class="evidence' + (row.rests ? " " + row.rests : "") + '" title="' + escapeHtml(evidenceTitle(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "type") return '<td class="type">' + escapeHtml(text) + "</td>";
-        if (column.id === "impact") return '<td class="impact ' + escapeHtml(row.impact) + '">' + escapeHtml(text) + "</td>";
+        if (column.id === "impact") return '<td class="impact ' + escapeHtml(row.impact) + part + '">' + escapeHtml(text) + "</td>";
+        if (column.id === "function") return '<td class="' + part.trim() + '">' + escapeHtml(text) + "</td>";
         if (column.id === "notes") return '<td class="note" contenteditable="true" data-key="' + escapeHtml(noteKey(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '">' + escapeHtml(text) + "</td>";
-        if (column.id === "transcript") return text ? '<td><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
-        if (column.id === "gene") return text ? "<td" + (shownGene && text.toLowerCase() === shownGene.key ? ' class="target"' : "") + ">" + geneLinks(text) + "</td>" : '<td class="between" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
+        if (column.id === "transcript") return text ? '<td class="' + part.trim() + '"><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
+        if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
         if (column.id === "position" || column.id === "index") return '<td class="num">' + (text === "" ? "" : number(text)) + "</td>";
         if (column.id === "ref") return '<td class="allele same" title="' + escapeHtml(text) + '">' + escapeHtml(text) + "</td>";
         return "<td" + (column.number ? ' class="num"' : column.id === "chr" ? ' class="chr"' : "") + ">" + escapeHtml(text) + "</td>";
@@ -1385,7 +1400,7 @@ function describeGene() {                                                       
       '<button class="quiet" id="onlyGeneButton">' + (onlyGene ? "Show the rows beside the gene again" : "List only the gene's rows") + "</button>");
 }
 function reset() {                                                                                 // every filter back to how the page opens; the stretch, the columns and the notes are kept
-  ["type", "impact", "function", "pattern", "evidence"].forEach(id => { $(id).value = ""; });
+  ["type", "impact", "function", "part", "pattern", "evidence"].forEach(id => { $(id).value = ""; });
   $("unsure").value = "small"; $("noted").checked = false; $("onlyPicked").checked = false; onlyGene = false; sortBy = "mb"; descending = false;
   $("region").value = view && view.narrowed ? "exons" : "peak";
   limit = PAGE; openAtPeak = true; drawTable();
@@ -1470,6 +1485,7 @@ function drawLegend() {
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +
     "Rows in gray have an uncertain call, and Flags says why. Green rows are large variants.</span>" +
+    '<span><span class="key part-exon"></span>in an exon, a UTR or a splice site</span><span><span class="key part-intron"></span>in an intron</span><span><span class="key part-between"></span>between genes (the tint of the cells Gene, Impact and Function)</span>' +
     (P ? '<span><span class="key prior"></span>a prior: what ' + escapeHtml(P.relation) + " carry (in the " + escapeHtml(SHORT[1]) + " column) and the reference " + escapeHtml(R.called) + " (in the " + escapeHtml(SHORT[0]) + " column), not a call of the parent. Evidence says what each row rests on.</span>" : "") +
     (meta.census.depth ? '<span><span class="key" style="background:linear-gradient(#fff 40%, ' + meta.haplotypes[1].color + ' 40%, ' + meta.haplotypes[1].color + ' 60%, #fff 60%)"></span>a gap in a strain\'s row: the strain has almost no reads there (read depth), so it lacks the stretch</span>' : "");
 }
@@ -1672,7 +1688,7 @@ async function start() {
   drawSourceLine(); drawLegend(); drawFoot(); drawColumnList(); drawAllFacts();
 
   // the filters draw the table again; the table then comes up under the tools
-  ["region", "type", "impact", "function", "pattern", "evidence", "unsure", "noted", "onlyPicked"].forEach(id => { $(id).addEventListener("input", () => {
+  ["region", "type", "impact", "function", "part", "pattern", "evidence", "unsure", "noted", "onlyPicked"].forEach(id => { $(id).addEventListener("input", () => {
     if (id === "region" && $("region").value === "peak" && view && view.narrowed) tell("This stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so it came with only the variants that " + RATES + " high, moderate or low. Zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less for every variant.", true);
     limit = PAGE; openAtPeak = true; drawTable(); tableUnderTools(); }); });
   $("locus").addEventListener("change", () => { const entry = locusEntry($("locus").value); if (entry) openLocus(entry); });
