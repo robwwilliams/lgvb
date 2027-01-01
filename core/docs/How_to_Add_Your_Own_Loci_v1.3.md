@@ -1,6 +1,6 @@
 # How to add your own loci to a Locus & Genome Variant Browser
 
-Version 1.2, 1 January 2027 (rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
+Version 1.3, 1 January 2027 (the notes that say who made a set and when; 1.2 added rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
 
 ## What this is for
 
@@ -18,6 +18,8 @@ The browser has two parts.
 | `browser/QC_report.txt` | The check of every locus and its trait | The program |
 
 Name your set `<Family>_<Team or first author>_QTL_Set_<year>`, for example `HXB_BXH_Pravenec_QTL_Set_2027` or `BXD_YourName_QTL_Set_2027`. You may add a row named as each founder, and one named as an F1, to the table of traits: the page draws them among the strains and says whether the parents differ in the same direction as the locus, and no test uses them. Put the name in the first line of both tables.
+
+Say who made the set and when, in two more notes under the name in `loci.tsv`: `# Made by: <names>` and `# Date: 01Jan2027`. The notes `# Version:` and `# Made with:` are optional. The page shows the set's name, the number of its loci and its date beside the word Locus, and the name is a link to the table itself, so a reader can always see whose set is open.
 
 We assume you will do this with an AI assistant. The section "Working with an AI assistant" says what to give it and what to ask of it. Do the check yourself.
 

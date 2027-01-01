@@ -1,5 +1,7 @@
 # loci.tsv - the loci that the BXD family's Locus & Genome Variant Browser lists in its Locus menu. Anyone may add rows. Version of 1 January 2027.
 # QTL set: BXD_First_Examples_2027
+# Made by: Rob Williams and Claude (Fable 5.2)
+# Date: 01Jan2027
 #   (the line above names this set of loci and traits; the page shows it. These few loci are examples to try the common core on. The
 #   set of a paper or of a team takes their place.)
 #

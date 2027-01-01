@@ -84,7 +84,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.34, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.35, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -482,16 +482,34 @@ def writeQcReport():
     print("\n".join(lines)); print("Written to %s" % QC_REPORT)
 
 
-def setName():
-    """The name of the set of loci and traits: the note "# QTL set: <name>" near the top of loci.tsv. Empty if the file gives none."""
+SET_KEYS = {"qtl set": "name", "made by": "made_by", "date": "date", "version": "version", "made with": "made_with"}   # the notes at the top of loci.tsv that say what the set is: "# Made by: ..."
+SET_FILES = ("loci.tsv", "traits.tsv", "QC_report.txt")                                 # the set's own files, which the page links to (/set/<name>)
+
+
+def shortDate(text):
+    """A date as the page writes it, day month year with no spaces and two digits for the day: 01Jan2027. Text that is no date comes back as it is."""
+    found = re.search(r"(\d{1,2})\s*([A-Za-z]{3})[a-z]*\.?,?\s*(\d{4})", text or "")
+    return "%02d%s%s" % (int(found.group(1)), found.group(2).capitalize(), found.group(3)) if found else (text or "").strip()
+
+
+def setFacts():
+    """What the set of loci and traits says about itself in the notes at the top of loci.tsv: its name ("# QTL set: <name>"), who made it
+    ("# Made by: ..."), when ("# Date: ..."), and if given its version and what made it. Rob Williams, 1 January 2027: "Is the QTL Set file
+    linkable and does it have metadata on who made it and when?" A set without a date gets the day its loci.tsv was last saved."""
+    facts = {"name": "", "made_by": "", "date": "", "version": "", "made_with": "", "files": [name for name in SET_FILES if os.path.exists(os.path.join(FAMILY_FOLDER, name))]}
     try:
         with open(LOCI_FILE, encoding="utf-8-sig", errors="replace") as lines:
             for line in lines:
-                found = re.match(r'^"?#\s*QTL set:\s*(.+?)"?\s*$', line)
-                if found: return found.group(1).strip()[:120]
                 if not isNote(line): break
+                found = re.match(r'^"?#\s*([A-Za-z ]{3,12}):\s*(.+?)"?\s*$', line)
+                if found and found.group(1).strip().lower() in SET_KEYS and not facts[SET_KEYS[found.group(1).strip().lower()]]: facts[SET_KEYS[found.group(1).strip().lower()]] = found.group(2).strip()[:200]
+        facts["date_from"] = "the set's own note" if facts["date"] else "the day loci.tsv was last saved"
+        facts["date"] = shortDate(facts["date"]) if facts["date"] else datetime.datetime.fromtimestamp(os.path.getmtime(LOCI_FILE)).strftime("%d%b%Y")
     except OSError: pass
-    return ""
+    return facts
+
+
+def setName(): return setFacts()["name"][:120]
 
 
 def connectTraits(): return sqlite3.connect(pathlib.Path(os.path.abspath(TRAITS_PATH)).as_uri() + "?mode=ro", uri=True)
@@ -565,7 +583,7 @@ def status():
     answer["strains"].sort(key=lambda row: naturalKey(row[0]))
     answer["loci"], answer["loci_problems"] = readLoci(db)
     answer["loci_file"] = os.path.basename(LOCI_FILE) if os.path.exists(LOCI_FILE) else ""
-    answer["qtl_set"] = setName()
+    answer["qtl_set"] = setName(); answer["qtl_set_facts"] = setFacts()
     answer["traits"], answer["traits_problems"] = readTraits(db)
     answer["traits_file"] = os.path.basename(TRAITS_FILE) if os.path.exists(TRAITS_FILE) else ""
     known = {trait["name"].lower() for trait in answer["traits"]}
@@ -679,6 +697,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif parts.path == "/api/qc": body, kind = sendable(qcOfLocus(query)), "application/json"
             elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
             elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
+            elif parts.path.startswith("/set/") and parts.path[5:] in SET_FILES and os.path.exists(os.path.join(FAMILY_FOLDER, parts.path[5:])):   # the set's own files, to read or to save
+                kind = "text/plain; charset=utf-8"
+                with open(os.path.join(FAMILY_FOLDER, parts.path[5:]), "rb") as text: body = text.read()
             elif parts.path == "/readme":
                 path, kind = readmePath(), "text/plain; charset=utf-8"
                 if path:

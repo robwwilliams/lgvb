@@ -77,6 +77,9 @@
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; align-items: end; }
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
+  #setBeside { font-weight: 400; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
+  label[for="locus"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* in a narrow window the line is cut with three dots, never drawn over the next control */
+  @media (min-width: 520px) { .controls > div:first-child { grid-column: span 2; } }       /* the Locus menu takes two columns: room for the set's name, and for the long names of loci */
   select, input[type=text], input[type=number] { width: 100%; padding: 5px 6px; font: inherit; border: 1px solid #b9bfc6; border-radius: 4px; background: #fff; }
   .pair { display: flex; gap: 6px; align-items: center; } .pair input { min-width: 0; }
   button { font: inherit; padding: 5px 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; cursor: pointer; }
@@ -259,7 +262,7 @@
   <div id="tools">
   <div class="panel">
     <div class="controls">
-      <div><label for="locus" title="The loci of this page, by chromosome from Chr 1 to Chr X, and along each chromosome. They are read from the file loci.tsv beside the page's program, and anyone may add to it.">Locus</label><select id="locus"></select></div>
+      <div><label for="locus" title="The loci of this page, by chromosome from Chr 1 to Chr X, and along each chromosome. They are read from the file loci.tsv beside the page's program, and anyone may add to it.">Locus<span id="setBeside"></span></label><select id="locus"></select></div>
       <div><label for="gene"><span id="geneLabel">Search: gene or locus</span>, &plusmn; <select id="flank" style="width:auto;display:inline;padding:0 2px;font-size:12px"><option value="0">0</option><option value="0.01">0.01</option><option value="0.1" selected>0.1</option><option value="0.5">0.5</option><option value="1">1</option></select> Mb</label><div class="pair"><input type="text" id="gene" class="joined" list="genes" placeholder="gene, locus or place" autocomplete="off"><datalist id="genes"></datalist><button id="go" class="joined" title="Search for what is typed in this box">Go</button></div></div>
       <div><label id="mbLabel">Megabases (Mb), from and to</label><div class="pair"><input type="number" id="from" step="0.1"><input type="number" id="to" class="joined" step="0.1"><button id="showWindow" class="joined" title="Show this stretch of the chromosome, in megabases (or press Enter in either box)">Go</button></div></div>
       <div><label for="region" id="regionLabel">Variants listed</label><select id="region">
@@ -1458,7 +1461,16 @@ function drawSourceLine() {                                                     
     (c.priors ? "; " + millions(c.priors.confirmed + c.priors.only) + " more sites as priors from " + escapeHtml(P.relation) + ", " + number(c.priors.confirmed) + " of them confirmed by the strains" : "") + (c.depth ? "; " + number(depthCount(c)) + " stretches that one haplotype lacks, seen in read depth" : "") + "</a>";
   const documents = '<a href="#" id="startHere">Start here</a> &middot; <a href="/readme" target="_blank">Read me</a> &middot; <a href="#credits">Sources and credits</a>';
   const behind = ' &middot; <a href="#" id="connected" title="Click for what this means">Database connected: ' + escapeHtml(meta.database.replace(/\.sqlite$/, "")) + "</a>";
-  const set = meta.qtl_set ? ' &middot; <span title="The set of loci and traits shown: the part of this browser that belongs to one paper or one team. It is named in the first lines of loci.tsv. How_to_Add_Your_Own_Loci says how to make your own.">QTL set: ' + escapeHtml(meta.qtl_set) + "</span>" : "";
+  // Page 0.35 (Rob Williams, 1 January 2027): "We have enough room after the word Locus in bold to put the locus set name and number of loci and perhap even
+  // DayMonthYear '01Jan2027' ... Is the QTL Set file linkable and does it have metadata on who made it and when?" The set's name is a link to its loci.tsv,
+  // whose first lines say who made the set and when; the hint gives the same, and the traits and the check of the set are linked beside it.
+  const facts = meta.qtl_set_facts || {}, hasFile = name => (facts.files || []).indexOf(name) >= 0;
+  const setHint = "The set of loci and traits shown: the part of this browser that belongs to one paper or one team." + (facts.made_by ? " Made by: " + facts.made_by + "." : " The set does not say who made it.") +
+    (facts.date ? " Date: " + facts.date + (facts.date_from && facts.date_from !== "the set's own note" ? " (" + facts.date_from + ")" : "") + "." : "") + (facts.version ? " Version " + facts.version + "." : "") + (facts.made_with ? " Made with: " + facts.made_with + "." : "") +
+    " Click to open loci.tsv, the set's table of loci: its first lines say more. How_to_Add_Your_Own_Loci says how to make your own set.";
+  const setLink = meta.qtl_set ? (hasFile("loci.tsv") ? '<a href="/set/loci.tsv" target="_blank" title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</a>" : '<span title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</span>") : "";
+  const set = meta.qtl_set ? " &middot; QTL set: " + setLink + (hasFile("traits.tsv") ? ' (<a href="/set/traits.tsv" target="_blank" title="The set\'s table of traits: one column a trait, one row a strain">traits</a>' + (hasFile("QC_report.txt") ? ', <a href="/set/QC_report.txt" target="_blank" title="The check of every locus of the set and its trait">check</a>' : "") + ")" : "") : "";
+  $("setBeside").innerHTML = (meta.qtl_set ? "set " + setLink + " &middot; " : "") + meta.loci.length + (meta.loci.length === 1 ? " locus" : " loci") + (facts.date ? " &middot; " + escapeHtml(facts.date) : "");
   $("sourceLine").innerHTML = "The alleles of the two founders of the " + escapeHtml(meta.family) + " family of " + escapeHtml(meta.species_plural || meta.species) + ", and the haplotypes of its " + meta.strains.length + " strains, at " + meta.loci.length + " loci and at any gene or stretch of the genome. " +
     "Positions are in megabases (Mb: millions of DNA bases) on " + escapeHtml(meta.species) + " genome assembly " + escapeHtml(assembly) + ". " + census + " &middot; " + documents + behind + set;
 }
@@ -1665,7 +1677,7 @@ async function start() {
   if (meta.error) { $("sourceLine").textContent = meta.error + " The program is running; the fault is in what it read. Mend it and reload this page."; meta = null; return; }   // the program met a problem and says which
   setFamily();
   const version = String(meta.page_version).match(/^([0-9.]+), (\d+) (\w+) (\d+)/);
-  $("titleVersion").textContent = version ? "v" + version[1] + " of " + version[2] + version[3].slice(0, 3) + version[4] : "v" + meta.page_version; $("titleVersion").title = "Version " + meta.page_version;
+  $("titleVersion").textContent = version ? "v" + version[1] + " of " + version[2].padStart(2, "0") + version[3].slice(0, 3) + version[4] : "v" + meta.page_version; $("titleVersion").title = "Version " + meta.page_version;
   const home = meta.repository;                                                                    // page 0.25 (Rob Williams, 1 January 2027): the repository's address after the version, with a word in parentheses if it is not open to all
   if (home && /^https:\/\//.test(home.url || "")) $("titleRepository").innerHTML = '<a target="_blank" rel="noopener" title="The repository on GitHub with this page, its program and the steps that built the data" href="' + escapeHtml(home.url) + '">' +
     escapeHtml(home.url.replace(/^https:\/\//, "")) + "</a>" + (home.note ? " (" + escapeHtml(home.note) + ")" : "");
