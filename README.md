@@ -56,7 +56,7 @@ The code in this top folder is set up for two mouse families:
 
 The database behind it holds 8.4 million SNPs, 2.2 million indels, 91,000 structural variants, 27,000 transposon insertions, 17,500 copy-number variants and 13 inversions, on mm10 and on GRCm39, each annotated against Ensembl 102 gene models.
 
-The database is 618 MB zipped and is not in this repository. Rob sends a link to it. `START_HERE.txt` and `MANUAL.md` are the instructions that ship with it.
+The database is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `02_Databases_for_SQL` for version 5.20 on mm10 (817 MB zipped) and on GRCm39 (857 MB zipped). The file `READ_ME_FIRST` in that folder tells you what each download is, and [`MANUAL.md`](MANUAL.md) explains the tables.
 
 ## Database 5.20: DBA/2J's doubtful calls settled by a second DBA/2J sample
 
