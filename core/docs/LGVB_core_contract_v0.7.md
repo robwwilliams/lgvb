@@ -102,9 +102,9 @@ One rule changed on meeting a second family, and the file's header says so: a sp
 
 ## Several sets of loci for one family (0.7, page 0.40)
 
-A set is a folder with `loci.tsv`, `traits.tsv` and, once the check has been written, `QC_report.txt`. The family's own folder holds the first set. `family.json` may name more under `"sets"`, each a folder (given from the family's folder, or in full). The page then offers **Change set** in the bar *Summary table of all loci*; the program reads the other folder's files, writes nothing, and the page loads again. The same bar has **Add loci**: it explains that a locus is one line of `loci.tsv` and gives the line for the stretch in view, to copy. The program does not write into a set's tables.
+A set is a folder with `loci.tsv`, `traits.tsv` and, once the check has been written, `QC_report.txt`. The family's own folder holds the first set. `family.json` may name more under `"sets"`, each a folder (given from the family's folder, or in full). The page then offers **Change set** in the bar *Summary table of all loci*; the program reads the other folder's files, writes nothing, and the page loads again. The same bar has **Add loci**: it explains that a locus is one line of `loci.tsv` and gives the line for the stretch in view, to copy. The program does not write into a set's tables. The choice of set belongs to the running program: every open tab of that program shows the same set.
 
-A set says what it is in notes at the top of its `loci.tsv`: `# QTL set:`, `# Made by:`, `# Date:`, and if wished `# Version:` and `# Made with:`. The page shows the name, the number of loci and the date beside the word Locus and on the bar, and the name links to the table (`/set/loci.tsv`; also `/set/traits.tsv` and `/set/QC_report.txt`).
+A set says what it is in notes at the top of its `loci.tsv`: `# QTL set:`, `# Made by:`, `# Date:`, and if wished `# Version:` and `# Made with:`. The page shows the name, the number of loci and the date beside the word Locus; the opened bar gives the set's facts in full (from page 0.41 the bar itself does not repeat the name), and the name there links to the table (`/set/loci.tsv`; also `/set/traits.tsv` and `/set/QC_report.txt`).
 
 ## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
 
