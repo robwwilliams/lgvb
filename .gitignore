@@ -8,6 +8,8 @@ data/local/
 data/*.js
 figures/
 index.html
+# The page of the common core is written by hand, not generated: it is kept.
+!core/index.html
 
 __pycache__/
 *.pyc

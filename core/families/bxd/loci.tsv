@@ -1,0 +1,17 @@
+# loci.tsv - the loci that the BXD family's Locus & Genome Variant Browser lists in its Locus menu. Anyone may add rows. Version of 1 January 2027.
+# QTL set: BXD_First_Examples_2027
+#   (the line above names this set of loci and traits; the page shows it. These few loci are examples to try the common core on. The
+#   set of a paper or of a team takes their place.)
+#
+# A row needs a name, and EITHER a gene OR a place (chromosome, start and end on GRCm38, mm10). With a gene alone the locus is the strain
+# distribution pattern, or patterns, that hold the gene. trait names a column of traits.tsv. test is cis only for a gene's own expression
+# at the gene's own place; empty for a trait whose locus was found by scanning the genome.
+#
+name	chromosome	start	end	peak	gene	what	source	group	trait	test
+Tyrp1, brown (Chr 4)					Tyrp1	The brown locus. DBA/2J carries the brown allele of Tyrp1, which is written *b*. Strains with the *D* haplotype at Tyrp1 are brown, unless they also carry the dilute allele of Myo5a. Strains with the *B* haplotype carry the black allele. This is one of the two loci behind the family's coat colors.	GeneNetwork, BXDPublish record 11280 (coat color)	Coat color	Coat color	
+Myo5a, dilute (Chr 9)					Myo5a	The dilute locus. DBA/2J carries the dilute allele of Myo5a, which is written *d* and is caused by an inserted provirus. Strains with the *D* haplotype at Myo5a have a diluted coat.	GeneNetwork, BXDPublish record 11280 (coat color)	Coat color	Coat color	
+Nnc1, retinal ganglion cell number (Chr 11)	11	94123000	101267000	97038000		Nnc1 (neuron number control 1): the number of retinal ganglion cells, first mapped in 38 recombinant inbred strains; 26 BXD strains have a value in GeneNetwork. The stretch given (94.12 to 101.27 Mb, peak at 97.04 Mb) is that of our scan of 22 December 2026 on current genotypes, around the published place between Hoxb and Krt1; the gene is not known.	Williams RW, Strom RC and Goldowitz D 1998, J Neurosci 18:138-146, PMID 9412494, https://doi.org/10.1523/JNEUROSCI.18-01-00138.1998	Published loci of the family	Retinal ganglion cells	
+Gpnmb (Chr 6)					Gpnmb	DBA/2J carries a stop codon in Gpnmb (R150X), one of the two variants behind its pigmentary glaucoma; not in every strain's D haplotype, because the mutation arose in the DBA/2J colony.	Anderson MG and colleagues 2002, Nat Genet 30:81-85, PMID 11743578, https://doi.org/10.1038/ng794	Published loci of the family		
+Hc (Chr 2)					Hc	DBA/2J lacks complement component 5: a deletion of two bases in Hc.	Wetsel RA and colleagues 1990, J Biol Chem 265:2435-2440, PMID 2303408	Published loci of the family		
+Comt (Chr 16)					Comt	C57BL/6J carries a B2 SINE in the 3' UTR of Comt, which shortens the transcript and raises the protein.	Li Z and colleagues 2010, PLoS One 5:e12181, PMID 20808911, https://doi.org/10.1371/journal.pone.0012181	Published loci of the family		
+Gabra2 (Chr 5)					Gabra2	C57BL/6J carries a private single-base deletion in an intron of Gabra2, beside a splice site, that lowers its expression.	Mulligan MK and colleagues 2019, Front Genet 10:188, PMID 30984232, https://doi.org/10.3389/fgene.2019.00188	Published loci of the family		

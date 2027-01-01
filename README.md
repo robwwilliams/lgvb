@@ -20,6 +20,10 @@ The same locus in the BXD family, where only two founders segregate and the ques
 
 ![The BXD view](images/lgvb_bxd_view.jpg)
 
+## The common core (new, 1 January 2027)
+
+The folder [`core/`](core/) holds a newer page and program that name no family: one page and one program for every family of every species, with a family's own words and data beside them. It runs the mouse BXD family as its example, and adds a check of every trait, a list of the traits that map at a place, and rows for recombination hotspots and crossovers. See [`core/README.md`](core/README.md). The page in this top folder is the older one and still has more kinds of variant.
+
 ## The instance in this repository
 
 The code here is configured for two mouse families:

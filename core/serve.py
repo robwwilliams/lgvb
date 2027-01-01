@@ -1,0 +1,716 @@
+#
+# serve.py - The local program behind the Locus & Genome Variant Browser: it answers the page's questions from a family's SQLite database
+#
+# Written by Claude (Fable 5.2) for Rob Williams, 31 December 2026.
+#
+#   What it does. It serves the page (index.html, beside this file) and these answers, all read from the database of
+#   step 3 (hxb_bxh/3_build_database.py). It listens on this computer only (127.0.0.1) and changes nothing.
+#     /api/status                      what the database is, the family, the chromosomes, the strains, the loci and the traits
+#   The loci are read from loci.tsv beside this file each time the page asks, so a locus added there shows after a reload of
+#   the page. If there is no loci.tsv, the loci of the database are shown. The file's own first lines say how to add one.
+#   Each locus comes with its shoulders (the page calls them QTL environs since page 0.10; Rob Williams, 1 January 2027: "Shoulders is
+#   a nice term but will not be clear to many readers ... if we replace with QTL environ we will probably get the idea across a bit
+#   more easily"; the code keeps the first name): on each side, the strains that are first to have another haplotype than at the
+#   locus's edge, with the place of each switch. The page draws the locus with these shoulders, so that its edges show.
+#   Rule (Fable 5.2, 31 December 2026, after Rob's remark that a locus of one pattern shows no strain that switches): a
+#   shoulder runs out to where SHOULDER_STRAINS strains have switched, and no farther than SHOULDER_MOST_BP.
+#   The traits are read from traits.tsv beside this file in the same way: values by strain, by which the page can order the
+#   strains' rows. Its own first lines say how to add one.
+#     /api/search?q=<text>             genes whose name begins with the text, and loci whose name holds it
+#     /api/loci?chr=&from=&to=         the loci that share some of a stretch (positions in Mb): the page's "Also here" alert,
+#                                      for a person's own program as for the page
+#     /readme                          the READ_ME_FIRST text file of the package (the folder above this one), as plain text
+#     /api/region?chr=&from=&to=       for a stretch of a chromosome (positions in bp): its genes, each strain's haplotype
+#                                      segments, the patterns of the smallest map, the large variants and the variants;
+#                                      with &variants=0, the stretch without its variants (what the tracks need for the
+#                                      shoulders of a locus)
+#   A stretch longer than EVERY_VARIANT_UP_TO gets only the variants that SnpEff rates HIGH, MODERATE or LOW, and the answer
+#   says so. Nothing longer than LARGEST_REGION is answered.
+#
+#   One program for every family (1 January 2027). Rob Williams: "let make sure that in so far as possible our mouse and rat versions of the
+#   interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species". Nothing of a family is
+#   written here. A family is a folder with family.json (its name, genome, founders, letters, colors, and where its database is), loci.tsv,
+#   traits.tsv and a database of the core's layout (docs/LGVB_core_contract). The folder is this program's own, or the one named in the
+#   environment as LGVB_FAMILY. The program asks every database for the same column names (allele_1 is the first founder's allele); a
+#   database whose columns bear its founders' names says which is which in family.json (columns). A table that a family lacks (large
+#   variants, priors, read depth) is passed over.
+#
+#   Chr Y and the mitochondrial genome (31 December 2026, with database 0.2, which this program needs). The mitochondrial
+#   genome is M in the database and Mt on the page; a chromosome typed as Mt, MT, chrM or M is M. Neither recombines, so
+#   each is one pattern, and a locus there has no shoulders. /api/status says for each chromosome where its calls come from
+#   and how it is inherited; /api/region says it for the stretch, gives each segment's number of calls, and lists the
+#   strains whose letter in a pattern rests on the direction of the cross and not on calls (Mt, 12 strains).
+#
+#   Read depth (1 January 2027, with database 0.4, which this program needs). Table depth_deletion holds the stretches that the strains
+#   with one haplotype lack (step 14), and depth_deletion_strain each strain's own depth across each. /api/region returns both, so that
+#   the page can list a stretch as a large deletion and draw it as a gap on the row of each strain that lacks it.
+#
+#   Priors (1 January 2027, with database 0.3, which this program needs). Rob Williams, 1 January 2027: "The reference rat
+#   genome is close enough to the B in BXH to use as a starting point, and ditto for Hao's SHR substrains. We can add them as
+#   columns of genotype 'priors' and then see how many variants we can validate in HXB/BXH." A prior is a variant that two
+#   sister substrains of SHR (SHR/NCrl and SHR/NHsd) both carry in long reads: not a call of the parent. /api/region gives
+#   each variant's temporary ID, the allele of the prior, the verdict of the strains' own calls, and what the row rests on
+#   (basis); it gives the large priors of the stretch (large_priors) and counts the priors in it. /api/status counts them
+#   in the census. The counts of "known differences" still mean the rows that rest on the parents' own calls.
+#
+#   How a typed position is read (basePair, used for loci.tsv). A number with a decimal point is megabases: 17.136 is
+#   17,136,000. A whole number of 1,000 or more is bases. A whole number under 1,000 is megabases too (17 is 17 Mb), with two
+#   exceptions: 0 and 1 are the first base of a chromosome, and on a chromosome shorter than 1 Mb (Mt) every whole number is
+#   bases. Until 31 December 2026 every number under 1,000 was megabases, which made a start of 1 into 1 Mb.
+#
+#   The check of a trait and its locus (1 January 2027; qc.py, beside this file). Rob Williams, 1 January 2027: "there needs to be an
+#   almost obligator QC step to prevent newbies from making mistakes having to do with outliers, transforms, thresholds of
+#   significance". /api/qc?locus=<name> gives the check of a locus's own trait at its peak; a POST to /api/qc checks values that
+#   were pasted into the page. The page shows the check with every trait, and it cannot be turned off.
+#   "python3 browser/serve.py qc" runs the check for every locus of loci.tsv that names a trait and writes QC_report.txt beside
+#   this file. That is the one thing this program ever writes.
+#   A locus says which test is fair for it in the optional column test of loci.tsv: cis, for a gene's own expression or protein
+#   at the gene's own place (one test, chosen beforehand); anything else, or nothing, is a scan of the genome.
+#
+# Run:   python3 browser/serve.py     then open http://127.0.0.1:8767 in a web browser. Stop it with Control-C.
+#        python3 browser/serve.py qc  to write QC_report.txt and stop.
+#
+import datetime, http.server, json, math, os, pathlib, re, sqlite3, sys, urllib.parse, urllib.request, webbrowser
+
+if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. You have %s." % sys.version.split()[0])
+
+# ---- Settings ----------------------------------------------------------------------------------------------------------------------------
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
+import qc
+PAGE_VERSION = "0.25, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
+FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
+
+
+def readFamily():
+    """The family's settings, read afresh, so that a word changed in family.json shows when the page is reloaded."""
+    with open(FAMILY_FILE, encoding="utf-8") as handle: return json.load(handle)
+
+
+FAMILY = readFamily()                                                                    # read once for what must not change while the program runs: the database, the port, the letters, the columns
+DATABASES = FAMILY["databases"]                                                          # the first one found is used
+FOLDERS = [folder if os.path.isabs(folder) else os.path.join(FAMILY_FOLDER, folder) for folder in FAMILY.get("database_folders", ["."])]
+PORT = FAMILY.get("port", 8767)
+LOCI_FILE = os.path.join(FAMILY_FOLDER, "loci.tsv")                                      # loci to show; anyone may add rows
+LOCI_COLUMNS = ["name", "chromosome", "start", "end", "peak", "gene", "what", "source", "group", "trait", "test"]    # group, trait and test are optional: the heading of the locus in the summary table, the trait of traits.tsv to order the strains by, and the test that is fair for it (cis, or a scan of the genome)
+QC_REPORT = os.path.join(FAMILY_FOLDER, "QC_report.txt")                                          # written by "serve.py qc": the check of every locus that names a trait
+MOST_POSTED = 2_000_000                                                                  # bytes of a POST that are read: pasted values are far smaller
+TRAITS_FILE = os.path.join(FAMILY_FOLDER, "traits.tsv")                                         # values by strain, to order the strains' rows by; anyone may add columns
+SHOULDER_STRAINS = FAMILY.get("environs", {}).get("strains", 3)                          # a locus is drawn with its environs (first called shoulders): on each side out to where this many strains have switched haplotype
+SHOULDER_MOST_BP = FAMILY.get("environs", {}).get("most_bp", 3_000_000)                  # and no farther than this from the locus's edge
+SHOULDER_SEARCH_BP = FAMILY.get("environs", {}).get("search_bp", 30_000_000)             # how far the first switches are looked for, to be named in words
+SIDES = FAMILY["sides"]                                                                  # which letters count as which founder's haplotype; a letter that is not here is left out of tests and of switches
+FIRST, SECOND = FAMILY["founders"][0]["letter"], FAMILY["founders"][1]["letter"]         # the two founders' letters
+LARGEST_REGION = 60_000_000
+EVERY_VARIANT_UP_TO = 3_000_000
+MOST_ROWS = 60000
+# The columns asked of every database, by the core's names: allele_1 is the first founder's allele, allele_2 the second's; depth likewise; prior_2 is the prior for the second founder's haplotype.
+VARIANT_COLUMNS = ["id", "position", "ref", "allele_1", "allele_2", "kind", "tier", "differs_from_reference", "effect", "impact", "gene", "between_genes", "protein_change", "coding_change", "depth_1", "depth_2", "quality", "transcript", "temporary_id", "prior_2", "family_verdict", "basis"]
+LARGE_COLUMNS = ["id", "start", "end", "length", "type", "carries_1", "carries_2", "strains_carrying", "follows", "carriers_2", "carriers_1", "others_2", "others_1", "samples_supporting", "chromosome_2"]
+LARGE_PRIOR_COLUMNS = ["temporary_id", "start", "end", "kind", "length", "verdict", "sites_inside", "depth_2", "depth_1", "gene", "between_genes"]   # table large_prior: what close relatives of a founder carry (long reads)
+BASIS_CALLS, BASIS_CONFIRMED, BASIS_PRIOR = "calls of the parents", "prior, confirmed by the strains", "prior only"                                # column basis of table variant
+DEPTH_COLUMNS = ["temporary_id", "start", "end", "length", "lost_in", "lost_bins", "bins", "sites", "strains_2", "strains_1", "depth_2", "depth_1", "depth_parent_2", "depth_parent_1", "parents", "strains_against", "long_read_share", "long_read_id", "gene", "between_genes"]   # table depth_deletion: stretches that one haplotype lacks, from the strains' read depth
+DEPTH_CONFIRMS = "depth confirms it"                                                                                                                # the verdict of table large_prior that confirms a deletion
+
+
+def findDatabase():
+    for folder in FOLDERS:
+        for name in DATABASES:
+            path = os.path.join(folder, name)
+            if os.path.exists(path): return path
+    sys.exit("No database found. Put %s in %s." % (DATABASES[0], FOLDERS[0]))
+
+
+PATH = findDatabase()
+TRAITS_PATH = next((os.path.join(folder, name) for folder in FOLDERS for name in FAMILY.get("traits_at_places", []) if os.path.exists(os.path.join(folder, name))), None)   # optional: every trait's LOD at every pattern (tables trait, trait_at_pattern, trait_value); without it the page says nothing of traits that map at a place
+GENE_COUNTS, MOST_GENES_COUNTED = {}, 1500                                                 # differences between the founders inside each gene, counted once and kept; a stretch with more genes than this is drawn without them
+HERE_FLOOR, HERE_MOST = 3.0, 200                                                         # the traits listed for a stretch: a LOD of this or more at one of its patterns; and at most this many, the highest first
+TABLES = set()                                                                           # the tables this family's database has; filled at the first question
+
+
+def has(db, table):
+    """Whether the family's database has a table. Large variants, priors and read depth are a family's to have or not."""
+    if not TABLES: TABLES.update(row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'"))
+    return table in TABLES
+
+
+def asked(table, names):
+    """The columns of a table by the core's names, each read from the column this family's database uses for it (family.json, columns)."""
+    own = FAMILY.get("columns", {}).get(table, {})
+    said = FAMILY.get("differs_values") or {}
+    parts = []
+    for name in names:
+        if table == "variant" and name == "differs_from_reference" and any(key != value for key, value in said.items()):   # which founder differs from the reference: 1, 2 or both, whatever this database writes
+            parts.append("CASE differs_from_reference " + " ".join("WHEN '%s' THEN '%s'" % (key.replace("'", "''"), value.replace("'", "''")) for key, value in said.items()) + ' ELSE differs_from_reference END AS "differs_from_reference"')
+        else: parts.append('"%s" AS "%s"' % (own[name], name) if name in own else '"%s"' % name)
+    return ", ".join(parts)
+
+
+def connect(): return sqlite3.connect(pathlib.Path(os.path.abspath(PATH)).as_uri() + "?mode=ro", uri=True)   # abspath keeps a mapped drive's letter on Windows; resolve() would turn it into \\\\server\\share, which SQLite refuses (code review, 1 January 2027)
+
+
+def chromosomeName(text):
+    """A chromosome as typed (4, chr4, Chr X, Mt, chrM) as the database names it: 1 to 20, X, Y, and M for the mitochondrial genome."""
+    name = text.strip()
+    if name[:3].lower() == "chr": name = name[3:].strip()
+    name = name.upper()
+    return "M" if name in ("M", "MT") else name
+
+
+def numberFrom(cell, commas=False):
+    """The one reader of numbers typed by people. A comma is read only where it can mean one thing: between groups of three digits
+    of a whole number, and only where commas are allowed (positions). 10,6 is refused, because it is 10.6 to half of Europe and 106
+    to this program's first version, which read it so without a word. Infinity and not-a-number are refused too.
+    (There were three readers of a number here, and they gave two answers. Dijkstra, by way of the reviewer: he had been under
+    the impression that the purpose of a procedure was to be called.)"""
+    cleaned = cell.strip().replace(" ", "")
+    if "," in cleaned:
+        if not commas or not re.match(r"^[-+]?\d{1,3}(,\d{3})+$", cleaned): raise ValueError("%s has a comma: write the decimal point as . and leave thousands unmarked" % cell)
+        cleaned = cleaned.replace(",", "")
+    value = float(cleaned)
+    if not math.isfinite(value): raise ValueError("%s is not a finite number" % cell)
+    return value, cleaned
+
+
+def basePair(text, short=False):
+    """A position as typed: 17136297, 17,136,297 or 17.136. A number with a decimal point is megabases, and so is a whole number
+    under 1,000 (17 is 17 Mb), with two exceptions: 0 and 1 are the first base of a chromosome, and on a chromosome shorter
+    than 1 Mb (short: the mitochondrial genome) every whole number is bases. 1,000 or more is always bases."""
+    value, cleaned = numberFrom(text, commas=True)
+    whole = "." not in cleaned and "e" not in cleaned.lower()
+    if value >= 1000 or (whole and (short or value <= 1)): return max(1, int(round(value)))
+    return int(round(value * 1e6))
+
+
+def isNote(line):
+    """A line of loci.tsv or traits.tsv that is empty or a note. A spreadsheet that saves the file wraps a note that holds a quotation
+    mark in quotation marks of its own, so a note may begin with "# as well as with #. (The files used to tell people, in
+    quotation marks, to save them from a spreadsheet, and the quotation marks were what the spreadsheet broke them with.
+    Documentation, too, is executed.)"""
+    return not line.strip() or line.lstrip('\ufeff" \t').startswith("#")
+
+
+def cellsOf(line):
+    """The cells of a tab-separated line, each without the quotation marks a spreadsheet may have put round it."""
+    cells = []
+    for cell in line.rstrip("\r\n").split("\t"):
+        cell = cell.strip()
+        if len(cell) >= 2 and cell[0] == '"' and cell[-1] == '"': cell = cell[1:-1].replace('""', '"').strip()
+        cells.append(cell)
+    return cells
+
+
+def naturalKey(name):
+    """A name in the order a person expects: BXH2 before BXH10, and BXD24a after BXD24."""
+    return [int(part) if part.isdigit() else part.upper() for part in re.split(r"(\d+)", name)]
+
+
+def sendable(answer):
+    """An answer as JSON for the page. A number that is not finite is refused here, with a message, and not sent as NaN, which a browser cannot read."""
+    return json.dumps(answer, allow_nan=False).encode()
+
+
+SHOULDERS = {}                                                                           # worked out once for each place and kept: the database does not change while the program runs
+
+
+def shoulders(db, chromosome, start, end):
+    """The shoulders of a locus. On each side: the strains that are first, on the way out, to have another haplotype than in the
+    pattern at the locus's edge, each with the place where it is first seen switched (the end, facing the locus, of the pattern
+    in which it differs), and the place to draw to: where SHOULDER_STRAINS strains have switched, at most SHOULDER_MOST_BP out."""
+    key = (chromosome, start, end)
+    if key in SHOULDERS: return SHOULDERS[key]
+    patterns = db.execute("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? ORDER BY first_bp", (chromosome,)).fetchall()
+    length = (db.execute("SELECT length FROM chromosome WHERE name = ?", (chromosome,)).fetchone() or [end])[0]
+    inside = [at for at, pattern in enumerate(patterns) if pattern[2] >= start and pattern[1] <= end]
+    answer = {"strains": SHOULDER_STRAINS, "most_bp": SHOULDER_MOST_BP, "start": max(1, start - SHOULDER_MOST_BP), "end": min(length, end + SHOULDER_MOST_BP), "proximal": [], "distal": []}
+    if inside:                                                                           # on Chr Y and Mt, one pattern each, neither walk below takes a step: no strain switches, both lists stay empty
+        calls = lambda at: {strain: SIDES.get(haplotype) for strain, haplotype in db.execute("SELECT strain, haplotype FROM pattern_call WHERE pattern = ?", (patterns[at][0],))}
+        for name, step, edge in (("proximal", -1, inside[0]), ("distal", 1, inside[-1])):
+            core, seen, at = calls(edge), {}, edge + step
+            while 0 <= at < len(patterns) and len(seen) < SHOULDER_STRAINS:
+                facing = patterns[at][2] if step < 0 else patterns[at][1]                      # the end of this pattern that faces the locus
+                if abs(facing - (start if step < 0 else end)) > SHOULDER_SEARCH_BP: break
+                there = calls(at)
+                for strain in sorted(core):
+                    if strain not in seen and core[strain] and there.get(strain) and there[strain] != core[strain]: seen[strain] = facing
+                at += step
+            answer[name] = [[strain, place] for strain, place in sorted(seen.items(), key=lambda item: (abs(item[1] - start), item[0]))][:SHOULDER_STRAINS]
+            if len(answer[name]) == SHOULDER_STRAINS:                                      # the shoulder ends where the last of them switches, if that is nearer than the limit
+                last = answer[name][-1][1]
+                if step < 0: answer["start"] = max(answer["start"], min(last, start))
+                else: answer["end"] = min(answer["end"], max(last, end))
+    SHOULDERS[key] = answer
+    return answer
+
+
+def strainKey(name):
+    """A strain's name as it is compared: HXB1, hxb-1, HXB1/Ipcv and BXH02 are all one strain."""
+    key = name.split("/")[0].upper().replace("-", "").replace("_", "").replace(" ", "")
+    letters, digits = key.rstrip("0123456789"), key[len(key.rstrip("0123456789")):]
+    return letters + (str(int(digits)) if digits else "")
+
+
+def readTraits(db):
+    """The traits by which the page can order the strains: one column a trait in traits.tsv, one row a strain. Rows named "what"
+    and "source" say what each trait is and where it comes from. Returns the traits and what was wrong with the file."""
+    if not os.path.exists(TRAITS_FILE): return [], []
+    strains = {strainKey(row[0]): row[0] for row in db.execute("SELECT name FROM strain WHERE kind <> 'parent'")}
+    others = {strainKey(row[0]) for row in db.execute("SELECT name FROM strain WHERE kind = 'parent'")} | {strainKey(name) for name in FAMILY.get("not_strains", [])}
+    traits, problems, unknown, columns = [], [], [], None                              # columns: for each cell after the first, the trait it belongs to and which of its fields
+    try: content = open(TRAITS_FILE, encoding="utf-8-sig", errors="replace").read().splitlines()
+    except OSError as error: return [], ["traits.tsv could not be opened (%s). If it is open in a spreadsheet, close it there and reload the page." % error]
+    if any("\ufffd" in line for line in content): problems.append("traits.tsv is not saved as UTF-8: some letters could not be read and show as \ufffd. Save it as tab-delimited text in UTF-8.")
+    if True:
+        for number, line in enumerate(content, 1):
+            if isNote(line): continue
+            cells = cellsOf(line)
+            if columns is None:
+                if len(cells) < 2: problems.append("line %d: the first row must hold the word strain and then one name for each trait, with tabs between them" % number); break
+                columns, by_name = [], {}
+                for name in cells[1:]:                                                 # a column named "<trait> [SE]" or "<trait> [N]" holds that trait's standard errors or numbers of cases (page 0.5)
+                    field = "se" if name.lower().endswith(" [se]") else "n" if name.lower().endswith(" [n]") else "values"
+                    if not name: columns.append(None)
+                    elif field == "values":
+                        by_name[name.lower()] = {"name": name, "what": "", "source": "", "units": "", "values": {}, "se": {}, "n": {}}
+                        traits.append(by_name[name.lower()]); columns.append((by_name[name.lower()], "values"))
+                    elif name[:name.rindex(" [")].strip().lower() in by_name: columns.append((by_name[name[:name.rindex(" [")].strip().lower()], field))
+                    else: problems.append("line %d: the column %s comes before, or without, the column of its trait" % (number, name)); columns.append(None)
+                continue
+            first, rest = cells[0], cells[1:len(columns) + 1]
+            if first.lower() in ("what", "source", "units"):                       # units: for the additive effect that the page prints at a locus (page 0.6)
+                for column, cell in zip(columns, rest):
+                    if column and column[1] == "values": column[0][first.lower()] = cell
+                continue
+            if strainKey(first) not in strains:
+                if strainKey(first) not in others: unknown.append(first)
+                continue
+            for column, cell in zip(columns, rest):
+                if column is None or cell.lower() in ("", "x", "na", "nan", "n/a", "-", "."): continue
+                try: column[0][column[1]][strains[strainKey(first)]] = numberFrom(cell)[0]
+                except ValueError as error: problems.append("line %d (%s, %s): %s" % (number, first, column[0]["name"], error if "comma" in str(error) or "finite" in str(error) else "%s is not a number" % cell))
+    if unknown: problems.append("no strain of the family is named %s" % ", ".join(unknown[:12]) + (" and %d more" % (len(unknown) - 12) if len(unknown) > 12 else ""))
+    return [trait for trait in traits if trait["values"]], problems
+
+
+def readLoci(db):
+    """The loci to show, and what was wrong with any row of loci.tsv. A row needs a name, and either a place (chromosome, start, end)
+    or a gene. With a gene alone, the limits are those of the pattern or patterns that hold the gene."""
+    keys = ("name", "chromosome", "start", "end", "peak", "what", "source")
+    if not os.path.exists(LOCI_FILE):
+        loci = [dict(zip(keys, row), gene="", group="", trait="", test="") for row in db.execute("SELECT name, chromosome, start, end, peak, what, source FROM locus")]
+        for locus in loci: locus["shoulders"] = shoulders(db, locus["chromosome"], locus["start"], locus["end"])
+        return loci, []
+    loci, problems, header = [], [], None
+    lengths = dict(db.execute("SELECT name, length FROM chromosome"))
+    try: content = open(LOCI_FILE, encoding="utf-8-sig", errors="replace").read().splitlines()
+    except OSError as error: return [], ["loci.tsv could not be opened (%s). If it is open in a spreadsheet, close it there and reload the page." % error]
+    if any("\ufffd" in line for line in content): problems.append("loci.tsv is not saved as UTF-8: some letters could not be read and show as \ufffd. Save it as tab-delimited text in UTF-8.")
+    named = {}                                                                         # the names seen, with the line of each: the page finds a locus by its name
+    if True:
+        for number, line in enumerate(content, 1):
+            if isNote(line): continue
+            cells = cellsOf(line)
+            if header is None:
+                header = [cell.lower() for cell in cells]
+                if "name" not in header: problems.append("line %d: the first row must name the columns (%s), with tabs between them" % (number, ", ".join(LOCI_COLUMNS))); break
+                continue
+            row = dict(zip(header, cells))
+            get = lambda key: row.get(key, "")
+            try:
+                if not get("name"): raise ValueError("no name")
+                if get("name").lower() in named: raise ValueError("the name %s is already used on line %d: give each locus a name of its own" % (get("name"), named[get("name").lower()]))
+                chromosome, start, end, peak = chromosomeName(get("chromosome")), None, None, None
+                short = lengths.get(chromosome, 10 ** 9) < 1_000_000                       # the mitochondrial genome: whole numbers are bases
+                if get("start") and get("end"): start, end = sorted((basePair(get("start"), short), basePair(get("end"), short)))
+                if get("peak"): peak = basePair(get("peak"), short)
+                if get("gene"):
+                    found = db.execute("SELECT chromosome, start, end FROM gene WHERE symbol = ? COLLATE NOCASE ORDER BY end - start DESC", (get("gene"),)).fetchone()
+                    if not found: raise ValueError("no gene named %s in the database" % get("gene"))
+                    if start is None:
+                        chromosome = found[0]
+                        limits = db.execute("SELECT MIN(first_bp), MAX(last_bp) FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ?", (found[0], found[1], found[2])).fetchone()
+                        start, end = (limits[0], limits[1]) if limits[0] is not None else (found[1], found[2])
+                    if peak is None and found[0] == chromosome: peak = (found[1] + found[2]) // 2
+                if start is None: raise ValueError("give a start and an end, or a gene")
+                if not chromosome: raise ValueError("no chromosome")
+                if chromosome not in lengths: raise ValueError("there is no chromosome %s" % chromosome)
+                if not 1 <= start < end: raise ValueError("the start (%s) must lie before the end (%s): a locus given by one marker needs a stretch round it, or the gene's name alone" % (format(start, ","), format(end, ",")))
+                if end > lengths[chromosome]: raise ValueError("the end (%s) lies beyond the end of chromosome %s (%s)" % (format(end, ","), chromosome, format(lengths[chromosome], ",")))
+                if end - start > LARGEST_REGION: raise ValueError("the locus is longer than %d Mb, the most the page can show" % (LARGEST_REGION // 1_000_000))
+                named[get("name").lower()] = number
+                loci.append({"name": get("name"), "chromosome": chromosome, "start": start, "end": end, "peak": peak if peak is not None else (start + end) // 2, "gene": get("gene"),
+                             "what": get("what"), "source": get("source"), "group": get("group"), "trait": get("trait"), "test": "cis" if get("test").lower() == "cis" else "genome", "shoulders": shoulders(db, chromosome, start, end)})
+            except (ValueError, OverflowError) as error:
+                problems.append("line %d (%s): %s" % (number, get("name") or "no name", error))
+    return loci, problems
+
+
+CENSUS = {}                                                                            # counted at the first request and kept: the database does not change while the program runs
+
+
+def census(db):
+    """The numbers behind the page's top line: known differences by kind, all and those called in all four founder samples (tier 1).
+    They count the rows that rest on the parents' own calls. The priors (database 0.3) are counted apart: the rows of the parents'
+    calls that two SHR substrains carry too, the priors that are rows of their own (confirmed by the strains, or priors only, by
+    the strains' verdict), and the large priors. Read from table variant_count, which step 3 fills."""
+    if CENSUS: return CENSUS
+    by_kind, impact, differs = {"SNP": [0, 0], "indel": [0, 0], "several bases": [0, 0]}, {}, {}
+    priors = {"also_a_prior": 0, "confirmed": 0, "only": 0, "by_verdict": {}}
+    for basis, kind, tier, rated, which, verdict, a_prior, count in db.execute("SELECT basis, kind, tier, impact, differs_from_reference, family_verdict, a_prior, variants FROM variant_count"):
+        if basis == BASIS_CALLS:
+            row = by_kind.setdefault(kind, [0, 0]); row[0] += count; row[1] += count if tier == 1 else 0
+            if rated in ("HIGH", "MODERATE", "LOW"): impact[rated] = impact.get(rated, 0) + count
+            which = (FAMILY.get("differs_values") or {}).get(which, which)          # 1, 2 or both
+            differs[which] = differs.get(which, 0) + count
+            if a_prior: priors["also_a_prior"] += count
+        else:
+            priors["confirmed" if basis == BASIS_CONFIRMED else "only"] += count
+            priors["by_verdict"][verdict] = priors["by_verdict"].get(verdict, 0) + (count if basis == BASIS_PRIOR else 0)
+    priors["large_by_kind"] = dict(db.execute("SELECT kind, COUNT(*) FROM large_prior GROUP BY kind")) if has(db, "large_prior") else {}
+    priors["large_by_verdict"] = dict(db.execute("SELECT verdict, COUNT(*) FROM large_prior GROUP BY verdict")) if has(db, "large_prior") else {}
+    if not (priors["also_a_prior"] or priors["confirmed"] or priors["only"] or priors["large_by_kind"]): priors = None      # a family without priors
+    if priors: priors["large"], priors["large_confirmed"] = sum(priors["large_by_kind"].values()), priors["large_by_verdict"].get(DEPTH_CONFIRMS, 0)
+    counted = {"kinds": by_kind, "total": [sum(row[0] for row in by_kind.values()), sum(row[1] for row in by_kind.values())], "impact": impact, "differs": differs, "priors": priors,
+               "depth": dict(db.execute("SELECT lost_in, COUNT(*) FROM depth_deletion GROUP BY lost_in")) if has(db, "depth_deletion") else None,                    # 0.4: stretches that one haplotype lacks, by the haplotype
+               "one_haplotype": [list(row) for row in db.execute("SELECT chromosome, COUNT(*), SUM(tier = 1) FROM variant WHERE chromosome IN (SELECT name FROM chromosome WHERE inheritance NOT IN ('autosome', 'X')) GROUP BY chromosome ORDER BY chromosome DESC")],   # Chr Y, then Mt: all, and tier 1
+               "large": db.execute("SELECT COUNT(*) FROM structural_variant").fetchone()[0] if has(db, "structural_variant") else 0,
+               "large_follow": db.execute("SELECT COUNT(*) FROM structural_variant WHERE follows IN (?, ?)", (FIRST, SECOND)).fetchone()[0] if has(db, "structural_variant") else 0}
+    CENSUS.update(counted)                                                             # in one stroke: two requests at once must never find it half filled (code review, 1 January 2027)
+    return CENSUS
+
+
+def readmePath():
+    """The READ_ME_FIRST file of the package, which lies in the folder above this one; None in the repository, which has none."""
+    above = os.path.dirname(FAMILY_FOLDER)
+    names = sorted(name for name in os.listdir(above) if name.startswith("READ_ME_FIRST") and name.endswith(".txt"))
+    return os.path.join(above, names[-1]) if names else None
+
+
+QC_PATTERNS, QC_KEPT = [], {}                                                             # the patterns with each founder's strains, and the checks already made: the database does not change while the program runs
+
+
+def qcPatterns(db):
+    """Every pattern of the genome with the strains that carry each founder's haplotype in it (the two founders of family.json)."""
+    if QC_PATTERNS: return QC_PATTERNS
+    first, second = FIRST, SECOND
+    found = {}
+    for pattern, chromosome, first_bp, last_bp in db.execute("SELECT pattern, chromosome, first_bp, last_bp FROM pattern ORDER BY pattern"):
+        found[pattern] = {"pattern": pattern, "chromosome": chromosome, "first_bp": first_bp, "last_bp": last_bp, "first": [], "second": []}
+    for pattern, strain, letter in db.execute("SELECT pattern, strain, haplotype FROM pattern_call"):
+        side = SIDES.get(letter)
+        if pattern in found and side in (first, second): found[pattern]["first" if side == first else "second"].append(strain)
+    QC_PATTERNS.extend(found.values())
+    return QC_PATTERNS
+
+
+def qcAt(patterns, chromosome, bp):
+    """The index of the pattern that holds a place, or of the nearest one on the chromosome; None if the chromosome has none."""
+    best, apart = None, None
+    for index, pattern in enumerate(patterns):
+        if pattern["chromosome"] != chromosome: continue
+        distance = 0 if pattern["first_bp"] <= bp <= pattern["last_bp"] else min(abs(pattern["first_bp"] - bp), abs(pattern["last_bp"] - bp))
+        if apart is None or distance < apart: best, apart = index, distance
+    return best
+
+
+def qcCheck(db, trait, chromosome, bp, test):
+    patterns = qcPatterns(db)
+    at = qcAt(patterns, chromosome, bp)
+    if at is None: return {"error": "There is no pattern on chromosome %s to test at." % chromosome}
+    key = (trait["name"], tuple(sorted(trait["values"].items())), tuple(sorted((trait.get("se") or {}).items())), trait.get("units", ""), at, test)
+    if key not in QC_KEPT:
+        QC_KEPT[key] = qc.check(patterns, trait, at, test, (FIRST, SECOND))
+        QC_KEPT[key]["cannot_see"] = qc.CANNOT_SEE
+    return QC_KEPT[key]
+
+
+def qcOfLocus(query):
+    """The check of a locus's own trait at the locus's peak."""
+    name = query.get("locus", [""])[0]
+    db = connect()
+    try:
+        loci = [locus for locus in readLoci(db)[0] if locus["name"] == name]
+        if not loci: return {"error": "There is no locus named %s." % name}
+        locus = loci[0]
+        traits = [trait for trait in readTraits(db)[0] if trait["name"].lower() == locus["trait"].lower()] if locus["trait"] else []
+        if not traits: return {"none": "No trait is named for this locus, so there is nothing to check."}
+        return qcCheck(db, traits[0], locus["chromosome"], locus["peak"], locus["test"])
+    finally: db.close()
+
+
+def qcOfPosted(payload):
+    """The check of values sent by the page (pasted values): {"name", "values": {strain: value}, "se", "units", "chromosome", "bp", "test"}."""
+    db = connect()
+    try:
+        strains = {strainKey(row[0]): row[0] for row in db.execute("SELECT name FROM strain WHERE kind <> 'parent'")}
+        clean = lambda given: {strains[strainKey(name)]: float(value) for name, value in (given or {}).items() if strainKey(str(name)) in strains and isinstance(value, (int, float)) and value == value}
+        trait = {"name": str(payload.get("name") or "Pasted values")[:200], "values": clean(payload.get("values")), "se": clean(payload.get("se")), "units": str(payload.get("units") or "")[:60]}
+        return qcCheck(db, trait, chromosomeName(str(payload.get("chromosome", ""))), int(payload.get("bp", 0)), "cis" if payload.get("test") == "cis" else "genome")
+    finally: db.close()
+
+
+def writeQcReport():
+    """The check of every locus of loci.tsv that names a trait, written to QC_report.txt beside this file, and printed."""
+    db = connect()
+    loci, problems = readLoci(db)
+    traits = {trait["name"].lower(): trait for trait in readTraits(db)[0]}
+    lines = ["QC_report.txt - the check of every locus that names a trait (written by: python3 browser/serve.py qc)", "%s; database %s; %s" % (datetime.datetime.now().strftime("%d %B %Y %H:%M").lstrip("0"), os.path.basename(PATH), FAMILY["family"]),
+             "Each trait is one value a strain. LOD: simple regression of the values on the haplotype at the locus's peak, with no correction for kinship.", "The rules and the numbers that trip them are at the top of browser/qc.py.", qc.CANNOT_SEE, ""]
+    sound = looked = 0
+    for locus in sorted(loci, key=lambda item: item["name"]):
+        if not locus["trait"]: lines += ["%s: no trait is named, so nothing was checked." % locus["name"], ""]; continue
+        if locus["trait"].lower() not in traits: lines += ["%s: its trait, %s, is not a column of traits.tsv." % (locus["name"], locus["trait"]), ""]; continue
+        result = qcCheck(db, traits[locus["trait"].lower()], locus["chromosome"], locus["peak"], locus["test"])
+        if "error" in result: lines += ["%s: %s" % (locus["name"], result["error"]), ""]; continue
+        sound += result.get("grade") == "sound"; looked += result.get("grade") != "sound"
+        lines += qc.reportText("%s  |  trait: %s  |  test: %s" % (locus["name"], result["trait"], "the gene's own place (cis), one test" if locus["test"] == "cis" else "a scan of the genome"), result) + [""]
+    lines.insert(6, "%d loci checked: %d with no warnings, %d with warnings.%s" % (sound + looked, sound, looked, (" Rows of loci.tsv that could not be read: " + "; ".join(problems)) if problems else "")); lines.insert(7, "")
+    db.close()
+    with open(QC_REPORT, "w", encoding="utf-8") as out: out.write("\n".join(lines) + "\n")
+    print("\n".join(lines)); print("Written to %s" % QC_REPORT)
+
+
+def setName():
+    """The name of the set of loci and traits: the note "# QTL set: <name>" near the top of loci.tsv. Empty if the file gives none."""
+    try:
+        with open(LOCI_FILE, encoding="utf-8-sig", errors="replace") as lines:
+            for line in lines:
+                found = re.match(r'^"?#\s*QTL set:\s*(.+?)"?\s*$', line)
+                if found: return found.group(1).strip()[:120]
+                if not isNote(line): break
+    except OSError: pass
+    return ""
+
+
+def connectTraits(): return sqlite3.connect(pathlib.Path(os.path.abspath(TRAITS_PATH)).as_uri() + "?mode=ro", uri=True)
+
+
+def traitsHere(query):
+    """The traits that map at a stretch: the records with a LOD of the floor or more at a pattern that overlaps it, each at its best pattern there,
+    with its highest LOD anywhere beside it. The scores were made once, for every record at every pattern, by the family's build (a screen that points:
+    no kinship); the whole check of a record is made when the reader orders the strains by it."""
+    if not TRAITS_PATH: return {"none": True}
+    chromosome = chromosomeName(query.get("chr", [""])[0])
+    try: start, end = int(float(query.get("from", ["0"])[0])), int(float(query.get("to", ["0"])[0]))
+    except ValueError: return {"error": "The stretch could not be read."}
+    try: floor = max(0.0, float(query.get("floor", [str(HERE_FLOOR)])[0]))
+    except ValueError: floor = HERE_FLOOR
+    patterns = {pattern: (first, last) for pattern, first, last in connect().execute("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ?", (chromosome, start, end))}
+    db = connectTraits()
+    info = dict(db.execute("SELECT key, value FROM build_info"))
+    answer = {"floor": floor, "scored": int(info.get("records", 0)), "database": os.path.basename(TRAITS_PATH), "built": info.get("built", ""), "kept_from": float(info.get("keep_lod", 0)), "patterns": len(patterns), "traits": [], "count": 0, "top_here": 0}
+    if not patterns: return answer
+    best = {}                                                                          # each trait at its best pattern of the stretch
+    names = sorted(patterns)
+    for at in range(0, len(names), 900):
+        part = names[at:at + 900]
+        for row in db.execute("SELECT trait, pattern, lod, strains, strains_1, strains_2, mean_1, mean_2 FROM trait_at_pattern WHERE pattern IN (%s) AND lod >= ?" % ",".join("?" * len(part)), part + [floor]):
+            if row[0] not in best or row[2] > best[row[0]][2]: best[row[0]] = row
+    ranked = sorted(best.values(), key=lambda row: -row[2])
+    answer["count"] = len(ranked)
+    about = {}
+    for at in range(0, len(ranked), 900):
+        part = [row[0] for row in ranked[at:at + 900]]
+        for row in db.execute("SELECT trait, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from_bp, best_to_bp, guide_lod_05 FROM trait WHERE trait IN (%s)" % ",".join("?" * len(part)), part): about[row[0]] = row
+    for trait, pattern, lod, used, n_1, n_2, mean_1, mean_2 in ranked:
+        _t, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from, best_to, guide = about[trait]
+        top_here = best_chromosome == chromosome and best_to >= start - qc.NEAR and best_from <= end + qc.NEAR and lod >= best_lod - qc.ELSEWHERE     # by the check's own rule for "the trait's highest LOD is here"
+        answer["top_here"] += int(top_here)
+        if len(answer["traits"]) < HERE_MOST:
+            answer["traits"].append({"trait": trait, "record": record, "description": description, "study": study, "pubmed_id": pubmed_id, "first_author": first_author, "year": year, "sound": sound, "scale": scale, "strains": strains,
+                                     "lod": lod, "from_bp": patterns[pattern][0], "to_bp": patterns[pattern][1], "strains_1": n_1, "strains_2": n_2, "mean_1": mean_1, "mean_2": mean_2,
+                                     "best_lod": best_lod, "best_chromosome": best_chromosome, "best_from_bp": best_from, "best_to_bp": best_to, "top_here": top_here, "guide": guide})
+    return answer
+
+
+def traitValues(query):
+    """The strain values of one record of the database of traits at places, for the page to order the strains by."""
+    if not TRAITS_PATH: return {"error": "This family has no database of traits."}
+    name = query.get("trait", [""])[0]
+    db = connectTraits()
+    about = db.execute("SELECT record, description, study, first_author, year FROM trait WHERE trait = ?", (name,)).fetchone()
+    if not about: return {"error": "No record is named %s." % name[:40]}
+    rows = db.execute("SELECT strain, value, se FROM trait_value WHERE trait = ?", (name,)).fetchall()
+    return {"trait": name, "record": about[0], "description": about[1], "study": about[2], "first_author": about[3], "year": about[4],
+            "values": {strain: value for strain, value, _se in rows}, "se": {strain: se for strain, _value, se in rows if se is not None}}
+
+
+def status():
+    db = connect()
+    answer = {key: value for key, value in readFamily().items() if not key.startswith("_") and key not in ("columns", "differs_values", "databases", "database_folders", "traits_at_places")}
+    if TRAITS_PATH:
+        info = dict(connectTraits().execute("SELECT key, value FROM build_info"))
+        answer["traits_at_places"] = {"database": os.path.basename(TRAITS_PATH), "records": int(info.get("records", 0)), "built": info.get("built", ""), "floor": HERE_FLOOR}
+    answer["page_version"] = PAGE_VERSION
+    answer["haplotypes"] = [{"letter": founder["letter"], "parent": founder["name"], "color": founder["color"]} for founder in answer["founders"]] + [
+        {"letter": other["letter"], "parent": other["meaning"], "color": other["color"]} for other in answer.get("other_haplotypes", [])]   # every letter a strain's row can show, with its color: the founders' first
+    answer["database"] = os.path.basename(PATH)
+    answer["has_hotspots"] = has(db, "hotspot")
+    answer["source"] = dict(db.execute("SELECT item, value FROM source"))
+    answer["chromosomes"] = [list(row) for row in db.execute("SELECT name, length, calls_from, inheritance FROM chromosome WHERE name IN (SELECT DISTINCT chromosome FROM haplotype_segment)")]   # name, length, where its calls come from, how it is inherited
+    answer["chromosomes"].sort(key=lambda row: (not row[0].isdigit(), int(row[0]) if row[0].isdigit() else ["X", "Y", "M"].index(row[0]) if row[0] in ("X", "Y", "M") else 9, row[0]))   # 1 to 20, X, Y, Mt
+    answer["strains"] = [list(row) for row in db.execute("SELECT name, kind FROM strain WHERE kind <> 'parent'")]
+    answer["strains"].sort(key=lambda row: naturalKey(row[0]))
+    answer["loci"], answer["loci_problems"] = readLoci(db)
+    answer["loci_file"] = os.path.basename(LOCI_FILE) if os.path.exists(LOCI_FILE) else ""
+    answer["qtl_set"] = setName()
+    answer["traits"], answer["traits_problems"] = readTraits(db)
+    answer["traits_file"] = os.path.basename(TRAITS_FILE) if os.path.exists(TRAITS_FILE) else ""
+    known = {trait["name"].lower() for trait in answer["traits"]}
+    answer["loci_problems"] += ["%s: its trait, %s, is not a column of traits.tsv" % (locus["name"], locus["trait"]) for locus in answer["loci"] if locus["trait"] and locus["trait"].lower() not in known]
+    answer["census"] = census(db)
+    answer["counts"] = {table: db.execute("SELECT COUNT(*) FROM %s" % table).fetchone()[0] if has(db, table) else 0 for table in ("pattern", "haplotype_segment", "structural_variant", "gene", "large_prior")}
+    answer["counts"]["variant"] = db.execute("SELECT SUM(variants) FROM variant_count").fetchone()[0]          # every row: the parents' calls, then the priors that are rows of their own
+    answer["counts"]["snp"] = answer["census"]["kinds"]["SNP"][0]                                                  # SNPs among the parents' calls
+    answer["readme"] = os.path.basename(readmePath() or "")
+    answer["limits"] = {"largest_region": LARGEST_REGION, "every_variant_up_to": EVERY_VARIANT_UP_TO, "most_rows": MOST_ROWS}
+    db.close()
+    return answer
+
+
+def lociIn(query):
+    """The loci that share some of a stretch given in Mb, in order along the chromosome."""
+    chromosome = chromosomeName(query.get("chr", [""])[0])
+    try: low, high = float(query.get("from", ["0"])[0]) * 1e6, float(query.get("to", ["1e9"])[0]) * 1e6
+    except ValueError: return {"error": "from and to must be numbers, in Mb."}
+    if not (math.isfinite(low) and math.isfinite(high)): return {"error": "from and to must be numbers, in Mb."}
+    db = connect()
+    loci = [locus for locus in readLoci(db)[0] if locus["chromosome"] == chromosome and locus["start"] < high and locus["end"] > low]
+    db.close()
+    return {"chromosome": chromosome, "from_mb": low / 1e6, "to_mb": high / 1e6, "loci": sorted(loci, key=lambda locus: locus["start"])}
+
+
+def search(query):
+    text = query.get("q", [""])[0].strip()
+    if not text: return {"genes": [], "loci": []}
+    db = connect()
+    genes = [dict(zip(("symbol", "chromosome", "start", "end", "strand"), row)) for row in
+             db.execute("SELECT symbol, chromosome, start, end, strand FROM gene WHERE symbol LIKE ? ESCAPE '\\' ORDER BY (symbol = ?) DESC, LENGTH(symbol), symbol LIMIT 20", (text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%", text))]
+    loci = [locus for locus in readLoci(db)[0] if text.lower() in locus["name"].lower()]
+    db.close()
+    return {"genes": genes, "loci": loci}
+
+
+def region(query):
+    chromosome = chromosomeName(query.get("chr", [""])[0])
+    try: start, end = int(float(query.get("from", ["0"])[0])), int(float(query.get("to", ["0"])[0]))
+    except (ValueError, OverflowError): return {"error": "The positions must be numbers."}
+    db = connect()
+    length = db.execute("SELECT length, calls_from, inheritance FROM chromosome WHERE name = ?", (chromosome,)).fetchone()
+    if not length: db.close(); return {"error": "There is no chromosome %s in this database." % chromosome}
+    start, end = max(1, start), min(end, length[0])
+    if end <= start: db.close(); return {"error": "The stretch is empty."}
+    if end - start > LARGEST_REGION: db.close(); return {"error": "The stretch is longer than %d Mb. Please ask for less." % (LARGEST_REGION // 1_000_000)}
+    answer = {"chromosome": chromosome, "from": start, "to": end, "length": length[0], "calls_from": length[1], "inheritance": length[2]}
+    answer["genes"] = [list(row) for row in db.execute("SELECT symbol, start, end, strand, coding FROM gene WHERE chromosome = ? AND end >= ? AND start <= ? ORDER BY start", (chromosome, start, end))]
+    if has(db, "hotspot"):                                                             # page 0.21, optional table: the places where meiotic breaks are made (start, end, strength, share of hotspots that are weaker)
+        answer["hotspots"] = [list(row) for row in db.execute("SELECT start_bp, end_bp, strength, stronger_than FROM hotspot WHERE chromosome = ? AND end_bp >= ? AND start_bp <= ? ORDER BY start_bp", (chromosome, start, end))]
+    if len(answer["genes"]) <= MOST_GENES_COUNTED:                                     # page 0.19: each gene with the number of differences between the founders inside it (priors that the strains do not confirm are not counted), for the color of its bar
+        for gene in answer["genes"]:
+            key = (chromosome, gene[1], gene[2])
+            if key not in GENE_COUNTS: GENE_COUNTS[key] = db.execute("SELECT COUNT(*) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? AND basis <> ?", (chromosome, gene[1], gene[2], BASIS_PRIOR)).fetchone()[0]
+            gene.append(GENE_COUNTS[key])
+    answer["segments"] = [list(row) for row in db.execute("SELECT strain, haplotype, start_bp, end_bp, previous_end_bp, next_start_bp, calls FROM haplotype_segment WHERE chromosome = ? AND end_bp >= ? AND start_bp <= ? ORDER BY strain, start_bp", (chromosome, start, end))]   # calls is 0 where the letter rests on the direction of the cross
+    answer["patterns"] = [list(row) for row in db.execute("SELECT pattern, marker_bp, first_bp, last_bp, weight_anchors FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ? ORDER BY first_bp", (chromosome, start, end))]
+    # the strains whose letter in a pattern does not rest on their own calls: pattern, strain, what it rests on (none on Chr 1 to 20, X and Y)
+    answer["basis"] = [list(row) for row in db.execute("SELECT c.pattern, c.strain, c.basis FROM pattern p JOIN pattern_call c ON c.pattern = p.pattern WHERE p.chromosome = ? AND p.last_bp >= ? AND p.first_bp <= ? AND c.basis <> 'calls' ORDER BY c.pattern, c.rowid", (chromosome, start, end))]
+    # a large variant is listed from each of its ends, sometimes with start after end, and a joint to another chromosome (TRA) has no end here
+    answer["structural_variants"] = [list(row) for row in db.execute("SELECT %s FROM structural_variant WHERE chromosome = ? AND MIN(start, CASE WHEN type = 'TRA' OR end IS NULL THEN start ELSE end END) <= ? "
+                                                                     "AND MAX(start, CASE WHEN type = 'TRA' OR end IS NULL THEN start ELSE end END) >= ? ORDER BY start" % asked("structural_variant", LARGE_COLUMNS), (chromosome, end, start))] if has(db, "structural_variant") else []
+    answer["large_columns"] = LARGE_COLUMNS
+    # the stretches that the strains with one haplotype lack (read depth, step 14), and each strain's own depth across each: for the tracks too, so before the early return
+    answer["depth_deletions"] = [list(row) for row in db.execute("SELECT %s FROM depth_deletion WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_deletion", DEPTH_COLUMNS), (chromosome, end, start))] if has(db, "depth_deletion") else []
+    answer["depth_columns"], answer["depth_strains"] = DEPTH_COLUMNS, {}
+    for row in answer["depth_deletions"]:
+        answer["depth_strains"][row[0]] = {strain: [letter, depth] for strain, letter, depth in db.execute("SELECT strain, haplotype, depth FROM depth_deletion_strain WHERE temporary_id = ?", (row[0],))}
+    if query.get("variants", ["1"])[0] == "0":                                         # the stretch for the tracks alone: the shoulders of a locus
+        answer.update({"structural_variants": [], "variants": [], "variant_columns": VARIANT_COLUMNS, "narrowed": False, "variants_in_stretch": 0, "without_variants": True, "large_priors": [], "large_prior_columns": LARGE_PRIOR_COLUMNS})
+        db.close()
+        return answer
+    narrowed = end - start > EVERY_VARIANT_UP_TO
+    where = "chromosome = ? AND position BETWEEN ? AND ?" + (" AND impact IN ('HIGH', 'MODERATE', 'LOW')" if narrowed else "")
+    by_basis = dict(db.execute("SELECT basis, COUNT(*) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? GROUP BY basis", (chromosome, start, end)))
+    answer["variants_in_stretch"] = by_basis.get(BASIS_CALLS, 0)                       # the known differences: the rows that rest on the parents' own calls
+    # the large priors that share some of the stretch (an insertion has its end at its start)
+    answer["large_priors"] = [list(row) for row in db.execute("SELECT %s FROM large_prior WHERE chromosome = ? AND start <= ? AND MAX(start, end) >= ? ORDER BY start" % asked("large_prior", LARGE_PRIOR_COLUMNS), (chromosome, end, start))] if has(db, "large_prior") else []
+    answer["large_prior_columns"] = LARGE_PRIOR_COLUMNS
+    confirms = LARGE_PRIOR_COLUMNS.index("verdict")
+    answer["priors_in_stretch"] = {"confirmed": by_basis.get(BASIS_CONFIRMED, 0), "only": by_basis.get(BASIS_PRIOR, 0), "large": len(answer["large_priors"]), "large_confirmed": sum(1 for row in answer["large_priors"] if row[confirms] == DEPTH_CONFIRMS)}
+    answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", VARIANT_COLUMNS), where, MOST_ROWS), (chromosome, start, end))]
+    answer["variant_columns"], answer["narrowed"] = VARIANT_COLUMNS, narrowed
+    db.close()
+    return answer
+
+
+def ownName(host):
+    """Whether a request's Host header names this computer: 127.0.0.1, localhost, or any name that ends in .localhost (rat.localhost),
+    on this program's port. Any other name means that another site's page, pointed at this computer by a trick of the name service,
+    is asking; it is refused. (Rob Williams, 1 January 2027, on names like rat.localhost: "useful for us and users like me flipping
+    between ports".)"""
+    name, _colon, port = (host or "").strip().lower().rpartition(":")
+    if not name: name, port = port, ""
+    return (name in ("127.0.0.1", "localhost") or name.endswith(".localhost")) and port in ("", str(PORT))
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if not ownName(self.headers.get("Host")): self.send_error(403, "This program answers only to this computer's own names."); return
+        parts = urllib.parse.urlparse(self.path)
+        query = urllib.parse.parse_qs(parts.query)
+        try:
+            if parts.path in ("/", "/index.html"):
+                with open(os.path.join(HERE, "index.html"), "rb") as page: body, kind = page.read(), "text/html; charset=utf-8"
+            elif parts.path == "/api/status": body, kind = sendable(status()), "application/json"
+            elif parts.path == "/api/search": body, kind = sendable(search(query)), "application/json"
+            elif parts.path == "/api/region": body, kind = sendable(region(query)), "application/json"
+            elif parts.path == "/api/loci": body, kind = sendable(lociIn(query)), "application/json"
+            elif parts.path == "/api/qc": body, kind = sendable(qcOfLocus(query)), "application/json"
+            elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
+            elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
+            elif parts.path == "/readme":
+                path, kind = readmePath(), "text/plain; charset=utf-8"
+                if path:
+                    with open(path, "rb") as text: body = text.read()
+                else: body = ("There is no READ_ME_FIRST file beside this program. It comes with the package (LGVB_Rat_HXB_BXH_..., made by step 4), "
+                              "where it lies in the folder above browser/. In the repository, read README.md.\n").encode()
+            else: self.send_error(404); return
+        except Exception as error:                                                     # the page shows the message; the program goes on
+            body, kind = json.dumps({"error": "The program met a problem: %s" % error}).encode(), "application/json"
+        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):                                                                 # values pasted into the page, to be checked: nothing is kept
+        if not ownName(self.headers.get("Host")): self.send_error(403, "This program answers only to this computer's own names."); return
+        try:
+            if urllib.parse.urlparse(self.path).path != "/api/qc": self.send_error(404); return
+            length = int(self.headers.get("Content-Length") or 0)
+            if length > MOST_POSTED: self.send_error(413); return
+            body = sendable(qcOfPosted(json.loads(self.rfile.read(length).decode("utf-8"))))
+        except Exception as error: body = json.dumps({"error": "The program met a problem: %s" % error}).encode()
+        self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *arguments): pass
+
+
+if __name__ == "__main__":
+    if "qc" in sys.argv[1:]: writeQcReport(); sys.exit(0)
+    print("Locus & Genome Variant Browser, %s family: reading %s" % (FAMILY["family"], PATH))
+    address = "http://127.0.0.1:%d" % PORT
+    open_page = "open" in sys.argv[1:]                                                 # the starter files pass this word, so that the page opens by itself
+    class Server(http.server.ThreadingHTTPServer): allow_reuse_address = os.name != "nt"   # on Windows that setting would let two programs share one port
+    try:
+        server = Server(("127.0.0.1", PORT), Handler)
+    except OSError:                                                                    # the port is taken: by this same version (then just open the page), or by something else (then say so)
+        try: holder = json.load(urllib.request.urlopen(address + "/api/status", timeout=5))
+        except Exception: holder = {}
+        if holder.get("database") == os.path.basename(PATH) and holder.get("page_version") == PAGE_VERSION:
+            print("This program is running already. The page is at %s" % address, flush=True)
+            if open_page: webbrowser.open(address)
+            sys.exit(0)
+        sys.exit("Port %d is in use by %s. Close that program's window first, then start this one again." % (PORT, "an older version of this program (page %s, %s)" % (holder.get("page_version"), holder.get("database")) if holder.get("database") else "another program"))
+    print("The page is at %s  (it runs on this computer only). To stop: close this window, or press Control-C." % address, flush=True)
+    if open_page: webbrowser.open(address)
+    try: server.serve_forever()
+    except KeyboardInterrupt: print("Stopped.")

@@ -1,0 +1,117 @@
+{
+  "_what_this_is": "The settings of the BXD family for the Locus & Genome Variant Browser's common core (rat-variant-browser-resources/browser: index.html, serve.py, qc.py). Start it with the folder of this file named in the environment as LGVB_FAMILY. docs/LGVB_core_contract in that repository says what each setting is for.",
+  "family": "BXD",
+  "species": "mouse",
+  "species_plural": "mice",
+  "species_latin": "Mus musculus",
+  "title": "Mouse BXD Family",
+  "host_name": "bxd",
+  "port": 8768,
+  "assembly": "GRCm38",
+  "assembly_long": "GRCm38 (mm10)",
+  "file_stem": "BXD",
+  "row_label": "Strain ID",
+  "founders": [
+    {
+      "name": "C57BL/6J",
+      "short": "C57BL/6J",
+      "letter": "B",
+      "color": "#9cc9e8"
+    },
+    {
+      "name": "DBA/2J",
+      "short": "DBA/2J",
+      "letter": "D",
+      "color": "#cf9478"
+    }
+  ],
+  "other_haplotypes": [
+    {
+      "letter": "H",
+      "meaning": "heterozygous: one of each",
+      "color": "#d9d9d9"
+    }
+  ],
+  "sides": {
+    "B": "B",
+    "D": "D",
+    "H": "H"
+  },
+  "_sides": "H is a heterozygous stretch: a side of its own when switches are looked for, and left out when a trait is tested.",
+  "not_strains": [
+    "C57BL/6J",
+    "DBA/2J",
+    "B6D2F1",
+    "D2B6F1",
+    "B6",
+    "D2",
+    "F1"
+  ],
+  "gene_link": "https://www.ncbi.nlm.nih.gov/gene/?term={symbol}%5Bsym%5D+AND+Mus+musculus%5Borgn%5D",
+  "databases": [
+    "BXD_variants_v0.2_GRCm38.sqlite",
+    "BXD_variants_v0.1_GRCm38.sqlite"
+  ],
+  "database_folders": [
+    "."
+  ],
+  "environs": {
+    "strains": 12,
+    "most_bp": 3000000,
+    "search_bp": 30000000
+  },
+  "_environs": "With 196 strains a locus's environs run out to where 12 strains have switched haplotype (the rat family, with 30 strains, uses 3): Claude's choice, for Rob Williams to overrule.",
+  "name_order": "Name (BXD1 upward)",
+  "examples": {
+    "gene": "Tyrp1",
+    "locus": "Nnc1",
+    "place": "4:80.6-81.1",
+    "place_one": "16:18412000",
+    "place_thousands": "4:80,600,000-81,100,000",
+    "mb": "80.6",
+    "bp": "80600000",
+    "paste": "BXD1\t61.4\nBXD2\t49.0\nBXD5\t58.2"
+  },
+  "reference": {
+    "called": "genome",
+    "is": "C57BL/6J itself",
+    "title": "Which founder carries an allele that differs from the reference genome, GRCm38. The reference is C57BL/6J, the founder of the B haplotype, so every difference listed is DBA/2J's."
+  },
+  "effects": {
+    "rates": "the database rates",
+    "rated_by": "",
+    "impact_title": "A grade of a variant's likely effect on a gene product, from the founder variant database's own words: high (a stop gained or lost, a frameshift, a lost start, a splice donor or acceptor), moderate (an amino acid changed, bases gained or lost in frame), low (a synonymous change), or modifier (all the rest). These grades are this family's build's own, not SnpEff's."
+  },
+  "tiers": {
+    "head": "with a sure call for DBA/2J",
+    "with": "with a sure call for DBA/2J",
+    "second": "DBA/2J's call is not sure (two alleles, or a call in doubt)",
+    "unsure_title": "A small variant is uncertain (second tier) if DBA/2J's call is not sure: the founder variant database lists two alleles for it, or marks the call as in doubt.",
+    "census_html": "<b>A sure call for DBA/2J:</b> C57BL/6J is the reference strain, so a difference rests on DBA/2J's call. The first tier has one allele for DBA/2J and no mark of doubt in the founder variant database (version 5.20), where the calls of the Mouse Genomes Project's DBA/2J were settled by the sequenced BXD strains and by the reads of the 2008 DBA/2J mouse. The second tier lists two alleles or a call in doubt, and is shown in gray: <b>Uncertain calls</b>, above the table, shows or hides it.",
+    "foot": "A small variant of the first tier has a sure call for DBA/2J; one of the second tier has two alleles or a call in doubt, and is shown in gray. "
+  },
+  "texts": {
+    "known_sites_html": "places where the haplotypes B and D differ: where DBA/2J's call is not C57BL/6J's in the UM-HET3 and BXD founder variant database, version 5.20, on GRCm38 (mm10). Large variants, tandem repeats, transposon variants, inversions and copy number are in that database and on the mouse page, and are not yet here.",
+    "chromosomes_with_strains": "Chr 1 to 19 and X",
+    "mt_calls_note": "",
+    "foot_html": "B is the haplotype of C57BL/6J and D that of DBA/2J, the two founders of the BXD family; H marks a stretch where a strain is still heterozygous. The reference genome, GRCm38 (mm10), is C57BL/6J itself, so every difference listed is DBA/2J's. The haplotypes of 196 strains are shown; BXD155 and BXD194 are left out until their genotypes are restored (the genotype file holds another strain's column for each). ",
+    "gene_link_title": "{symbol} at NCBI Gene (mouse): summary, map, orthologs, and links on to MGI, Ensembl and PubMed",
+    "depth_example_html": "",
+    "large_source": "",
+    "credits_html": [
+      "<li><b>Sequence calls:</b> the UM-HET3 and BXD founder variant database, version 5.20 (30 December 2026). It rests on the Mouse Genomes Project's calls of DBA/2J (Keane TM and colleagues 2011, <i>Nature</i> 477:289&ndash;294, <a href=\"https://doi.org/10.1038/nature10413\" target=\"_blank\" rel=\"noopener\">doi</a>), settled by the sequenced BXD strains (Sasani TA and colleagues 2022, <i>Nature</i> 605:497&ndash;502, <a href=\"https://doi.org/10.1038/s41586-022-04701-5\" target=\"_blank\" rel=\"noopener\">doi</a>) and by the reads of the 2008 DBA/2J mouse (Wang X and colleagues 2016, <i>Nature Communications</i> 7:10464, <a href=\"https://doi.org/10.1038/ncomms10464\" target=\"_blank\" rel=\"noopener\">doi</a>).</li>",
+      "<li><b>The strains and their haplotypes:</b> the BXD family of the University of Tennessee Health Science (UTHS), Memphis (Ashbrook DG and colleagues 2021, <i>Cell Systems</i> 12:235&ndash;247, <a href=\"https://doi.org/10.1016/j.cels.2020.12.002\" target=\"_blank\" rel=\"noopener\">doi</a>). Haplotypes are from the family's genotype file of 21 December 2025, with each crossover narrowed from the strain's own sequence where it has one.</li>",
+      "<li><b>Effects of variants</b> are worded as in the founder variant database; the grades high, moderate and low are this build's. <b>Gene symbols</b> open NCBI Gene.</li>"
+    ],
+    "hotspots_title": "Hotspots of C57BL/6J males, mapped by DMC1 on single-stranded DNA (Smagulova et al. 2016).",
+    "trait_source": "GeneNetwork"
+  },
+  "traits_at_places": [
+    "BXD_traits_at_places_v0.1.sqlite"
+  ],
+  "trait_link": "https://genenetwork.org/show_trait?trait_id={record}&dataset=BXDPublish",
+  "repository": {
+    "url": "https://github.com/robwwilliams/lgvb",
+    "note": ""
+  }
+}

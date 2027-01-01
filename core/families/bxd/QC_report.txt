@@ -1,0 +1,50 @@
+QC_report.txt - the check of every locus that names a trait (written by: python3 browser/serve.py qc)
+1 January 2027 10:46; database BXD_variants_v0.1_GRCm38.sqlite; BXD
+Each trait is one value a strain. LOD: simple regression of the values on the haplotype at the locus's peak, with no correction for kinship.
+The rules and the numbers that trip them are at the top of browser/qc.py.
+This check cannot detect: how many traits were examined before this one was chosen; effects of batch, sex, age and litter; animals that were not the labeled strain; and relatedness among strains. Map the trait with a mixed model (GEMMA in GeneNetwork) before you report a locus.
+
+3 loci checked: 1 with no warnings, 2 with warnings.
+
+Comt (Chr 16): no trait is named, so nothing was checked.
+
+Gabra2 (Chr 5): no trait is named, so nothing was checked.
+
+Gpnmb (Chr 6): no trait is named, so nothing was checked.
+
+Hc (Chr 2): no trait is named, so nothing was checked.
+
+Myo5a, dilute (Chr 9)  |  trait: Coat color  |  test: a scan of the genome
+  Result: 1 warning
+  WARNING: The highest LOD of this trait is not at this locus. It is 48.9 on Chr 4 at 78.90 to 81.46 Mb. At this locus the LOD is 6.4.
+  193 strains have a value. At the locus, 84 strains have haplotype B and 94 have haplotype D.
+  No outliers were found among all strains or within the haplotype groups at the locus (rule: robust z above 3.5 and at least halfway to the other group, or closer to the other group than to its own).
+  LOD at the locus by scale: as given 6.4; log2 6.6; square root 6.4; ranks 6.9.
+  Scale: skewness -0.1; there is no reason to change the scale.
+  Genome-wide thresholds from 1000 permutations (the values were shuffled among the strains and tested at 7057 patterns): LOD 3.7 for P = 0.05, 3.4 for P = 0.10 and 2.4 for P = 0.63. The locus has LOD 6.4 (-log10 P of a single test: 7.1): significant (at or above the threshold for P = 0.05); genome-wide P under 0.001.
+  When each strain is removed in turn, the LOD ranges from 6.2 (without BXD100) to 6.8 (without BXD65b).
+
+Nnc1, retinal ganglion cell number (Chr 11)  |  trait: Retinal ganglion cells  |  test: a scan of the genome
+  Result: 3 warnings
+  WARNING: Strains whose values do not match their haplotype group at the locus: BXD31 (its value is within the range of the other group). Possible reasons: the strain has its own variant, a crossover lies near the locus, or the animals were not the labeled strain.
+  WARNING: With ranks in place of the values, the LOD is 3.7 and the locus does not pass its test. Ranks are not affected by extreme values, so the result depends on a few extreme values.
+  WARNING: Without BXD23 the LOD decreases from 4.4 to 3.9, and the locus does not pass its test. The locus depends strongly on this one strain.
+  26 strains have a value. At the locus, 10 strains have haplotype B and 16 have haplotype D.
+  LOD at the locus by scale: as given 4.4; ranks 3.7.
+  Scale: skewness 0.1; there is no reason to change the scale.
+  Genome-wide thresholds from 1000 permutations (the values were shuffled among the strains and tested at 1182 patterns): LOD 4.0 for P = 0.05, 3.6 for P = 0.10 and 2.4 for P = 0.63. The locus has LOD 4.4 (-log10 P of a single test: 4.7): significant (at or above the threshold for P = 0.05); genome-wide P 0.031.
+  When each strain is removed in turn, the LOD ranges from 3.9 (without BXD23) to 6.1 (without BXD31).
+  Without BXD31 the LOD increases from 4.4 to 6.1. This strain does not fit the locus.
+  The highest LOD of this trait in the genome (4.4) is next to this locus, at 97.03 to 97.03 Mb.
+
+Tyrp1, brown (Chr 4)  |  trait: Coat color  |  test: a scan of the genome
+  Result: no warnings
+  193 strains have a value. At the locus, 97 strains have haplotype B and 90 have haplotype D.
+  No outliers were found among all strains or within the haplotype groups at the locus (rule: robust z above 3.5 and at least halfway to the other group, or closer to the other group than to its own).
+  LOD at the locus by scale: as given 48.9; log2 42.9; square root 46.9; ranks 47.1.
+  Scale: skewness -0.1; there is no reason to change the scale.
+  Genome-wide thresholds from 1000 permutations (the values were shuffled among the strains and tested at 7057 patterns): LOD 3.7 for P = 0.05, 3.4 for P = 0.10 and 2.4 for P = 0.63. The locus has LOD 48.9 (-log10 P of a single test: 49.5): significant (at or above the threshold for P = 0.05); genome-wide P under 0.001.
+  When each strain is removed in turn, the LOD ranges from 48.4 (without BXD1) to 51.8 (without BXD168).
+  Without BXD168 the LOD increases from 48.9 to 51.8. This strain does not fit the locus.
+  This locus has the highest LOD of this trait in the genome.
+

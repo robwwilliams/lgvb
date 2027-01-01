@@ -1,0 +1,212 @@
+# traits.tsv - values by strain for the BXD family's Locus & Genome Variant Browser. Anyone may add columns. Version of 1 January 2027.
+# QTL set: BXD_First_Examples_2027
+#
+# One row a strain, one column a trait, with a TAB between columns (tab-delimited text in UTF-8). An empty cell means that the strain has no value.
+# Write numbers with a decimal point (10.6, never 10,6). The rows named what, source and units say what each trait is, where it comes from,
+# and the units of its values. A column named as a trait with [SE] or [N] after it holds that trait's standard errors or numbers of cases.
+# How_to_Add_Your_Own_Loci says how to add a trait and what the page's check will ask of it.
+#
+# The five columns below are copied without change from GeneNetwork's public pages by step 3c of the mouse browser (31 December 2026).
+#
+strain	Coat color	Lifespan, chow	Lifespan, chow [SE]	Lifespan, chow [N]	Lifespan, high fat	Lifespan, high fat [SE]	Lifespan, high fat [N]	Retinal ganglion cells	Cerebellum weight	Cerebellum weight [SE]
+what	Skin, pigmentation: Hair coat color, ordinal scale version 2 where black=4, grey=3, brown=2, dba dilute=1 (updated 2016) [color intensity]	Aging, metabolism: Lifespan, mean longevity of females on standard chow diet (Envigo Teklad LM-485 7912, 17% calories from fat (fatty acids comprise 0.8% saturated, 1.3% monounsaturated and 2.9% polyunsaturated fats), 25% from protein, 58% from carbohydrates, caloric content of 3.1 kcal/g) at UTHSC on a 12 hr light cycle in polypropylene cages (145 in2) with up to 10 animals/cage, Harlan Teklad 7087 soft cob bedding (updated Dec 2024 at n deaths = 1056) [days]			Aging, metabolism: Lifespan, mean longevity of females at UTHSC on high fat diet (HFD, Envigo Teklad TD06414, 60.3% calories from fat (fatty acid profile comprises 37% saturated, 47% monounsaturated, 16% polyunsaturated fats), 18.4% from protein, 21.3% from carbohydrates caloric content of 5.1 kcal/g), 12 hr light cycle in polypropylene cages (145 sq-in with up to 10 animals/cage, Harlan Teklad 7087 soft cob bedding), 12 hr light cycle with up to 10 animals/cage, updated Dec 2024 (n = 896) [days]			Central nervous system, morphology, eye, visual system: Retinal ganglion cell number residuals, unilateral, corrected for variation in brain and body size, sex, and age [residual n x10^3]	Central nervous system, morphology: Cerebellum weight, whole, bilateral in adults of both sexes [mg]	
+source	GeneNetwork, BXDPublish, record 11280	GeneNetwork, BXD Published Phenotypes (BXDPublish), record 18441; PMID 34552269			GeneNetwork, BXD Published Phenotypes (BXDPublish), record 18435; PMID 34552269			GeneNetwork, BXD Published Phenotypes (BXDPublish), record 10650; PMID 9412494	GeneNetwork, BXD Published Phenotypes (BXDPublish), record 10001; PMID 11438585	
+units	on the scale 4 black, 3 gray, 2 brown, 1 dilute brown	days			days			thousands of cells, adjusted	mg	
+BXD1	1	584	139.89	6	494	17.907	5	-4.67	61.4	2.38
+BXD2	4	420	26.22	15	353	20.851	3	3.88	49	1.25
+BXD5	3	607	78.94	9	350	88.25	6	5.09	62.5	2.32
+BXD6	3	636	41.034	11	604	19.437	11	4.6	53.1	1.22
+BXD8	3	493	35.22	20	546	63.62	11	2.56	59.1	2.07
+BXD9	1	535	32.77	23	469	28.676	22	4.47	53.9	1.05
+BXD11	4	691	49.87	10	602	86.514	5	-1.47	53.1	1.1
+BXD12	3	655	50.42	15	681	74.18	16	-5.4	45.9	1.09
+BXD13	2	323	69.34	10	292	36.68	11	-6.88	48.4	1.63
+BXD14	4	491	35.84	8	356	53.73	6	1.08	49.4	0.44
+BXD15	2	694	39.63	9	728	43.352	7	0.79	47.4	1.15
+BXD16	3	614	37.135	15	604	24.465	17	-1.33	56.3	1.21
+BXD18	3	527	77.07	7	435	35.705	8	-6.48	53.6	1.44
+BXD19	3	723	52.246	11	603	41.167	12	5.16	50.1	1.42
+BXD20	4							0.91	48.2	1.67
+BXD21	1	577	40.74	4	470	81.38	3	-3	50.6	1.31
+BXD22	3	596	83.499	5	615	61.767	5	0.25	53.8	1.51
+BXD23	4							-9.2	48.6	1.03
+BXD24	2	690	53.469	14	541	36.254	15	4.03	54.9	1.92
+BXD24a	2									
+BXD25	2							-8.14	49.6	0.81
+BXD27	2	758	58.246	8	574	56.02	14	-7.75	47.4	2.25
+BXD28	2	806	78.65	11	660	43.685	12	-7.4	51.5	0.87
+BXD29	3	804	50.215	16	697	32.417	16	3.27	50.2	0.56
+BXD30	1							6.92	53.6	1.14
+BXD31	4	633	62.57	9	590	32.935	5	5.11	49.7	0.91
+BXD32	4	701	45.75	16	612	23.3	19	13.6	56	1.19
+BXD33	3								52.1	0.66
+BXD34	4	668	60.16	6	579	66.647	6		53.7	1.22
+BXD35	4								49.7	2.03
+BXD36	2								44.5	0.73
+BXD37										
+BXD38	3								51.1	1.79
+BXD39	3	614	64.342	7	577	57.138	3		54.9	0.87
+BXD40	3	585	66.31	13	397	44.4	11		49.9	1.13
+BXD41										
+BXD42	4								59.4	0.95
+BXD43	4	745	44.476	10	707	45.255	9			
+BXD44	1	565	16.737	6	616	60.136	4			
+BXD45	1	670	62.53	8	695	75.6	6			
+BXD48	4	695	43.7	8	522	34.89	18			
+BXD48a	4	617	47.47	17	635	29.21	15			
+BXD49	3	385	21.35	5	311	41.72	6			
+BXD50	4	591	67	3						
+BXD51	4	786	80.57	9	508	86.73	8			
+BXD52	2									
+BXD53	2	763	53.25	8	591	59.038	8			
+BXD54										
+BXD55	2	475	137.87	3	738	48.019	3			
+BXD56	4	645	71.982	8	539	37.407	10			
+BXD59	2									
+BXD60	2	603	30.59	21	546	25.74	14			
+BXD61	1	756	36.74	12	699	36.309	9			
+BXD62	2	734	36.872	10	565	37.933	13			
+BXD63	1	709	71.34	9	727	34.635	9			
+BXD64	1									
+BXD65	2	789	45.27	16	534	33.12	15			
+BXD65a	2									
+BXD65b	1	726	26.279	12	606	32.499	12			
+BXD66	2	516	63.285	9	559	83.71	9			
+BXD67	1				730	97.301	5			
+BXD68	2	642	86.05	6	927	171.035	3			
+BXD69	1	584	61.01	15	654	29.385	11			
+BXD70	1	721	35.801	18	642	25.409	15			
+BXD71	1	762	112.63	4						
+BXD72	2									
+BXD73	1	727	42.79	10	711	33.53	12			
+BXD73a	1									
+BXD73b	1	797	34.11	19	742	41.15	22			
+BXD74	2				458	84.82	5			
+BXD75	1	779	41.556	9	508	67.21	8			
+BXD76	3									
+BXD77	1	797	47.28	14	612	79.54	10			
+BXD78	2									
+BXD79	3	417	37.532	17	480	49.253	15			
+BXD81	1									
+BXD83	1	523	58.316	4						
+BXD84	1	769	44.704	12	500	30.863	13			
+BXD85	1	658	56.577	12	563	38.072	6			
+BXD86	4	740	98.39	11	610	59.01	17			
+BXD87	4	836	48.543	6	583	64.701	7			
+BXD88	2	248	90.61	3	525	64.37	6			
+BXD89	1	709	47.801	12	731	40.79	8			
+BXD90	1	706	41.492	17	540	51.838	14			
+BXD91	1	764	92.45	10	816	47.979	7			
+BXD93	1									
+BXD94	3									
+BXD95	1	580	40.66	9	438	41.874	6			
+BXD98	1	623	41.5	12	551	44.425	9			
+BXD99	1	284	123.57	4	282	49.44	7			
+BXD100	4	672	48.19	21	574	45.24	16			
+BXD101	3	688	48.971	12	492	32.178	18			
+BXD102	2	779	69.84	15	760	44.768	13			
+BXD104	2									
+BXD105	4									
+BXD106	2									
+BXD107	1									
+BXD108	2									
+BXD109	4									
+BXD110	4									
+BXD111	2									
+BXD112	1									
+BXD113	1	623	66.94	3						
+BXD114	2									
+BXD115	2									
+BXD116	4									
+BXD117	3									
+BXD119	4									
+BXD120	4									
+BXD121	4									
+BXD122	3									
+BXD123	4	838	93.29	4						
+BXD124	4									
+BXD125	4									
+BXD126	2									
+BXD127	2									
+BXD128	2									
+BXD128a	4									
+BXD130	3									
+BXD131	4									
+BXD132	2									
+BXD133	4									
+BXD134	2									
+BXD135	3									
+BXD136	4									
+BXD137	3.5									
+BXD138	1									
+BXD139	3									
+BXD141	3									
+BXD142	4									
+BXD144	3									
+BXD145	4									
+BXD146	3									
+BXD147	3									
+BXD148	4									
+BXD149	4									
+BXD150	2									
+BXD151	4									
+BXD152	4									
+BXD153	4									
+BXD154	4									
+BXD155	3	638	52.505	3						
+BXD156	4									
+BXD157	3	835	95.911	3	756	63.682	5			
+BXD160	1	740	24.768	3						
+BXD161	1	729	69.67	8	642	84.89	6			
+BXD162	3									
+BXD165	4									
+BXD168	1	849	51.8	13	812	51.72	14			
+BXD169	3	585	94.63	7	619	41.676	7			
+BXD170	1	504	43.78	11	424	32.179	9			
+BXD171	4	603	89.23	9	624	26.483	7			
+BXD172	3	501	64.99	13	547	67.04	11			
+BXD173	4									
+BXD174	3									
+BXD175	3	975	64.09	5	712	36.326	5			
+BXD176	3									
+BXD177	2									
+BXD178	3	593	55.242	7	470	23.738	5			
+BXD180	3									
+BXD181	3	675	61.312	8	713	27.66	5			
+BXD183	3									
+BXD184	3									
+BXD186	4	734	59.07	6	719	38.019	5			
+BXD187	1	676	59.93	9	556	58.45	9			
+BXD188	1									
+BXD189	1									
+BXD190	4	612	36.215	6	654	63.279	5			
+BXD191	4	619	34.764	5	539	74.853	6			
+BXD192	2									
+BXD193	2									
+BXD194	2	739	41.64	8	549	32.834	6			
+BXD195	2	894	40.933	7	678	92.806	5			
+BXD196	2									
+BXD197	2	604	68.61	6	527	79.587	4			
+BXD198	3									
+BXD199	4	553	57.87	10	661	43.245	5			
+BXD200	2									
+BXD201	1									
+BXD202	3	717	48.513	4						
+BXD203	2									
+BXD204	4									
+BXD205	3	779	55.42	4						
+BXD206	1									
+BXD207	4									
+BXD208	3									
+BXD209	2									
+BXD210	4									
+BXD211	3									
+BXD212	3									
+BXD213	3.3									
+BXD214	3.5	617	67.77	10	529	60.99	9			
+BXD215	3									
+BXD216	1									
+BXD217	4									
+BXD218	4									
+BXD219	4									
+BXD220	1									
