@@ -476,7 +476,20 @@ function lettersAt(place) {                                                     
 }
 let rowsSet = "phenotype";                            // which rows are drawn while a trait is shown: the strains with a value (phenotype), or every strain of the family (full)
 function phenotypeOnly() { return rowsSet === "phenotype" && !!shownTrait(); }
-function strainOrder() { const rows = strainOrderAll(); return phenotypeOnly() ? rows.filter(row => row.value !== null) : rows; }   // page 0.29 (Rob Williams, 1 January 2027): "the default should just 'Show phenotype set' or 'Show full set'"
+function strainOrder() {                                                                           // the rows drawn: the strains, and with a trait the parents and any F1 that traits.tsv has a value for
+  // Page 0.30 (Rob Williams, 1 January 2027): "Parents and F1 are always fun to add in the haplotype view. Educational to see if the parental polarity
+  // aligns with or against the locus." Their rows are drawn in the founders' colors, stand among the strains by value when a trait orders the rows
+  // (at the top otherwise), and are used in no test.
+  const rows = strainOrderAll(), shownRows = phenotypeOnly() ? rows.filter(row => row.value !== null) : rows, trait = shownTrait(), others = trait && trait.others ? trait.others : {};
+  const beside = Object.keys(others).map(name => ({ name: name, value: others[name], beside: true }));
+  if (!beside.length) return shownRows;
+  if (!currentTrait()) return beside.concat(shownRows);
+  const all = shownRows.filter(row => row.value !== null).concat(beside).sort((one, two) => two.value - one.value);
+  return all.concat(shownRows.filter(row => row.value === null));
+}
+function besideKind(name) {                                                                        // a row that is not a strain: which founder it is (0 or 1), or -1 for an F1
+  const key = strainKey(name); return strainKey(FOUNDER[0]) === key || strainKey(SHORT[0]) === key ? 0 : strainKey(FOUNDER[1]) === key || strainKey(SHORT[1]) === key ? 1 : -1;
+}   // page 0.29 (Rob Williams, 1 January 2027): "the default should just 'Show phenotype set' or 'Show full set'"
 function strainOrderAll() {                                                                        // the strains' rows from the top, each with its value if a trait orders them
   const names = meta.strains.map(strain => strain[0]), trait = currentTrait(), beside = shownTrait(), valueOf = name => beside && beside.values[name] !== undefined ? beside.values[name] : null;
   if (trait) {
@@ -542,8 +555,12 @@ function effectSentence() {                                                     
   const score = lodAt(own, groupsAt(orderPlace().bp));                                              // by the strains' letters at the peak, as the line of the trait does: where the peak lies between two patterns the two lines used to disagree
   if (!score) return "<b>" + escapeHtml(own.name) + "</b>: " + valued + (valued === 1 ? " strain has" : " strains have") + " a value, too few on each side of the locus to give a LOD or an effect. " + alsoMeasured;
   const left = valued - score.n, words = additiveWords(own, score, true);
+  const parents = [0, 1].map(which => named.find(name => besideKind(name) === which)), rest = named.filter(name => besideKind(name) < 0);
+  const parentWords = parents[0] && parents[1] && others[parents[0]] !== others[parents[1]] && score.mean1 !== score.mean2
+    ? "The parents differ in " + ((others[parents[0]] - others[parents[1]]) * (score.mean1 - score.mean2) > 0 ? "the same direction as the locus" : "the opposite direction to the locus") + " (" + escapeHtml(parents[0]) + " " + valueText(others[parents[0]]) + ", " + escapeHtml(parents[1]) + " " + valueText(others[parents[1]]) + ")" +
+      (rest.length ? "; also measured: " + rest.map(name => escapeHtml(name) + " " + valueText(others[name])).join(", ") : "") + ". " : alsoMeasured;
   return "<b>" + (score.perfect ? "A perfect fit (no LOD)" : "LOD " + score.lod.toFixed(1)) + "</b> for <b>" + escapeHtml(own.name) + "</b>, from the " + valued + " strains with a value (of " + meta.strains.length + " in the family): " +
-    allelesHtml(escapeHtml(score.n1 + " " + LETTER[0] + " and " + score.n2 + " " + LETTER[1])) + " at the peak" + (left > 0 ? ", and " + left + " left out (another haplotype there)" : "") + ". " + alsoMeasured +
+    allelesHtml(escapeHtml(score.n1 + " " + LETTER[0] + " and " + score.n2 + " " + LETTER[1])) + " at the peak" + (left > 0 ? ", and " + left + " left out (another haplotype there)" : "") + ". " + parentWords +
     '<span title="' + EFFECT_TITLE + '">' + allelesHtml(escapeHtml(words.charAt(0).toUpperCase() + words.slice(1))) + ".</span> ";
 }
 function addListHtml(entry) {                                                                     // the bar under the locus line: the strains with a crossover inside the locus, those without a value first
@@ -1179,6 +1196,15 @@ function drawTracks() {
   const strainsTop = y, gaps = depthGaps(s); let ruled = false;
   order.forEach(strain => {
     const middle = y + ROW / 2, lacks = trait && strain.value === null;
+    if (strain.beside) {                                                                           // a parent: one haplotype throughout; an F1: one of each, drawn as two half rows
+      const kind = besideKind(strain.name), says = escapeHtml(strain.name + (kind >= 0 ? ", a parent of the family: haplotype " + LETTER[kind] + " throughout" : ", an F1 of the two parents: one haplotype of each throughout") + ". " + trait.name + " " + valueText(strain.value) + ". Shown for comparison; no test uses it.");
+      parts.push('<g><title>' + says + '</title><text x="4" y="' + (middle + 3.5) + '" style="font-weight:700">' + escapeHtml(strain.name) + "</text>" +
+        (kind >= 0 ? '<rect x="' + LEFT + '" y="' + (y + 1) + '" width="' + (right - LEFT) + '" height="' + (ROW - 2) + '" fill="' + (colorOf[LETTER[kind]] || "#eee") + '"/>'
+                   : '<rect x="' + LEFT + '" y="' + (y + 1) + '" width="' + (right - LEFT) + '" height="' + ((ROW - 2) / 2) + '" fill="' + (colorOf[LETTER[0]] || "#eee") + '"/><rect x="' + LEFT + '" y="' + (y + 1 + (ROW - 2) / 2) + '" width="' + (right - LEFT) + '" height="' + ((ROW - 2) / 2) + '" fill="' + (colorOf[LETTER[1]] || "#eee") + '"/>') +
+        '<rect x="' + LEFT + '" y="' + (y + 0.5) + '" width="' + (right - LEFT) + '" height="' + (ROW - 1) + '" fill="none" stroke="#333" stroke-width="0.8"/>' +
+        '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end" style="font-weight:700">' + valueInColumn(trait, strain.value) + "</text></g>");
+      y += ROW; return;
+    }
     if (ordering && lacks && !ruled) { ruled = true; if (y > strainsTop) parts.push('<line x1="4" y1="' + y + '" x2="' + (width - 4) + '" y2="' + y + '" stroke="#9aa3ad" stroke-width="0.6" stroke-dasharray="3 3"/>'); }
     parts.push('<line x1="' + LEFT + '" y1="' + middle + '" x2="' + right + '" y2="' + middle + '" stroke="#777" stroke-width="0.5"/><text x="4" y="' + (middle + 3.5) + '"' + (lacks ? ' fill="#9aa3ad"' : "") + ">" + escapeHtml(strain.name) + "</text>" +
       (trait && strain.value !== null ? '<text x="' + (valuesLeft + numberWide) + '" y="' + (middle + 3.5) + '" text-anchor="end"><title>' + escapeHtml(valueWords(trait, strain.name)) + "</title>" + valueInColumn(trait, strain.value) + "</text>" : ""));
