@@ -80,6 +80,7 @@
   .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
   #packetRow { margin: 8px 0; } #packetRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; }   /* page 0.38: the locus as one file for a tool that dissects it */
   #addClose { float: right; margin: 0 0 6px 14px; }
+  svg text.end5 { font-size: 8.5px; fill: #5b6670; } svg path.end3 { fill: #3d4a57; }
   #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
   #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px ui-monospace, Menlo, monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
   #setBeside { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
@@ -1205,13 +1206,28 @@ function drawTracks() {
   // the genes, packed into lanes; the gene searched for is in the page's blue
   const lanes = [];
   s.genes.forEach(gene => {
-    const from = x(gene[1]), to = Math.max(x(gene[2]), from + 1.5), label = to - from > 6 || s.genes.length < 60, need = to + (label ? gene[0].length * 5.6 + 8 : 3);
-    let lane = lanes.findIndex(end => end < from); if (lane < 0) { lane = lanes.length; lanes.push(0); } if (lane > 5) return;
+    const from = x(gene[1]), to = Math.max(x(gene[2]), from + 1.5), label = to - from > 6 || s.genes.length < 60;
+    // Page 0.42 (Rob Williams, 1 January 2027): "On our gene models it would be nice to have a polarity label (5' > 3'). Here I want a quick glance to tell me if the
+    // peak is the 5' or 3' end of Erbb4." Where a gene's name is drawn, 5′ is written at the end where transcription starts and an arrowhead closes the 3′ end;
+    // a long bar also carries small arrows along it, so that a gene whose ends are out of view still shows its direction.
+    const minus = gene[3] === "-", ends = label && (minus || gene[3] === "+"), padLeft = ends ? (minus ? 6 : 12) : 0, padRight = ends ? (minus ? 12 : 6) : 0;
+    const need = to + padRight + (label ? gene[0].length * 5.6 + 8 : 3);
+    let lane = lanes.findIndex(end => end < from - padLeft); if (lane < 0) { lane = lanes.length; lanes.push(0); } if (lane > 5) return;
     lanes[lane] = need;
     const top = y + lane * 12, sought = shownGene && gene[0].toLowerCase() === shownGene.key;
     const counted = gene.length > 5, perKb = counted ? gene[5] / ((gene[2] - gene[1] + 1) / 1000) : null, shade = counted ? GENE_SHADES[geneClass(gene[5], perKb)] : (gene[4] ? "#4a5a6a" : "#a8b0b8");
-    parts.push('<g class="gene" data-gene="' + escapeHtml(gene[0]) + '" data-start="' + gene[1] + '" data-end="' + gene[2] + '"><rect x="' + from + '" y="' + (top + (gene[4] ? 0 : 1.5)) + '" width="' + (to - from) + '" height="' + (gene[4] ? 6 : 3) + '" fill="' + shade + '" stroke="' + (sought ? "#111" : "#8b95a1") + '" stroke-width="' + (sought ? 1.2 : 0.4) + '"><title>' + escapeHtml(gene[0]) + " (" + gene[3] + " strand), " +
-      number(gene[1]) + " to " + number(gene[2]) + (counted ? ". " + number(gene[5]) + (gene[5] === 1 ? " difference" : " differences") + " between the founders inside it (" + (perKb >= 10 ? perKb.toFixed(0) : perKb.toFixed(1)) + " per kb)" : "") + (gene[4] ? "" : ". No coding sequence") + ". Click to list only its rows.</title></rect>" + (label ? '<text x="' + (to + 3) + '" y="' + (top + 6.5) + '" ' + (sought ? ' style="font-weight:700"' : "") + ">" + escapeHtml(gene[0]) + "</text>" : "") + "</g>");
+    let polarity = "";
+    if (ends) {
+      const middle = top + 3, five = minus ? to : from, three = minus ? from : to, turn = minus ? -1 : 1;
+      if (five >= LEFT && five <= right) polarity += '<text class="end5" x="' + (minus ? to + 2 : from - 11).toFixed(1) + '" y="' + (top + 6.5) + '">5\u2032</text>';
+      if (three >= LEFT && three <= right) polarity += '<path class="end3" d="M' + three.toFixed(1) + " " + (middle - 4.5) + "l" + 5 * turn + " 4.5l" + -5 * turn + ' 4.5z"/>';
+      if (gene[4] && to - from >= 70) {                                                           // small arrows along a long gene, in the part that is in view
+        const ink = shade === GENE_SHADES[3] || shade === GENE_SHADES[4] || shade === "#4a5a6a" ? "#fff" : "#3d4a57";
+        for (let at = Math.max(from, LEFT) + 28; at < Math.min(to, right) - 10; at += 56) polarity += '<path d="M' + (at - 1.5 * turn).toFixed(1) + " " + (middle - 2) + "l" + 3 * turn + " 2l" + -3 * turn + ' 2" fill="none" stroke="' + ink + '" stroke-width="1"/>';
+      }
+    }
+    parts.push('<g class="gene" data-gene="' + escapeHtml(gene[0]) + '" data-start="' + gene[1] + '" data-end="' + gene[2] + '"><rect x="' + from + '" y="' + (top + (gene[4] ? 0 : 1.5)) + '" width="' + (to - from) + '" height="' + (gene[4] ? 6 : 3) + '" fill="' + shade + '" stroke="' + (sought ? "#111" : "#8b95a1") + '" stroke-width="' + (sought ? 1.2 : 0.4) + '"><title>' + escapeHtml(gene[0]) + " (" + gene[3] + " strand" + (minus || gene[3] === "+" ? ": transcribed " + (minus ? "from right to left, 5\u2032 end at " + number(gene[2]) : "from left to right, 5\u2032 end at " + number(gene[1])) : "") + "), " +
+      number(gene[1]) + " to " + number(gene[2]) + (counted ? ". " + number(gene[5]) + (gene[5] === 1 ? " difference" : " differences") + " between the founders inside it (" + (perKb >= 10 ? perKb.toFixed(0) : perKb.toFixed(1)) + " per kb)" : "") + (gene[4] ? "" : ". No coding sequence") + ". Click to list only its rows.</title></rect>" + polarity + (label ? '<text x="' + (to + 3 + padRight) + '" y="' + (top + 6.5) + '" ' + (sought ? ' style="font-weight:700"' : "") + ">" + escapeHtml(gene[0]) + "</text>" : "") + "</g>");
   });
   parts.push('<text x="4" y="' + (y + 7) + '">Genes</text>'); y += Math.max(1, Math.min(lanes.length, 6)) * 12 + 6;
   // page 0.21: the break hotspots, where the family's database has them; and the family's own crossovers in the stretch, from the strains' segments
@@ -1558,7 +1574,7 @@ function drawLegend() {
     '<span><span class="rule"></span>not defined (a crossover lies there, or no call)</span>' +
     (meta.chromosomes.some(row => /^Mt/.test(row[3] || "")) ? '<span><span class="key" style="background:' + meta.haplotypes[1].color + ';opacity:.45"></span>paler: on Mt, a letter by the direction of the cross, for a strain without calls</span>' : "") + '<span>&#9660; marker of a pattern; <span style="color:#a51c1c">&#9660;</span> peak of the locus; <span style="color:#a51c1c">|</span> edges of the locus; beyond them its environs are drawn</span>' +
     '<span>Genes, by differences between the founders per kb: ' + ["none", "under " + GENE_STEPS[0], GENE_STEPS[0] + " to " + GENE_STEPS[1], GENE_STEPS[1] + " to " + GENE_STEPS[2], GENE_STEPS[2] + " or more"].map((words, at) =>
-      '<span class="key" style="background:' + GENE_SHADES[at] + ';outline:0.5px solid #8b95a1"></span>' + words).join(" &nbsp;") + "; a thin bar is a gene with no coding sequence</span>" +
+      '<span class="key" style="background:' + GENE_SHADES[at] + ';outline:0.5px solid #8b95a1"></span>' + words).join(" &nbsp;") + "; a thin bar is a gene with no coding sequence; 5\u2032 marks the end of a gene where transcription starts, and the arrowhead its 3\u2032 end</span>" +
     (meta.has_hotspots ? '<span>Hotspots: a bar where meiotic breaks are made, taller for a stronger hotspot</span>' : "") +
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +
@@ -1580,6 +1596,15 @@ function drawFoot() {
     sources.map(item => "<li><b>In the database's own words, " + escapeHtml(item) + ":</b> " + escapeHtml(meta.source[item]) + "</li>").join("") + "</ul>" +
     "<p>Built by Claude (Fable 5.2) for Rob Williams. Page " + escapeHtml(meta.page_version) + "; database " + escapeHtml(meta.database) + ". Please treat the data as claims to check before publication: the Read me gives the limits and queries you can run yourself.</p>";
 }
+function peakByGene(peakBp) {                                                                     // page 0.42: where the peak lies with respect to the nearest gene with coding sequence: inside it, or beyond its 5′ or its 3′ end
+  const genes = ((view && view.genes) || []).filter(gene => gene[4] && (gene[3] === "+" || gene[3] === "-")); if (!genes.length) return "";
+  const inside = genes.filter(gene => gene[1] <= peakBp && peakBp <= gene[2]).sort((one, two) => (one[2] - one[1]) - (two[2] - two[1]))[0];
+  if (inside) return " (inside " + geneLink(inside[0]) + ", " + sizeText(inside[3] === "-" ? inside[2] - peakBp : peakBp - inside[1]) + " from its 5\u2032 end)";
+  let best = null;
+  genes.forEach(gene => { const apart = peakBp < gene[1] ? gene[1] - peakBp : peakBp - gene[2]; if (!best || apart < best.apart) best = { gene: gene, apart: apart, before: peakBp < gene[1] }; });
+  if (best.apart > 1e6) return "";                                                                // farther than 1 Mb from any gene: the nearest gene says little
+  return " (" + sizeText(best.apart) + " beyond the " + (best.before === (best.gene[3] === "+") ? "5\u2032" : "3\u2032") + " end of " + geneLink(best.gene[0]) + ")";
+}
 function drawWords() {                                                                             // the locus line and the locus's own facts
   const stretch = "In the stretch shown: " + number(view.variants_in_stretch) + " known differences between the founders, " + view.genes.length + (view.genes.length === 1 ? " gene, " : " genes, ") + view.patterns.length + (view.patterns.length === 1 ? " strain distribution pattern." : " strain distribution patterns.");
   const listed = view.narrowed ? "the variants that " + RATES + " high, moderate or low, and the large variants (a stretch over " + meta.limits.every_variant_up_to / 1e6 + " Mb). " : "every variant. ";
@@ -1596,7 +1621,7 @@ function drawWords() {                                                          
   }
   const entry = locus.entry, peakPattern = patternAt(Math.round(locus.peak * 1e6));
   const single = oneHaplotype(locus.chromosome);                                                   // Chr Y and Mt: one pattern, and no peak
-  $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb") +
+  $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb" + peakByGene(Math.round(locus.peak * 1e6))) +
     (entry.gene ? " (" + geneLink(entry.gene) + ")" : "") + ". " + (single ? (patternGroups.length ? "The strains divide: <b>" + divisionWords(patternGroups[0], true) + "</b>. " : "")
                                                                                : peakPattern >= 0 && !ownTrait() ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
   $("addList").innerHTML = addListHtml(entry); $("packetRow").hidden = false;
