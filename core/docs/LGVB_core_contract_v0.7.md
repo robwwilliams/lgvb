@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.6, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.7, 1 January 2027. By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -99,6 +99,12 @@ One rule changed on meeting a second family, and the file's header says so: a sp
 - **The BXD family's database (0.1) is SNPs and indels only.** Large variants, tandem repeats, transposon variants, inversions, copy number, Chr Y and the mitochondrial genome are in the founder variant database (5.20) and on the mouse page, not yet here. BXD155 and BXD194 are left out until their genotypes are restored. Its impact grades are the build's own, from the founder database's words, not SnpEff's.
 - **The mouse page** (`UMHET3/variant_browser`, browser 23.72) is a separate page still. A feature added to one page is owed to the other until the mouse page's features are in the core and it is retired.
 - From the code review of 1 January 2027, still open: three readers of a typed place in the page where one would do; the page notes a locus as chosen before its data has come; rules of style left over from the mouse page.
+
+## Several sets of loci for one family (0.7, page 0.40)
+
+A set is a folder with `loci.tsv`, `traits.tsv` and, once the check has been written, `QC_report.txt`. The family's own folder holds the first set. `family.json` may name more under `"sets"`, each a folder (given from the family's folder, or in full). The page then offers **Change set** in the bar *Summary table of all loci*; the program reads the other folder's files, writes nothing, and the page loads again. The same bar has **Add loci**: it explains that a locus is one line of `loci.tsv` and gives the line for the stretch in view, to copy. The program does not write into a set's tables.
+
+A set says what it is in notes at the top of its `loci.tsv`: `# QTL set:`, `# Made by:`, `# Date:`, and if wished `# Version:` and `# Made with:`. The page shows the name, the number of loci and the date beside the word Locus and on the bar, and the name links to the table (`/set/loci.tsv`; also `/set/traits.tsv` and `/set/QC_report.txt`).
 
 ## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
 

@@ -84,7 +84,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.39, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.40, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -103,6 +103,21 @@ LOCI_COLUMNS = ["name", "chromosome", "start", "end", "peak", "gene", "what", "s
 QC_REPORT = os.path.join(FAMILY_FOLDER, "QC_report.txt")                                          # written by "serve.py qc": the check of every locus that names a trait
 MOST_POSTED = 2_000_000                                                                  # bytes of a POST that are read: pasted values are far smaller
 TRAITS_FILE = os.path.join(FAMILY_FOLDER, "traits.tsv")                                         # values by strain, to order the strains' rows by; anyone may add columns
+# Page 0.40: one family, several sets of loci. Rob Williams, 1 January 2027: "'Summary table of all loci' could be followed with the set name, and possibly
+# even a Change set and Add loci functions." The family's own folder holds the first set; family.json may name more folders under "sets", each with a
+# loci.tsv (and its traits.tsv). The page asks to change the set, this program then reads the other folder's files, and the page loads again.
+SET_FOLDERS = [FAMILY_FOLDER] + [folder for folder in (path if os.path.isabs(path) else os.path.normpath(os.path.join(FAMILY_FOLDER, path)) for path in FAMILY.get("sets", []))
+                                 if os.path.exists(os.path.join(folder, "loci.tsv")) and os.path.abspath(folder) != FAMILY_FOLDER]
+SET_FOLDER = FAMILY_FOLDER                                                               # the folder of the set in use
+
+
+def useSet(index):
+    """Change the set of loci and traits in use to another of the family's sets."""
+    global SET_FOLDER, LOCI_FILE, QC_REPORT, TRAITS_FILE
+    SET_FOLDER = SET_FOLDERS[index]
+    LOCI_FILE, QC_REPORT, TRAITS_FILE = os.path.join(SET_FOLDER, "loci.tsv"), os.path.join(SET_FOLDER, "QC_report.txt"), os.path.join(SET_FOLDER, "traits.tsv")
+
+
 SHOULDER_STRAINS = FAMILY.get("environs", {}).get("strains", 3)                          # a locus is drawn with its environs (first called shoulders): on each side out to where this many strains have switched haplotype
 SHOULDER_MOST_BP = FAMILY.get("environs", {}).get("most_bp", 3_000_000)                  # and no farther than this from the locus's edge
 SHOULDER_SEARCH_BP = FAMILY.get("environs", {}).get("search_bp", 30_000_000)             # how far the first switches are looked for, to be named in words
@@ -492,19 +507,23 @@ def shortDate(text):
     return "%02d%s%s" % (int(found.group(1)), found.group(2).capitalize(), found.group(3)) if found else (text or "").strip()
 
 
-def setFacts():
+def setFacts(folder=None):
     """What the set of loci and traits says about itself in the notes at the top of loci.tsv: its name ("# QTL set: <name>"), who made it
     ("# Made by: ..."), when ("# Date: ..."), and if given its version and what made it. Rob Williams, 1 January 2027: "Is the QTL Set file
     linkable and does it have metadata on who made it and when?" A set without a date gets the day its loci.tsv was last saved."""
-    facts = {"name": "", "made_by": "", "date": "", "version": "", "made_with": "", "files": [name for name in SET_FILES if os.path.exists(os.path.join(FAMILY_FOLDER, name))]}
+    folder = folder or SET_FOLDER; table = os.path.join(folder, "loci.tsv")
+    facts = {"name": "", "made_by": "", "date": "", "version": "", "made_with": "", "files": [name for name in SET_FILES if os.path.exists(os.path.join(folder, name))]}
     try:
-        with open(LOCI_FILE, encoding="utf-8-sig", errors="replace") as lines:
+        with open(table, encoding="utf-8-sig", errors="replace") as lines:
+            rows = 0
             for line in lines:
-                if not isNote(line): break
+                if not isNote(line): rows += 1; continue
+                if rows: continue
                 found = re.match(r'^"?#\s*([A-Za-z ]{3,12}):\s*(.+?)"?\s*$', line)
                 if found and found.group(1).strip().lower() in SET_KEYS and not facts[SET_KEYS[found.group(1).strip().lower()]]: facts[SET_KEYS[found.group(1).strip().lower()]] = found.group(2).strip()[:200]
         facts["date_from"] = "the set's own note" if facts["date"] else "the day loci.tsv was last saved"
-        facts["date"] = shortDate(facts["date"]) if facts["date"] else datetime.datetime.fromtimestamp(os.path.getmtime(LOCI_FILE)).strftime("%d%b%Y")
+        facts["date"] = shortDate(facts["date"]) if facts["date"] else datetime.datetime.fromtimestamp(os.path.getmtime(table)).strftime("%d%b%Y")
+        facts["rows"] = max(0, rows - 1)                                               # the lines that are not notes, less the line of column names
     except OSError: pass
     return facts
 
@@ -584,6 +603,7 @@ def status():
     answer["loci"], answer["loci_problems"] = readLoci(db)
     answer["loci_file"] = os.path.basename(LOCI_FILE) if os.path.exists(LOCI_FILE) else ""
     answer["qtl_set"] = setName(); answer["qtl_set_facts"] = setFacts()
+    answer["sets"] = [dict(setFacts(folder), index=index, current=folder == SET_FOLDER) for index, folder in enumerate(SET_FOLDERS)]   # every set of the family that this program can show
     answer["traits"], answer["traits_problems"] = readTraits(db)
     answer["traits_file"] = os.path.basename(TRAITS_FILE) if os.path.exists(TRAITS_FILE) else ""
     known = {trait["name"].lower() for trait in answer["traits"]}
@@ -768,9 +788,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif parts.path == "/api/locus_packet": body, kind = sendable(locusPacket(query)), "application/json"
             elif parts.path == "/api/traits_here": body, kind = sendable(traitsHere(query)), "application/json"
             elif parts.path == "/api/trait_values": body, kind = sendable(traitValues(query)), "application/json"
-            elif parts.path.startswith("/set/") and parts.path[5:] in SET_FILES and os.path.exists(os.path.join(FAMILY_FOLDER, parts.path[5:])):   # the set's own files, to read or to save
+            elif parts.path.startswith("/set/") and parts.path[5:] in SET_FILES and os.path.exists(os.path.join(SET_FOLDER, parts.path[5:])):   # the set's own files, to read or to save
                 kind = "text/plain; charset=utf-8"
-                with open(os.path.join(FAMILY_FOLDER, parts.path[5:]), "rb") as text: body = text.read()
+                with open(os.path.join(SET_FOLDER, parts.path[5:]), "rb") as text: body = text.read()
             elif parts.path == "/readme":
                 path, kind = readmePath(), "text/plain; charset=utf-8"
                 if path:
@@ -786,10 +806,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):                                                                 # values pasted into the page, to be checked: nothing is kept
         if not ownName(self.headers.get("Host")): self.send_error(403, "This program answers only to this computer's own names."); return
         try:
-            if urllib.parse.urlparse(self.path).path != "/api/qc": self.send_error(404); return
+            asked_for = urllib.parse.urlparse(self.path).path
+            if asked_for not in ("/api/qc", "/api/use_set"): self.send_error(404); return
             length = int(self.headers.get("Content-Length") or 0)
             if length > MOST_POSTED: self.send_error(413); return
-            body = sendable(qcOfPosted(json.loads(self.rfile.read(length).decode("utf-8"))))
+            posted = json.loads(self.rfile.read(length).decode("utf-8"))
+            if asked_for == "/api/use_set":                                            # the page asks for another of the family's sets; nothing is written
+                index = int(posted.get("index", -1))
+                if not 0 <= index < len(SET_FOLDERS): body = json.dumps({"error": "There is no such set."}).encode()
+                else: useSet(index); body = sendable({"set": setFacts()})
+            else: body = sendable(qcOfPosted(posted))
         except Exception as error: body = json.dumps({"error": "The program met a problem: %s" % error}).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()
         self.wfile.write(body)

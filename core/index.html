@@ -79,6 +79,9 @@
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
   .controls label { font-size: 14px; margin-bottom: 4px; }   /* page 0.36 (Rob Williams, 1 January 2027): the names of the selection tools a little larger, "so that it is not overwhelmed visually" by a button; and Export to CSV, "used once a blue moon", is a quiet button like its neighbors */
   #packetRow { margin: 8px 0; } #packetRow .by { color: #6b6f76; font-size: 12.5px; margin-left: 8px; }   /* page 0.38: the locus as one file for a tool that dissects it */
+  #allFactsSet { font-weight: 400; color: var(--soft); margin-left: 8px; }
+  #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
+  #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px ui-monospace, Menlo, monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
   #setBeside { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 8px; } #setBeside a { color: inherit; }   /* page 0.35: the set of loci, how many, and its date, beside the word Locus */
   label[for="locus"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* in a narrow window the line is cut with three dots, never drawn over the next control */
   @media (min-width: 520px) { .controls > div:first-child { grid-column: span 2; } }       /* the Locus menu takes two columns: room for the set's name, and for the long names of loci */
@@ -306,7 +309,7 @@
     <div id="locusFacts"></div>
     <div id="addList"></div>
     <div id="packetRow" hidden><button id="packet" class="quiet" title="Save one file with everything this page holds about the locus: the trait with its values and its check, every strain's haplotype and the LOD across the stretch, the crossovers, the genes, every variant, and the other traits that map here, with a margin of 0.5 Mb on each side. The file is made for a tool that goes on from the locus to the gene, such as the Locus-Gene Dissector; it also lists what it does not hold.">Export locus for dissection</button> <span class="by" id="packetSays">one file for the Locus-Gene Dissector: the trait and its check, the scan, the crossovers, the genes and every variant, with 0.5 Mb on each side</span></div>
-    <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
+    <details id="allFacts"><summary><b>Summary table of all loci</b><span id="allFactsSet"></span></summary><div id="allFactsBody"></div></details>
     <details id="browse"><summary><b>Browse all loci by chromosome</b></summary><div id="browseBody"></div></details>
     <div id="detailBox">
       <h2 class="section">Strains and their haplotypes</h2>
@@ -1543,6 +1546,7 @@ function drawSourceLine() {                                                     
     " Click to open loci.tsv, the set's table of loci: its first lines say more. How_to_Add_Your_Own_Loci says how to make your own set.";
   const setLink = meta.qtl_set ? (hasFile("loci.tsv") ? '<a href="/set/loci.tsv" target="_blank" title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</a>" : '<span title="' + escapeHtml(setHint) + '">' + escapeHtml(meta.qtl_set) + "</span>") : "";
   const set = meta.qtl_set ? " &middot; QTL set: " + setLink + (hasFile("traits.tsv") ? ' (<a href="/set/traits.tsv" target="_blank" title="The set\'s table of traits: one column a trait, one row a strain">traits</a>' + (hasFile("QC_report.txt") ? ', <a href="/set/QC_report.txt" target="_blank" title="The check of every locus of the set and its trait">check</a>' : "") + ")" : "") : "";
+  $("allFactsSet").textContent = (meta.qtl_set ? "set " + meta.qtl_set + " \u00b7 " : "") + meta.loci.length + (meta.loci.length === 1 ? " locus" : " loci") + (facts.date ? " \u00b7 " + facts.date : "");
   $("setBeside").innerHTML = (meta.qtl_set ? "set " + setLink + " &middot; " : "") + meta.loci.length + (meta.loci.length === 1 ? " locus" : " loci") + (facts.date ? " &middot; " + escapeHtml(facts.date) : "");
   $("sourceLine").innerHTML = "The alleles of the two founders of the " + escapeHtml(meta.family) + " family of " + escapeHtml(meta.species_plural || meta.species) + ", and the haplotypes of its " + meta.strains.length + " strains, at " + meta.loci.length + " loci and at any gene or stretch of the genome. " +
     "Positions are in megabases (Mb: millions of DNA bases) on " + escapeHtml(meta.species) + " genome assembly " + escapeHtml(assembly) + ". " + census + " &middot; " + documents + behind + set;
@@ -1633,12 +1637,39 @@ function drawAlsoHere() {                                                       
     const shared = (Math.min(view.to, entry.end) - Math.max(view.from, entry.start)) / 1e6; return item(entry, "; " + (isShort(entry.chromosome) ? number(Math.round(shared * 1e6)) + " bp" : roundMb(shared) + " Mb") + " shared"); }).join(" &nbsp; ") : "";
   box.hidden = !hits.length;
 }
+function setToolsHtml() {                                                                        // at the top of the summary table: which set this is, a menu to change it, and how to add a locus
+  // Page 0.40 (Rob Williams, 1 January 2027): "'Summary table of all loci' could be followed with the set name, and possibly even a Change set and Add loci functions."
+  const facts = meta.qtl_set_facts || {}, sets = meta.sets || [], file = (facts.files || []).indexOf("loci.tsv") >= 0;
+  const menu = sets.length > 1 ? ' <label class="setTool">Change set <select id="setChoice">' + sets.map(set => '<option value="' + set.index + '"' + (set.current ? " selected" : "") + ">" + escapeHtml((set.name || "a set with no name") + " (" + set.rows + (set.rows === 1 ? " locus" : " loci") + (set.date ? ", " + set.date : "") + ")") + "</option>").join("") + "</select></label>" : "";
+  return '<div id="setTools"><span><b>Set:</b> ' + (file ? '<a href="/set/loci.tsv" target="_blank" title="Open loci.tsv, the set\'s table of loci">' + escapeHtml(meta.qtl_set || "not named") + "</a>" : escapeHtml(meta.qtl_set || "not named")) +
+    (facts.made_by ? ". Made by " + escapeHtml(facts.made_by) : "") + (facts.date ? ", " + escapeHtml(facts.date) : "") + (facts.version ? ", version " + escapeHtml(facts.version) : "") + ".</span>" + menu +
+    ' <button id="addLocus" class="quiet" title="How to add a locus to this set, with the line for the stretch now in view">Add loci</button>' +
+    '<div id="addBox" hidden>A locus is one line of <b>loci.tsv</b>, the set\'s table of loci. Add a line, save the file, and load this page again: the new locus is then in the Locus menu, and the page checks its trait. ' +
+    "How_to_Add_Your_Own_Loci says what each column is. Here is the line for the stretch now in view; give it a name, copy it, and paste it as the last line of loci.tsv." +
+    '<div class="row"><input id="addName" placeholder="Name of the new locus"> <button id="addCopy" class="quiet">Copy the line</button> <span id="addSays" class="by"></span></div><textarea id="addLine" rows="2" readonly spellcheck="false"></textarea>' +
+    '<span class="by">The columns, with a tab between them: name, chromosome, start, end, peak, gene, what, source, group, trait, test. Fill in what maps there, the source and the trait in the file.</span></div></div>';
+}
+function bindSetTools() {                                                                        // the menu Change set and the box Add loci, after the table is drawn
+  const choice = $("setChoice");
+  if (choice) choice.addEventListener("change", async () => {
+    const answer = await (await fetch("/api/use_set", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ index: Number(choice.value) }) })).json();
+    if (answer.error) { tell(escapeHtml(answer.error)); return; }
+    location.reload(); });
+  const line = () => { if (!view) return ""; const middle = Math.round((view.from + view.to) / 2);
+    return [$("addName").value.trim() || "Name of the new locus", view.chromosome, view.from, view.to, middle, shownGene ? shownGene.symbol || "" : "", "", "", "", "", ""].join("\t"); };
+  $("addLocus").addEventListener("click", () => { const box = $("addBox"); box.hidden = !box.hidden; if (!box.hidden) { $("addLine").value = line(); $("addName").focus(); } });
+  $("addName").addEventListener("input", () => { $("addLine").value = line(); });
+  $("addCopy").addEventListener("click", async () => { $("addLine").value = line();
+    try { await navigator.clipboard.writeText($("addLine").value); $("addSays").textContent = "Copied. Paste it as the last line of loci.tsv, save, and load the page again."; }
+    catch (error) { $("addLine").select(); $("addSays").textContent = "Select the line and copy it (the browser did not allow copying for you)."; } });
+}
 function drawAllFacts() {                                                                          // one table per group of loci; a locus's name goes to it
   const groups = []; meta.loci.forEach(entry => { const name = entry.group || "Loci"; if (groups.indexOf(name) < 0) groups.push(name); });
-  $("allFactsBody").innerHTML = groups.map(name => '<div class="scroll"><table><tr><th>' + escapeHtml(name) + "</th><th>Chr</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Peak, Mb</th><th>Gene</th><th>What maps there</th><th>Source</th></tr>" +
+  $("allFactsBody").innerHTML = setToolsHtml() + groups.map(name => '<div class="scroll"><table><tr><th>' + escapeHtml(name) + "</th><th>Chr</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Peak, Mb</th><th>Gene</th><th>What maps there</th><th>Source</th></tr>" +
     meta.loci.filter(entry => (entry.group || "Loci") === name).sort(alongGenome).map(entry => '<tr><td><a href="#" data-locus="' + escapeHtml(entry.name) + '">' + locusLabel(entry) + "</a></td><td>" + chromosomeLabel(entry.chromosome).replace("Chr ", "") + "</td><td>" + (entry.start / 1e6).toFixed(3) + "</td><td>" + (entry.end / 1e6).toFixed(3) +
       "</td><td>" + sizeText(entry.end - entry.start) + "</td><td>" + (oneHaplotype(entry.chromosome) ? "" : (entry.peak / 1e6).toFixed(3)) + "</td><td>" + (entry.gene ? geneLink(entry.gene) : "") + '</td><td class="wide">' + whatHtml(entry) + '</td><td class="wide">' + linked(entry.source || "") + "</td></tr>").join("") +
     "</table></div>").join("") + '<div class="by">A locus given by a gene alone has the limits of the strain distribution pattern, or patterns, that hold the gene; these are not the confidence interval of the paper. The loci are read from loci.tsv, beside the page\'s program.</div>';
+  bindSetTools();
 }
 function laneWords(entry) {                                                                        // what a locus says on hover in Browse all loci by chromosome
   const single = oneHaplotype(entry.chromosome);                                                   // Chr Y and Mt: the whole chromosome, and no peak
