@@ -78,7 +78,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.28, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.29, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -272,7 +272,7 @@ def readTraits(db):
                     field = "se" if name.lower().endswith(" [se]") else "n" if name.lower().endswith(" [n]") else "values"
                     if not name: columns.append(None)
                     elif field == "values":
-                        by_name[name.lower()] = {"name": name, "what": "", "source": "", "units": "", "values": {}, "se": {}, "n": {}}
+                        by_name[name.lower()] = {"name": name, "what": "", "source": "", "units": "", "values": {}, "se": {}, "n": {}, "others": {}}
                         traits.append(by_name[name.lower()]); columns.append((by_name[name.lower()], "values"))
                     elif name[:name.rindex(" [")].strip().lower() in by_name: columns.append((by_name[name[:name.rindex(" [")].strip().lower()], field))
                     else: problems.append("line %d: the column %s comes before, or without, the column of its trait" % (number, name)); columns.append(None)
@@ -284,6 +284,11 @@ def readTraits(db):
                 continue
             if strainKey(first) not in strains:
                 if strainKey(first) not in others: unknown.append(first)
+                else:                                                                  # a founder or an F1 (page 0.29): its values are kept beside the trait, so that the page can say whether they were measured; no test uses them
+                    for column, cell in zip(columns, rest):
+                        if column and column[1] == "values" and cell.lower() not in ("", "x", "na", "nan", "n/a", "-", "."):
+                            try: column[0]["others"][first] = numberFrom(cell)[0]
+                            except ValueError: pass
                 continue
             for column, cell in zip(columns, rest):
                 if column is None or cell.lower() in ("", "x", "na", "nan", "n/a", "-", "."): continue

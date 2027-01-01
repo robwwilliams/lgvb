@@ -229,7 +229,7 @@
   #detailHead, #traitLine, #qcLine, #traitsHere { font-size: 13.5px; } #detailHead { margin-bottom: 6px; } #traitLine { line-height: 1.5; }
   #qcLine .look, #qcLine .sound { font-size: 16px; } #qcLine { margin-top: 8px; } #qcLine ul { margin: 4px 0 4px 20px; } #qcLine li { margin: 2px 0; }
   #upper details { margin: 8px 0; }
-  .edges { display: flex; flex-wrap: wrap; gap: 6px 48px; margin: 2px 12px 8px; } .edges ol { margin: 4px 0 0; padding-left: 26px; } .edges li { margin: 1px 0; } .edges .far { color: var(--weak, #6b7785); }
+  .edges { display: flex; flex-wrap: wrap; gap: 6px 48px; margin: 2px 12px 8px; } .edges ol { margin: 4px 0 0; padding-left: 26px; max-height: 300px; overflow: auto; } .edges li { margin: 1px 0; } .edges .far { color: var(--weak, #6b7785); }
   #upper details > summary { display: block; position: relative; list-style: none; cursor: pointer; font-size: 13.5px; font-weight: 400; line-height: 1.45; color: var(--ink); background: #e6edf5;
     border: 1px solid #b9c7d6; border-left: 6px solid var(--accent); border-radius: 5px; padding: 8px 92px 8px 36px; margin: 0; }
   #upper details > summary::-webkit-details-marker { display: none; }
@@ -287,9 +287,11 @@
 
   <div id="upper">
   <div id="message" hidden></div>
+  <h2 class="section" id="overviewHeading" title="The second part of the page: the locus, gene or stretch in view, in words. Its LOD, the strains behind it, the crossovers that limit it, and the strains that would add most to a study.">Interval overview</h2>
   <div class="panel">
     <p id="locusLine"></p>
     <div id="edgeList"></div>
+    <div id="addList"></div>
     <div id="alsoHere" hidden></div>
     <div id="locusFacts"></div>
     <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
@@ -300,10 +302,12 @@
         <button id="panLeft" class="quiet" title="Move left by half the window">&#9664;</button><button id="panRight" class="quiet" title="Move right by half the window">&#9654;</button>
         <button id="zoomIn" class="quiet" title="Show the middle third of the window">Zoom in</button><button id="zoomOut" class="quiet" title="Show three times as much">Zoom out</button>
         <label for="order" class="gap" title="The order of the strains' rows, from the top. By the trait of the locus in view: the strain with the highest value first, with the values listed at the right, and the trait's LOD at each pattern drawn over the rows. A locus names its trait in loci.tsv, and the values are read from traits.tsv beside the page's program. For any other trait, choose Values I paste.">Order strains by</label><select id="order"></select>
-        <label class="gap" title="The environs of a QTL: the stretch drawn on each side of a locus, out to where three strains have switched haplotype (at most 3 Mb), so that the edges of the locus show. The table still lists the locus itself, which lies between the red lines."><input type="checkbox" id="shoulders" checked> QTL environs</label></div>
+        <label class="gap" title="The environs of a QTL: the stretch drawn on each side of a locus, out to where three strains have switched haplotype (at most 3 Mb), so that the edges of the locus show. The table still lists the locus itself, which lies between the red lines."><input type="checkbox" id="shoulders" checked> QTL environs</label>
+        <label class="gap" id="rowsLabel" hidden title="Which strains' rows are drawn while a trait is shown. Phenotype set: only the strains that have a value for the trait. Full set: every strain of the family; those without a value are at the bottom, in gray."><select id="rowsSet"><option value="phenotype">Show phenotype set</option><option value="full">Show full set</option></select></label></div>
       <div id="pasteBox" hidden>Paste two columns, strain and value, one strain a line (from a spreadsheet, or a trait's table at GeneNetwork).
         <textarea id="pasteText" rows="6" spellcheck="false" placeholder=""></textarea>
         <div class="row"><input id="pasteName" placeholder="Name of the trait"> <button id="pasteUse">Order by these values</button> <button id="pasteClose" class="quiet">Close</button> <span id="pasteSays"></span></div></div>
+      <div id="divisionLine" class="by" hidden></div>
       <div id="traitLine" hidden></div>
       <div id="qcLine" hidden></div>
       <details id="traitsHere" hidden><summary id="traitsHereHead"></summary><div id="traitsHereBody"></div></details>
@@ -470,7 +474,10 @@ function lettersAt(place) {                                                     
   const letters = {}; shown().segments.forEach(segment => { if (segment[2] <= place && segment[3] >= place) letters[segment[0]] = segment[1]; });
   return letters;
 }
-function strainOrder() {                                                                           // the strains' rows from the top, each with its value if a trait orders them
+let rowsSet = "phenotype";                            // which rows are drawn while a trait is shown: the strains with a value (phenotype), or every strain of the family (full)
+function phenotypeOnly() { return rowsSet === "phenotype" && !!shownTrait(); }
+function strainOrder() { const rows = strainOrderAll(); return phenotypeOnly() ? rows.filter(row => row.value !== null) : rows; }   // page 0.29 (Rob Williams, 1 January 2027): "the default should just 'Show phenotype set' or 'Show full set'"
+function strainOrderAll() {                                                                        // the strains' rows from the top, each with its value if a trait orders them
   const names = meta.strains.map(strain => strain[0]), trait = currentTrait(), beside = shownTrait(), valueOf = name => beside && beside.values[name] !== undefined ? beside.values[name] : null;
   if (trait) {
     const have = names.filter(name => trait.values[name] !== undefined).sort((one, two) => trait.values[two] - trait.values[one] || names.indexOf(one) - names.indexOf(two));
@@ -524,12 +531,40 @@ function additiveWords(trait, score, means) {                                   
   return "additive effect " + valueText(additive) + units + ", " + high + (inside ? " (" + inside + ")" : "") + "; the haplotype accounts for " + Math.round(100 * score.r2) + "% of the variance among strain means";
 }
 function effectSentence() {                                                                        // for the locus line: the trait of the locus in view at its peak
+  // Page 0.29 (Rob Williams, 1 January 2027): "Order in the summary should have the LOD ... move to the front ... Then number of strains typed, parents
+  // or F1s typed. The bold text '91 B, 91 D, 14 H' will mislead readers to think all strains had been typed." So: the LOD, the strains with a value and
+  // how they divide, the founders and F1 if traits.tsv has a row for them, then the effect. The division of the whole family is said in the strains' block.
   if (!locus || locus.region) return "";
   const own = ownTrait();
   if (!own) return '<span class="by">No trait is named for this locus in loci.tsv, so no effect is given.</span> ';
+  const valued = meta.strains.filter(strain => own.values[strain[0]] !== undefined).length, others = own.others || {}, named = Object.keys(others);
+  const alsoMeasured = named.length ? "Also measured: " + named.map(name => escapeHtml(name) + " " + valueText(others[name])).join(", ") + ". " : "The parents and the F1 have no value in traits.tsv. ";
   const score = lodAt(own, groupsAt(orderPlace().bp));                                              // by the strains' letters at the peak, as the line of the trait does: where the peak lies between two patterns the two lines used to disagree
-  if (!score) return "<b>" + escapeHtml(own.name) + "</b>: too few strains with a value on each side to give an effect. ";
-  return '<span title="' + EFFECT_TITLE + '"><b>' + escapeHtml(own.name) + "</b>: " + allelesHtml(escapeHtml(additiveWords(own, score, true))) + "; " + lodText(score) + ".</span> ";
+  if (!score) return "<b>" + escapeHtml(own.name) + "</b>: " + valued + (valued === 1 ? " strain has" : " strains have") + " a value, too few on each side of the locus to give a LOD or an effect. " + alsoMeasured;
+  const left = valued - score.n, words = additiveWords(own, score, true);
+  return "<b>" + (score.perfect ? "A perfect fit (no LOD)" : "LOD " + score.lod.toFixed(1)) + "</b> for <b>" + escapeHtml(own.name) + "</b>, from the " + valued + " strains with a value (of " + meta.strains.length + " in the family): " +
+    allelesHtml(escapeHtml(score.n1 + " " + LETTER[0] + " and " + score.n2 + " " + LETTER[1])) + " at the peak" + (left > 0 ? ", and " + left + " left out (another haplotype there)" : "") + ". " + alsoMeasured +
+    '<span title="' + EFFECT_TITLE + '">' + allelesHtml(escapeHtml(words.charAt(0).toUpperCase() + words.slice(1))) + ".</span> ";
+}
+function addListHtml(entry) {                                                                     // the bar under the locus line: the strains with a crossover inside the locus, those without a value first
+  // Rob Williams, 1 January 2027: "What is interesting and helpful for the user would be for us to list out those strains that WOULD BE MOST INFORMATIVE
+  // TO ADD to a study because they have recombinations within the interval."
+  if (!view || !view.segments || oneHaplotype(entry.chromosome)) return "";
+  const own = ownTrait(), after = {}, found = {};
+  view.segments.forEach(segment => { after[segment[0] + ":" + segment[2]] = segment[1]; });           // the haplotype of the segment that starts at a place
+  view.segments.forEach(segment => { const from = segment[3], to = segment[5];                       // a crossover lies between the end of one segment of a strain and the start of its next
+    if (to === null || to === undefined || !(from < entry.end && to > entry.start)) return;
+    (found[segment[0]] = found[segment[0]] || []).push({ from: from, to: to, letters: segment[1] + " to " + (after[segment[0] + ":" + to] || "?") }); });
+  const strains = Object.keys(found).sort((one, two) => found[one][0].from - found[two][0].from);
+  const toAdd = own ? strains.filter(name => own.values[name] === undefined) : strains, have = own ? strains.filter(name => own.values[name] !== undefined) : [];
+  const list = names => names.length ? "<ol>" + names.map(name => "<li>" + escapeHtml(name) + ' <span class="far">' + found[name].map(cross => (cross.from / 1e6).toFixed(3) + " to " + (cross.to / 1e6).toFixed(3) + " Mb, " + allelesHtml(escapeHtml(cross.letters))).join("; ") + "</span></li>").join("") + "</ol>" : '<span class="far">None.</span>';
+  const head = own && !toAdd.length ? "<b>Strains most informative to add</b> none: " + (have.length ? "every strain with a crossover inside this locus has a value already" : "no strain has a crossover inside this locus")
+             : own ? "<b>Strains most informative to add</b> " + toAdd.length + (toAdd.length === 1 ? " strain" : " strains") + " without a value " + (toAdd.length === 1 ? "has" : "have") + " a crossover inside this locus"
+                   : "<b>Strains with a crossover inside this locus</b> " + strains.length + (strains.length === 1 ? " strain" : " strains");
+  return "<details><summary>" + head + '</summary><div class="edges">' +
+    (own ? "<div><b>Without a value: the strains to add (" + toAdd.length + ")</b>" + list(toAdd) + "</div><div><b>With a value already (" + have.length + ")</b>" + list(have) + "</div>" : "<div>" + list(strains) + "</div>") + "</div>" +
+    '<div class="edges"><span class="far">A strain with a crossover inside the locus can divide it, so these strains tell most about where the cause lies. Each crossover is given as the stretch in which it lies, with the haplotype before and after it. ' +
+    "The list is in order along the chromosome. This database does not say whether a strain is alive today: ask the colony.</span></div></details>";
 }
 let qcKey = "", qcTurn = 0;                                                                        // which check is shown, and the latest request, so that a late answer does not write over a newer one
 let traitsHereKey = "", traitsHereTurn = 0, traitsFloor = 0;                                       // traitsFloor: the lowest LOD listed (2, 3 or 4); 0 until the family says its own
@@ -600,11 +635,14 @@ async function drawQc() {                                                       
 }
 function drawTraitLine() {                                                                         // under the buttons: what orders the rows, and how the trait divides at the peak
   const ordering = currentTrait(), trait = shownTrait(), line = $("traitLine");
+  $("rowsLabel").hidden = !trait;
+  if (trait) { const have = meta.strains.filter(strain => trait.values[strain[0]] !== undefined).length;
+    $("rowsSet").options[0].textContent = "Show phenotype set (" + have + (have === 1 ? " strain)" : " strains)"); $("rowsSet").options[1].textContent = "Show full set (" + meta.strains.length + " strains)"; }
   line.hidden = !trait && orderBy !== "peak"; if (line.hidden) return;
   const place = orderPlace(), byHaplotype = orderBy === "peak" ? "Strains ordered by their haplotype: B at the top, H at the bottom. " + escapeHtml(place.words) + ". " : "";
   if (!trait) { line.innerHTML = byHaplotype; return; }
   const score = lodAt(trait, groupsAt(place.bp)), without = meta.strains.filter(strain => trait.values[strain[0]] === undefined).length;
-  line.innerHTML = (ordering ? "Strains ordered by <b>" + escapeHtml(trait.name) + "</b>, the highest value at the top; the values are at the right" : byHaplotype + "The values at the right are <b>" + escapeHtml(trait.name) + "</b>, the trait of this locus") + (without && !ordering ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value)" : without ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value: at the bottom, in gray)" : "") + ". " +
+  line.innerHTML = (ordering ? "Strains ordered by <b>" + escapeHtml(trait.name) + "</b>, the highest value at the top; the values are at the right" : byHaplotype + "The values at the right are <b>" + escapeHtml(trait.name) + "</b>, the trait of this locus") + (without && phenotypeOnly() ? " (" + without + (without === 1 ? " other strain has no value and is not drawn" : " other strains have no value and are not drawn") + ": choose Show full set to see " + (without === 1 ? "it" : "them") + ")" : without && !ordering ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value)" : without ? " (" + without + (without === 1 ? " strain has" : " strains have") + " no value: at the bottom, in gray)" : "") + ". " +
     (trait.what ? escapeHtml(trait.what) + ". " : "") + (trait.source ? '<span class="by">' + linked(trait.source) + ".</span> " : "") +
     (score ? escapeHtml(place.words) + ": <b>" + allelesHtml(escapeHtml(lodWords(score))) + "</b>; <span title=\"" + EFFECT_TITLE + "\">" + allelesHtml(escapeHtml(additiveWords(trait, score, false))) + "</span>. " : "") +
     '<span class="by">The row LOD is a simple regression of the strain means on the haplotype (<i>' + LETTER.join("</i> or <i>") + '</i>) at each pattern, with no correction for kinship: a guide for the eye, not a mapping result.</span>';
@@ -1433,15 +1471,17 @@ function drawWords() {                                                          
       lead = "<b>" + geneLink(shownGene.symbol) + " is on " + chromosomeLabel(view.chromosome) + ", at " + spanText(view.chromosome, shownGene.start, shownGene.end, 3) + ".</b> Shown: " + listedText() +
         (side > 0 && Math.abs(side - Math.round((view.to - shownGene.end) / 1e4) / 100) < 0.011 ? " (the gene and " + side + " Mb on each side)" : "");
     } else lead = "<b>" + chromosomeLabel(view.chromosome) + ": " + listedText() + "</b>";
-    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("edgeList").innerHTML = "";
+    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("edgeList").innerHTML = ""; $("addList").innerHTML = ""; $("divisionLine").hidden = true;
     return;
   }
   const entry = locus.entry, peakPattern = patternAt(Math.round(locus.peak * 1e6));
   const single = oneHaplotype(locus.chromosome);                                                   // Chr Y and Mt: one pattern, and no peak
   $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb") +
     (entry.gene ? " (" + geneLink(entry.gene) + ")" : "") + ". " + (single ? (patternGroups.length ? "The strains divide: <b>" + divisionWords(patternGroups[0], true) + "</b>. " : "")
-                                                                               : peakPattern >= 0 ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
-  $("edgeList").innerHTML = edgeListHtml(entry);
+                                                                               : peakPattern >= 0 && !ownTrait() ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
+  $("edgeList").innerHTML = edgeListHtml(entry); $("addList").innerHTML = addListHtml(entry);
+  const family = !single && peakPattern >= 0 && ownTrait() ? "At the peak, all " + meta.strains.length + " strains of the family divide: " + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + ". Only some of them have a value for the trait." : "";
+  $("divisionLine").hidden = !family; $("divisionLine").innerHTML = family;
   if (entry.what || entry.source) $("locusFacts").innerHTML = '<details id="factsHere"' + (kept("factsOpen") === false ? "" : " open") + "><summary><b>Locus summary: " + locusLabel(entry) + '</b></summary><span class="facts">' +
     whatHtml(entry) + (entry.source ? ' <span class="by">(' + linked(entry.source) + ")</span>" : "") + "</span></details>";
 }
@@ -1643,6 +1683,8 @@ async function start() {
   $("zoomOut").addEventListener("click", () => { const s = shown(), size = s.to - s.from; setWindow(Math.max(1, s.from - size), s.to + size); });
   $("panLeft").addEventListener("click", () => { const s = shown(), size = s.to - s.from, from = Math.max(1, s.from - size / 2); setWindow(from, from + size); });
   $("panRight").addEventListener("click", () => { const s = shown(), size = s.to - s.from, to = Math.min(view.length, s.to + size / 2); setWindow(to - size, to); });
+  rowsSet = kept("rowsSet") === "full" ? "full" : "phenotype"; $("rowsSet").value = rowsSet;
+  $("rowsSet").addEventListener("change", () => { rowsSet = $("rowsSet").value; keep("rowsSet", rowsSet); if (view) drawTracks(); });
   $("order").addEventListener("change", () => {                                                    // the order of the strains' rows; "Values I paste" opens the box and changes nothing yet
     if ($("order").value === "paste") { $("pasteBox").hidden = false; $("pasteSays").textContent = ""; $("order").value = orderBy; $("pasteText").focus(); return; }
     setOrder($("order").value, true);
