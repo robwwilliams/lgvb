@@ -1,10 +1,20 @@
 QC_report.txt - the check of every locus that names a trait (written by: python3 browser/serve.py qc)
-1 January 2027 10:46; database BXD_variants_v0.1_GRCm38.sqlite; BXD
+1 January 2027 13:25; database BXD_variants_v0.2_GRCm38.sqlite; BXD
 Each trait is one value a strain. LOD: simple regression of the values on the haplotype at the locus's peak, with no correction for kinship.
 The rules and the numbers that trip them are at the top of browser/qc.py.
 This check cannot detect: how many traits were examined before this one was chosen; effects of batch, sex, age and litter; animals that were not the labeled strain; and relatedness among strains. Map the trait with a mixed model (GEMMA in GeneNetwork) before you report a locus.
 
-3 loci checked: 1 with no warnings, 2 with warnings.
+4 loci checked: 2 with no warnings, 2 with warnings.
+
+Cdm, cadmium and the testis (Chr 3)  |  trait: Cadmium, testis  |  test: a scan of the genome
+  Result: no warnings
+  26 strains have a value. At the locus, 12 strains have haplotype B and 14 have haplotype D.
+  The fit at the locus is perfect: all 12 strains with haplotype B have the value -1, and all 14 strains with haplotype D have the value 1.
+  For a perfect fit the LOD from regression has no upper limit, so no LOD is given. For comparison, the LOD of classical linkage with no recombinant among 26 strains is 26 x log10(2) = 7.8.
+  The fit is perfect from 134.42 to 137.20 Mb on Chr 3 (8 patterns). The crossovers of the strains with a value set these limits.
+  No other place in the genome has a perfect fit.
+  The chance of a perfect fit at one chosen place is 1 in 9,657,700 (the number of ways to choose 12 strains of 26).
+  In 1000 permutations (the values were shuffled among the strains and tested at 1182 patterns), 0 had a perfect fit at any place in the genome: genome-wide P under 0.001.
 
 Comt (Chr 16): no trait is named, so nothing was checked.
 

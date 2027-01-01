@@ -10,6 +10,8 @@
 #   strains divide by the haplotype they carry: the first founder's or the second's; a strain with neither, or with no value, is
 #   left out. The score is the simple regression of the values on that division:
 #       r2 = variance between the two groups / total variance ;  LOD = -(n / 2) log10(1 - r2)
+#       A perfect fit (each haplotype has one value only, as for a Mendelian trait) has r2 = 1, and this LOD then has no upper limit.
+#       The check gives no LOD for it: see perfectFit. The page writes "a perfect fit (no LOD)".
 #   with no correction for kinship. It is the page's own LOD. It is a guide, and no substitute for mapping with a mixed model.
 #   The checks, each with the number that trips it (all in the settings below, all Claude's choices for Rob Williams to overrule):
 #   1. Strains. Fewer than FEW_STRAINS with a value: only large effects can be seen, and the effect at a chosen peak is too large.
@@ -76,6 +78,9 @@ SPAN, FIT = 2.0, 0.5                                                            
 TRANSFORMED = ("log", "2z", "z score", "z-score", "rank", "normalized", "normalised")   # units that say the values are transformed already
 
 
+PERFECT = 1 - 1e-9                                                                      # a share of variance at or above this is a perfect fit
+
+
 def lodOf(high, low):
     """The LOD of two groups of values, with the numbers behind it; None with fewer than MIN_GROUP on a side."""
     n_h, n_l = len(high), len(low)
@@ -86,7 +91,8 @@ def lodOf(high, low):
     between = n_h * (mean_h - mean) ** 2 + n_l * (mean_l - mean) ** 2
     total = sum((value - mean) ** 2 for value in high) + sum((value - mean) ** 2 for value in low)
     r2 = min(between / total, 1 - 1e-12) if total > 0 else 0.0
-    return {"n": n, "n_first": n_h, "n_second": n_l, "mean_first": mean_h, "mean_second": mean_l, "r2": r2, "lod": -n / 2 * math.log10(1 - r2)}
+    perfect = total > 0 and between / total >= PERFECT                                 # each haplotype has one value only: a Mendelian trait with no strain out of place
+    return {"n": n, "n_first": n_h, "n_second": n_l, "mean_first": mean_h, "mean_second": mean_l, "r2": r2, "lod": -n / 2 * math.log10(1 - r2), "perfect": perfect}
 
 
 def incompleteBeta(a, b, x):
@@ -254,6 +260,40 @@ def genomeThresholds(patterns, names, values, observed):
             "permutations": deals, "seed": SEED, "patterns_tested": len(whole_list) + len(partial_list)}
 
 
+def perfectFit(result, patterns, scan, at, score, thresholds, test, letters, value_of, say, flag):
+    """The rest of the check when the fit at the locus is perfect: each haplotype has one value only, as for a Mendelian trait.
+    The LOD of regression, -(n / 2) log10(1 - r2), has no upper limit when r2 is 1, and it changes with the number of strains alone. So this
+    check gives no LOD. It gives the stretch over which the fit is perfect, any other place with a perfect fit, the chance of a perfect fit
+    at one chosen place, and how often the permutations produced one anywhere in the genome. (Added 1 January 2027 for Cdm, the cadmium
+    locus of Taylor 1973, the first trait studied in the BXD family: the check had printed a LOD of 156 and a false warning.)"""
+    here, (first, second) = patterns[at], letters
+    value = lambda group: "%g" % value_of[next(name for name in here[group] if name in value_of)]
+    say("The fit at the locus is perfect: all %d strains with haplotype %s have the value %s, and all %d strains with haplotype %s have the value %s." % (score["n_first"], first, value("first"), score["n_second"], second, value("second")))
+    say("For a perfect fit the LOD from regression has no upper limit, so no LOD is given. For comparison, the LOD of classical linkage with no recombinant among %d strains is %d x log10(2) = %.1f." % (score["n"], score["n"], score["n"] * math.log10(2)))
+    runs = []                                                                          # stretches of neighboring patterns with a perfect fit
+    for other, index in scan:
+        if not other["perfect"]: continue
+        pattern = patterns[index]
+        if runs and runs[-1]["chromosome"] == pattern["chromosome"] and runs[-1]["last_index"] == index - 1: runs[-1].update(last_bp=pattern["last_bp"], last_index=index, patterns=runs[-1]["patterns"] + 1)
+        else: runs.append({"chromosome": pattern["chromosome"], "first_bp": pattern["first_bp"], "last_bp": pattern["last_bp"], "first_index": index, "last_index": index, "patterns": 1})
+    own = next(run for run in runs if run["first_index"] <= at <= run["last_index"])
+    others = [run for run in runs if run is not own]
+    say("The fit is perfect from %.2f to %.2f Mb on Chr %s (%d pattern%s). The crossovers of the strains with a value set these limits." % (own["first_bp"] / 1e6, own["last_bp"] / 1e6, own["chromosome"], own["patterns"], "" if own["patterns"] == 1 else "s"))
+    if others: flag("The fit is also perfect at %d other place%s: %s. These strains cannot tell the places apart." % (len(others), "" if len(others) == 1 else "s", "; ".join("Chr %s %.2f to %.2f Mb" % (run["chromosome"], run["first_bp"] / 1e6, run["last_bp"] / 1e6) for run in others[:6])))
+    else: say("No other place in the genome has a perfect fit.")
+    ways = math.comb(score["n"], score["n_first"])
+    say("The chance of a perfect fit at one chosen place is 1 in %s (the number of ways to choose %d strains of %d)." % (format(ways, ","), score["n_first"], score["n"]))
+    if thresholds and test != "cis":
+        with_one = round(thresholds["genome_p"] * (1 + thresholds["permutations"])) - 1
+        say("In %d permutations (the values were shuffled among the strains and tested at %d patterns), %d had a perfect fit at any place in the genome: genome-wide P %s." % (
+            thresholds["permutations"], thresholds["patterns_tested"], with_one, "under %.3f" % (1 / (1 + thresholds["permutations"]) + 5e-4) if with_one == 0 else "%.3f" % thresholds["genome_p"]))
+        if thresholds["genome_p"] > 0.05: flag("With so few strains a perfect fit can arise by chance somewhere in the genome (genome-wide P %.3f). Do not report it as a locus from this trait alone." % thresholds["genome_p"])
+    result["perfect"] = {"chromosome": own["chromosome"], "first_bp": own["first_bp"], "last_bp": own["last_bp"], "other_places": len(others), "ways": ways}
+    result["best"] = {"chromosome": own["chromosome"], "first_bp": own["first_bp"], "last_bp": own["last_bp"], "lod": None, "is_the_locus": True}
+    result["grade"] = "look" if result["flags"] else "sound"
+    return result
+
+
 def check(patterns, trait, at, test="genome", letters=("B", "H")):
     """The whole check of one trait at one pattern. patterns: every pattern of the genome, each {"pattern", "chromosome", "first_bp",
     "last_bp", "first": [strains with the first founder's haplotype], "second": [...]}. at: the index of the locus's pattern, or None
@@ -312,6 +352,7 @@ def check(patterns, trait, at, test="genome", letters=("B", "H")):
     elif over_all: flag("Possible outliers (more than %.1f robust standard deviations from the median): %s. Check the records of each strain before you keep or remove it, and report what you did." % (OUTLIER_Z, ", ".join("%s (%+.1f)" % item for item in over_all)))
     if inside: flag("Strains whose values do not match their haplotype group at the locus: %s. Possible reasons: the strain has its own variant, a crossover lies near the locus, or the animals were not the labeled strain." % ", ".join(
         "%s (%s)" % (name, where or "robust z %+.1f" % z) for name, z, where in inside))
+    if score["perfect"]: return perfectFit(result, patterns, scan, at, score, thresholds, test, letters, value_of, say, flag)
     if not inside and (two_clusters or not over_all): say("No outliers were found%s (rule: robust z above %.1f and at least halfway to the other group, or closer to the other group than to its own)." % (" within the haplotype groups at the locus" if two_clusters else " among all strains or within the haplotype groups at the locus", OUTLIER_Z))
 
     # 3. scale

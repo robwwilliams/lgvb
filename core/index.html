@@ -494,9 +494,10 @@ function lodAt(trait, groups) {                                                 
   const mean = list => list.reduce((sum, value) => sum + value, 0) / list.length, mean1 = mean(values[0]), mean2 = mean(values[1]), all = mean(values[0].concat(values[1]));
   const split = n1 * (mean1 - all) * (mean1 - all) + n2 * (mean2 - all) * (mean2 - all), total = values[0].concat(values[1]).reduce((sum, value) => sum + (value - all) * (value - all), 0);
   const r2 = total > 0 ? Math.min(split / total, 1 - 1e-9) : 0;
-  return { n: n, n1: n1, n2: n2, mean1: mean1, mean2: mean2, r2: r2, lod: -n / 2 * Math.log10(1 - r2) };
+  return { n: n, n1: n1, n2: n2, mean1: mean1, mean2: mean2, r2: r2, lod: -n / 2 * Math.log10(1 - r2), perfect: total > 0 && split / total >= 1 - 1e-9 };
 }
-function lodWords(score) { return LETTER[0] + ", " + score.n1 + " strains, mean " + valueText(score.mean1) + "; " + LETTER[1] + ", " + score.n2 + " strains, mean " + valueText(score.mean2) + "; LOD " + score.lod.toFixed(1); }
+function lodText(score) { return score.perfect ? "a perfect fit (no LOD)" : "LOD " + score.lod.toFixed(1); }   // a perfect fit: each haplotype has one value only, as for a Mendelian trait; the LOD of regression then has no upper limit, so none is given
+function lodWords(score) { return LETTER[0] + ", " + score.n1 + " strains, mean " + valueText(score.mean1) + "; " + LETTER[1] + ", " + score.n2 + " strains, mean " + valueText(score.mean2) + "; " + lodText(score); }
 let EFFECT_TITLE = "Additive effect: half the difference between the mean of the strains that carry {1} and the mean of the strains that carry {2} at the peak, in the units of the trait. From strain means by simple regression, with no correction for kinship.";
 function additiveWords(trait, score, means) {                                                        // a trait's additive effect at a pattern, which haplotype is high, and the share of variance (Rob, 31 December 2026: "we do not give additive effect size and direction in units that we hope make sense to the user. These are a vital statistics.")
   const additive = Math.abs(score.mean1 - score.mean2) / 2, units = trait.units ? " " + trait.units : "", high = score.mean1 === score.mean2 ? "no difference" : score.mean1 > score.mean2 ? LETTER[0] + " high" : LETTER[1] + " high";
@@ -510,7 +511,7 @@ function effectSentence() {                                                     
   if (!own) return '<span class="by">No trait is named for this locus in loci.tsv, so no effect is given.</span> ';
   const score = lodAt(own, groupsAt(orderPlace().bp));                                              // by the strains' letters at the peak, as the line of the trait does: where the peak lies between two patterns the two lines used to disagree
   if (!score) return "<b>" + escapeHtml(own.name) + "</b>: too few strains with a value on each side to give an effect. ";
-  return '<span title="' + EFFECT_TITLE + '"><b>' + escapeHtml(own.name) + "</b>: " + allelesHtml(escapeHtml(additiveWords(own, score, true))) + "; LOD " + score.lod.toFixed(1) + ".</span> ";
+  return '<span title="' + EFFECT_TITLE + '"><b>' + escapeHtml(own.name) + "</b>: " + allelesHtml(escapeHtml(additiveWords(own, score, true))) + "; " + lodText(score) + ".</span> ";
 }
 let qcKey = "", qcTurn = 0;                                                                        // which check is shown, and the latest request, so that a late answer does not write over a newer one
 let traitsHereKey = "", traitsHereTurn = 0, traitsFloor = 0;                                       // traitsFloor: the lowest LOD listed (2, 3 or 4); 0 until the family says its own
@@ -546,7 +547,7 @@ async function drawTraitsHere() {                                               
       const high = row.mean_1 > row.mean_2 ? 0 : 1, means = [short(row.mean_1), short(row.mean_2)];
       return "<tr><td class=\"n\">" + link(row) + '</td><td class="what">' + escapeHtml(row.description || "") + (row.sound ? "" : ' <span class="weak">(rests on one or two strains)</span>') + (row.scale && row.scale !== "none" ? ' <span class="weak">[scored as ' + escapeHtml(row.scale) + "]</span>" : "") +
         '</td><td class="n">' + study(row) + '</td><td class="n" title="' + row.strains_1 + " with " + LETTER[0] + ", " + row.strains_2 + " with " + LETTER[1] + '">' + (row.strains_1 + row.strains_2) + '</td><td class="n" title="The guide for this many strains: ' + row.guide + '">' +
-        (row.lod >= row.guide ? "<b>" + row.lod.toFixed(1) + "</b>" : row.lod.toFixed(1)) + '</td><td class="n"><i>' + LETTER[high] + '</i> <span class="weak">(' + means[high] + " against " + means[1 - high] + ")</span></td><td class=\"n\">" +
+        (row.lod >= 99.9 ? '<b title="A perfect fit: each haplotype has one value only, so the LOD has no upper limit.">perfect</b>' : row.lod >= row.guide ? "<b>" + row.lod.toFixed(1) + "</b>" : row.lod.toFixed(1)) + '</td><td class="n"><i>' + LETTER[high] + '</i> <span class="weak">(' + means[high] + " against " + means[1 - high] + ")</span></td><td class=\"n\">" +
         (row.top_here ? "here" : '<span class="weak">' + row.best_lod.toFixed(1) + " on " + chromosomeLabel(row.best_chromosome) + " at " + (row.best_from_bp / 1e6).toFixed(2) + " Mb</span>") + '</td><td><button class="quiet" data-trait="' + escapeHtml(row.trait) + '" title="Order the strains by this record: its values at the right, its LOD over the rows, and its check">Order strains by it</button></td></tr>';
     }).join("") + "</table>";
 }
@@ -1100,13 +1101,13 @@ function drawTracks() {
   parts.push('<text x="4" y="' + (y + 7) + '">Listed</text>'); y += 12;
   // with a trait: its LOD at each pattern, so that the plateau of the peak and its edges show
   if (trait) {
-    const scores = s.patterns.map((pattern, at) => lodAt(trait, groups[at])), top = Math.max(3, Math.ceil(Math.max.apply(null, scores.map(score => score ? score.lod : 0))));
+    const scores = s.patterns.map((pattern, at) => lodAt(trait, groups[at])), anyPerfect = scores.some(score => score && score.perfect), top = Math.max(3, Math.ceil(Math.max.apply(null, scores.map(score => score && !score.perfect ? score.lod : 0)) * (anyPerfect ? 1.25 : 1)));   // a perfect fit has no LOD: its bar has the full height and a darker color, above the scale of the other patterns
     y += 4;
-    s.patterns.forEach((pattern, at) => { if (!scores[at]) return; const from = x(pattern[2]), to = Math.max(x(pattern[3]), from + 1), tall = Math.max(0.5, scores[at].lod / top * LOD_ROW);
-      parts.push('<rect x="' + from + '" y="' + (y + LOD_ROW - tall) + '" width="' + (to - from) + '" height="' + tall + '" fill="#6b7785"><title>' + escapeHtml(trait.name + " at pattern " + pattern[0] + " (" + spanText(view.chromosome, pattern[2], pattern[3], 3) + "): " + lodWords(scores[at]) +
+    s.patterns.forEach((pattern, at) => { if (!scores[at]) return; const from = x(pattern[2]), to = Math.max(x(pattern[3]), from + 1), tall = scores[at].perfect ? LOD_ROW : Math.max(0.5, Math.min(scores[at].lod / top, 0.8 + 0.2 * !anyPerfect) * LOD_ROW);
+      parts.push('<rect x="' + from + '" y="' + (y + LOD_ROW - tall) + '" width="' + (to - from) + '" height="' + tall + '" fill="' + (scores[at].perfect ? "#2f3b4a" : "#6b7785") + '"><title>' + escapeHtml(trait.name + " at pattern " + pattern[0] + " (" + spanText(view.chromosome, pattern[2], pattern[3], 3) + "): " + lodWords(scores[at]) +
         ". Simple regression of the strain means, no correction for kinship.") + "</title></rect>"); });
     parts.push('<line x1="' + LEFT + '" y1="' + (y + LOD_ROW) + '" x2="' + right + '" y2="' + (y + LOD_ROW) + '" stroke="#9aa3ad" stroke-width="0.5"/><line x1="' + LEFT + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#d5d9de" stroke-width="0.5" stroke-dasharray="2 3"/>' +
-      '<text x="4" y="' + (y + 9) + '">LOD</text><text x="' + (LEFT - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="#8a8f98">' + top + '</text><text x="' + (LEFT - 4) + '" y="' + (y + LOD_ROW + 1) + '" text-anchor="end" fill="#8a8f98">0</text>');
+      '<text x="4" y="' + (y + 9) + '">LOD</text><text x="' + (LEFT - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="#8a8f98">' + (anyPerfect ? "perfect" : top) + '</text><text x="' + (LEFT - 4) + '" y="' + (y + LOD_ROW + 1) + '" text-anchor="end" fill="#8a8f98">0</text>');
     y += LOD_ROW + 2;
   }
   // the strain distribution patterns: one marker to compute for each
