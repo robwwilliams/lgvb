@@ -229,6 +229,7 @@
   #detailHead, #traitLine, #qcLine, #traitsHere { font-size: 13.5px; } #detailHead { margin-bottom: 6px; } #traitLine { line-height: 1.5; }
   #qcLine .look, #qcLine .sound { font-size: 16px; } #qcLine { margin-top: 8px; } #qcLine ul { margin: 4px 0 4px 20px; } #qcLine li { margin: 2px 0; }
   #upper details { margin: 8px 0; }
+  .edges { display: flex; flex-wrap: wrap; gap: 6px 48px; margin: 2px 12px 8px; } .edges ol { margin: 4px 0 0; padding-left: 26px; } .edges li { margin: 1px 0; } .edges .far { color: var(--weak, #6b7785); }
   #upper details > summary { display: block; position: relative; list-style: none; cursor: pointer; font-size: 13.5px; font-weight: 400; line-height: 1.45; color: var(--ink); background: #e6edf5;
     border: 1px solid #b9c7d6; border-left: 6px solid var(--accent); border-radius: 5px; padding: 8px 92px 8px 36px; margin: 0; }
   #upper details > summary::-webkit-details-marker { display: none; }
@@ -287,6 +288,7 @@
   <div id="message" hidden></div>
   <div class="panel">
     <p id="locusLine"></p>
+    <div id="edgeList"></div>
     <div id="alsoHere" hidden></div>
     <div id="locusFacts"></div>
     <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
@@ -430,8 +432,23 @@ function shouldersOf(entry) {                                                   
 function edgeWords(entry) {                                                                        // the strains that bound a locus: the first to switch on each side, and how far out
   const s = entry.shoulders; if (!s) return "";
   if (oneHaplotype(entry.chromosome)) return chromosomeLabel(entry.chromosome) + " does not recombine, so no strain switches haplotype along it. ";
-  const side = (list, edge) => list.length ? list.map(pair => pair[0] + (Math.abs(pair[1] - edge) < 2000 ? " at the edge" : " " + sizeText(Math.abs(pair[1] - edge)) + " out")).join(", ") + (list.length < s.strains ? ", and no other" : "") : "none";
-  return "First strains to switch haplotype: proximal, " + side(s.proximal, entry.start) + "; distal, " + side(s.distal, entry.end) + ". ";
+  // Page 0.27 (Rob Williams, 1 January 2027, reading the page as a new colleague would: the list of 24 strains "will freak him out without more
+  // context. It is undigestible and we may not need this kind of detail in the summary"). The summary keeps one sentence, the nearest crossover
+  // on each side; the whole list is in a bar of its own below the line, closed until asked for (edgeListHtml).
+  const side = (list, edge) => {
+    if (!list.length) return "no strain switches haplotype";
+    const far = pair => Math.abs(pair[1] - edge), nearest = far(list[0]), tied = list.filter(pair => far(pair) - nearest < 2000).map(pair => pair[0]);
+    return (tied.length > 3 ? tied.slice(0, 2).join(", ") + " and " + (tied.length - 2) + " other strains" : tied.join(tied.length === 2 ? " and " : ", ")) + (nearest < 2000 ? ", at the edge of the locus" : ", " + sizeText(nearest) + " from the edge");
+  };
+  return "Nearest crossover on each side: proximal, " + side(s.proximal, entry.start) + "; distal, " + side(s.distal, entry.end) + ". ";
+}
+function edgeListHtml(entry) {                                                                    // the bar under the locus line: the first strains to switch haplotype on each side, and how far out
+  const s = entry.shoulders; if (!s || oneHaplotype(entry.chromosome) || !(s.proximal.length + s.distal.length)) return "";
+  const rows = (list, edge) => list.length ? "<ol>" + list.map(pair => { const far = Math.abs(pair[1] - edge); return "<li>" + escapeHtml(pair[0]) + ' <span class="far">' + (far < 2000 ? "at the edge" : sizeText(far) + " out") + "</span></li>"; }).join("") +
+    "</ol>" + (list.length < s.strains ? '<span class="far">No other strain switches on this side.</span>' : "") : '<span class="far">No strain switches on this side.</span>';
+  return "<details><summary><b>Strains with the nearest crossovers</b> the first " + s.strains + " strains to switch haplotype on each side of the locus</summary>" +
+    '<div class="edges"><div><b>Proximal side</b>' + rows(s.proximal, entry.start) + "</div><div><b>Distal side</b>" + rows(s.distal, entry.end) + "</div></div>" +
+    '<div class="edges"><span class="far">A strain switches haplotype where it has a crossover. These strains decide how finely the locus can be placed, and they are the first to measure again if the place matters. Distances are from the edge of the locus.</span></div></details>';
 }
 function strainKey(name) {                                                                         // HXB1, hxb-1, HXB1/Ipcv and BXH02 are one strain
   const key = String(name).split("/")[0].toUpperCase().replace(/[-_\s]/g, ""), found = key.match(/^(.*?)(\d+)$/);
@@ -1415,7 +1432,7 @@ function drawWords() {                                                          
       lead = "<b>" + geneLink(shownGene.symbol) + " is on " + chromosomeLabel(view.chromosome) + ", at " + spanText(view.chromosome, shownGene.start, shownGene.end, 3) + ".</b> Shown: " + listedText() +
         (side > 0 && Math.abs(side - Math.round((view.to - shownGene.end) / 1e4) / 100) < 0.011 ? " (the gene and " + side + " Mb on each side)" : "");
     } else lead = "<b>" + chromosomeLabel(view.chromosome) + ": " + listedText() + "</b>";
-    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch;
+    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("edgeList").innerHTML = "";
     return;
   }
   const entry = locus.entry, peakPattern = patternAt(Math.round(locus.peak * 1e6));
@@ -1423,6 +1440,7 @@ function drawWords() {                                                          
   $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb") +
     (entry.gene ? " (" + geneLink(entry.gene) + ")" : "") + ". " + (single ? (patternGroups.length ? "The strains divide: <b>" + divisionWords(patternGroups[0], true) + "</b>. " : "")
                                                                                : peakPattern >= 0 ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
+  $("edgeList").innerHTML = edgeListHtml(entry);
   if (entry.what || entry.source) $("locusFacts").innerHTML = '<details id="factsHere"' + (kept("factsOpen") === false ? "" : " open") + "><summary><b>Locus summary: " + locusLabel(entry) + '</b></summary><span class="facts">' +
     whatHtml(entry) + (entry.source ? ' <span class="by">(' + linked(entry.source) + ")</span>" : "") + "</span></details>";
 }
