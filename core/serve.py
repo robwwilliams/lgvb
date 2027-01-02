@@ -148,7 +148,7 @@ def findDatabase():
         for name in DATABASES:
             path = os.path.join(folder, name)
             if os.path.exists(path): return path
-    sys.exit("No database found. Put %s in %s." % (DATABASES[0], FOLDERS[0]))
+    sys.exit("No database found. Put %s in this folder: %s" % (DATABASES[0], os.path.normpath(FOLDERS[0])))   # the folder's own name, and no period after it: "families/bxd/.." read as the folder above (2 January 2027)
 
 
 PATH = findDatabase()
