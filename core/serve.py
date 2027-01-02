@@ -85,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.49, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.50, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -266,6 +266,21 @@ def shoulders(db, chromosome, start, end):
     return answer
 
 
+GENE_NAMES = {}                                                                         # symbol -> [full name, other names], read once from the family's gene_names.tsv (made by make_gene_names.py)
+
+
+def geneNames():
+    """The names of the family's genes, by symbol: what a gene is called says what it does, which a symbol alone does not."""
+    path = os.path.join(FAMILY_FOLDER, "gene_names.tsv")
+    if not GENE_NAMES and os.path.exists(path):
+        with open(path, encoding="utf-8-sig", errors="replace") as lines:
+            for line in lines:
+                if isNote(line): continue
+                cells = line.rstrip("\r\n").split("\t")
+                if len(cells) >= 2 and cells[0] != "symbol": GENE_NAMES[cells[0]] = [cells[1], cells[2] if len(cells) > 2 else ""]
+    return GENE_NAMES
+
+
 def strainKey(name):
     """A strain's name as it is compared: HXB1, hxb-1, HXB1/Ipcv and BXH02 are all one strain."""
     key = name.split("/")[0].upper().replace("-", "").replace("_", "").replace(" ", "")
@@ -294,13 +309,13 @@ def readTraits(db):
                     field = "se" if name.lower().endswith(" [se]") else "n" if name.lower().endswith(" [n]") else "values"
                     if not name: columns.append(None)
                     elif field == "values":
-                        by_name[name.lower()] = {"name": name, "what": "", "source": "", "units": "", "values": {}, "se": {}, "n": {}, "others": {}}
+                        by_name[name.lower()] = {"name": name, "what": "", "source": "", "units": "", "keywords": "", "values": {}, "se": {}, "n": {}, "others": {}}
                         traits.append(by_name[name.lower()]); columns.append((by_name[name.lower()], "values"))
                     elif name[:name.rindex(" [")].strip().lower() in by_name: columns.append((by_name[name[:name.rindex(" [")].strip().lower()], field))
                     else: problems.append("line %d: the column %s comes before, or without, the column of its trait" % (number, name)); columns.append(None)
                 continue
             first, rest = cells[0], cells[1:len(columns) + 1]
-            if first.lower() in ("what", "source", "units"):                       # units: for the additive effect that the page prints at a locus (page 0.6)
+            if first.lower() in ("what", "source", "units", "keywords"):     # keywords (page 0.50): the words that mark a gene as named for the trait, such as copper                       # units: for the additive effect that the page prints at a locus (page 0.6)
                 for column, cell in zip(columns, rest):
                     if column and column[1] == "values": column[0][first.lower()] = cell
                 continue
@@ -667,13 +682,15 @@ def region(query, every=False):
     if end - start > LARGEST_REGION: db.close(); return {"error": "The stretch is longer than %d Mb. Please ask for less." % (LARGEST_REGION // 1_000_000)}
     answer = {"chromosome": chromosome, "from": start, "to": end, "length": length[0], "calls_from": length[1], "inheritance": length[2]}
     answer["genes"] = [list(row) for row in db.execute("SELECT symbol, start, end, strand, coding FROM gene WHERE chromosome = ? AND end >= ? AND start <= ? ORDER BY start", (chromosome, start, end))]
+    known = geneNames()                                                                # page 0.50: the full name and other names of each gene of the stretch, where the family has gene_names.tsv
+    answer["gene_names"] = {gene[0]: known[gene[0]] for gene in answer["genes"] if gene[0] in known}
     if has(db, "hotspot"):                                                             # page 0.21, optional table: the places where meiotic breaks are made (start, end, strength, share of hotspots that are weaker)
         answer["hotspots"] = [list(row) for row in db.execute("SELECT start_bp, end_bp, strength, stronger_than FROM hotspot WHERE chromosome = ? AND end_bp >= ? AND start_bp <= ? ORDER BY start_bp", (chromosome, start, end))]
     if len(answer["genes"]) <= MOST_GENES_COUNTED:                                     # page 0.19: each gene with the number of differences between the founders inside it (priors that the strains do not confirm are not counted), for the color of its bar
         for gene in answer["genes"]:
             key = (chromosome, gene[1], gene[2])
-            if key not in GENE_COUNTS: GENE_COUNTS[key] = db.execute("SELECT COUNT(*) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? AND basis <> ?", (chromosome, gene[1], gene[2], BASIS_PRIOR)).fetchone()[0]
-            gene.append(GENE_COUNTS[key])
+            if key not in GENE_COUNTS: GENE_COUNTS[key] = tuple(count or 0 for count in db.execute("SELECT COUNT(*), SUM(tier = 1) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? AND basis <> ?", (chromosome, gene[1], gene[2], BASIS_PRIOR)).fetchone())
+            gene.extend(GENE_COUNTS[key])                                                # all the differences inside the gene, then the sure ones (page 0.50: a gene with none is listed and says so)
     answer["segments"] = [list(row) for row in db.execute("SELECT strain, haplotype, start_bp, end_bp, previous_end_bp, next_start_bp, calls FROM haplotype_segment WHERE chromosome = ? AND end_bp >= ? AND start_bp <= ? ORDER BY strain, start_bp", (chromosome, start, end))]   # calls is 0 where the letter rests on the direction of the cross
     answer["patterns"] = [list(row) for row in db.execute("SELECT pattern, marker_bp, first_bp, last_bp, weight_anchors FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ? ORDER BY first_bp", (chromosome, start, end))]
     # the strains whose letter in a pattern does not rest on their own calls: pattern, strain, what it rests on (none on Chr 1 to 20, X and Y)
@@ -708,7 +725,7 @@ def region(query, every=False):
     return answer
 
 
-PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.0"
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.1"
 PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
 
 
@@ -762,6 +779,7 @@ def locusPacket(query):
         "check_of_the_trait": qcOfLocus({"locus": [name]}) if trait else None,
         "scan": {"what": "One row a strain distribution pattern of the stretch, in order: every strain's haplotype letter there, and the trait's LOD (strain means, the first founder's strains against the second's, no correction for kinship).", "first": FIRST, "second": SECOND, "patterns": scan},
         "haplotype_segments": {"columns": ["strain", "haplotype", "start_bp", "end_bp", "previous_end_bp", "next_start_bp", "calls"], "what": "A crossover of a strain lies between end_bp of one of its segments and next_start_bp.", "rows": stretch["segments"]},
+        "gene_names": stretch.get("gene_names", {}), "gene_sure_differences": {gene[0]: gene[6] for gene in stretch["genes"] if len(gene) > 6},   # packet 1.1: what each gene is called, and the sure differences inside it
         "genes": {"columns": ["symbol", "start", "end", "strand", "coding", "differences_inside", "zone"], "rows": [gene[:6] + [zone(gene[1], gene[2])] if len(gene) >= 6 else gene[:5] + [None, zone(gene[1], gene[2])] for gene in stretch["genes"]]},
         "variants": {"columns": stretch["variant_columns"] + ["zone"], "complete": len(stretch["variants"]) < PACKET_MOST_ROWS, "rows": [row + [zone(row[1], row[1])] for row in stretch["variants"]]},
         "large_variants": {"columns": stretch["large_columns"], "rows": stretch["structural_variants"]} if stretch["structural_variants"] else None,

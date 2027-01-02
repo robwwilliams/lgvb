@@ -10,6 +10,7 @@ The mouse BXD family is the worked example.
 
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".
 - **Export a locus for dissection.** One button saves everything the page holds about a locus as one file: the trait and its check, the scan, the crossovers, the genes and every variant, with a margin on each side. It is made for a tool that goes on from the locus to the gene. `docs/LGVB_core_contract` lists what is inside.
+- **Every gene of a locus.** The bar *Genes in this locus* lists each gene with its names, whether or not the founders differ inside it, and marks the genes whose names hold a word of the trait. `make_gene_names.py` makes the table of names for a family from NCBI Gene.
 - **Other traits that map nearby.** Open a locus, and the page lists published traits that map close to the same place.
 - **Hotspots and crossovers.** Two rows show where recombination breaks are made, and where the strains of the family actually cross over.
 - **Genes colored by how much they differ.** A darker bar means more sequence differences between the founders inside that gene.

@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.8, 1 January 2027 (0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.9, 1 January 2027 (0.9: every gene of a locus listed with its names, genes named for the trait marked, a family's cautions, the LOD carried across stretches with no marker, rs IDs, notes with initials and date; 0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -123,6 +123,20 @@ Safety. A request that changes anything (`/api/use_set`, `/api/add_locus`) is ta
 - **The two ends of a gene (page 0.42).** With `strand` of `+` or `-` in the table `gene`, a gene's bar carries 5′ at the end where transcription starts and an arrowhead at its 3′ end, and the locus line says where the peak lies with respect to the nearest gene that has coding sequence.
 - **Trait values beside the strains (page 0.44).** The largest value of a column is written with four digits in all and every other value with the same number of decimals, in a monospace font. A column whose values reach a million is written in thousands, millions or billions, and its heading says so.
 
+## Every gene of a locus, and what a family may add for it (0.9, page 0.50)
+
+The table of variants has a row only where the founders differ. A gene in a stretch where they hardly differ has no row, and was nowhere on the page but in the picture. In a locus for copper in the brain this hid the two copper importers, *Slc31a1* and *Slc31a2*. So the page now has a bar **Genes in this locus**: every gene, along the chromosome, with its names, the differences between the founders inside it (sure and all), its sure coding changes, and a note. A gene with no sure difference says so, and says that this does not exclude it. Above the table of variants a line names the genes with coding sequence that have no row in it.
+
+A family may supply three things for this, all optional:
+
+- **`gene_names.tsv`** in the family's folder: `symbol`, `name`, `other_names`, one gene a row. `make_gene_names.py` writes it from NCBI Gene's table `gene_info` for the species. Without it genes are listed by symbol alone.
+- **A row `keywords` in `traits.tsv`**, beside `what`, `source` and `units`: the words that mark a gene as named for the trait, with commas between them (for example `copper, ceruloplasmin`). Without the row the first word of the trait's name is used. A gene is marked when one of its names holds a word as a whole word. The bar's heading names the marked genes, so they are seen without opening it. Names with "zinc finger" or "ring finger" never count.
+- **`"cautions"` in `family.json`**: a list of stretches (`chromosome`, `start`, `end`, `text`). The page shows the text, as a caution, at every locus and every view that overlaps a stretch. The BXD family has one: Chr 4 from 50 to 100 Mb, where the epochs of the family differ.
+
+The program counts the sure differences inside each gene from the column `tier` of the table `variant`, and sends the rs ID of a variant where the table has a column `rsid`.
+
+Where no marker lies between two patterns, the rows LOD and Patterns are drawn paler and joined: a strain whose haplotype is the same on both sides keeps it across, so the LOD is carried across, as in interval mapping. The words under the pointer name the strains that switch haplotype inside such a stretch and say whether any of them has a value for the trait.
+
 ## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
 
 Rob Williams, 1 January 2027: "When we export a locus we will be exporting it to a tool like the LGD for dissection. I wonder if we want to make that connect explicit and if so, what does LGD need from LGVB?"
@@ -151,6 +165,8 @@ The browser's part ends at the locus; a tool such as the Locus-Gene Dissector go
 Rows of genes, variants and patterns carry a `zone`: `locus`, `proximal margin` or `distal margin`. The margin is there because a variant outside a locus's limits can act on a gene inside them; it is not a second, wider locus.
 
 Two cautions. Every LOD in a packet is a quick one from strain means. And a packet made from a database of traits at places carries descriptions of the records that map nearby: share it only with people who may see those records.
+
+Packet 1.1 (page 0.50) adds `gene_names` (for each symbol, the full name and the other names) and `gene_sure_differences` (for each symbol, the number of sure differences inside the gene). A reader can then name the genes that do what the trait measures, and the genes with no difference inside, before it looks at variants.
 
 Not built yet: the way back. The browser cannot yet show a table of ranked genes at a locus.
 

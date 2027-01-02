@@ -82,7 +82,10 @@
   #addClose { float: right; margin: 0 0 6px 14px; }
   #gnWay { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #d8dee6; } #gnFound { margin-top: 6px; } #gnFound .look { color: #c2410c; font-weight: 700; } #gnFound .sound { color: #166534; font-weight: 700; }
   #gnFound ul { margin: 2px 0 4px 20px; } #gnFound table { margin: 6px 0; } #gnFound input.gnName { width: 250px; }
-  #tracks rect.undefined { fill: #eef0f3; } #tracks text.undefinedWord { fill: #8a8f98; font-size: 9.5px; pointer-events: none; }
+  #cautionLine { margin: 6px 0 8px; padding: 7px 10px; background: #fff4e5; border: 1px solid #f0c987; border-radius: 4px; font-size: 13px; line-height: 1.5; }
+  #geneList b.hit { color: #a14a00; } #geneList tr.hit td { background: #fff8e1; } #geneList table.codingOnly tr.nocoding { display: none; } #geneList td { white-space: normal; vertical-align: top; } #geneList td:first-child { white-space: nowrap; }
+  #noRows { margin: 2px 0 6px; font-size: 13px; }
+  #tracks polygon.carried { fill: #8e98a4; } #tracks rect.carriedPattern { fill: #b3bac3; } #tracks rect.hit { fill: transparent; }
   #plotTip { position: fixed; z-index: 60; max-width: 440px; background: #fff; border: 1px solid #b9c0c9; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px; line-height: 1.5; pointer-events: none; }
   #tracks text.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; }
   #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
@@ -317,12 +320,14 @@
   <h2 class="section" id="overviewHeading" title="The second part of the page: the locus, gene or stretch in view, in words. Its LOD, the strains behind it, what is known about it, and the strains that would add most to a study.">Interval overview</h2>
   <div class="panel">
     <p id="locusLine"></p>
+    <div id="cautionLine" hidden></div>
     <div id="alsoHere" hidden></div>
     <div id="locusFacts"></div>
     <!-- Page 0.46 (Rob Williams, 1 January 2027): "the Strains and their haplotypes is orphaned from where I think it should be." The check of the trait and the
          other traits at the place are about the locus, so they stand here with the locus's own bars; the heading below them now stands directly over its controls and its picture. -->
     <div id="qcLine" hidden></div>
     <details id="traitsHere" hidden><summary id="traitsHereHead"></summary><div id="traitsHereBody"></div></details>
+    <div id="geneList"></div>
     <div id="addList"></div>
     <details id="allFacts"><summary><b>Summary table of all loci</b></summary><div id="allFactsBody"></div></details>
     <details id="browse"><summary><b>Browse all loci by chromosome</b></summary><div id="browseBody"></div></details>
@@ -355,6 +360,7 @@
   <div id="plotTip" hidden></div>
   <div id="geneNote" hidden></div>
   <h2 class="section">Variants</h2>
+  <div id="noRows" class="by"></div>
   <div id="count"></div>
   <div id="earlierNote"></div>
   </div>
@@ -675,6 +681,81 @@ function effectSentence() {                                                     
   return "<b>" + (score.perfect ? "A perfect fit (no LOD)" : "LOD " + score.lod.toFixed(1)) + "</b> for <b>" + escapeHtml(own.name) + "</b>, from the " + valued + " strains with a value (of " + meta.strains.length + " in the family): " +
     allelesHtml(escapeHtml(score.n1 + " " + LETTER[0] + " and " + score.n2 + " " + LETTER[1])) + " at the peak" + (left > 0 ? ", and " + left + " left out (another haplotype there)" : "") + ". " + parentWords +
     '<span title="' + EFFECT_TITLE + '">' + allelesHtml(escapeHtml(words.charAt(0).toUpperCase() + words.slice(1))) + ".</span> ";
+}
+// Page 0.50. Rob Williams, 1 January 2027, on a locus for copper in the brain: "OMG. Slc31a1 and Slc31a2 are copper transporters!!! Those are missed in our table
+// entirely ... I would have blythely sailed by these red hot candidates had I not asked you my question ... we need to be sure to list all genes in a region, even
+// those without known variants." The table of variants has a row only where the founders differ, so a gene in a stretch where they hardly differ was nowhere in it.
+// Now every gene of the locus is listed, with its names; a gene whose names hold a word of the trait is marked; and a gene with no difference inside says so,
+// with the reminder that this does not exclude it. Rob again: "you do NOT look a prior that is clearly related to copper transport in the mouth."
+const NOT_THE_TRAIT = ["zinc finger", "ring finger"];                                             // phrases in which a trait's word says nothing about the trait: a zinc finger protein is not about the zinc in a tissue
+function traitWords(trait) {                                                                      // the words that mark a gene as named for the trait: the trait's row "keywords" in traits.tsv, else the first word of its name
+  if (!trait) return [];
+  const given = String(trait.keywords || "").split(/[,;]+/).map(word => word.trim().toLowerCase()).filter(word => word.length >= 3);
+  if (given.length) return given;
+  const first = String(trait.name || "").split(/[\s,;:()\/]+/)[0].toLowerCase();
+  return first.length >= 4 ? [first] : [];
+}
+function phraseWith(names, word) {                                                                // the name of a gene that holds the word as a whole word, or ""
+  const found = (names[0] + "; " + names[1]).split("; ").filter(phrase => { const low = phrase.toLowerCase(), at = low.indexOf(word);
+    if (at < 0 || NOT_THE_TRAIT.some(other => low.indexOf(other) >= 0)) return false;
+    const before = at ? low[at - 1] : " ", after = at + word.length < low.length ? low[at + word.length] : " ";
+    return !/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after); });
+  return found[0] || "";
+}
+function geneListHtml(fromBp, toBp, ofLocus) {                                                     // the bar with every gene of the locus (or of the stretch in view)
+  if (!view || !view.genes) return "";
+  const genes = view.genes.filter(gene => gene[2] >= fromBp && gene[1] <= toBp); if (!genes.length) return "";
+  const names = view.gene_names || {}, words = traitWords(ownTrait()), counted = genes.some(gene => gene.length > 6);
+  const rated = {}; rows.forEach(row => { if (row.large || !row.gene || !RATED[row.impact] || !confident(row)) return; const held = rated[row.gene] || (rated[row.gene] = {}); held[row.impact] = (held[row.impact] || 0) + 1; });
+  const patterns = view.patterns || [], gaps = [];
+  for (let at = 0; at + 1 < patterns.length; at++) if (patterns[at + 1][2] - patterns[at][3] >= 50000) gaps.push([patterns[at][3], patterns[at + 1][2]]);
+  const lines = genes.map(gene => { const own = names[gene[0]] || ["", ""], sure = gene.length > 6 ? gene[6] : null, all = gene.length > 5 ? gene[5] : null, held = rated[gene[0]] || {};
+    const hit = words.map(word => phraseWith(own, word)).filter(Boolean)[0] || "", gap = gaps.filter(one => gene[1] < one[1] && gene[2] > one[0])[0], notes = [];
+    if (hit) notes.push('<b class="hit">named for the trait: ' + escapeHtml(hit) + "</b>");
+    if (sure === 0) notes.push("no sure difference between the founders inside" + (all ? " (" + all + " not sure)" : "") + ". Not excluded: look for a large variant, or a variant outside the gene that changes its expression");
+    if (gap) notes.push("no marker from " + (gap[0] / 1e6).toFixed(3) + " to " + (gap[1] / 1e6).toFixed(3) + " Mb: the founders hardly differ here, and haplotype and LOD are carried across from the two sides");
+    const changes = ["HIGH", "MODERATE", "LOW"].filter(kind => held[kind]).map(kind => held[kind] + " " + kind.toLowerCase()).join(", ");
+    return { symbol: gene[0], hit: hit, none: sure === 0, coding: !!gene[4],
+      html: '<tr class="' + (gene[4] ? "" : "nocoding") + (hit ? " hit" : "") + '"><td>' + geneLink(gene[0]) + '</td><td class="wide" title="' + escapeHtml(own[1]) + '">' + escapeHtml(own[0]) +
+        (own[1] ? ' <span class="by">' + escapeHtml(own[1].length > 120 ? own[1].slice(0, 120) + " ..." : own[1]) + "</span>" : "") + "</td><td>" + (gene[1] / 1e6).toFixed(3) + "</td><td>" + (gene[2] / 1e6).toFixed(3) + "</td><td>" + sizeText(gene[2] - gene[1] + 1) +
+        "</td><td>" + (sure === null ? (all === null ? "" : number(all)) : number(sure) + " / " + number(all)) + "</td><td>" + changes + '</td><td class="wide">' + notes.join(". ") + "</td></tr>" }; });
+  const coding = lines.filter(line => line.coding), hits = lines.filter(line => line.hit), none = coding.filter(line => line.none), others = lines.length - coding.length;
+  return "<details><summary><b>Genes in this " + (ofLocus ? "locus" : "stretch") + "</b> " + coding.length + " with coding sequence" + (counted ? "; " + none.length + " of them with no sure difference between the founders inside" : "") +
+    (hits.length ? '. <b class="hit">' + (hits.length === 1 ? "1 gene is" : hits.length + " genes are") + " named for the trait (" + escapeHtml(words.join(", ")) + "): " + hits.map(line => escapeHtml(line.symbol)).join(", ") + "</b>" : "") + "</summary>" +
+    '<div class="scroll"><table class="codingOnly"><tr><th>Gene</th><th>Name, and other names</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Differences inside<br><span class="unit">sure / all</span></th><th>Sure coding changes</th><th>Note</th></tr>' +
+    lines.map(line => line.html).join("") + "</table></div>" +
+    '<div class="by">' + (others ? '<label><input type="checkbox" id="geneListAll"> Also list the ' + others + (others === 1 ? " gene" : " genes") + " with no coding sequence</label>. " : "") +
+    "Every gene of the " + (ofLocus ? "locus" : "stretch") + " is here, along the chromosome, whether or not the founders differ inside it. A gene with no difference listed is not excluded as a candidate: short reads miss large variants, and a variant outside a gene can change how much of it is made. " +
+    (Object.keys(names).length ? "Names are NCBI Gene's. " + (words.length ? "A gene is marked as named for the trait when one of its names holds the word " + escapeHtml(words.join(" or ")) + " (the trait's row keywords in traits.tsv sets the words). A gene that does what the trait measures is the first candidate to look at." : "") : "This family has no table of gene names (gene_names.tsv), so genes are listed by symbol alone.") +
+    "</div></details>";
+}
+function genesWithoutRowsHtml(matched, f) {                                                       // above the table: the genes of the listed stretch that have no row in it
+  if (!view || !view.genes || f.region === "peak") return "";
+  const ofLocus = locus && !locus.region && locus.entry, from = ofLocus ? locus.entry.start : view.from, to = ofLocus ? locus.entry.end : view.to, have = {};
+  matched.forEach(row => { if (row.gene) have[row.gene] = true; });
+  const none = view.genes.filter(gene => gene[4] && gene[2] >= from && gene[1] <= to && !have[gene[0]]).map(gene => gene[0]); if (!none.length) return "";
+  return "<b>" + none.length + (none.length === 1 ? " gene" : " genes") + " with coding sequence in this stretch " + (none.length === 1 ? "has" : "have") + " no row in the table below</b>, as it is filtered now: " +
+    none.slice(0, 40).map(geneLink).join(", ") + (none.length > 40 ? " and " + (none.length - 40) + " more" : "") + ". A gene with no row is not excluded as a candidate: open <i>Genes in this " + (ofLocus ? "locus" : "stretch") + "</i>, above.";
+}
+function drawGenesAndCautions(fromBp, toBp, ofLocus) {                                             // under the locus line: the family's cautions for this place, and the bar of genes
+  $("geneList").innerHTML = geneListHtml(fromBp, toBp, ofLocus);
+  // Rob Williams, 1 January 2027, of the stretch of Chr 4 where the epochs of the BXD family differ: "Do we need to add a warning in this region for all loci in the BXDs? Might be wise."
+  const here = (meta.cautions || []).filter(caution => String(caution.chromosome) === String(view.chromosome) && caution.end >= fromBp && caution.start <= toBp);
+  $("cautionLine").hidden = !here.length;
+  $("cautionLine").innerHTML = here.map(caution => "<b>Caution for this stretch.</b> " + escapeHtml(caution.text)).join("<br>");
+}
+function hitArea(x1, x2, top, tall, exact) {                                                       // what the pointer can hit for a thin mark: the whole height of its row, and at least 7 px of width
+  // Rob Williams, 1 January 2027: "hovers over very thin targets are tough. In this case the y axis is irrelevant I think." The box is not seen; it carries the mark's words.
+  const wide = exact ? Math.max(0, x2 - x1) : Math.max(7, x2 - x1), left = (x1 + x2) / 2 - wide / 2;
+  return wide ? '<rect class="hit" x="' + left.toFixed(1) + '" y="' + top + '" width="' + wide.toFixed(1) + '" height="' + tall + '"/>' : "";
+}
+function crossoverAndTrait(strains, trait) {                                                       // page 0.50: whether a crossover can change the LOD of the trait in view
+  // Rob Williams, 1 January 2027, of a crossover in one strain where the LOD did not change: "This hover makes no sense to me wrt any change in the LOD score."
+  // The row Crossovers shows every strain of the family; the LOD uses only the strains with a value. The words now say which kind a crossover is.
+  if (!trait) return "";
+  const have = strains.filter(name => trait.values[name] !== undefined && trait.values[name] !== null).length;
+  return " " + (have ? have + " of " + strains.length + (strains.length === 1 ? " strain has" : " strains " + (have === 1 ? "has" : "have")) + " a value for " + trait.name + ", so the LOD can change here."
+                     : (strains.length === 1 ? "This strain has" : "These strains have") + " no value for " + trait.name + ", so this crossover does not change the LOD.");
 }
 function addListHtml(entry) {                                                                     // the bar under the locus line: the strains with a crossover inside the locus, those without a value first
   // Rob Williams, 1 January 2027: "What is interesting and helpful for the user would be for us to list out those strains that WOULD BE MOST INFORMATIVE
@@ -1205,6 +1286,7 @@ function drawTableNow() {
   matched.forEach(row => { if (row.large) large++; else if (row.differs) tally[row.differs] = (tally[row.differs] || 0) + 1; if (!confident(row)) unsure++; });
   const parts = ["2", "1", "both"].filter(name => tally[name]).map(name => number(tally[name]) + " where " + (name === "both" ? "both founders differ" : SHORT[name - 1] + " alone differs") + " from the reference");
   const inStretch = number(view.variants_in_stretch) + " known differences between the founders in the stretch";
+  $("noRows").innerHTML = genesWithoutRowsHtml(matched, f);
   $("count").innerHTML = "<b>" + number(matched.length) + (matched.length === 1 ? " variant" : " variants") + "</b>" + (large ? ", " + number(large) + " of them large" : "") + (matched.some(row => row.rests) ? ", " + number(matched.filter(row => row.rests).length) + " resting on a prior" : "") +
     (matched.length > limit || firstShown ? " (rows " + number(firstShown + 1) + " to " + number(Math.min(matched.length, firstShown + limit)) + " shown)" : "") + (parts.length ? ": " + parts.join(", ") : "") + "." +
     (unsure ? " " + number(unsure) + " uncertain, in gray." : "") +
@@ -1296,20 +1378,20 @@ function drawTracks() {
   const spots = s.hotspots || [];
   if (spots.length) {
     spots.forEach(spot => { const from = x(spot[0]), wide = Math.max(1.2, x(spot[1]) - from), tall = Math.max(2, 14 * Math.min(1, Math.sqrt(spot[2] / 100)));
-      parts.push('<rect x="' + from.toFixed(1) + '" y="' + (y + 14 - tall).toFixed(1) + '" width="' + wide.toFixed(1) + '" height="' + tall.toFixed(1) + '" fill="#5b6168"><title>Break hotspot, ' + number(spot[0]) + " to " + number(spot[1]) +
-        ". Strength " + spot[2].toFixed(1) + ": stronger than " + Math.round(100 * spot[3]) + "% of the hotspots. " + escapeHtml(T("hotspots_title")) + "</title></rect>"); });
+      parts.push("<g>" + hitArea(from, from + wide, y, 14) + '<rect x="' + from.toFixed(1) + '" y="' + (y + 14 - tall).toFixed(1) + '" width="' + wide.toFixed(1) + '" height="' + tall.toFixed(1) + '" fill="#5b6168"/><title>Break hotspot, ' + number(spot[0]) + " to " + number(spot[1]) +
+        ". Strength " + spot[2].toFixed(1) + ": stronger than " + Math.round(100 * spot[3]) + "% of the hotspots. " + escapeHtml(T("hotspots_title")) + "</title></g>"); });
     parts.push('<text x="4" y="' + (y + 11) + '">Hotspots</text>'); y += 18;
   }
   const crossings = {};
   if (!oneHaplotype(view.chromosome)) s.segments.forEach(segment => {                                // a crossover lies between the end of one segment of a strain and the start of its next
     if (segment[5] === null || segment[5] === undefined || segment[5] < s.from || segment[3] > s.to) return;
     const key = segment[3] + "-" + segment[5]; (crossings[key] = crossings[key] || { from: segment[3], to: segment[5], strains: [] }).strains.push(segment[0]); });
-  const crossed = Object.keys(crossings).map(key => crossings[key]);
+  const crossed = Object.keys(crossings).map(key => crossings[key]).sort((one, two) => (two.to - two.from) - (one.to - one.from));   // the longest first, so that the short ones lie on top and can be pointed at
   if (crossed.length) {
     crossed.forEach(place => { const from = x(Math.max(place.from, s.from)), to = x(Math.min(place.to, s.to)), n = place.strains.length, tall = Math.min(12, 5 + 2 * (n - 1)), middle = (from + to) / 2;
       const inside = spots.filter(spot => spot[1] >= place.from && spot[0] <= place.to).length, exact = place.to - place.from <= 5000, inSpot = inside > 0, names = place.strains.slice(0, 8).join(", ") + (n > 8 ? " and " + (n - 8) + " more" : "");
       parts.push("<g><title>Crossover in " + n + (n === 1 ? " strain" : " strains") + " (" + escapeHtml(names) + "), between " + number(place.from) + " and " + number(place.to) + " (" + sizeText(Math.max(1, place.to - place.from)) + ")" +
-        (spots.length ? (!inside ? ". No break hotspot is known there" : exact ? ". It lies in a break hotspot" : ". " + inside + (inside === 1 ? " break hotspot lies" : " break hotspots lie") + " in this stretch") : "") + ".</title>" +
+        (spots.length ? (!inside ? ". No break hotspot is known there" : exact ? ". It lies in a break hotspot" : ". " + inside + (inside === 1 ? " break hotspot lies" : " break hotspots lie") + " in this stretch") : "") + "." + crossoverAndTrait(place.strains, trait) + "</title>" + hitArea(Math.min(from, middle - 0.8), Math.max(to, middle + 0.8), y, 14) +
         (to - from > 3 ? '<rect x="' + from.toFixed(1) + '" y="' + (y + 9) + '" width="' + (to - from).toFixed(1) + '" height="3" fill="#c3c9d0"/>' : "") +
         '<rect x="' + (middle - 0.8).toFixed(1) + '" y="' + (y + 12 - tall) + '" width="1.6" height="' + tall + '" fill="' + (spots.length && !inSpot ? "#8b95a1" : "#1c1c1c") + '"' + (exact ? "" : ' opacity="0.6"') + "/></g>\n"); });
     parts.push('<text x="4" y="' + (y + 11) + '">Crossovers</text>'); y += 16;
@@ -1334,23 +1416,28 @@ function drawTracks() {
     plot.listedTop = y; plot.listedBottom = y + 7;
   } else if (matched.length) parts.push('<text x="' + (LEFT + 4) + '" y="' + (y + 7) + '" fill="#8a8f98">' + number(matched.length) + " variants listed: too many to mark one by one</text>");
   parts.push('<text x="4" y="' + (y + 7) + '">Listed</text>'); y += 12;
+  // Between two patterns there is no marker, but a strain whose haplotype is the same on both sides keeps it across. Rob Williams, 1 January 2027: "The SDP is
+  // defined in this region. Look at the haplotypes. What is not defined?" Only the strains that switch somewhere inside are not placed. These words name them.
+  const gapWords = at => { const from = s.patterns[at][3], to = s.patterns[at + 1][2], names = [];
+    crossed.forEach(place => { if (place.from >= from - 1 && place.to <= to + 1) place.strains.forEach(name => names.push(name)); });
+    return !names.length ? "No strain switches haplotype inside, so the pattern of the strains is known right across it."
+      : (names.length === 1 ? "One strain switches" : names.length + " strains switch") + " haplotype somewhere inside (" + names.slice(0, 8).join(", ") + (names.length > 8 ? " and " + (names.length - 8) + " more" : "") + "); the haplotype of every other strain is known right across it." + crossoverAndTrait(names, trait); };
   // with a trait: its LOD at each pattern, so that the plateau of the peak and its edges show
   if (trait) {
     const scores = s.patterns.map((pattern, at) => lodAt(trait, groups[at])), anyPerfect = scores.some(score => score && score.perfect), top = Math.max(3, Math.ceil(Math.max.apply(null, scores.map(score => score && !score.perfect ? score.lod : 0)) * (anyPerfect ? 1.25 : 1)));   // a perfect fit has no LOD: its bar has the full height and a darker color, above the scale of the other patterns
     y += 4;
     s.patterns.forEach((pattern, at) => { if (!scores[at]) return; const from = x(pattern[2]), to = Math.max(x(pattern[3]), from + 1), tall = scores[at].perfect ? LOD_ROW : Math.max(0.5, Math.min(scores[at].lod / top, 0.8 + 0.2 * !anyPerfect) * LOD_ROW);
-      parts.push('<rect x="' + from + '" y="' + (y + LOD_ROW - tall) + '" width="' + (to - from) + '" height="' + tall + '" fill="' + (scores[at].perfect ? "#2f3b4a" : "#6b7785") + '"><title>' + escapeHtml(trait.name + " at pattern " + pattern[0] + " (" + spanText(view.chromosome, pattern[2], pattern[3], 3) + "): " + lodWords(scores[at]) +
-        ". Simple regression of the strain means, no correction for kinship.") + "</title></rect>"); });
-    // Page 0.49 (Rob Williams, 1 January 2027, of a white stretch in this row): "What am I looking at from 62.1 to 62.7 where the locus peaks and the LOD track is lost?"
-    // Between two patterns the database has no sure difference between the founders that follows the strains, so no haplotype can be read and no LOD computed.
-    // Such a stretch is now drawn pale and says so: it is not a LOD of zero.
+      parts.push("<g>" + hitArea(from, to, y, LOD_ROW) + '<rect x="' + from + '" y="' + (y + LOD_ROW - tall) + '" width="' + (to - from) + '" height="' + tall + '" fill="' + (scores[at].perfect ? "#2f3b4a" : "#6b7785") + '"/><title>' + escapeHtml(trait.name + " at pattern " + pattern[0] + " (" + spanText(view.chromosome, pattern[2], pattern[3], 3) + "): " + lodWords(scores[at]) +
+        ". Simple regression of the strain means, no correction for kinship.") + "</title></g>"); });
+    // Page 0.49 drew a stretch with no pattern as "not defined". Rob Williams, 1 January 2027: "How can a stretch be undefined? This is what interval mapping copes
+    // with. There are few recombinations across this 0.7 Mb interval so obviously the LODs are also carried across. LODs do not evaporate." So from page 0.50 the LOD
+    // runs through such a stretch, from its height on one side to its height on the other, in a lighter tone that says it is carried across and not read at a marker.
     for (let at = 0; at + 1 < s.patterns.length; at++) {
-      const from = x(s.patterns[at][3]) + 1, to = x(s.patterns[at + 1][2]) - 1; if (to - from < 6) continue;
-      const sides = [scores[at], scores[at + 1]].map(score => !score ? "none" : score.perfect ? "a perfect fit" : score.lod.toFixed(1));
-      parts.push('<rect class="undefined" x="' + from.toFixed(1) + '" y="' + y + '" width="' + (to - from).toFixed(1) + '" height="' + LOD_ROW + '"><title>' + escapeHtml("Not defined, " + spanText(view.chromosome, s.patterns[at][3], s.patterns[at + 1][2], 3) +
-        " (" + sizeText(s.patterns[at + 1][2] - s.patterns[at][3]) + "). The database has no sure difference between the founders here that follows the strains, so a strain's haplotype cannot be read and no LOD is computed. " +
-        "This is not a LOD of zero. Often the founders share one haplotype by descent in such a stretch. LOD on the proximal side: " + sides[0] + "; on the distal side: " + sides[1] + ".") + "</title></rect>" +
-        (to - from >= 64 ? '<text class="undefinedWord" x="' + ((from + to) / 2).toFixed(1) + '" y="' + (y + LOD_ROW / 2 + 3) + '" text-anchor="middle">not defined</text>' : ""));
+      const from = x(s.patterns[at][3]), to = x(s.patterns[at + 1][2]); if (to - from < 1.5 || !scores[at] || !scores[at + 1]) continue;
+      const tallOf = score => score.perfect ? LOD_ROW : Math.max(0.5, Math.min(score.lod / top, 0.8 + 0.2 * !anyPerfect) * LOD_ROW), floor = y + LOD_ROW;
+      parts.push("<g>" + (to - from >= 9 ? hitArea(from + 3.5, to - 3.5, y, LOD_ROW, true) : "") + '<polygon class="carried" points="' + from.toFixed(1) + "," + floor + " " + from.toFixed(1) + "," + (floor - tallOf(scores[at])).toFixed(1) + " " + to.toFixed(1) + "," + (floor - tallOf(scores[at + 1])).toFixed(1) + " " + to.toFixed(1) + "," + floor + '"/><title>' +
+        escapeHtml("No marker, " + spanText(view.chromosome, s.patterns[at][3], s.patterns[at + 1][2], 3) + " (" + sizeText(s.patterns[at + 1][2] - s.patterns[at][3]) + "): the founders hardly differ here, so there is no site to read a strain's haplotype by. " +
+        "The LOD is carried across from the two sides, as in interval mapping: " + lodText(scores[at]) + " on the proximal side, " + lodText(scores[at + 1]) + " on the distal side. " + gapWords(at)) + "</title></g>");
     }
     parts.push('<line x1="' + LEFT + '" y1="' + (y + LOD_ROW) + '" x2="' + right + '" y2="' + (y + LOD_ROW) + '" stroke="#9aa3ad" stroke-width="0.5"/><line x1="' + LEFT + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#d5d9de" stroke-width="0.5" stroke-dasharray="2 3"/>' +
       '<text x="4" y="' + (y + 9) + '">LOD</text><text x="' + (LEFT - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="#8a8f98">' + (anyPerfect ? "perfect" : top) + '</text><text x="' + (LEFT - 4) + '" y="' + (y + LOD_ROW + 1) + '" text-anchor="end" fill="#8a8f98">0</text>');
@@ -1361,6 +1448,9 @@ function drawTracks() {
     parts.push('<rect class="pattern" data-at="' + at + '" x="' + from + '" y="' + (y + 8) + '" width="' + (to - from) + '" height="7" fill="' + (at % 2 ? "#9a9a9a" : "#4d4d4d") + '"><title>Strain distribution pattern ' + pattern[0] + ": " + number(pattern[2]) + " to " + number(pattern[3]) +
       " (" + sizeText(pattern[3] - pattern[2]) + "); " + divisionWords(groups[at], true) + ". Click for the strains.</title></rect>");
     if (pattern[1] >= s.from && pattern[1] <= s.to) parts.push('<path d="M' + (x(pattern[1]) - 3) + " " + y + 'h6l-3 6z" fill="#111" pointer-events="none"/>'); });
+  for (let at = 0; at + 1 < s.patterns.length; at++) { const from = x(s.patterns[at][3]), to = x(s.patterns[at + 1][2]); if (to - from < 1.5) continue;   // page 0.50: two patterns are joined by a pale line where no marker lies between them
+    parts.push("<g>" + hitArea(from, to, y + 6, 11, true) + '<rect class="carriedPattern" x="' + from.toFixed(1) + '" y="' + (y + 10) + '" width="' + (to - from).toFixed(1) + '" height="3"/><title>' +
+      escapeHtml("No marker, " + spanText(view.chromosome, s.patterns[at][3], s.patterns[at + 1][2], 3) + " (" + sizeText(s.patterns[at + 1][2] - s.patterns[at][3]) + "): the founders hardly differ here. " + gapWords(at)) + "</title></g>"); }
   // the heading of the names, in bold under the row Patterns, level with "Values" at the right. Rob, 1 January 2027: 'Not sure "Pattern" is the corect label for the y-axis on the left side. In this case it should be Strain ID for BXD and HXB or Sample ID for the UM-HET3 and other non-replicable genometypes.'
   parts.push('<text x="4" y="' + (y + 14) + '">Patterns</text><text x="4" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(ROW_LABEL_TITLE) + "</title>" + escapeHtml(meta.row_label || "Strain ID") + "</text>" +
     (trait ? '<text x="' + valuesLeft + '" y="' + (y + 19) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + '</title>' + (scaleWord ? "Values in" : "Trait") + '</text><text x="' + valuesLeft + '" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + "</title>" + (scaleWord || "Values") + "</text>" : "")); y += 34;
@@ -1650,6 +1740,7 @@ function drawLegend() {
     (meta.chromosomes.some(row => /^Mt/.test(row[3] || "")) ? '<span><span class="key" style="background:' + meta.haplotypes[1].color + ';opacity:.45"></span>paler: on Mt, a letter by the direction of the cross, for a strain without calls</span>' : "") + '<span>&#9660; marker of a pattern; <span style="color:#a51c1c">&#9660;</span> peak of the locus; <span style="color:#a51c1c">|</span> edges of the locus; beyond them its environs are drawn</span>' +
     '<span>Genes, by differences between the founders per kb: ' + ["none", "under " + GENE_STEPS[0], GENE_STEPS[0] + " to " + GENE_STEPS[1], GENE_STEPS[1] + " to " + GENE_STEPS[2], GENE_STEPS[2] + " or more"].map((words, at) =>
       '<span class="key" style="background:' + GENE_SHADES[at] + ';outline:0.5px solid #8b95a1"></span>' + words).join(" &nbsp;") + "; a thin bar is a gene with no coding sequence; 5\u2032 marks the end of a gene where transcription starts, and the arrowhead its 3\u2032 end</span>" +
+    '<span><span class="key" style="background:#8e98a4"></span>paler in the rows LOD and Patterns: no marker lies there, and the LOD is carried across from the two sides</span>' +
     (meta.has_hotspots ? '<span>Hotspots: a bar where meiotic breaks are made, taller for a stronger hotspot</span>' : "") +
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +
@@ -1691,7 +1782,7 @@ function drawWords() {                                                          
       lead = "<b>" + geneLink(shownGene.symbol) + " is on " + chromosomeLabel(view.chromosome) + ", at " + spanText(view.chromosome, shownGene.start, shownGene.end, 3) + ".</b> Shown: " + listedText() +
         (side > 0 && Math.abs(side - Math.round((view.to - shownGene.end) / 1e4) / 100) < 0.011 ? " (the gene and " + side + " Mb on each side)" : "");
     } else lead = "<b>" + chromosomeLabel(view.chromosome) + ": " + listedText() + "</b>";
-    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("addList").innerHTML = ""; $("divisionLine").hidden = true; $("packetRow").hidden = true;
+    $("locusLine").innerHTML = lead + ", from the database: " + listed + stretch; $("addList").innerHTML = ""; drawGenesAndCautions(view.from, view.to, false); $("divisionLine").hidden = true; $("packetRow").hidden = true;
     return;
   }
   const entry = locus.entry, peakPattern = patternAt(Math.round(locus.peak * 1e6));
@@ -1699,7 +1790,7 @@ function drawWords() {                                                          
   $("locusLine").innerHTML = "<b>" + nameOn(entry) + "</b>: " + rangeText(locus.chromosome, entry.start, entry.end, 3, " to ") + " (" + sizeText((locus.to - locus.from) * 1e6) + ")" + (single ? "" : ", peak at " + locus.peak.toFixed(3) + " Mb" + peakByGene(Math.round(locus.peak * 1e6))) +
     (entry.gene ? " (" + geneLink(entry.gene) + ")" : "") + ". " + (single ? (patternGroups.length ? "The strains divide: <b>" + divisionWords(patternGroups[0], true) + "</b>. " : "")
                                                                                : peakPattern >= 0 && !ownTrait() ? "At the peak the strains divide: <b>" + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + "</b>. " : "") + effectSentence() + edgeWords(entry) + stretch;
-  $("addList").innerHTML = addListHtml(entry); $("packetRow").hidden = false;
+  $("addList").innerHTML = addListHtml(entry); $("packetRow").hidden = false; drawGenesAndCautions(entry.start, entry.end, true);
   const family = !single && peakPattern >= 0 && ownTrait() ? "At the peak, all " + meta.strains.length + " strains of the family divide: " + allelesHtml(escapeHtml(divisionWords(patternGroups[peakPattern], true))) + ". Only some of them have a value for the trait." : "";
   $("divisionLine").hidden = !family; $("divisionLine").innerHTML = family;
   const own = ownTrait(), overview = traitOverview(entry), record = own && meta.trait_link ? /record (\d+)/.exec(own.source || "") : null;
@@ -2012,6 +2103,7 @@ async function start() {
   $("zoomOut").addEventListener("click", () => { const s = shown(), size = s.to - s.from; setWindow(Math.max(1, s.from - size), s.to + size); });
   $("panLeft").addEventListener("click", () => { const s = shown(), size = s.to - s.from, from = Math.max(1, s.from - size / 2); setWindow(from, from + size); });
   $("panRight").addEventListener("click", () => { const s = shown(), size = s.to - s.from, to = Math.min(view.length, s.to + size / 2); setWindow(to - size, to); });
+  $("geneList").addEventListener("change", event => { if (event.target.id === "geneListAll") $("geneList").querySelector("table").classList.toggle("codingOnly", !event.target.checked); });
   $("packet").addEventListener("click", exportPacket); $("setExport").addEventListener("click", exportSet);
   rowsSet = kept("rowsSet") === "full" ? "full" : "phenotype"; $("rowsSet").value = rowsSet;
   $("rowsSet").addEventListener("change", () => { rowsSet = $("rowsSet").value; keep("rowsSet", rowsSet); if (view) drawTracks(); });

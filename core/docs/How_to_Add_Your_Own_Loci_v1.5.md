@@ -1,6 +1,6 @@
 # How to add your own loci to a Locus & Genome Variant Browser
 
-Version 1.4, 1 January 2027 (the short way for a published record of GeneNetwork: the page reads it, maps it and adds it; 1.3 added the notes that say who made a set and when; 1.2 added rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
+Version 1.5, 1 January 2027 (the row keywords, and the list of every gene of a locus; 1.4: the short way for a published record of GeneNetwork: the page reads it, maps it and adds it; 1.3 added the notes that say who made a set and when; 1.2 added rows for the parents and an F1 in the table of traits; 1.1 made the words of the check plain). By Rob Williams and Claude (Fable 5.2). Written for the HXB/BXH rat family; the same steps will serve every family the browser is built for.
 
 ## What this is for
 
@@ -39,7 +39,7 @@ This way does not work for a record that needs a login, for the expression of a 
 
 1. **Find the record** and write down its ID and its data set. Take the strain means from the record's own page. Take the standard errors and the numbers of animals too if the record gives them.
 2. **Add a column to `traits.tsv`.** The first row is the trait's name. Then one value for each strain. Put the standard errors in a column named as the trait with ` [SE]` after it, and the numbers of animals in one with ` [N]`.
-3. **Fill the three rows at the top:** `what` (one sentence on what was measured, in which tissue, sex and age), `source` (the record's ID, the data set, and the paper with its DOI), and `units` (for example `log2 units`, `mm Hg`, `mg`). The units are printed with the effect of the locus.
+3. **Fill the rows at the top:** `what` (one sentence on what was measured, in which tissue, sex and age), `source` (the record's ID, the data set, and the paper with its DOI), and `units` (for example `log2 units`, `mm Hg`, `mg`). The units are printed with the effect of the locus. A fourth row, `keywords`, is optional: the words that say what the trait is about, with commas between them (for example `copper, ceruloplasmin`). In the bar *Genes in this locus* the page marks every gene that has one of these words in its names, so that a gene that does what your trait measures is seen at once. Without the row the page uses the first word of the trait's name.
 4. **Add a row to `loci.tsv`:** a name, the gene or the place, a sentence on what maps there, the source, and in the column `trait` the exact name of your column in `traits.tsv`.
 5. **Say which test is fair** in the column `test`. Write `cis` only if the trait is the expression (mRNA or protein) of the locus's own gene. Leave it empty for every other trait. The check below explains why.
 6. Reload the page and open your locus.
