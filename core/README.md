@@ -13,6 +13,7 @@ The mouse BXD family is the worked example.
 - **Every gene of a locus.** The bar *Genes in this locus* lists each gene with its names, whether or not the founders differ inside it, and marks the genes whose names hold a word of the trait. `make_gene_names.py` makes the table of names for a family from NCBI Gene.
 - **A gene's own expression by haplotype.** The table *Genes in this locus* can show, for each gene, how much its own expression differs between the two haplotypes, and which haplotype is higher. A strong difference where no variant is listed tells you to look for one that the database does not have yet. The BXD example has these scores for 17 genes of Chr 4 so far.
 - **Stretches that one haplotype lacks, or carries in extra copies.** We read them from the depth of the strains' own sequence. Each is a row of the variant table (DEL or DUP), and each strain's row shows a gap or a dark block there. A strain that does not follow its haplotype stands out at once. Every gene inside such a stretch has a row of its own, with a link to the gene at NCBI and to its expression records at GeneNetwork.
+- **An ID for every variant.** A variant with no rs ID gets an ID of our own: gn and seven digits, such as gn1051216 for the duplication that holds *Alad*. The column Variant ID shows the rs ID or this one, and the search box finds either.
 - **Other traits that map nearby.** Open a locus, and the page lists published traits that map close to the same place.
 - **Hotspots and crossovers.** Two rows show where recombination breaks are made, and where the strains of the family actually cross over.
 - **Genes colored by how much they differ.** A darker bar means more sequence differences between the founders inside that gene.
@@ -29,7 +30,7 @@ The mouse BXD family is the worked example.
 
 ## How to start
 
-**1. Get the BXD family's database.** The file is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `01_Locus_Genome_Variant_Browser` for `BXD_variants_sqlite_02Jan2027_v0.5_GRCm38.zip` (318 MB). Unzip it, and put `BXD_variants_v0.5_GRCm38.sqlite` (1.3 GB) into `families/bxd/`. A read-me comes with the database and says what each table holds. The page works without the second download named under *Please keep in mind*; with that file you also get the list of other traits that map nearby.
+**1. Get the BXD family's database.** The file is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `01_Locus_Genome_Variant_Browser` for `BXD_variants_sqlite_02Jan2027_v0.6_GRCm38.zip` (334 MB). Unzip it, and put `BXD_variants_v0.6_GRCm38.sqlite` (1.5 GB) into `families/bxd/`. A read-me comes with the database and says what each table holds. The page works without the second download named under *Please keep in mind*; with that file you also get the list of other traits that map nearby.
 
 **2. Start the program** from this folder:
 
@@ -70,6 +71,6 @@ This is a working first version, by Rob Williams and Claude (Fable 5.2). The LOD
 
 The stretches read from depth and the cis scores are new. A strain that does not follow its haplotype rests on one sequenced animal, so please confirm it before you build on it.
 
-The table behind *Other traits that map nearby* is a second, small download from the same folder: `BXD_traits_at_places_sqlite_02Jan2027_v0.1_published_and_own.zip` (7 MB). Unzip it and put its file beside the database. You get 5,812 GeneNetwork records: the 5,247 with a PubMed ID, and 565 of Byron C. Jones and his coworkers, which are open. Unpublished records of other investigators are left out.
+The table behind *Other traits that map nearby* is a second, small download from the same folder: `BXD_traits_at_places_sqlite_02Jan2027_v0.2.zip` (14 MB). Unzip it and put its file beside the database. You get 10,437 records of GeneNetwork's BXD Published Phenotypes. About half have a PubMed ID. A record without one is not yet in a paper, so please ask its investigator before you build on it.
 
 The page in the top folder of this repository is the older one. That page still shows more kinds of variant (large variants, repeats and inversions), and we are moving those into the new version.

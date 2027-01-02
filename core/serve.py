@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.59, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.60, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -749,8 +749,31 @@ def search(query):
     genes = [dict(zip(("symbol", "chromosome", "start", "end", "strand"), row)) for row in
              db.execute("SELECT symbol, chromosome, start, end, strand FROM gene WHERE symbol LIKE ? ESCAPE '\\' ORDER BY (symbol = ?) DESC, LENGTH(symbol), symbol LIMIT 20", (text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%", text))]
     loci = [locus for locus in readLoci(db)[0] if text.lower() in locus["name"].lower()]
+    variants = variantById(db, text.lower()) if query.get("ids", [""])[0] and re.match(r"^[A-Za-z]{2}[0-9]{4,}$", text) else []   # LGVB v0.60: an ID, when the reader has pressed Search (not while typing: the rs numbers have no index)
     db.close()
-    return {"genes": genes, "loci": loci}
+    return {"genes": genes, "loci": loci, "variants": variants}
+
+
+def columnsOf(db, table): return {row[1] for row in db.execute('PRAGMA table_info("%s")' % table)} if has(db, table) else set()
+
+
+def withOwnId(db, table, names):
+    """The columns asked of a table, with own_id after them where this family's database has that column (LGVB v0.60): an ID that the makers of the
+    database gave a row that has no public ID."""
+    return names + (["own_id"] if "own_id" in columnsOf(db, table) else [])
+
+
+def variantById(db, wanted):
+    """Where a variant with this ID lies: an ID of the database's own (column own_id of variant, depth_deletion or depth_gain), or an rs number."""
+    found, held = [], columnsOf(db, "variant")
+    if "own_id" in held:
+        found = [{"id": wanted, "chromosome": row[0], "start": row[1], "end": row[1], "kind": row[2]} for row in db.execute("SELECT chromosome, position, kind FROM variant WHERE own_id = ? LIMIT 1", (wanted,))]
+    for table, kind in (("depth_deletion", "DEL"), ("depth_gain", "DUP")):
+        if not found and "own_id" in columnsOf(db, table):
+            found = [{"id": wanted, "chromosome": row[0], "start": row[1], "end": row[2], "kind": kind} for row in db.execute('SELECT chromosome, start, end FROM "%s" WHERE own_id = ? LIMIT 1' % table, (wanted,))]
+    if not found and "rsid" in held and wanted.startswith("rs"):                          # a cell may hold two rs numbers with a comma between them
+        found = [{"id": wanted, "chromosome": row[0], "start": row[1], "end": row[1], "kind": row[2]} for row in db.execute("SELECT chromosome, position, kind FROM variant WHERE rsid = ? OR rsid LIKE ? OR rsid LIKE ? LIMIT 1", (wanted, wanted + ",%", "%," + wanted))]
+    return found
 
 
 def region(query, every=False):
@@ -785,13 +808,13 @@ def region(query, every=False):
                                                                      "AND MAX(start, CASE WHEN type = 'TRA' OR end IS NULL THEN start ELSE end END) >= ? ORDER BY start" % asked("structural_variant", LARGE_COLUMNS), (chromosome, end, start))] if has(db, "structural_variant") else []
     answer["large_columns"] = LARGE_COLUMNS
     # the stretches that the strains with one haplotype lack (read depth, step 14), and each strain's own depth across each: for the tracks too, so before the early return
-    answer["depth_deletions"] = [list(row) for row in db.execute("SELECT %s FROM depth_deletion WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_deletion", DEPTH_COLUMNS), (chromosome, end, start))] if has(db, "depth_deletion") else []
-    answer["depth_columns"], answer["depth_strains"] = DEPTH_COLUMNS, {}
+    answer["depth_deletions"] = [list(row) for row in db.execute("SELECT %s FROM depth_deletion WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_deletion", withOwnId(db, "depth_deletion", DEPTH_COLUMNS)), (chromosome, end, start))] if has(db, "depth_deletion") else []
+    answer["depth_columns"], answer["depth_strains"] = withOwnId(db, "depth_deletion", DEPTH_COLUMNS), {}
     for row in answer["depth_deletions"]:
         answer["depth_strains"][row[0]] = {strain: [letter, depth] for strain, letter, depth in db.execute("SELECT strain, haplotype, depth FROM depth_deletion_strain WHERE temporary_id = ?", (row[0],))}
     # page 0.58: the stretches of which the strains with one haplotype carry more copies (read depth), and each strain's own depth across each
-    answer["depth_gains"] = [list(row) for row in db.execute("SELECT %s FROM depth_gain WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_gain", GAIN_COLUMNS), (chromosome, end, start))] if has(db, "depth_gain") else []
-    answer["gain_columns"], answer["gain_strains"] = GAIN_COLUMNS, {}
+    answer["depth_gains"] = [list(row) for row in db.execute("SELECT %s FROM depth_gain WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_gain", withOwnId(db, "depth_gain", GAIN_COLUMNS)), (chromosome, end, start))] if has(db, "depth_gain") else []
+    answer["gain_columns"], answer["gain_strains"] = withOwnId(db, "depth_gain", GAIN_COLUMNS), {}
     for row in answer["depth_gains"]:
         answer["gain_strains"][row[0]] = {strain: [letter, depth] for strain, letter, depth in db.execute("SELECT strain, haplotype, depth FROM depth_gain_strain WHERE temporary_id = ?", (row[0],))}
     if query.get("variants", ["1"])[0] == "0":                                         # the stretch for the tracks alone: the shoulders of a locus
@@ -808,14 +831,14 @@ def region(query, every=False):
     answer["large_prior_columns"] = LARGE_PRIOR_COLUMNS
     confirms = LARGE_PRIOR_COLUMNS.index("verdict")
     answer["priors_in_stretch"] = {"confirmed": by_basis.get(BASIS_CONFIRMED, 0), "only": by_basis.get(BASIS_PRIOR, 0), "large": len(answer["large_priors"]), "large_confirmed": sum(1 for row in answer["large_priors"] if row[confirms] == DEPTH_CONFIRMS)}
-    variant_columns = VARIANT_COLUMNS + [name for name in ("rsid",) if name in {row[1] for row in db.execute("PRAGMA table_info(variant)")}]   # page 0.48: the rs ID, where this family's database has the column
+    variant_columns = VARIANT_COLUMNS + [name for name in ("rsid", "own_id") if name in {row[1] for row in db.execute("PRAGMA table_info(variant)")}]   # page 0.48: the rs ID, where this family's database has the column
     answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", variant_columns), where, most), (chromosome, start, end))]
     answer["variant_columns"], answer["narrowed"] = variant_columns, narrowed
     db.close()
     return answer
 
 
-PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.3"
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.4"
 PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
 
 

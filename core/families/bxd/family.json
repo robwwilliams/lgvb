@@ -49,9 +49,9 @@
   ],
   "gene_link": "https://www.ncbi.nlm.nih.gov/gene/?term={symbol}%5Bsym%5D+AND+Mus+musculus%5Borgn%5D",
   "databases": [
-    "BXD_variants_v0.5_GRCm38.sqlite"
+    "BXD_variants_v0.6_GRCm38.sqlite"
   ],
-  "_databases": "The database is too large for the repository. README.md of the folder core says where to download it. Put it in this folder. Version 0.5 is the first one released.",
+  "_databases": "The database is too large for the repository. README.md of the folder core says where to download it. Put it in this folder. Version 0.5 was the first one released; 0.6 adds an ID of our own (gn and seven digits) for every variant that has no rs ID.",
   "database_folders": [
     "."
   ],
@@ -127,6 +127,7 @@
     "chromosomes_with_strains": "Chr 1 to 19 and X",
     "mt_calls_note": "",
     "foot_html": "B is the haplotype of C57BL/6J and D that of DBA/2J, the two founders of the BXD family; H marks a stretch where a strain is still heterozygous. The reference genome, GRCm38 (mm10), is C57BL/6J itself, so every difference listed is DBA/2J's. The haplotypes of 196 strains are shown; BXD155 and BXD194 are left out until their genotypes are restored (the genotype file holds another strain's column for each). ",
+    "own_id_title": "A GeneNetwork ID (gn and seven digits), given by the makers of this database to a variant that has no rs ID. One series for every kind of variant",
     "gene_link_title": "{symbol} at NCBI Gene (mouse): summary, map, orthologs, and links on to MGI, Ensembl and PubMed",
     "depth_example_html": "",
     "large_source": "",
@@ -139,9 +140,9 @@
     "trait_source": "GeneNetwork"
   },
   "traits_at_places": [
-    "BXD_traits_at_places_v0.1_published_and_own.sqlite"
+    "BXD_traits_at_places_v0.2.sqlite"
   ],
-  "_traits_at_places": "Optional, and downloaded with the database: the records of GeneNetwork with a PubMed ID, and those of Byron C. Jones, which are open. It feeds the list of other traits that map close to a locus.",
+  "_traits_at_places": "Optional, and downloaded with the database: 10,437 records of GeneNetwork's BXD Published Phenotypes with values for 20 strains or more. It feeds the list of other traits that map close to a locus.",
   "trait_link": "https://genenetwork.org/show_trait?trait_id={record}&dataset=BXDPublish",
   "repository": {
     "url": "https://github.com/robwwilliams/lgvb",

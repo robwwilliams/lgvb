@@ -47,7 +47,7 @@ The folder [`core/`](core/) holds a newer page and program that work for any fam
 - stretches that one haplotype lacks or carries in extra copies, read from the depth of the strains' own sequence,
 - each gene's own expression by haplotype, where we have scored it.
 
-[`core/README.md`](core/README.md) says how to start, and where to download the BXD family's database (version 0.5, released on 2 January 2027). The page in this top folder is the older one, and still shows more kinds of variant.
+[`core/README.md`](core/README.md) says how to start, and where to download the BXD family's database (version 0.6 of 2 January 2027). The page in this top folder is the older one, and still shows more kinds of variant.
 
 ## The mouse version in this repository
 

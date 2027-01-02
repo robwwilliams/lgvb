@@ -290,7 +290,7 @@
   <div class="panel">
     <div class="controls">
       <div><label for="locus" title="The loci of this page, by chromosome from Chr 1 to Chr X, and along each chromosome. They are read from the file loci.tsv beside the page's program, and anyone may add to it.">Locus<span id="setBeside"></span></label><select id="locus"></select></div>
-      <div class="searchCell"><label for="gene"><span id="geneLabel">Search: gene or locus</span>, <span class="together">&plusmn; <select id="flank" style="width:auto;display:inline;padding:0 2px;font-size:12px"><option value="0">0</option><option value="0.01">0.01</option><option value="0.1" selected>0.1</option><option value="0.5">0.5</option><option value="1">1</option></select> Mb</span></label><div class="pair"><input type="text" id="gene" class="joined" list="genes" placeholder="gene, locus or place" autocomplete="off"><datalist id="genes"></datalist><button id="go" class="joined" title="Search for what is typed in this box">Go</button></div></div>
+      <div class="searchCell"><label for="gene"><span id="geneLabel">Search: gene or locus</span>, <span class="together">&plusmn; <select id="flank" style="width:auto;display:inline;padding:0 2px;font-size:12px"><option value="0">0</option><option value="0.01">0.01</option><option value="0.1" selected>0.1</option><option value="0.5">0.5</option><option value="1">1</option></select> Mb</span></label><div class="pair"><input type="text" id="gene" class="joined" list="genes" placeholder="gene, locus, place or ID" autocomplete="off"><datalist id="genes"></datalist><button id="go" class="joined" title="Search for what is typed in this box">Go</button></div></div>
       <div><label id="mbLabel">Megabases (Mb), from and to</label><div class="pair"><input type="number" id="from" step="0.1"><input type="number" id="to" class="joined" step="0.1"><button id="showWindow" class="joined" title="Show this stretch of the chromosome, in megabases (or press Enter in either box)">Go</button></div></div>
       <div><label for="region" id="regionLabel">Variants listed</label><select id="region">
         <option value="exons" id="ratedOption">Rated high, moderate or low, and large variants</option><option value="peak">Every variant</option></select></div>
@@ -417,7 +417,7 @@ const TRI_UP = '<svg class="tri" viewBox="0 0 12 10" aria-hidden="true"><path d=
 const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "Option-E" : "Alt-E";
 let COLUMNS = [
   { id: "chr", label: "Chr", on: true }, { id: "mb", label: "Mb|", on: true, number: true }, { id: "position", label: "Position|bp ", on: false, number: true },
-  { id: "vid", label: "Variant ID", on: true }, { id: "tid", label: "Temporary ID", on: false }, { id: "type", label: "Type", on: true }, { id: "ref", label: "Reference", on: true },
+  { id: "vid", label: "Variant ID", on: true }, { id: "tid", label: "Place ID", on: false }, { id: "type", label: "Type", on: true }, { id: "ref", label: "Reference", on: true },
   { id: "gene", label: "Gene", on: true }, { id: "transcript", label: "Transcript", on: false }, { id: "impact", label: "Impact", on: true }, { id: "function", label: "Function", on: true },
   { id: "founder1", founder: 0, on: true }, { id: "founder2", founder: 1, on: true },
   { id: "pattern", label: "Differs from|the reference", on: true }, { id: "strains", label: "Strains|", on: true }, { id: "evidence", label: "Evidence", on: true }, { id: "detail", label: "Seq Specs", on: true },
@@ -973,7 +973,7 @@ function buildRows() {                                                          
   const small = view.variants.map(v => ({ large: false, id: v[c.id], position: v[c.position], end: v[c.position] + Math.max(1, String(v[c.ref]).length) - 1, ref: v[c.ref], alleles: [v[c.allele_1], v[c.allele_2]],
     kind: v[c.kind], tier: v[c.tier], differs: v[c.differs_from_reference] || "", effect: v[c.effect] || "", impact: v[c.impact] || "MODIFIER", gene: v[c.gene] || "", between: v[c.between_genes] || "",
     protein: v[c.protein_change] || "", coding: v[c.coding_change] || "", reads: [v[c.depth_1] || "", v[c.depth_2] || ""], quality: v[c.quality], transcript: v[c.transcript] || "",
-    tid: v[c.temporary_id] || "", rs: v[c.rsid] || "", prior: v[c.prior_2] || "", verdict: v[c.family_verdict] || "", basis: v[c.basis] || BASIS[0], rests: restsOf(v[c.basis]) }));   // page 0.9: what the row rests on; rests is "" for the parents' calls, "confirmed" or "only" for a prior
+    tid: v[c.temporary_id] || "", rs: v[c.rsid] || "", own: v[c.own_id] || "", prior: v[c.prior_2] || "", verdict: v[c.family_verdict] || "", basis: v[c.basis] || BASIS[0], rests: restsOf(v[c.basis]) }));   // page 0.9: what the row rests on; rests is "" for the parents' calls, "confirmed" or "only" for a prior
   const l = {}; view.large_columns.forEach((name, at) => { l[name] = at; });
   const seen = {}, large = [];
   view.structural_variants.forEach(s => {                                                          // each large variant is listed from both of its ends: keep one
@@ -996,7 +996,7 @@ function buildRows() {                                                          
   const d = {}; (view.depth_columns || []).forEach((name, at) => { d[name] = at; });
   (view.depth_deletions || []).forEach(s => {                                                      // page 0.11: the stretches that the strains with one haplotype lack, from the strains' read depth (database 0.4)
     const inH = s[d.lost_in] === LETTER[1];                                                       // the strains with the second founder's haplotype lack the stretch
-    large.push({ large: true, depthRun: true, id: s[d.temporary_id], tid: s[d.temporary_id], position: s[d.start], end: s[d.end], length: s[d.length], ref: "", alleles: inH ? [0, 1] : [1, 0], kind: "DEL", tier: 1,
+    large.push({ large: true, depthRun: true, id: s[d.temporary_id], tid: s[d.temporary_id], own: s[d.own_id] || "", position: s[d.start], end: s[d.end], length: s[d.length], ref: "", alleles: inH ? [0, 1] : [1, 0], kind: "DEL", tier: 1,
       rests: "", basis: "read depth of the strains", verdict: "", sites: s[d.sites], depth: [s[d.depth_2], s[d.depth_1]], parentDepth: [s[d.depth_parent_1], s[d.depth_parent_2]], lostIn: s[d.lost_in], counts: [s[d.strains_2], s[d.strains_1]],
       lostBins: s[d.lost_bins], bins: s[d.bins], parents: s[d.parents], against: s[d.strains_against] || "", longRead: s[d.long_read_share], longReadId: s[d.long_read_id] || "", prior: "", follows: s[d.lost_in],
       carrying: "", shares: [0, 0, 0, 0], samples: "", joint: "", differs: "", effect: "", impact: "", gene: s[d.gene] || "", between: s[d.between_genes] || "", protein: "", coding: "", reads: ["", ""], quality: null, transcript: "" });
@@ -1004,7 +1004,7 @@ function buildRows() {                                                          
   const g = {}; (view.gain_columns || []).forEach((name, at) => { g[name] = at; });
   (view.depth_gains || []).forEach(s => {                                                           // page 0.58: the stretches of which the strains with one haplotype carry more copies, from the strains' read depth
     const inSecond = s[g.gained_in] === LETTER[1];
-    large.push({ large: true, depthRun: true, gained: true, id: s[g.temporary_id], tid: s[g.temporary_id], position: s[g.start], end: s[g.end], length: s[g.length], ref: "", alleles: inSecond ? [0, 1] : [1, 0], kind: "DUP", tier: 1,
+    large.push({ large: true, depthRun: true, gained: true, id: s[g.temporary_id], tid: s[g.temporary_id], own: s[g.own_id] || "", position: s[g.start], end: s[g.end], length: s[g.length], ref: "", alleles: inSecond ? [0, 1] : [1, 0], kind: "DUP", tier: 1,
       rests: "", basis: "read depth of the strains", verdict: "", sites: s[g.sites], depth: [s[g.depth_2], s[g.depth_1]], parentDepth: [s[g.depth_parent_1], s[g.depth_parent_2]], lostIn: "", gainedIn: s[g.gained_in], counts: [s[g.strains_2], s[g.strains_1]],
       lostBins: s[g.gained_bins], bins: s[g.bins], parents: s[g.parents], against: s[g.strains_against] || "", longRead: s[g.long_read_share], longReadId: s[g.long_read_id] || "", prior: "", follows: s[g.gained_in],
       carrying: "", shares: [0, 0, 0, 0], samples: "", joint: "", differs: "", effect: "", impact: "", gene: s[g.gene] || "", between: s[g.between_genes] || "", protein: "", coding: "", reads: ["", ""], quality: null, transcript: "" });
@@ -1195,6 +1195,11 @@ function myInitials(ask) {                                                      
   }
   return mine || "";
 }
+function vidTitle(row) {                                                                           // the hover of a Variant ID: which kind of ID it is, and the variant's place
+  const place = cell(row, "tid"), ours = T("own_id_title") || "An ID of this database's own: the variant has no rs ID";
+  if (row.large) return row.own ? row.own + ". " + ours + ". Place: " + place + ". Name in the database: " + row.id : row.id;
+  return row.rs ? row.rs + ": " + place : row.own ? row.own + ". " + ours + ". Place: " + place : "No ID in the database: " + place;
+}
 function placeId(row) { return view.chromosome + ":" + row.position + " " + row.ref + ">" + otherAlleles(row); }   // a variant named by its place and alleles
 function noteKey(row) { return row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position + (row.geneAt ? ":" + row.gene : "") : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
 function strainsText(row) {                                                                        // v0.59: between two patterns the cell was empty (the Alad duplication's row). A stretch between two markers is not unknown:
@@ -1206,7 +1211,7 @@ function cell(row, id) {                                                        
   if (id === "chr") return view.chromosome;
   if (id === "mb") return (row.position / 1e6).toFixed(6);
   if (id === "position") return row.position;
-  if (id === "vid") return row.large ? row.id : row.rs || placeId(row);                           // page 0.48: the rs ID where the database has one (Rob: "I have lost track of the rs type SNP ids"), else the place and alleles
+  if (id === "vid") return row.large ? row.own || row.id : row.rs || row.own || placeId(row);       // LGVB v0.60: where there is no rs ID, the database's own ID (Rob Williams, 2 January 2027: "Feel totally free to make up IDs ... Just keep track of what is us working at the coal face and what is dirt common ids"); else the place and alleles                           // page 0.48: the rs ID where the database has one (Rob: "I have lost track of the rs type SNP ids"), else the place and alleles
   if (id === "type") return (row.priorLarge || row.depthRun) ? row.kind + " " + sizeText(row.length) : row.large ? row.kind + (row.end > row.position ? " " + sizeText(row.end - row.position) : "") : row.kind;
   if (id === "ref") return row.ref;
   if (id === "gene") return row.gene;
@@ -1223,7 +1228,7 @@ function cell(row, id) {                                                        
   if (id === "flags") return flags(row) + genesInsideWords(row);
   if (id === "notes") return noteText(noteKey(row));
   if (id === "evidence") return row.basis;
-  if (id === "tid") return row.tid || "";
+  if (id === "tid") return row.large ? view.chromosome + ":" + row.position + (row.end > row.position ? "-" + row.end : "") + " " + row.kind : placeId(row);   // LGVB v0.60: the column Temporary ID is now Place ID, a variant named by its place and change, for every row
   if (id === "index") return row.large ? "" : row.id;
   return "";
 }
@@ -1393,7 +1398,7 @@ function drawTableNow() {
         if (column.id === "notes") { const key = noteKey(row), note = noteOf(key);
           return '<td class="note" data-key="' + escapeHtml(key) + '" title="Click to write or change a note. It is saved as you type, in this browser on this computer only, with your initials and the date.">' +
             '<span class="noteText" contenteditable="true">' + escapeHtml(note ? note.t : "") + '</span><span class="noteBy">' + escapeHtml(noteStamp(note)) + "</span></td>"; }
-        if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '" title="' + escapeHtml(row.large ? text : (row.rs ? row.rs + ": " : "No rs ID in the database: ") + placeId(row)) + '">' + escapeHtml(text) + "</td>";
+        if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '" title="' + escapeHtml(vidTitle(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "transcript") return text ? '<td class="' + part.trim() + '"><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
         if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + (row.geneOf ? expressionSearchLink(text) : "") + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
         if (column.id === "position" || column.id === "index") return '<td class="num">' + (text === "" ? "" : number(text)) + "</td>";
@@ -1751,15 +1756,23 @@ async function goSearch() {                                                     
   if (place && place.bad) { tell("Write a place with a decimal point, as in " + escapeHtml(X.place) + ". A comma is read only between thousands, as in " + escapeHtml(X.place_thousands) + ".", true); return; }
   if (place) { if (place.to <= place.from) { tell("In a place such as " + escapeHtml(X.place) + " the smaller number comes first.", true); return; } openRegion(place.chromosome, place.from, place.to); return; }
   let reply;
-  try { reply = await ask("/api/search?q=" + encodeURIComponent(typed)); } catch (error) { tell("The page could not reach its program (serve.py). Is its window still open?"); return; }
+  try { reply = await ask("/api/search?q=" + encodeURIComponent(typed) + "&ids=1"); } catch (error) { tell("The page could not reach its program (serve.py). Is its window still open?"); return; }
   if (reply.error) { tell(escapeHtml(reply.error)); return; }                                       // the program's own words, when it met a problem
   const exact = reply.genes.filter(gene => gene.symbol.toLowerCase() === typed.toLowerCase())[0];          // a gene's symbol goes to the gene, even where a locus bears its name: the alert then names the locus
   if (exact) { openGene(exact); return; }
+  if (reply.variants && reply.variants.length) { openVariant(reply.variants[0]); return; }         // LGVB v0.60: a variant's ID, the database's own or an rs number
   const entry = locusByName(typed); if (entry) { openLocus(entry); return; }
   if (reply.genes.length === 1) { openGene(reply.genes[0]); return; }
   if (reply.loci.length) { const found = locusEntry(reply.loci[0].name); if (found) { openLocus(found); return; } }
   if (reply.genes.length) tell("No gene is named exactly <b>" + escapeHtml(typed) + "</b>. Genes whose symbol starts so: " + reply.genes.slice(0, 15).map(gene => '<a href="#" data-gene="' + escapeHtml(gene.symbol) + '"><i>' + escapeHtml(gene.symbol) + "</i></a>").join(", ") + ".", true);
-  else tell("Nothing found for <b>" + escapeHtml(typed) + "</b>. Type a gene symbol (" + escapeHtml(X.gene) + "), a locus of the menu (" + escapeHtml(X.locus) + "), or a place such as " + escapeHtml(X.place) + ".");
+  else tell("Nothing found for <b>" + escapeHtml(typed) + "</b>. Type a gene symbol (" + escapeHtml(X.gene) + "), a locus of the menu (" + escapeHtml(X.locus) + "), a place such as " + escapeHtml(X.place) + ", or a variant's ID.");
+}
+async function openVariant(found) {                                                                // opens the stretch around a variant found by its ID, and lights its row
+  const margin = Math.max(5000, Math.round((found.end - found.start) * 0.25));
+  await openRegion(found.chromosome, Math.max(1, found.start - margin), found.end + margin);
+  const row = matched.filter(each => each.own === found.id || (each.rs && each.rs.split(",").indexOf(found.id) >= 0))[0];
+  if (row) flashRow(row);
+  else tell("<b>" + escapeHtml(found.id) + "</b> lies at " + escapeHtml(chromosomeLabel(found.chromosome) + ": " + number(found.start)) + ", but the table does not list it as it is filtered now. Set the selection tools to show every variant.", true);
 }
 let suggestTimer = null;
 function suggest() {                                                                               // loci whose name holds what has been typed, then genes that start with it
