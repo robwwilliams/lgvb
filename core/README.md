@@ -11,6 +11,8 @@ The mouse BXD family is the worked example.
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".
 - **Export a locus for dissection.** One button saves everything the page holds about a locus as one file: the trait and its check, the scan, the crossovers, the genes and every variant, with a margin on each side. It is made for a tool that goes on from the locus to the gene. `docs/LGVB_core_contract` lists what is inside.
 - **Every gene of a locus.** The bar *Genes in this locus* lists each gene with its names, whether or not the founders differ inside it, and marks the genes whose names hold a word of the trait. `make_gene_names.py` makes the table of names for a family from NCBI Gene.
+- **A gene's own expression by haplotype.** The table *Genes in this locus* can show, for each gene, how much its own expression differs between the two haplotypes, and which haplotype is higher. A strong difference where no variant is listed tells you to look for one that the database does not have yet. The BXD example has these scores for 17 genes of Chr 4 so far.
+- **Stretches that one haplotype lacks, or carries in extra copies.** We read them from the depth of the strains' own sequence. Each is a row of the variant table (DEL or DUP), and each strain's row shows a gap or a dark block there. A strain that does not follow its haplotype stands out at once.
 - **Other traits that map nearby.** Open a locus, and the page lists published traits that map close to the same place.
 - **Hotspots and crossovers.** Two rows show where recombination breaks are made, and where the strains of the family actually cross over.
 - **Genes colored by how much they differ.** A darker bar means more sequence differences between the founders inside that gene.
@@ -27,15 +29,19 @@ The mouse BXD family is the worked example.
 
 ## How to start
 
+**1. Get the BXD family's database.** The file is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `01_Locus_Genome_Variant_Browser` for `BXD_variants_sqlite_02Jan2027_v0.5_GRCm38.zip` (318 MB). Unzip it, and put `BXD_variants_v0.5_GRCm38.sqlite` (1.3 GB) into `families/bxd/`. A read-me comes with the database and says what each table holds.
+
+**2. Start the program** from this folder:
+
 ```bash
 LGVB_FAMILY=families/bxd python3 serve.py
 ```
 
-Then open the address that the program prints. For the BXD family that is http://bxd.localhost:8768. Nothing leaves your computer.
+**3. Open the address that the program prints.** For the BXD family that is http://bxd.localhost:8768. Nothing leaves your computer.
 
-One thing is still missing here: the BXD family's database (1.3 GB) is not yet released. Without that file the program stops and tells you which file to look for.
+Without the database the program stops and tells you which file to look for.
 
-If your Python has numpy, the permutations run faster. The answers are the same either way.
+If your Python has numpy, the permutations run much faster. Without numpy, a large family such as the BXD gets the first 200 of the 1,000 permutations, and the check says so. A threshold can then differ by about a tenth of a LOD.
 
 ## Bringing your own family
 
@@ -43,19 +49,27 @@ A family is a folder with three things:
 
 - **`family.json`**: the family's name, genome, founders, haplotype letters and colors, a few examples, and the sentences that belong to that family alone.
 - **`loci.tsv` and `traits.tsv`**: your loci, and the traits that map to them. The program writes `QC_report.txt` from these.
+- **`cis_eqtl.tsv`** (optional): one row a gene, with how much its own expression differs between the haplotypes.
 - **A SQLite database** with the tables the program reads: `chromosome`, `gene`, `strain`, `haplotype_segment`, `pattern`, `pattern_call`, `variant`, `variant_count`, `source`, `column_dictionary` and `build_info`. The two founders' alleles go in columns `allele_1` and `allele_2`, in the order of the founders in `family.json`.
 
-Some tables are optional, and the page simply leaves out what a family does not have: `structural_variant`, `large_prior`, `depth_deletion` and `hotspot`. A second, optional database holds the LOD of every trait at every pattern, and feeds the list of traits that map nearby.
+Some tables are optional, and the page simply leaves out what a family does not have: `structural_variant`, `large_prior`, `depth_deletion`, `depth_gain` and `hotspot`. A second, optional database holds the LOD of every trait at every pattern, and feeds the list of traits that map nearby.
 
 ## The BXD example
 
 - 196 strains and 7,326 strain distribution patterns.
 - 7.31 million SNPs and indels at which C57BL/6J and DBA/2J differ, taken from the founder variant database of this repository (version 5.20).
-- Seven loci to try: Tyrp1, Myo5a, Nnc1, Gpnmb, Hc, Comt and Gabra2.
-- Five traits from GeneNetwork's public pages.
+- 1,352 stretches that the strains with one haplotype lack, and 250 of which they carry more copies, read from the depth of 141 sequenced strains. These are new and exploratory: a list of sure cases, not a count of all.
+- Cis scores for the 17 genes of Chr 4 from 62.0 to 62.7 Mb, as a first example.
+- Nine loci to try: Tyrp1, Myo5a, Nnc1, Gpnmb, Hc, Comt, Gabra2, Cdm and a lifespan locus on Chr 1.
+- A place to try: enter `4:62.38-62.53`. You will see the duplication of DBA/2J that holds *Alad* (Bishop et al. 1998, [doi](https://doi.org/10.1006/geno.1997.5183)), a deletion at the first exon of *Cdc26*, and BXD21, a strain that carries the D haplotype there without the extra copies.
+- Six traits from GeneNetwork's public pages.
 
 ## Please keep in mind
 
 This is a working first version, by Rob Williams and Claude (Fable 5.2). The LOD values that the page shows for traits are quick estimates from strain means, with no correction for kinship. Before you rely on one, please map the trait in GeneNetwork.
+
+The stretches read from depth and the cis scores are new. A strain that does not follow its haplotype rests on one sequenced animal, so please confirm it before you build on it.
+
+One file is not in the download yet: the table behind *Other traits that map nearby*. Some of its GeneNetwork records need a login, and a copy with the published records only is still to come.
 
 The page in the top folder of this repository is the older one. That page still shows more kinds of variant (large variants, repeats and inversions), and we are moving those into the new version.

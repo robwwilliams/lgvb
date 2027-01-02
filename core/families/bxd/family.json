@@ -49,9 +49,9 @@
   ],
   "gene_link": "https://www.ncbi.nlm.nih.gov/gene/?term={symbol}%5Bsym%5D+AND+Mus+musculus%5Borgn%5D",
   "databases": [
-    "BXD_variants_v0.2_GRCm38.sqlite",
-    "BXD_variants_v0.1_GRCm38.sqlite"
+    "BXD_variants_v0.5_GRCm38.sqlite"
   ],
+  "_databases": "The database is too large for the repository. README.md of the folder core says where to download it. Put it in this folder. Version 0.5 is the first one released.",
   "database_folders": [
     "."
   ],
@@ -102,11 +102,25 @@
       "test": "strain_groups",
       "short": "On Chr 4 from about 50 to 100 Mb the epochs of the BXD family differ, so a trait that differs between epochs maps here.",
       "text": "On Chr 4 from about 50 to 100 Mb the epochs of the BXD family differ: most strains from BXD43 to BXD102 carry the D haplotype here, and most of the earlier and later strains carry B. A trait that differs between epochs for any reason, such as the decade or the laboratory of the measurements, will map to this stretch. Before you rely on a locus here, test whether it holds inside the epochs: among BXD1 to BXD42, among BXD43 to BXD102, and among the later strains."
+    },
+    {
+      "chromosome": "4",
+      "start": 62380000,
+      "end": 62530000,
+      "text": "Two large variants of the D haplotype lie here. The table lists them as rows seen in read depth (DEL and DUP), and the strains' rows show them. (1) From 62,494,926 to 62,524,582 the D haplotype carries about three copies of a 29.7 kb segment that holds the end of Bspry, all of Hdhd3 and Alad, and most of Pole3. This is the Alad duplication of DBA/2J, described as tandem units of 28 kb that give three times the enzyme's activity (Bishop and colleagues 1998, PMID 9521876). Hdhd3 and Alad are expressed about twice as high on D. BXD21 carries the D haplotype here with one copy of the segment. (2) From 62,405,123 to 62,407,915 the D haplotype lacks 2.8 kb at the first exon of Cdc26, 13 kb beyond the end of Slc31a1. Both were read from the depth of the deep sequence of the BXD strains (2 January 2027, exploratory; read depth of DBA/2J: Francoeur and colleagues 2025)."
     }
   ],
   "_cautions": "Stretches of the genome for which the page shows a warning at every locus and every view that overlaps them (page 0.50).",
+  "expression_link": "https://genenetwork.org/show_trait?trait_id={record}&dataset={dataset}",
+  "_expression_link": "The address of an expression record's public page, with {record} and {dataset}. The scores of cis_eqtl.tsv link to it.",
+  "depth_bin": 1000,
+  "_depth_bin": "The size in bp of the bins in which read depth was counted for the tables depth_deletion and depth_gain. The page's words for a stretch seen in read depth name it.",
+  "depth_check": {
+    "source": "DBA/2J's own calls in the founder variant database (its assembly-based deletions and its read-depth runs)"
+  },
+  "_depth_check": "A second source for a stretch seen in read depth on the D haplotype: what the page says it holds there (the columns long_read_share and long_read_id of the depth tables).",
   "texts": {
-    "known_sites_html": "places where the haplotypes B and D differ: where DBA/2J's call is not C57BL/6J's in the UM-HET3 and BXD founder variant database, version 5.20, on GRCm38 (mm10). Large variants, tandem repeats, transposon variants, inversions and copy number are in that database and on the mouse page, and are not yet here.",
+    "known_sites_html": "places where the haplotypes B and D differ: where DBA/2J's call is not C57BL/6J's in the UM-HET3 and BXD founder variant database, version 5.20, on GRCm38 (mm10). Large variants called by programs, tandem repeats, transposon variants, inversions and copy number are in that database and on the older mouse page, and are not yet here. The stretches seen in the strains' own read depth are here: see From read depth, below.",
     "chromosomes_with_strains": "Chr 1 to 19 and X",
     "mt_calls_note": "",
     "foot_html": "B is the haplotype of C57BL/6J and D that of DBA/2J, the two founders of the BXD family; H marks a stretch where a strain is still heterozygous. The reference genome, GRCm38 (mm10), is C57BL/6J itself, so every difference listed is DBA/2J's. The haplotypes of 196 strains are shown; BXD155 and BXD194 are left out until their genotypes are restored (the genotype file holds another strain's column for each). ",
