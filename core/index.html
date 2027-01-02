@@ -89,7 +89,12 @@
   #noRows { margin: 2px 0 6px; font-size: 13px; }
   #tracks polygon.carried { fill: #6b7785; }       /* page 0.55 (Rob Williams, 1 January 2027): "A LOD estimate does NOT have shades of gray at the same value." The same gray as the LOD at a pattern. */ #tracks rect.carriedPattern { fill: #b3bac3; } #tracks rect.hit { fill: transparent; }
   #plotTip { position: fixed; z-index: 60; max-width: 440px; background: #fff; border: 1px solid #b9c0c9; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px; line-height: 1.5; pointer-events: none; }
-  #tracks text.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; }
+  /* LGVB v0.63. Numbers, IDs and alleles are set in Maple Mono (subframe7536, SIL Open Font License; the two files and the license lie in the folder fonts). Rob Williams, 2 January 2027:
+     "It might be worth using where we want numbers and symbols to line up well." One font on every computer, a slashed zero, and I, l and 1 that cannot be mistaken. Its ligatures are off: "->" stays two signs. */
+  @font-face { font-family: "Maple Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/MapleMono-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Maple Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/MapleMono-Bold.woff2") format("woff2"); }
+  #tracks text.num { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+  #body td.num, #body td.vid, #body td.allele, #body td.chr { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 12px; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
   #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
   #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
   #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px ui-monospace, Menlo, monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
@@ -134,7 +139,7 @@
   th.founder { cursor: default; text-align: center; padding: 5px 2px; }
   td { padding: 3px 7px; border-top: 1px solid #e6e8eb; white-space: nowrap; }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  td.allele { text-align: center; font-family: Menlo, Consolas, monospace; width: 42px; min-width: 42px; padding: 3px 2px; border-left: 1px solid #fff; }
+  td.allele { text-align: center; font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; width: 42px; min-width: 42px; padding: 3px 2px; border-left: 1px solid #fff; }
   .same { background: #f1f2f4; color: #5b6168; } .other { background: #9dbde3; font-weight: bold; } .third { background: #e9c46a; font-weight: bold; }
   .bA { background: #ee8866; } .bC { background: #77aadd; } .bG { background: #bbcc33; } .bT { background: #ffaabb; }
   .unsure { background: #fff; color: #8a8f98; font-style: italic; font-weight: normal; }
@@ -1047,13 +1052,16 @@ function cpgWords(site, cc) {                                                   
       : under ? " " + under + (under === 1 ? " variant lies" : " variants lie") + " under the probe, which can change what the probe reads." : "") + (T("cpg_title") ? " " + T("cpg_title") : "");
 }
 function geneOnlyWords(row) {                                                                      // Function, for a gene in which no variant is listed
-  return row.inside === null || row.inside === undefined ? "no variant listed" : row.inside === 0 ? "no known difference inside" : number(row.inside) + (row.inside === 1 ? " difference inside, not listed" : " differences inside, none listed");
+  // LGVB v0.63. Rob Williams, 2 January 2027, of "10 differences inside, none listed": "I do not understand what we mean by 'differences inside' in this context". So the cell names the thing counted.
+  return row.inside === null || row.inside === undefined ? "no variant listed" : row.inside === 0 ? "no known variant in the gene" : number(row.inside) + (row.inside === 1 ? " variant in the gene, not listed here" : " variants in the gene, none listed here");
 }
 function geneOnlyFlags(row) {                                                                      // Flags, for such a gene: why it has a row, what lies inside it, and what its own expression says
   const cis = (view.gene_cis || {})[row.gene], holds = cis && cis.score !== null && cis.score !== "" && cis.score >= 2;
   return "A gene of this stretch in which no variant is listed. Every gene with coding sequence has a row, so that none is overlooked" +
-    (row.inside ? ". " + number(row.inside) + (row.inside === 1 ? " difference between the founders lies" : " differences between the founders lie") + " inside it, none of them rated high, moderate or low" + (view.narrowed ? ": zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less to list them" : "")
-               : row.inside === 0 ? ". No known difference between the founders lies inside it" : "") +
+    (row.inside ? ". " + number(row.inside) + (row.inside === 1 ? " SNP or indel at which the founders differ lies" : " SNPs or indels at which the founders differ lie") + " between the start and the end of this gene, introns counted. " + (row.inside === 1 ? "It is" : "They are") +
+                  " not in the table because " + (view.narrowed ? "a stretch over " + meta.limits.every_variant_up_to / 1e6 + " Mb lists only variants rated high, moderate or low, and " + (row.inside === 1 ? "this one is" : "these are") + " rated lower (in an intron or an untranslated end, as a rule). Search for the gene, or zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less, to list " + (row.inside === 1 ? "it" : "them")
+                                                 : "the selection tools leave " + (row.inside === 1 ? "it" : "them") + " out")
+               : row.inside === 0 ? ". No SNP or indel at which the founders differ is known between its start and its end" : "") +
     ". A gene with no listed variant is not excluded as a candidate." + (holds ? " Its own expression differs between the haplotypes (score " + cis.score + (cis.higher ? ", " + cis.higher + " higher" : "") + "), which points to a variant that is not in the list." : "");
 }
 function oncePerVariant(list) {                                                                    // a list of rows with each large variant once, however many genes (and so rows) it has

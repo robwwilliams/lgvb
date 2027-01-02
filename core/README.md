@@ -26,6 +26,7 @@ The mouse BXD family is the worked example.
 | `index.html` | The page |
 | `serve.py` | The program that reads a family's database and answers the page. Python 3.7 or later, with nothing to install |
 | `qc.py` | The check of a trait |
+| `fonts/` | Maple Mono, the font of the numbers, IDs and alleles (open license, enclosed). The page needs nothing from the internet |
 | `families/bxd/` | The example family: the mouse BXD family on GRCm38 |
 | `docs/` | `How_to_Add_Your_Own_Loci`: adding loci and traits, and what the check asks of them. `LGVB_core_contract`: what a family must supply |
 

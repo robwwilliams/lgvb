@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.62, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.63, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -1199,6 +1199,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         try:
             if parts.path in ("/", "/index.html"):
                 with open(os.path.join(HERE, "index.html"), "rb") as page: body, kind = page.read(), "text/html; charset=utf-8"
+            elif parts.path.startswith("/fonts/") and re.match(r"^[A-Za-z0-9_-]+\.woff2$", parts.path[7:]) and os.path.exists(os.path.join(HERE, "fonts", parts.path[7:])):
+                with open(os.path.join(HERE, "fonts", parts.path[7:]), "rb") as font: body, kind = font.read(), "font/woff2"   # LGVB v0.63: the page's font for numbers lies beside the program, so nothing is fetched from outside
             elif parts.path == "/api/status": body, kind = sendable(status()), "application/json"
             elif parts.path == "/api/search": body, kind = sendable(search(query)), "application/json"
             elif parts.path == "/api/region": body, kind = sendable(region(query)), "application/json"
