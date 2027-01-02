@@ -648,9 +648,15 @@ def traitsHere(query):
     try: floor = max(0.0, float(query.get("floor", [str(HERE_FLOOR)])[0]))
     except ValueError: floor = HERE_FLOOR
     patterns = {pattern: (first, last) for pattern, first, last in connect().execute("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? AND last_bp >= ? AND first_bp <= ?", (chromosome, start, end))}
+    beside = False
+    if not patterns:                                                                   # LGVB v0.59: a stretch between two patterns has no pattern of its own, and a LOD does not vanish there: the pattern on each side answers
+        for wanted, place in (("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? AND last_bp < ? ORDER BY last_bp DESC LIMIT 1", start),
+                              ("SELECT pattern, first_bp, last_bp FROM pattern WHERE chromosome = ? AND first_bp > ? ORDER BY first_bp LIMIT 1", end)):
+            for pattern, first, last in connect().execute(wanted, (chromosome, place)): patterns[pattern] = (first, last)
+        beside = bool(patterns)
     db = connectTraits()
     info = dict(db.execute("SELECT key, value FROM build_info"))
-    answer = {"floor": floor, "scored": int(info.get("records", 0)), "database": os.path.basename(TRAITS_PATH), "built": info.get("built", ""), "kept_from": float(info.get("keep_lod", 0)), "patterns": len(patterns), "traits": [], "count": 0, "top_here": 0}
+    answer = {"floor": floor, "scored": int(info.get("records", 0)), "database": os.path.basename(TRAITS_PATH), "built": info.get("built", ""), "kept_from": float(info.get("keep_lod", 0)), "patterns": len(patterns), "beside": beside, "traits": [], "count": 0, "top_here": 0}
     if not patterns: return answer
     best = {}                                                                          # each trait at its best pattern of the stretch
     names = sorted(patterns)

@@ -139,8 +139,9 @@
     "trait_source": "GeneNetwork"
   },
   "traits_at_places": [
-    "BXD_traits_at_places_v0.1.sqlite"
+    "BXD_traits_at_places_v0.1_published_and_own.sqlite"
   ],
+  "_traits_at_places": "Optional, and downloaded with the database: the records of GeneNetwork with a PubMed ID, and those of Byron C. Jones, which are open. It feeds the list of other traits that map close to a locus.",
   "trait_link": "https://genenetwork.org/show_trait?trait_id={record}&dataset=BXDPublish",
   "repository": {
     "url": "https://github.com/robwwilliams/lgvb",

@@ -29,7 +29,7 @@ The mouse BXD family is the worked example.
 
 ## How to start
 
-**1. Get the BXD family's database.** The file is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `01_Locus_Genome_Variant_Browser` for `BXD_variants_sqlite_02Jan2027_v0.5_GRCm38.zip` (318 MB). Unzip it, and put `BXD_variants_v0.5_GRCm38.sqlite` (1.3 GB) into `families/bxd/`. A read-me comes with the database and says what each table holds.
+**1. Get the BXD family's database.** The file is too large for this repository, so you can download it from our shared folder: [LGVB on Google Drive](https://drive.google.com/drive/folders/10cAS4pHnvIfuO2Gnhx5-7TdntJOVCl1z). Look in `01_Locus_Genome_Variant_Browser` for `BXD_variants_sqlite_02Jan2027_v0.5_GRCm38.zip` (318 MB). Unzip it, and put `BXD_variants_v0.5_GRCm38.sqlite` (1.3 GB) into `families/bxd/`. A read-me comes with the database and says what each table holds. The page works without the second download named under *Please keep in mind*; with that file you also get the list of other traits that map nearby.
 
 **2. Start the program** from this folder:
 
@@ -70,6 +70,6 @@ This is a working first version, by Rob Williams and Claude (Fable 5.2). The LOD
 
 The stretches read from depth and the cis scores are new. A strain that does not follow its haplotype rests on one sequenced animal, so please confirm it before you build on it.
 
-One file is not in the download yet: the table behind *Other traits that map nearby*. Some of its GeneNetwork records need a login, and a copy with the published records only is still to come.
+The table behind *Other traits that map nearby* is a second, small download from the same folder: `BXD_traits_at_places_sqlite_02Jan2027_v0.1_published_and_own.zip` (7 MB). Unzip it and put its file beside the database. You get 5,812 GeneNetwork records: the 5,247 with a PubMed ID, and 565 of Byron C. Jones and his coworkers, which are open. Unpublished records of other investigators are left out.
 
 The page in the top folder of this repository is the older one. That page still shows more kinds of variant (large variants, repeats and inversions), and we are moving those into the new version.

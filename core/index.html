@@ -857,7 +857,7 @@ async function drawTraitsHere() {                                               
   if (answer.error) { $("traitsHereHead").innerHTML = title + escapeHtml(answer.error); return; }
   const short = x => x === null || x === undefined ? "" : String(Number(Number(x).toPrecision(4)));
   $("traitsHereHead").innerHTML = title + (answer.count === 0 ? "No " + source + "record has" : answer.count === 1 ? "There is 1 " + source + "record" : "There are " + number(answer.count) + " " + source + "records") +
-    " with a LOD of " + answer.floor + " or more in this stretch (out of " + number(answer.scored) + " scored)." +
+    " with a LOD of " + answer.floor + " or more " + (answer.beside ? "at the markers on each side of this stretch, which has no marker of its own" : "in this stretch") + " (out of " + number(answer.scored) + " scored)." +
     (answer.count > 1 ? " For " + number(answer.top_here) + " of these " + number(answer.count) + " traits this region is the highest LOD across the genome" : answer.count === 1 ? (answer.top_here ? " For this trait this region is the highest LOD across the genome" : " Its highest LOD is elsewhere in the genome") : "") +
     (answer.count ? '. <span class="by">These LOD values are quick estimates from strain means. Before you rely on one, map the trait' + (T("trait_source") ? " in " + escapeHtml(T("trait_source")) : "") + ".</span>" : "");
   const floors = 'List from a LOD of <select id="traitsFloor" title="The lowest LOD listed. 2 is a hint, of use when you come from a variant and ask what it might touch; 3 is the usual; 4 is near the genome-wide guide.">' +
