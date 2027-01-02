@@ -1000,6 +1000,14 @@ function buildRows() {                                                          
       lostBins: s[d.lost_bins], bins: s[d.bins], parents: s[d.parents], against: s[d.strains_against] || "", longRead: s[d.long_read_share], longReadId: s[d.long_read_id] || "", prior: "", follows: s[d.lost_in],
       carrying: "", shares: [0, 0, 0, 0], samples: "", joint: "", differs: "", effect: "", impact: "", gene: s[d.gene] || "", between: s[d.between_genes] || "", protein: "", coding: "", reads: ["", ""], quality: null, transcript: "" });
   });
+  const g = {}; (view.gain_columns || []).forEach((name, at) => { g[name] = at; });
+  (view.depth_gains || []).forEach(s => {                                                           // page 0.58: the stretches of which the strains with one haplotype carry more copies, from the strains' read depth
+    const inSecond = s[g.gained_in] === LETTER[1];
+    large.push({ large: true, depthRun: true, gained: true, id: s[g.temporary_id], tid: s[g.temporary_id], position: s[g.start], end: s[g.end], length: s[g.length], ref: "", alleles: inSecond ? [0, 1] : [1, 0], kind: "DUP", tier: 1,
+      rests: "", basis: "read depth of the strains", verdict: "", sites: s[g.sites], depth: [s[g.depth_2], s[g.depth_1]], parentDepth: [s[g.depth_parent_1], s[g.depth_parent_2]], lostIn: "", gainedIn: s[g.gained_in], counts: [s[g.strains_2], s[g.strains_1]],
+      lostBins: s[g.gained_bins], bins: s[g.bins], parents: s[g.parents], against: s[g.strains_against] || "", longRead: s[g.long_read_share], longReadId: s[g.long_read_id] || "", prior: "", follows: s[g.gained_in],
+      carrying: "", shares: [0, 0, 0, 0], samples: "", joint: "", differs: "", effect: "", impact: "", gene: s[g.gene] || "", between: s[g.between_genes] || "", protein: "", coding: "", reads: ["", ""], quality: null, transcript: "" });
+  });
   rows = small.concat(large).sort((one, two) => one.position - two.position || (one.large ? 1 : 0) - (two.large ? 1 : 0));
 }
 function groupPatterns() { patternGroups = groupsOf(view); surroundGroups = surround ? groupsOf(surround) : []; }
@@ -1057,20 +1065,44 @@ function verdictWords(verdict) {                                                
   return words[verdict] || verdict;
 }
 const DEPTH_LOW = 0.30;                                                                            // step 14: a strain at or under this share of its usual read depth lacks the stretch
-function depthFlag(row) {                                                                          // Flags and Evidence for a stretch seen in read depth
+// Page 0.58. A stretch of which the strains with one haplotype carry more copies, read from the depth of the strains' own short reads (table depth_gain).
+// Rob Williams, 2 January 2027, of the duplication of Alad on the D haplotype of the BXD family, which the page did not show: "It is embarrassing to be
+// missing ALAD, a famous duplication in D2. Where are the Alad variants?" Such a stretch is listed as a large variant (DUP) and outlined on the row of each
+// strain that has the extra reads, so a strain that carries the haplotype without the copies stands out.
+const GAIN_FROM = 1.6;                                                                             // a strain at or above this share of its usual read depth carries extra copies of the stretch
+function times(value) { return value === null || value === undefined || value === "" ? "?" : (+value).toFixed(1) + " times"; }
+function binText() { return sizeText(meta.depth_bin || 2000); }                                    // the size of the bins the read depth was counted in: the family's, or the first family's 2 kb
+function gainFlag(row) {                                                                           // Flags and Evidence for a stretch with more copies on one haplotype
+  const gaining = row.gainedIn, other = gaining === LETTER[1] ? LETTER[0] : LETTER[1], at = gaining === LETTER[1] ? 0 : 1;
+  return "Seen in the read depth of the strains, not called by any program: across this stretch the " + row.counts[at] + " strains with " + gaining + " have " + times(row.depth[at]) + " their usual depth and the " + row.counts[1 - at] +
+    " with " + other + " have " + times(row.depth[1 - at]) + " (" + number(row.sites) + " sites of the short-read calls; " + row.lostBins + " of " + row.bins + " bins of " + binText() + " pass the rule). The strains with " + gaining +
+    " carry more copies of it: about " + Math.max(2, Math.round(row.depth[at] / (row.depth[1 - at] || 1))) + " for each copy of the others. Its edges are good to " + binText() + ". The parents' own samples " + (row.parents === "agree" ? "agree" : "do NOT agree") +
+    " (" + SHORT[0] + " " + times(row.parentDepth[0]) + ", " + SHORT[1] + " " + times(row.parentDepth[1]) + ")." + (row.against ? " On the wrong side of their haplotype: " + row.against + "." : "") + otherSource(row);
+}
+function otherSource(row) {                                                                        // what a second source of the family holds at a stretch seen in read depth (family.json, depth_check): for the second founder's haplotype only
+  const words = meta.depth_check && meta.depth_check.source; if (!words || (row.lostIn || row.gainedIn) !== LETTER[1]) return "";
+  return row.longRead >= 0.5 ? " " + words + " hold it too (" + row.longReadId + ")." : " " + words + " hold nothing that covers half of it.";
+}
+function depthGains(stretch) {                                                                     // the stretches with more copies of a view or of a locus's environs, with each strain's own depth
+  const d = {}; (stretch.gain_columns || []).forEach((name, at) => { d[name] = at; });
+  return (stretch.depth_gains || []).map(s => ({ id: s[d.temporary_id], start: s[d.start], end: s[d.end], length: s[d.length], gainedIn: s[d.gained_in], h: s[d.depth_2], b: s[d.depth_1], strains: (stretch.gain_strains || {})[s[d.temporary_id]] || {} }));
+}
+function depthFlag(row) {
+  if (row.gained) return gainFlag(row);                                                                          // Flags and Evidence for a stretch seen in read depth
   const lacking = row.lostIn, other = lacking === LETTER[1] ? LETTER[0] : LETTER[1], at = lacking === LETTER[1] ? 0 : 1;
   return "Seen in the read depth of the strains, not called by any program: across this stretch the " + row.counts[at] + " strains with " + lacking + " have " + share(row.depth[at]) + " of their usual depth and the " + row.counts[1 - at] +
-    " with " + other + " have " + share(row.depth[1 - at]) + " (" + number(row.sites) + " sites of the short-read calls; " + row.lostBins + " of " + row.bins + " bins of 2 kb pass the rule). The strains with " + lacking +
-    " lack it, or their reads cannot be placed there. Its edges are good to 2 kb. The parents' own samples " + (row.parents === "agree" ? "agree" : "do NOT agree") + " (" + SHORT[0] + " " + share(row.parentDepth[0]) + ", " + SHORT[1] + " " + share(row.parentDepth[1]) + ")." +
-    (row.against ? " On the wrong side of their haplotype: " + row.against + "." : "") + (!P ? "" : row.longRead >= 0.5 ? " The long reads of " + SUBSTRAINS + " call a deletion here too (" + row.longReadId + ")." : " The long reads of " + SUBSTRAINS + " call no deletion that covers half of it.");
+    " with " + other + " have " + share(row.depth[1 - at]) + " (" + number(row.sites) + " sites of the short-read calls; " + row.lostBins + " of " + row.bins + " bins of " + binText() + " pass the rule). The strains with " + lacking +
+    " lack it, or their reads cannot be placed there. Its edges are good to " + binText() + ". The parents' own samples " + (row.parents === "agree" ? "agree" : "do NOT agree") + " (" + SHORT[0] + " " + share(row.parentDepth[0]) + ", " + SHORT[1] + " " + share(row.parentDepth[1]) + ")." +
+    (row.against ? " On the wrong side of their haplotype: " + row.against + "." : "") + (!P ? "" : row.longRead >= 0.5 ? " The long reads of " + SUBSTRAINS + " call a deletion here too (" + row.longReadId + ")." : " The long reads of " + SUBSTRAINS + " call no deletion that covers half of it.") + otherSource(row);
 }
 function depthGaps(stretch) {                                                                      // the stretches of a view or of a locus's environs, with each strain's own depth, for the strains' rows
   const d = {}; (stretch.depth_columns || []).forEach((name, at) => { d[name] = at; });
   return (stretch.depth_deletions || []).map(s => ({ id: s[d.temporary_id], start: s[d.start], end: s[d.end], length: s[d.length], lostIn: s[d.lost_in], h: s[d.depth_2], b: s[d.depth_1], strains: (stretch.depth_strains || {})[s[d.temporary_id]] || {} }));
 }
 function depthInStretch() {                                                                        // a sentence for the line over the table
-  const found = (view.depth_deletions || []).length; if (!found) return "";
-  return " Read depth shows " + number(found) + " stretch" + (found === 1 ? "" : "es") + " here that the strains with one haplotype lack: listed as large deletions, and drawn as a gap on the row of each strain that lacks one.";
+  const found = (view.depth_deletions || []).length, more = (view.depth_gains || []).length; if (!found && !more) return "";
+  return (found ? " Read depth shows " + number(found) + " stretch" + (found === 1 ? "" : "es") + " here that the strains with one haplotype lack: listed as large deletions, and drawn as a gap on the row of each strain that lacks one." : "") +
+    (more ? " Read depth shows " + number(more) + " stretch" + (more === 1 ? "" : "es") + " here of which the strains with one haplotype carry more copies: listed as large duplications (DUP), and outlined on the row of each strain that has the extra reads." : "");
 }
 function restsOf(basis) { return basis === BASIS[1] ? "confirmed" : basis === BASIS[2] ? "only" : ""; }
 function share(value) { return value === null || value === undefined || value === "" ? "?" : Math.round(value * 100) + "%"; }
@@ -1519,7 +1551,7 @@ function drawTracks() {
     (trait ? '<text x="' + valuesLeft + '" y="' + (y + 19) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + '</title>' + (scaleWord ? "Values in" : "Trait") + '</text><text x="' + valuesLeft + '" y="' + (y + 30) + '" style="font-weight:700"><title>' + escapeHtml(trait.name) + "</title>" + (scaleWord || "Values") + "</text>" : "")); y += 34;
   // each strain's haplotypes, in the order chosen; with a trait, each strain's value at the right
   const byStrain = {}; s.segments.forEach(segment => (byStrain[segment[0]] = byStrain[segment[0]] || []).push(segment));
-  const strainsTop = y, gaps = depthGaps(s); let ruled = false;
+  const strainsTop = y, gaps = depthGaps(s), gains = depthGains(s); let ruled = false;
   order.forEach(strain => {
     const middle = y + ROW / 2, lacks = trait && strain.value === null;
     if (strain.beside) {                                                                           // a parent: one haplotype throughout; an F1: one of each, drawn as two half rows
@@ -1541,9 +1573,16 @@ function drawTracks() {
     gaps.forEach(gap => {                                                                            // page 0.11: the strain has almost no reads across this stretch: white, with a thin line in its haplotype's color, as a genome browser draws a deletion
       const mine = gap.strains[strain.name]; if (!mine || mine[1] === null || mine[1] > DEPTH_LOW) return;
       const from = Math.max(x(gap.start), LEFT), to = Math.min(Math.max(x(gap.end), x(gap.start) + 1.4), right); if (to <= from) return;
-      parts.push('<g><title>' + escapeHtml(strain.name + " has " + share(mine[1]) + " of its usual read depth from " + number(gap.start) + " to " + number(gap.end) + " (" + sizeText(gap.length) + "; edges good to 2 kb): it lacks this stretch, or its reads cannot be placed there. It carries " +
+      parts.push('<g><title>' + escapeHtml(strain.name + " has " + share(mine[1]) + " of its usual read depth from " + number(gap.start) + " to " + number(gap.end) + " (" + sizeText(gap.length) + "; edges good to " + binText() + "): it lacks this stretch, or its reads cannot be placed there. It carries " +
         (mine[0] === "-" ? "neither " + LETTER[0] + " nor " + LETTER[1] + " throughout" : mine[0]) + " here. Across the stretch the strains with " + LETTER[1] + " have " + share(gap.h) + " and those with " + LETTER[0] + " " + share(gap.b) + ".") + '</title><rect x="' + from.toFixed(1) + '" y="' + (y + 1) + '" width="' + (to - from).toFixed(1) + '" height="' + (ROW - 2) +
         '" fill="#fff"/><line x1="' + from.toFixed(1) + '" y1="' + middle + '" x2="' + to.toFixed(1) + '" y2="' + middle + '" stroke="' + (colorOf[mine[0]] || "#777") + '" stroke-width="1.4"/></g>');
+    });
+    gains.forEach(gain => {                                                                          // page 0.58: the strain has extra reads across this stretch: a dark outline on its row, so a strain of the same haplotype without the copies stands out
+      const mine = gain.strains[strain.name]; if (!mine || mine[1] === null || mine[1] < GAIN_FROM) return;
+      const from = Math.max(x(gain.start), LEFT), to = Math.min(Math.max(x(gain.end), x(gain.start) + 2.4), right); if (to <= from) return;
+      parts.push('<g><title>' + escapeHtml(strain.name + " has " + times(mine[1]) + " its usual read depth from " + number(gain.start) + " to " + number(gain.end) + " (" + sizeText(gain.length) + "; edges good to " + binText() + "): it carries extra copies of this stretch. It carries " +
+        (mine[0] === "-" ? "neither " + LETTER[0] + " nor " + LETTER[1] + " throughout" : mine[0]) + " here. Across the stretch the strains with " + LETTER[1] + " have " + times(gain.h) + " their usual depth and those with " + LETTER[0] + " " + times(gain.b) + ".") + '</title><rect x="' + from.toFixed(1) + '" y="' + (y + 1.5) + '" width="' + (to - from).toFixed(1) + '" height="' + (ROW - 3) +
+        '" fill="#1d1d1f" fill-opacity="0.28" stroke="#1d1d1f" stroke-width="1"/></g>');
     });
     y += ROW;
   });
@@ -1763,8 +1802,9 @@ function censusHtml() {                                                         
       number(c.priors.by_verdict["every strain carries it"] || 0) + " are carried by every strain, " + number(c.priors.by_verdict["no strain carries it"] || 0) + " by none, and " + number(c.priors.by_verdict["does not follow the haplotypes"] || 0) + " do not follow the haplotypes. " +
       "There are also " + number(c.priors.large) + " large variants as priors (" + number(c.priors.large_by_kind.DEL || 0) + " deletions, " + number(c.priors.large_by_kind.INS || 0) + " insertions, " + number(c.priors.large_by_kind.DUP || 0) + " duplications, " + number(c.priors.large_by_kind.INV || 0) +
       " inversions); read depth in the strains confirms " + number(c.priors.large_confirmed) + " of the deletions. <b>Evidence</b>, in the selection tools, lists the priors only too.</p>" : "") +
-    (c.depth ? "<p><b>From read depth:</b> " + number(depthCount(c)) + " stretches of 4 kb or more that the strains with one haplotype lack: " + number(c.depth[LETTER[1]] || 0) + " lacking with " + LETTER[1] + " and " + number(c.depth[LETTER[0]] || 0) +
-      " with " + LETTER[0] + ". Each is a stretch where the strains with one haplotype have at most 30% of their usual read depth and the others at least 60%, in two or more bins of 2 kb. They are listed as large deletions, and drawn as a gap on the row of each strain that lacks one. " +
+    (c.depth ? "<p><b>From read depth:</b> " + number(depthCount(c)) + " stretches of " + sizeText(2 * (meta.depth_bin || 2000)) + " or more that the strains with one haplotype lack: " + number(c.depth[LETTER[1]] || 0) + " lacking with " + LETTER[1] + " and " + number(c.depth[LETTER[0]] || 0) +
+      " with " + LETTER[0] + ". Each is a stretch where the strains with one haplotype have at most 30% of their usual read depth and the others at least 60%, in two or more bins of " + binText() + ". They are listed as large deletions, and drawn as a gap on the row of each strain that lacks one. " +
+      (c.gains ? "Read depth also shows " + number(Object.keys(c.gains).reduce((sum, letter) => sum + c.gains[letter], 0)) + " stretches of which the strains with one haplotype carry more copies (" + number(c.gains[LETTER[1]] || 0) + " with " + LETTER[1] + ", " + number(c.gains[LETTER[0]] || 0) + " with " + LETTER[0] + "): they are listed as large duplications (DUP), and outlined on the row of each strain that has the extra reads. " : "") +
       "No program called them: they are read from the depth of the strains' own short reads, so a deletion with few variant sites inside is missed, and reads that cannot be placed look the same as reads that are absent.</p>" : "") +
     "<p><b>Also in the database:</b> " + (c.large ? number(c.large) + " large variants " + T("large_source") + ", of which " + number(c.large_follow) + " follow one founder's haplotype among the strains; " : "") + number(meta.counts.haplotype_segment) + " haplotype segments of the " + meta.strains.length +
     " strains; " + number(meta.counts.pattern) + " strain distribution patterns, each a stretch over which no strain changes haplotype, so one marker for each is enough for mapping; " + number(meta.counts.gene) + " genes.</p>";

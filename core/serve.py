@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.57, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.58, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -139,6 +139,7 @@ LARGE_COLUMNS = ["id", "start", "end", "length", "type", "carries_1", "carries_2
 LARGE_PRIOR_COLUMNS = ["temporary_id", "start", "end", "kind", "length", "verdict", "sites_inside", "depth_2", "depth_1", "gene", "between_genes"]   # table large_prior: what close relatives of a founder carry (long reads)
 BASIS_CALLS, BASIS_CONFIRMED, BASIS_PRIOR = "calls of the parents", "prior, confirmed by the strains", "prior only"                                # column basis of table variant
 DEPTH_COLUMNS = ["temporary_id", "start", "end", "length", "lost_in", "lost_bins", "bins", "sites", "strains_2", "strains_1", "depth_2", "depth_1", "depth_parent_2", "depth_parent_1", "parents", "strains_against", "long_read_share", "long_read_id", "gene", "between_genes"]   # table depth_deletion: stretches that one haplotype lacks, from the strains' read depth
+GAIN_COLUMNS = ["temporary_id", "start", "end", "length", "gained_in", "gained_bins", "bins", "sites", "strains_2", "strains_1", "depth_2", "depth_1", "depth_parent_2", "depth_parent_1", "parents", "strains_against", "long_read_share", "long_read_id", "gene", "between_genes"]   # table depth_gain (page 0.58): stretches of which one haplotype carries more copies, from the strains' read depth
 DEPTH_CONFIRMS = "depth confirms it"                                                                                                                # the verdict of table large_prior that confirms a deletion
 
 
@@ -461,6 +462,7 @@ def census(db):
     if not (priors["also_a_prior"] or priors["confirmed"] or priors["only"] or priors["large_by_kind"]): priors = None      # a family without priors
     if priors: priors["large"], priors["large_confirmed"] = sum(priors["large_by_kind"].values()), priors["large_by_verdict"].get(DEPTH_CONFIRMS, 0)
     counted = {"kinds": by_kind, "total": [sum(row[0] for row in by_kind.values()), sum(row[1] for row in by_kind.values())], "impact": impact, "differs": differs, "priors": priors,
+               "gains": dict(db.execute("SELECT gained_in, COUNT(*) FROM depth_gain GROUP BY gained_in")) if has(db, "depth_gain") else None,                        # 0.58: stretches with more copies on one haplotype
                "depth": dict(db.execute("SELECT lost_in, COUNT(*) FROM depth_deletion GROUP BY lost_in")) if has(db, "depth_deletion") else None,                    # 0.4: stretches that one haplotype lacks, by the haplotype
                "one_haplotype": [list(row) for row in db.execute("SELECT chromosome, COUNT(*), SUM(tier = 1) FROM variant WHERE chromosome IN (SELECT name FROM chromosome WHERE inheritance NOT IN ('autosome', 'X')) GROUP BY chromosome ORDER BY chromosome DESC")],   # Chr Y, then Mt: all, and tier 1
                "large": db.execute("SELECT COUNT(*) FROM structural_variant").fetchone()[0] if has(db, "structural_variant") else 0,
@@ -781,6 +783,11 @@ def region(query, every=False):
     answer["depth_columns"], answer["depth_strains"] = DEPTH_COLUMNS, {}
     for row in answer["depth_deletions"]:
         answer["depth_strains"][row[0]] = {strain: [letter, depth] for strain, letter, depth in db.execute("SELECT strain, haplotype, depth FROM depth_deletion_strain WHERE temporary_id = ?", (row[0],))}
+    # page 0.58: the stretches of which the strains with one haplotype carry more copies (read depth), and each strain's own depth across each
+    answer["depth_gains"] = [list(row) for row in db.execute("SELECT %s FROM depth_gain WHERE chromosome = ? AND start <= ? AND end >= ? ORDER BY start" % asked("depth_gain", GAIN_COLUMNS), (chromosome, end, start))] if has(db, "depth_gain") else []
+    answer["gain_columns"], answer["gain_strains"] = GAIN_COLUMNS, {}
+    for row in answer["depth_gains"]:
+        answer["gain_strains"][row[0]] = {strain: [letter, depth] for strain, letter, depth in db.execute("SELECT strain, haplotype, depth FROM depth_gain_strain WHERE temporary_id = ?", (row[0],))}
     if query.get("variants", ["1"])[0] == "0":                                         # the stretch for the tracks alone: the shoulders of a locus
         answer.update({"structural_variants": [], "variants": [], "variant_columns": VARIANT_COLUMNS, "narrowed": False, "variants_in_stretch": 0, "without_variants": True, "large_priors": [], "large_prior_columns": LARGE_PRIOR_COLUMNS})
         db.close()
@@ -802,7 +809,7 @@ def region(query, every=False):
     return answer
 
 
-PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.2"
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.3"
 PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
 
 
@@ -862,6 +869,7 @@ def locusPacket(query):
         "large_variants": {"columns": stretch["large_columns"], "rows": stretch["structural_variants"]} if stretch["structural_variants"] else None,
         "large_priors": {"columns": stretch["large_prior_columns"], "rows": stretch["large_priors"]} if stretch.get("large_priors") else None,
         "stretches_lacked_by_one_haplotype": {"columns": stretch["depth_columns"], "rows": stretch["depth_deletions"], "strains": stretch["depth_strains"]} if stretch["depth_deletions"] else None,
+        "stretches_with_more_copies_on_one_haplotype": {"columns": stretch["gain_columns"], "rows": stretch["depth_gains"], "strains": stretch["gain_strains"]} if stretch.get("depth_gains") else None,   # packet 1.3
         "hotspots": {"columns": ["start_bp", "end_bp", "strength", "stronger_than"], "rows": stretch["hotspots"]} if stretch.get("hotspots") else None,
         "other_traits_at_the_stretch": traitsHere({"chr": [chromosome], "from": [str(start)], "to": [str(end)], "floor": ["2"]}) if TRAITS_PATH else None,
         "not_in_this_packet": ["the expression of each gene: tissue, age, cell type, and local effects on expression (cis-eQTL)", "regulatory DNA: open chromatin, enhancer marks, contact domains",
