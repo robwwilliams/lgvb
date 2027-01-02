@@ -85,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.50, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.51, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -513,7 +513,7 @@ def writeQcReport():
     print("\n".join(lines)); print("Written to %s" % QC_REPORT)
 
 
-SET_KEYS = {"qtl set": "name", "made by": "made_by", "date": "date", "version": "version", "made with": "made_with"}   # the notes at the top of loci.tsv that say what the set is: "# Made by: ..."
+SET_KEYS = {"qtl set": "name", "made by": "made_by", "date": "date", "version": "version", "made with": "made_with", "open first": "open_first"}   # "# Open first: <name of a locus>" (page 0.51): the locus that the page shows when it is opened   # the notes at the top of loci.tsv that say what the set is: "# Made by: ..."
 SET_FILES = ("loci.tsv", "traits.tsv", "QC_report.txt")                                 # the set's own files, which the page links to (/set/<name>)
 
 
@@ -528,7 +528,7 @@ def setFacts(folder=None):
     ("# Made by: ..."), when ("# Date: ..."), and if given its version and what made it. Rob Williams, 1 January 2027: "Is the QTL Set file
     linkable and does it have metadata on who made it and when?" A set without a date gets the day its loci.tsv was last saved."""
     folder = folder or SET_FOLDER; table = os.path.join(folder, "loci.tsv")
-    facts = {"name": "", "made_by": "", "date": "", "version": "", "made_with": "", "files": [name for name in SET_FILES if os.path.exists(os.path.join(folder, name))]}
+    facts = {"name": "", "made_by": "", "date": "", "version": "", "made_with": "", "open_first": "", "files": [name for name in SET_FILES if os.path.exists(os.path.join(folder, name))]}
     try:
         with open(table, encoding="utf-8-sig", errors="replace") as lines:
             rows = 0

@@ -90,6 +90,8 @@
     "census_html": "<b>A sure call for DBA/2J:</b> C57BL/6J is the reference strain, so a difference rests on DBA/2J's call. The first tier has one allele for DBA/2J and no mark of doubt in the founder variant database (version 5.20), where the calls of the Mouse Genomes Project's DBA/2J were settled by the sequenced BXD strains and by the reads of the 2008 DBA/2J mouse. The second tier lists two alleles or a call in doubt, and is shown in gray: <b>Uncertain calls</b>, above the table, shows or hides it.",
     "foot": "A small variant of the first tier has a sure call for DBA/2J; one of the second tier has two alleles or a call in doubt, and is shown in gray. "
   },
+  "gene_models": "^Gm[0-9]+$",
+  "_gene_models": "Which gene symbols are gene models (a regular expression): the page leaves them out of the picture and the list of genes unless the box Show gene models is ticked.",
   "cautions": [
     {
       "chromosome": "4",
