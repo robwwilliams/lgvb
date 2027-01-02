@@ -9,7 +9,8 @@
 #   own (family.json, loci.tsv, traits.tsv and its database), named to this program in LGVB_FAMILY; a change to the page is made here, once.
 #
 #   What it does. It serves the page (index.html, beside this file) and these answers, all read from a family's
-#   database (docs/LGVB_core_contract says what it must hold). It listens on this computer only (127.0.0.1) and changes nothing.
+#   database (docs/LGVB_core_contract says what it must hold). It listens on this computer only (127.0.0.1). It writes only when the
+#   page's Add loci asks it to (one line of loci.tsv and a trait's columns of traits.tsv, with copies kept in history/), and QC_report.txt.
 #     /api/status                      what the database is, the family, the chromosomes, the strains, the loci and the traits
 #   The loci are read from loci.tsv beside this file each time the page asks, so a locus added there shows after a reload of
 #   the page. If there is no loci.tsv, the loci of the database are shown. The file's own first lines say how to add one.
@@ -68,7 +69,7 @@
 #   significance". /api/qc?locus=<name> gives the check of a locus's own trait at its peak; a POST to /api/qc checks values that
 #   were pasted into the page. The page shows the check with every trait, and it cannot be turned off.
 #   "python3 serve.py qc" runs the check for every locus of loci.tsv that names a trait and writes QC_report.txt beside
-#   this file. That is the one thing this program ever writes.
+#   this file. Besides that report it writes only on request from the page's Add loci (page 0.43).
 #   A locus says which test is fair for it in the optional column test of loci.tsv: cis, for a gene's own expression or protein
 #   at the gene's own place (one test, chosen beforehand); anything else, or nothing, is a scan of the genome.
 #
@@ -76,7 +77,7 @@
 #        LGVB_FAMILY=<the family's folder> python3 serve.py qc   to write QC_report.txt and stop.
 #        In a family's package the family's files lie beside this program, in the folder browser: there  python3 browser/serve.py  is enough.
 #
-import datetime, http.server, io, json, math, os, pathlib, re, shutil, sqlite3, sys, urllib.error, urllib.parse, urllib.request, webbrowser, zipfile
+import datetime, http.server, io, json, math, os, pathlib, re, shutil, sqlite3, sys, threading, urllib.error, urllib.parse, urllib.request, webbrowser, zipfile
 from html import unescape
 
 if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. You have %s." % sys.version.split()[0])
@@ -85,14 +86,19 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.56, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.57, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
 
 def readFamily():
     """The family's settings, read afresh, so that a word changed in family.json shows when the page is reloaded."""
-    with open(FAMILY_FILE, encoding="utf-8") as handle: return json.load(handle)
+    with open(FAMILY_FILE, encoding="utf-8") as handle: settings = json.load(handle)
+    for key in ("trait_link", "gene_link", "expression_link"):                          # an address that the page makes into a link must be a web address (code review, 2 January 2027)
+        if key in settings and not str(settings[key]).lower().startswith(("https://", "http://")): settings[key] = ""
+    for entry in list(settings.get("founders", [])) + list(settings.get("other_haplotypes", [])):   # and a color must be a color
+        if isinstance(entry, dict) and "color" in entry and not re.match(r"#[0-9A-Fa-f]{3,8}\Z", str(entry["color"])): entry["color"] = "#999999"
+    return settings
 
 
 FAMILY = readFamily()                                                                    # read once for what must not change while the program runs: the database, the port, the letters, the columns
@@ -205,6 +211,14 @@ def basePair(text, short=False):
     return int(round(value * 1e6))
 
 
+def linesOf(text):
+    """The lines of a table's text. Only a line feed or a carriage return ends a line: Python's splitlines() also cuts at seven other
+    characters (a form feed, a vertical tab, the line separator U+2028 that text copied from the web or a PDF can hold), which broke a
+    row in two (code review, 2 January 2027)."""
+    lines = re.split(r"\r\n|\r|\n", text)
+    return lines[:-1] if lines and lines[-1] == "" else lines
+
+
 def isNote(line):
     """A line of loci.tsv or traits.tsv that is empty or a note. A spreadsheet that saves the file wraps a note that holds a quotation
     mark in quotation marks of its own, so a note may begin with "# as well as with #. (The files used to tell people, in
@@ -281,6 +295,39 @@ def geneNames():
     return GENE_NAMES
 
 
+CIS_EFFECTS = {}                                                                        # symbol -> the gene's peak cis score, read once from the family's cis_eqtl.tsv
+CIS_FIELDS = ("score", "difference", "higher", "strains", "tissue", "dataset", "record", "score_allowing_for_groups", "records", "records_with_cis_peak")
+
+
+def plainNumber(text):
+    """A number of a table the program made itself, or None."""
+    try: value = float(text)
+    except (TypeError, ValueError): return None
+    return value if math.isfinite(value) else None
+
+
+def cisEffects():
+    """How much each gene's own expression differs between the two haplotypes at the gene, by symbol: the family's cis_eqtl.tsv, where it
+    has one. Page 0.57. Rob Williams, 2 January 2027: "We do need to list all protein coding genes in our table is some way and perhaps
+    we can give them peak cis-eQTL scores in any BXD tissue. It really does not matter of the cis effect is an artifact of hybridization due
+    to a SNP or indel or the real deal. If, in addition, the cis additive effect has a D high allele we can assume it is likely to be real."
+    A cis effect marks a variant at the gene that the list of sequence differences may not hold: a large one, or one the short reads missed."""
+    path = os.path.join(FAMILY_FOLDER, "cis_eqtl.tsv")
+    if not CIS_EFFECTS and os.path.exists(path):
+        header = None
+        with open(path, encoding="utf-8-sig", errors="replace") as lines:
+            for line in lines:
+                if isNote(line): continue
+                cells = [cell.strip() for cell in line.rstrip("\r\n").split("\t")]
+                if header is None: header = [cell.lower() for cell in cells]; continue
+                row = dict(zip(header, cells))
+                if not row.get("symbol"): continue
+                kept = {field: row.get(field, "") for field in CIS_FIELDS}
+                for field in ("score", "difference", "strains", "score_allowing_for_groups", "records", "records_with_cis_peak"): kept[field] = plainNumber(kept[field])
+                CIS_EFFECTS[row["symbol"]] = kept
+    return CIS_EFFECTS
+
+
 def strainKey(name):
     """A strain's name as it is compared: HXB1, hxb-1, HXB1/Ipcv and BXH02 are all one strain."""
     key = name.split("/")[0].upper().replace("-", "").replace("_", "").replace(" ", "")
@@ -295,7 +342,7 @@ def readTraits(db):
     strains = {strainKey(row[0]): row[0] for row in db.execute("SELECT name FROM strain WHERE kind <> 'parent'")}
     others = {strainKey(row[0]) for row in db.execute("SELECT name FROM strain WHERE kind = 'parent'")} | {strainKey(name) for name in FAMILY.get("not_strains", [])}
     traits, problems, unknown, columns = [], [], [], None                              # columns: for each cell after the first, the trait it belongs to and which of its fields
-    try: content = open(TRAITS_FILE, encoding="utf-8-sig", errors="replace").read().splitlines()
+    try: content = linesOf(open(TRAITS_FILE, encoding="utf-8-sig", errors="replace").read())
     except OSError as error: return [], ["traits.tsv could not be opened (%s). If it is open in a spreadsheet, close it there and reload the page." % error]
     if any("\ufffd" in line for line in content): problems.append("traits.tsv is not saved as UTF-8: some letters could not be read and show as \ufffd. Save it as tab-delimited text in UTF-8.")
     if True:
@@ -345,7 +392,7 @@ def readLoci(db):
         return loci, []
     loci, problems, header = [], [], None
     lengths = dict(db.execute("SELECT name, length FROM chromosome"))
-    try: content = open(LOCI_FILE, encoding="utf-8-sig", errors="replace").read().splitlines()
+    try: content = linesOf(open(LOCI_FILE, encoding="utf-8-sig", errors="replace").read())
     except OSError as error: return [], ["loci.tsv could not be opened (%s). If it is open in a spreadsheet, close it there and reload the page." % error]
     if any("\ufffd" in line for line in content): problems.append("loci.tsv is not saved as UTF-8: some letters could not be read and show as \ufffd. Save it as tab-delimited text in UTF-8.")
     named = {}                                                                         # the names seen, with the line of each: the page finds a locus by its name
@@ -435,6 +482,15 @@ QC_PATTERNS, QC_KEPT = [], {}                                                   
 def qcPatterns(db):
     """Every pattern of the genome with the strains that carry each founder's haplotype in it (the two founders of family.json)."""
     if QC_PATTERNS: return QC_PATTERNS
+    with PATTERNS_LOCK:                                                                # two first requests at once must not both fill the list (code review, 2 January 2027)
+        if QC_PATTERNS: return QC_PATTERNS
+        return fillPatterns(db)
+
+
+PATTERNS_LOCK, WRITE_LOCK = threading.Lock(), threading.Lock()                           # one at a time: filling the kept patterns; changing the set or writing its tables
+
+
+def fillPatterns(db):
     first, second = FIRST, SECOND
     found = {}
     for pattern, chromosome, first_bp, last_bp in db.execute("SELECT pattern, chromosome, first_bp, last_bp FROM pattern ORDER BY pattern"):
@@ -636,6 +692,7 @@ def status():
         info = dict(connectTraits().execute("SELECT key, value FROM build_info"))
         answer["traits_at_places"] = {"database": os.path.basename(TRAITS_PATH), "records": int(info.get("records", 0)), "built": info.get("built", ""), "floor": HERE_FLOOR}
     answer["page_version"] = PAGE_VERSION
+    answer["cis_genes"] = len(cisEffects())                                            # page 0.57: how many genes of the family have a peak cis score (cis_eqtl.tsv)
     answer["can_import"] = canImport()                                                 # page 0.43: whether the box Add loci can read a record from GeneNetwork, and whether the set's tables can be written
     answer["set_writable"] = os.path.exists(LOCI_FILE) and os.access(LOCI_FILE, os.W_OK) and os.access(SET_FOLDER, os.W_OK)
     answer["haplotypes"] = [{"letter": founder["letter"], "parent": founder["name"], "color": founder["color"]} for founder in answer["founders"]] + [
@@ -702,6 +759,8 @@ def region(query, every=False):
     answer["genes"] = [list(row) for row in db.execute("SELECT symbol, start, end, strand, coding FROM gene WHERE chromosome = ? AND end >= ? AND start <= ? ORDER BY start", (chromosome, start, end))]
     known = geneNames()                                                                # page 0.50: the full name and other names of each gene of the stretch, where the family has gene_names.tsv
     answer["gene_names"] = {gene[0]: known[gene[0]] for gene in answer["genes"] if gene[0] in known}
+    tested = cisEffects()                                                               # page 0.57: the peak cis score of each gene of the stretch, where the family has cis_eqtl.tsv
+    answer["gene_cis"] = {gene[0]: tested[gene[0]] for gene in answer["genes"] if gene[0] in tested}
     if has(db, "hotspot"):                                                             # page 0.21, optional table: the places where meiotic breaks are made (start, end, strength, share of hotspots that are weaker)
         answer["hotspots"] = [list(row) for row in db.execute("SELECT start_bp, end_bp, strength, stronger_than FROM hotspot WHERE chromosome = ? AND end_bp >= ? AND start_bp <= ? ORDER BY start_bp", (chromosome, start, end))]
     if len(answer["genes"]) <= MOST_GENES_COUNTED:                                     # page 0.19: each gene with the number of differences between the founders inside it (priors that the strains do not confirm are not counted), for the color of its bar
@@ -743,7 +802,7 @@ def region(query, every=False):
     return answer
 
 
-PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.1"
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.2"
 PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
 
 
@@ -797,7 +856,7 @@ def locusPacket(query):
         "check_of_the_trait": qcOfLocus({"locus": [name]}) if trait else None,
         "scan": {"what": "One row a strain distribution pattern of the stretch, in order: every strain's haplotype letter there, and the trait's LOD (strain means, the first founder's strains against the second's, no correction for kinship).", "first": FIRST, "second": SECOND, "patterns": scan},
         "haplotype_segments": {"columns": ["strain", "haplotype", "start_bp", "end_bp", "previous_end_bp", "next_start_bp", "calls"], "what": "A crossover of a strain lies between end_bp of one of its segments and next_start_bp.", "rows": stretch["segments"]},
-        "gene_names": stretch.get("gene_names", {}), "gene_sure_differences": {gene[0]: gene[6] for gene in stretch["genes"] if len(gene) > 6},   # packet 1.1: what each gene is called, and the sure differences inside it
+        "gene_names": stretch.get("gene_names", {}), "gene_cis": stretch.get("gene_cis", {}), "gene_sure_differences": {gene[0]: gene[6] for gene in stretch["genes"] if len(gene) > 6},   # packet 1.1: what each gene is called, and the sure differences inside it
         "genes": {"columns": ["symbol", "start", "end", "strand", "coding", "differences_inside", "zone"], "rows": [gene[:6] + [zone(gene[1], gene[2])] if len(gene) >= 6 else gene[:5] + [None, zone(gene[1], gene[2])] for gene in stretch["genes"]]},
         "variants": {"columns": stretch["variant_columns"] + ["zone"], "complete": len(stretch["variants"]) < PACKET_MOST_ROWS, "rows": [row + [zone(row[1], row[1])] for row in stretch["variants"]]},
         "large_variants": {"columns": stretch["large_columns"], "rows": stretch["structural_variants"]} if stretch["structural_variants"] else None,
@@ -822,7 +881,7 @@ def locusPacket(query):
 # with the user's own token, which this program does not hold.
 GN_LINK = str(FAMILY.get("trait_link", ""))                                             # the address of a trait's public page, with {record} where the record's number goes
 GN_HOST = "https://genenetwork.org/"                                                    # the one place this program ever reads from
-GN_NAME = re.compile(r"^[A-Za-z0-9._-]{1,60}$")
+GN_NAME = re.compile(r"[A-Za-z0-9._-]{1,60}\Z")                                        # \Z, not $: $ also matches before a last line feed (code review, 2 January 2027)
 GN_CLIENT = "LGVB (Locus and Genome Variant Browser; a local program that reads one trait page)"
 GN_MOST = 20_000_000                                                                    # bytes of a page that are read
 GN_KEPT = {}                                                                            # the records read in this run, by number: what "Add to this set" adds
@@ -847,7 +906,9 @@ def gnRecord(db, typed):
     address = GN_LINK.replace("{record}", urllib.parse.quote(record))
     try:
         reply = urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": GN_CLIENT}), timeout=40)
+        if not reply.geturl().startswith(GN_HOST): raise ValueError("GeneNetwork sent the request for record %s on to another address, which this program does not read." % record)
         text = reply.read(GN_MOST).decode("utf-8", errors="replace")
+    except ValueError: raise
     except urllib.error.HTTPError as problem:                                           # GeneNetwork answered, and has no page for this record
         raise ValueError("GeneNetwork has no public page for record %s (it answered with error %d). Check the record's number." % (record, problem.code))
     except Exception as problem:
@@ -947,7 +1008,7 @@ def tableLines(path, first_lines):
     with open(path, "rb") as table: raw = table.read()
     try: text = raw.decode("utf-8-sig")
     except UnicodeDecodeError: raise ValueError("%s is not saved as UTF-8, so the program will not write into it. Save it as tab-delimited text in UTF-8." % os.path.basename(path))
-    return text.splitlines(), raw.startswith(b"\xef\xbb\xbf"), "\r\n" if "\r\n" in text else "\n"
+    return linesOf(text), raw.startswith(b"\xef\xbb\xbf"), "\r\n" if "\r\n" in text else "\n"
 
 
 def writeTable(path, lines, mark, ending):
@@ -1002,6 +1063,9 @@ def addImported(payload):
     name = tidy(payload.get("name", ""))[:120]
     by = re.sub(r"[^A-Za-z0-9 .-]", "", str(payload.get("by", "")))[:12].strip()          # page 0.48: the initials kept by the page, so that an added locus says who added it and when
     if not name: return {"error": "Give the locus a name."}
+    if name[0] in "#\"'": return {"error": "A locus's name cannot begin with # or a quotation mark: such a line of loci.tsv is read as a note, or without its marks."}
+    if payload.get("set") is not None and str(payload.get("set")) != setName():
+        return {"error": "This page shows another set than the one now in use (it was changed in another tab). Reload the page, then add the locus."}
     if not os.path.exists(LOCI_FILE): return {"error": "This set has no loci.tsv to add a line to."}
     db = connect()
     try:
@@ -1018,8 +1082,10 @@ def addImported(payload):
     except ValueError as problem: return {"error": str(problem)}
     header = next((cellsOf(line) for line in loci_lines if not isNote(line)), None)
     if not header or "name" not in [cell.lower() for cell in header]: return {"error": "The first row of loci.tsv does not name its columns, so the program cannot tell where to write."}
+    if "trait" not in [cell.lower() for cell in header]: return {"error": "loci.tsv has no column named trait, so the new locus could not say which trait is its own. Add the word trait as a column to its first row, then add the locus."}
     row = {"name": name, "chromosome": chromosome, "start": str(start), "end": str(end), "peak": str(peak), "what": tidy(trait["what"]), "source": trait["source"] + "; added %s" % datetime.datetime.now().strftime("%d%b%Y") + (" by %s" % by if by else ""), "group": IMPORT_GROUP, "trait": trait["name"]}
     with_trait = withTrait(trait_lines, trait)
+    wrote_traits, stamp = False, ""
     try:
         history = os.path.join(SET_FOLDER, "history"); os.makedirs(history, exist_ok=True)
         stamp, again = datetime.datetime.now().strftime("%Y%m%d_%H%M%S"), 1
@@ -1027,9 +1093,21 @@ def addImported(payload):
             again += 1; stamp = stamp.split("-")[0] + "-%d" % again
         for path in (LOCI_FILE, TRAITS_FILE):                                            # the tables as they were, before anything is written
             if os.path.exists(path): shutil.copy2(path, os.path.join(history, "%s_before_%s.tsv" % (os.path.basename(path)[:-4], stamp)))
-        if with_trait is not None: writeTable(TRAITS_FILE, with_trait, trait_mark, trait_ending)
+        if with_trait is not None: writeTable(TRAITS_FILE, with_trait, trait_mark, trait_ending); wrote_traits = True
         writeTable(LOCI_FILE, loci_lines + ["\t".join(row.get(cell.lower(), "") for cell in header)], loci_mark, loci_ending)
-    except OSError as problem: return {"error": "The set's tables could not be written (%s). If one is open in a spreadsheet, close it there and try again." % problem}
+    except OSError as problem:                                                          # nothing is left half done (code review, 2 January 2027)
+        for path in (LOCI_FILE, TRAITS_FILE):
+            try: os.remove(path + ".writing")
+            except OSError: pass
+        state = ""
+        if wrote_traits:                                                                # traits.tsv was written and loci.tsv was not: put traits.tsv back as it was
+            before = os.path.join(SET_FOLDER, "history", "traits_before_%s.tsv" % stamp)
+            try:
+                if os.path.exists(before): shutil.copy2(before, TRAITS_FILE)
+                else: os.remove(TRAITS_FILE)
+                state = " traits.tsv was put back as it was."
+            except OSError: state = " traits.tsv now holds the trait's columns, but loci.tsv does not hold the locus. Try again: the columns will be left as they are."
+        return {"error": "The set's tables could not be written (%s). If one is open in a spreadsheet, close it there and try again.%s" % (problem, state)}
     return {"added": name, "trait": trait["name"], "columns_added": with_trait is not None, "history": "history/*_before_%s.tsv" % stamp}
 
 
@@ -1048,6 +1126,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not ownName(self.headers.get("Host")): self.send_error(403, "This program answers only to this computer's own names."); return
         parts = urllib.parse.urlparse(self.path)
         query = urllib.parse.parse_qs(parts.query)
+        # A page of another site may not make this program work or read a record (code review, 2 January 2027). A browser says where a request comes from in
+        # Sec-Fetch-Site. A person who follows a link to one of the set's files from elsewhere is let through (mode navigate); nothing else from another site is.
+        if parts.path.startswith(("/api/", "/set/")) and self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site") and (self.headers.get("Sec-Fetch-Mode") != "navigate" or parts.path.startswith("/api/")):
+            self.send_error(403, "This program takes such requests only from its own page."); return
         try:
             if parts.path in ("/", "/index.html"):
                 with open(os.path.join(HERE, "index.html"), "rb") as page: body, kind = page.read(), "text/html; charset=utf-8"
@@ -1073,7 +1155,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             else: self.send_error(404); return
         except Exception as error:                                                     # the page shows the message; the program goes on
             body, kind = json.dumps({"error": "The program met a problem: %s" % error}).encode(), "application/json"
-        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()
+        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Frame-Options", "DENY"); self.end_headers()                 # the page is not to be shown inside another site's page
         self.wfile.write(body)
 
     def do_POST(self):                                                                 # values pasted into the page, to be checked: nothing is kept
@@ -1090,8 +1173,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if asked_for == "/api/use_set":                                            # the page asks for another of the family's sets; nothing is written
                 index = int(posted.get("index", -1))
                 if not 0 <= index < len(SET_FOLDERS): body = json.dumps({"error": "There is no such set."}).encode()
-                else: useSet(index); body = sendable({"set": setFacts()})
-            elif asked_for == "/api/add_locus": body = sendable(addImported(posted))   # one line into loci.tsv and the trait's columns into traits.tsv, with copies kept
+                else:
+                    with WRITE_LOCK: useSet(index); body = sendable({"set": setFacts()})
+            elif asked_for == "/api/add_locus":
+                with WRITE_LOCK: body = sendable(addImported(posted))   # one line into loci.tsv and the trait's columns into traits.tsv, with copies kept
             else: body = sendable(qcOfPosted(posted))
         except Exception as error: body = json.dumps({"error": "The program met a problem: %s" % error}).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "no-store"); self.end_headers()

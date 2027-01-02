@@ -255,7 +255,7 @@ def genomeThresholds(patterns, names, values, observed):
             if lod > top: top = lod
         maxima.append(top)
     maxima.sort()
-    reach = lambda share: maxima[min(len(maxima) - 1, int(math.ceil((1 - share) * len(maxima))) - 1)]
+    reach = lambda share: maxima[min(len(maxima) - 1, int(math.ceil((1 - share) * (len(maxima) + 1))) - 1)]   # with + 1, a LOD at the threshold has a genome-wide P at or under the share (code review, 2 January 2027)
     return {"p05": reach(0.05), "p10": reach(0.10), "p63": reach(0.63), "genome_p": (1 + sum(1 for top in maxima if top >= observed)) / (1 + len(maxima)) if observed is not None else None,
             "permutations": deals, "seed": SEED, "patterns_tested": len(whole_list) + len(partial_list)}
 
@@ -281,7 +281,7 @@ def perfectFit(result, patterns, scan, at, score, thresholds, test, letters, val
     say("The fit is perfect from %.2f to %.2f Mb on Chr %s (%d pattern%s). The crossovers of the strains with a value set these limits." % (own["first_bp"] / 1e6, own["last_bp"] / 1e6, own["chromosome"], own["patterns"], "" if own["patterns"] == 1 else "s"))
     if others: flag("The fit is also perfect at %d other place%s: %s. These strains cannot tell the places apart." % (len(others), "" if len(others) == 1 else "s", "; ".join("Chr %s %.2f to %.2f Mb" % (run["chromosome"], run["first_bp"] / 1e6, run["last_bp"] / 1e6) for run in others[:6])))
     else: say("No other place in the genome has a perfect fit.")
-    ways = math.comb(score["n"], score["n_first"])
+    ways = math.factorial(score["n"]) // (math.factorial(score["n_first"]) * math.factorial(score["n"] - score["n_first"]))   # math.comb needs Python 3.8; this runs on 3.7 too
     say("The chance of a perfect fit at one chosen place is 1 in %s (the number of ways to choose %d strains of %d)." % (format(ways, ","), score["n_first"], score["n"]))
     if thresholds and test != "cis":
         with_one = round(thresholds["genome_p"] * (1 + thresholds["permutations"])) - 1
@@ -315,7 +315,8 @@ def withinGroups(names, values, first, second, groups):
         inside = [total + piece for total, piece in zip(inside, part)]
         low, high = [y for y, x in members if x == 0.0], [y for y, x in members if x == 1.0]
         parts.append({"name": group, "n_first": len(low), "n_second": len(high), "difference": sum(high) / len(high) - sum(low) / len(low) if low and high else None})
-    if whole[0] <= 0 or whole[1] <= 0 or inside[0] <= 0 or inside[1] <= 0: return None
+    if whole[0] <= 0 or whole[1] <= 0 or inside[0] <= 0: return None
+    if inside[1] <= 0: return {"confounded": True, "n": n, "groups": parts}         # every group carries one haplotype only: haplotype and group cannot be told apart (code review, 2 January 2027)
     lod = lambda triple: -n / 2 * math.log10(1 - min(triple[2] ** 2 / (triple[0] * triple[1]), 1 - 1e-12))
     signs = {difference > 0 for difference in (part["difference"] for part in parts) if difference}
     return {"n": n, "r2": min(inside[2] ** 2 / (inside[0] * inside[1]), 1 - 1e-12), "lod": lod(inside), "lod_without": lod(whole), "groups": parts, "same_direction": len(signs) <= 1}
@@ -357,8 +358,11 @@ def check(patterns, trait, at, test="genome", letters=("B", "H"), groups=None):
     # So the test is run for every locus: does the haplotype's effect hold inside the groups? groups: (what the groups are called, {strain: its group}).
     if groups and groups[1]:
         inside = withinGroups(names, values, here["first"], here["second"], groups[1])
-        if inside:
-            holds = passes(inside)
+        if inside and inside.get("confounded"):
+            result["groups_test"] = dict(inside, called=groups[0], passes=False)
+            flag("In every group of the family (%s) the strains with a value carry one haplotype only at this locus, so an effect of the haplotype cannot be told from an effect of %s with this trait." % (groups[0], groups[0]))
+        elif inside:
+            holds = passes(dict(inside, n=inside["n"] - len(inside["groups"]) + 1))      # the model has one mean a group, so its test has n - groups - 1 degrees of freedom
             result["groups_test"] = dict(inside, called=groups[0], passes=holds)
             say("Inside the groups of the family (%s): allowing for the group of each strain, the LOD is %.1f (%.1f without), from %d strains in %d groups. %s" % (groups[0], inside["lod"], inside["lod_without"], inside["n"], len(inside["groups"]),
                 "The difference between the haplotypes has the same direction in every group." if inside["same_direction"] else "The difference between the haplotypes does not have the same direction in every group."))

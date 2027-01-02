@@ -728,10 +728,29 @@ function phraseWith(names, word) {                                              
     return !/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after); });
   return found[0] || "";
 }
+// Page 0.57. Rob Williams, 2 January 2027: "We do need to list all protein coding genes in our table is some way and perhaps we can give them peak cis-eQTL scores
+// in any BXD tissue. It really does not matter of the cis effect is an artifact of hybridization due to a SNP or indel or the real deal. If, in addition, the cis
+// additive effect has a D high allele we can assume it is likely to be real." And: "This, by the way, is how I found both the Comt and the Gabra2 effects".
+// A gene whose own expression differs between the haplotypes at the gene has a variant nearby, listed or not: the column is a way to find variants that the
+// list of sequence differences does not hold. The scores come from the family's cis_eqtl.tsv.
+const CIS_TITLE = "How much the gene's own expression differs between the two haplotypes at the gene: the strongest difference among the expression records tested, as the minus log10 of its P (one test at the gene; 2 or more counts as a difference). Click a score for the record.";
+const CIS_FOOT = "Own expression by haplotype: a gene whose expression differs between the haplotypes at the gene has a variant nearby that acts on it or on its measurement, whether or not that variant is in the list of differences. Where the second founder's haplotype is higher, a probe that sits on a variant cannot be the reason. A score under 2 is no evidence against a variant.";
+function cisHolds(symbol) { const one = (view.gene_cis || {})[symbol]; return one && one.score !== null && one.score >= 2 ? (one.higher || "?") : ""; }
+function cisCell(symbol) {
+  const one = (view.gene_cis || {})[symbol]; if (!one) return "";
+  if (one.score === null || one.score === undefined) return '<span class="by">no record tested</span>';
+  const holds = one.score >= 2, where = [one.tissue, one.strains ? one.strains + " strains" : ""].filter(Boolean).join(", ");
+  const link = meta.expression_link && one.record && one.dataset ? meta.expression_link.replace("{record}", encodeURIComponent(one.record)).replace("{dataset}", encodeURIComponent(one.dataset)) : "";
+  const score = (holds ? "<b>" : "") + one.score.toFixed(1) + (holds ? "</b>" : "");
+  const words = holds ? (one.higher ? ", <i>" + escapeHtml(one.higher) + "</i> higher" + (one.difference !== null ? " by " + Math.abs(one.difference).toFixed(2) : "") : "") : ", no difference";
+  const beside = one.score_allowing_for_groups !== null && one.score_allowing_for_groups !== undefined && meta.strain_groups ? "; " + one.score_allowing_for_groups.toFixed(1) + " allowing for " + escapeHtml(meta.strain_groups.name || "group") : "";
+  const title = (one.records ? one.records + " expression records listed for this gene" + (one.records_with_cis_peak !== null ? ", " + one.records_with_cis_peak + " with a stored peak at the gene" : "") + ". " : "") + (one.dataset ? "Record " + one.record + " of " + one.dataset + "." : "");
+  return '<span title="' + escapeHtml(title) + '">' + (link ? '<a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + score + "</a>" : score) + words + (where || beside ? ' <span class="by">' + escapeHtml(where) + beside + "</span>" : "") + "</span>";
+}
 function geneListHtml(fromBp, toBp, ofLocus) {                                                     // the bar with every gene of the locus (or of the stretch in view)
   if (!view || !view.genes) return "";
   const genes = view.genes.filter(gene => gene[2] >= fromBp && gene[1] <= toBp && !modelHidden(gene[0])); if (!genes.length) return "";
-  const names = view.gene_names || {}, words = traitWords(ownTrait()), counted = genes.some(gene => gene.length > 6);
+  const names = view.gene_names || {}, words = traitWords(ownTrait()), counted = genes.some(gene => gene.length > 6), withCis = meta.cis_genes > 0;
   const rated = {}; rows.forEach(row => { if (row.large || !row.gene || !RATED[row.impact] || !confident(row)) return; const held = rated[row.gene] || (rated[row.gene] = {}); held[row.impact] = (held[row.impact] || 0) + 1; });
   const patterns = view.patterns || [], gaps = [];
   for (let at = 0; at + 1 < patterns.length; at++) if (patterns[at + 1][2] - patterns[at][3] >= 50000) gaps.push([patterns[at][3], patterns[at + 1][2]]);
@@ -744,14 +763,16 @@ function geneListHtml(fromBp, toBp, ofLocus) {                                  
     return { symbol: gene[0], hit: hit, none: sure === 0, coding: !!gene[4],
       html: '<tr class="' + (gene[4] ? "" : "nocoding") + (hit ? " hit" : "") + '"><td>' + geneLink(gene[0]) + '</td><td class="wide" title="' + escapeHtml(own[1]) + '">' + escapeHtml(own[0]) +
         (own[1] ? ' <span class="by">' + escapeHtml(own[1].length > 120 ? own[1].slice(0, 120) + " ..." : own[1]) + "</span>" : "") + "</td><td>" + (gene[1] / 1e6).toFixed(3) + "</td><td>" + (gene[2] / 1e6).toFixed(3) + "</td><td>" + sizeText(gene[2] - gene[1] + 1) +
-        "</td><td>" + (sure === null ? (all === null ? "" : number(all)) : number(sure) + " / " + number(all)) + "</td><td>" + changes + '</td><td class="wide">' + notes.join(". ") + "</td></tr>" }; });
+        "</td><td>" + (sure === null ? (all === null ? "" : number(all)) : number(sure) + " / " + number(all)) + "</td><td>" + changes + "</td>" + (withCis ? "<td>" + cisCell(gene[0]) + "</td>" : "") + '<td class="wide">' + notes.join(". ") + "</td></tr>", cis: cisHolds(gene[0]) }; });
   const coding = lines.filter(line => line.coding), hits = lines.filter(line => line.hit), none = coding.filter(line => line.none), others = lines.length - coding.length;
+  const withEffect = coding.filter(line => line.cis), second = coding.filter(line => line.cis === LETTER[1]);
   return "<details><summary><b>Genes in this " + (ofLocus ? "locus" : "stretch") + "</b> " + coding.length + " with coding sequence" + (counted ? "; " + none.length + " of them with no sure difference between the founders inside" : "") +
+    (withCis && withEffect.length ? "; " + withEffect.length + " with a difference in their own expression between the haplotypes" + (second.length ? " (<i>" + escapeHtml(LETTER[1]) + "</i> higher in " + second.length + ")" : "") : "") +
     (hits.length ? '. <b class="hit">' + (hits.length === 1 ? "1 gene is" : hits.length + " genes are") + " named for the trait (" + escapeHtml(words.join(", ")) + "): " + hits.map(line => escapeHtml(line.symbol)).join(", ") + "</b>" : "") + "</summary>" +
-    '<div class="scroll"><table class="codingOnly"><tr><th>Gene</th><th>Name, and other names</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Differences inside<br><span class="unit">sure / all</span></th><th>Sure coding changes</th><th>Note</th></tr>' +
+    '<div class="scroll"><table class="codingOnly"><tr><th>Gene</th><th>Name, and other names</th><th>From, Mb</th><th>To, Mb</th><th>Length</th><th>Differences inside<br><span class="unit">sure / all</span></th><th>Sure coding changes</th>' + (withCis ? '<th title="' + escapeHtml(CIS_TITLE) + '">Own expression by haplotype<br><span class="unit">peak \u2212log P; higher</span></th>' : "") + '<th>Note</th></tr>' +
     lines.map(line => line.html).join("") + "</table></div>" +
     '<div class="by">' + (others ? '<label><input type="checkbox" id="geneListAll"> Also list the ' + others + (others === 1 ? " gene" : " genes") + " with no coding sequence</label>. " : "") +
-    "Every gene of the " + (ofLocus ? "locus" : "stretch") + " is here, along the chromosome, whether or not the founders differ inside it. A gene with no difference listed is not excluded as a candidate: short reads miss large variants, and a variant outside a gene can change how much of it is made. " +
+    (withCis ? escapeHtml(CIS_FOOT) + " " : "") + "Every gene of the " + (ofLocus ? "locus" : "stretch") + " is here, along the chromosome, whether or not the founders differ inside it. A gene with no difference listed is not excluded as a candidate: short reads miss large variants, and a variant outside a gene can change how much of it is made. " +
     (Object.keys(names).length ? "Names are NCBI Gene's. " + (words.length ? "A gene is marked as named for the trait when one of its names holds the word " + escapeHtml(words.join(" or ")) + " (the trait's row keywords in traits.tsv sets the words). A gene that does what the trait measures is the first candidate to look at." : "") : "This family has no table of gene names (gene_names.tsv), so genes are listed by symbol alone.") +
     "</div></details>";
 }
@@ -769,6 +790,7 @@ function showGroupsTest() {                                                     
   const mine = groupsTest && locus && groupsTest.locus === locus.name ? groupsTest.test : null;
   Array.prototype.forEach.call($("cautionLine").querySelectorAll('.caution[data-test="strain_groups"]'), box => { const result = box.querySelector(".cautionResult"), text = box.querySelector(".cautionText");
     if (!mine) { result.innerHTML = ""; return; }
+    if (mine.confounded) { result.innerHTML = '<b class="look">The test cannot be run for this trait:</b> in every ' + escapeHtml(mine.called) + " the strains with a value carry one haplotype only here, so the two cannot be told apart."; return; }   // page 0.57 (code review)
     const numbers = " LOD " + mine.lod.toFixed(1) + " allowing for the " + escapeHtml(mine.called) + " of each strain, " + mine.lod_without.toFixed(1) + " without" + (mine.same_direction ? "; the difference has the same direction in every group." : "; the direction of the difference is not the same in every group.");
     if (mine.passes) { if (box.dataset.short) text.textContent = box.dataset.short; result.innerHTML = '<b class="sound">Test run and no issues for this trait.</b>' + numbers; }
     else result.innerHTML = '<b class="look">Test run: the locus does not hold inside the groups.</b>' + numbers; });
@@ -1925,7 +1947,7 @@ function bindGn() {                                                             
     const button = event.target.closest("button[data-add]"); if (!button || !now) return;
     const peak = now.peaks[Number(button.dataset.add)], name = $("gnFound").querySelector('input[data-peak="' + button.dataset.add + '"]').value.trim();
     button.disabled = true;
-    let answer; try { answer = await (await fetch("/api/add_locus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: now.record, name: name, chromosome: peak.chromosome, start: peak.start, end: peak.end, peak: peak.peak, by: kept("initials") || "" }) })).json(); }
+    let answer; try { answer = await (await fetch("/api/add_locus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: now.record, name: name, chromosome: peak.chromosome, start: peak.start, end: peak.end, peak: peak.peak, by: kept("initials") || "", set: meta.qtl_set }) })).json(); }
     catch (error) { answer = { error: "The program did not answer." }; }
     if (answer.error) { $("gnSays").textContent = answer.error; button.disabled = false; return; }
     keep("goTo", answer.added); location.reload();                                                // the page loads again with the new locus in view
@@ -2026,7 +2048,7 @@ function extendPick(event) {                                                    
   setPicks(sweep.from, +line.dataset.i, sweep.on, sweep.base); paintPicks();
 }
 function fileStem() { return (meta.file_stem || "LGVB") + "_" + (locus.region ? (shownGene ? shownGene.symbol : "region") : displayName(locus.name).replace(/[^A-Za-z0-9]+/g, "_")) + "_chr" + view.chromosome + "_" + $("from").value + "_" + $("to").value + "Mb"; }
-function forSheet(text) { return String(text === null || text === undefined ? "" : text).replace(/^\+/, "ins ").replace(/^\u2212/, "del ").replace(/^([=@])/, "'$1"); }   // a spreadsheet reads a cell that begins with + or = as a formula: inserted bases are written "ins CGT", lost bases "del CG"
+function forSheet(text) { return String(text === null || text === undefined ? "" : text).replace(/^\+/, "ins ").replace(/^\u2212/, "del ").replace(/^([=@])/, "'$1").replace(/^-(?![0-9.]+(e[-+]?[0-9]+)?$)/i, "'-"); }   // a spreadsheet reads a cell that begins with + or = as a formula: inserted bases are written "ins CGT", lost bases "del CG"
 function save(lines, name, kind) { const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n") + "\n"], { type: kind })); link.download = name; document.body.appendChild(link); link.click(); link.remove(); }
 function exportCsv() {                                                                             // the picked rows if there are any, else every row listed, with the columns shown
   const columns = visibleColumns(), quote = text => '"' + String(text).replace(/"/g, '""') + '"';
