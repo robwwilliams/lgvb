@@ -128,12 +128,14 @@
   .unsure { background: #fff; color: #8a8f98; font-style: italic; font-weight: normal; }
   tr.dim td:not(.allele) { color: #8a8f98; }
   td.note { min-width: 110px; max-width: 320px; white-space: normal; cursor: text; }
+  .noteText { display: inline-block; min-width: 64px; outline: none; } .noteText:empty::before { content: "add a note"; color: #b9bfc6; } .noteText:focus { outline: 2px solid var(--accent); background: #fff; }
+  .noteBy { color: #8a8f98; font-size: 11px; margin-left: 6px; white-space: nowrap; }
   td.flag { min-width: 130px; max-width: 250px; white-space: normal; }
   td.deleterious { background: #fbe3df; color: #8a1f12; } td.conserved { font-weight: bold; color: #24476b; }
   td.cn { min-width: 220px; max-width: 380px; white-space: normal; font-size: 12px; background: #f6f1ff; }
   td.cn b { color: #5b3a8c; } td.cn .by { color: #6b6f76; }
   td.strand { text-align: center; }
-  td.vid { font-size: 12px; } td.vid.pav { color: #6b6f76; }
+  td.vid { font-size: 12px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; } td.vid.pav { color: #6b6f76; }   /* page 0.48 (Rob): "Variant ID column is too wide to be used. Hover after a more reasonable width might work better." */
   th.pick, td.pick { position: sticky; left: 0; z-index: 2; text-align: right; padding: 3px 4px 3px 2px; white-space: nowrap; user-select: none; -webkit-user-select: none; cursor: pointer; color: #8a8f98; font-size: 11px; font-variant-numeric: tabular-nums; }
   td.pick { background: #fff; border-right: 1px solid #e6e8eb; } th.pick { z-index: 4; cursor: default; } td.pick input, th.pick input { margin: 0 0 0 3px; vertical-align: middle; pointer-events: none; }
   tr.picked td:not(.allele) { background: #ffeb99 !important; } tr.picked td.pick { box-shadow: inset 4px 0 #d9a400; color: #5b4500; }
@@ -215,7 +217,6 @@
   #answer ul.agingList { margin: 4px 0 0; padding-left: 18px; } #answer ul.agingList li { margin: 2px 0; }
   .aging.strong { background: #2e7d32; color: #fff; } .aging.weak { background: #dcedc8; color: #33691e; }
   #bandRowLabel { position: absolute; z-index: 14; pointer-events: none; font: bold 10px Arial; color: #a51c1c; background: #fff; text-align: right; white-space: nowrap; overflow: hidden; }
-  td.note:empty::before { content: "add a note"; color: #b9bfc6; }
   td.note:focus { outline: 2px solid var(--accent); background: #fff; }
   .more { margin: 10px 0 24px; } footer { color: var(--soft); font-size: 12px; margin-top: 18px; margin-bottom: 30px; }
   a { color: var(--accent); }
@@ -297,6 +298,7 @@
       <span class="chooser"><button id="columnsButton" class="quiet">Choose and order columns</button><div class="list" id="columnList" hidden></div></span>
       <label id="unsureLabel">Uncertain calls <select id="unsure"><option value="small">show small variants, in gray</option><option value="all">show all, with large variants that follow no haplotype</option><option value="none">hide all</option></select></label>
       <label><input type="checkbox" id="noted"> Only rows with my notes</label>
+      <label title="Written beside each note you type, with the date. Kept in this browser on this computer, as your notes are.">My initials <input id="initials" maxlength="8" size="5" style="width:70px;display:inline-block"></label>
       <button id="export" class="quiet" title="Save the rows listed as a CSV file. If rows are picked, only the picked rows are saved.">Export to CSV</button>   <!-- page 0.37 (Rob Williams, 1 January 2027): before the box Only picked rows, which "modifies the Export function like a suffix" -->
       <label title="Rows picked in the left-most column: click a box, or drag down the boxes to pick a run of rows; hold Command (Ctrl on Windows) to add to the rows already picked; Shift-click picks every row up to the last one clicked"><input type="checkbox" id="onlyPicked"> Only picked rows</label>
       <span id="pickInfo"></span> <button id="clearPicks" class="quiet" hidden>Clear picks</button>
@@ -824,7 +826,7 @@ function buildRows() {                                                          
   const small = view.variants.map(v => ({ large: false, id: v[c.id], position: v[c.position], end: v[c.position] + Math.max(1, String(v[c.ref]).length) - 1, ref: v[c.ref], alleles: [v[c.allele_1], v[c.allele_2]],
     kind: v[c.kind], tier: v[c.tier], differs: v[c.differs_from_reference] || "", effect: v[c.effect] || "", impact: v[c.impact] || "MODIFIER", gene: v[c.gene] || "", between: v[c.between_genes] || "",
     protein: v[c.protein_change] || "", coding: v[c.coding_change] || "", reads: [v[c.depth_1] || "", v[c.depth_2] || ""], quality: v[c.quality], transcript: v[c.transcript] || "",
-    tid: v[c.temporary_id] || "", prior: v[c.prior_2] || "", verdict: v[c.family_verdict] || "", basis: v[c.basis] || BASIS[0], rests: restsOf(v[c.basis]) }));   // page 0.9: what the row rests on; rests is "" for the parents' calls, "confirmed" or "only" for a prior
+    tid: v[c.temporary_id] || "", rs: v[c.rsid] || "", prior: v[c.prior_2] || "", verdict: v[c.family_verdict] || "", basis: v[c.basis] || BASIS[0], rests: restsOf(v[c.basis]) }));   // page 0.9: what the row rests on; rests is "" for the parents' calls, "confirmed" or "only" for a prior
   const l = {}; view.large_columns.forEach((name, at) => { l[name] = at; });
   const seen = {}, large = [];
   view.structural_variants.forEach(s => {                                                          // each large variant is listed from both of its ends: keep one
@@ -975,13 +977,29 @@ function flags(row) {
   if (row.verdict === "does not follow the haplotypes" || row.verdict === "no strain carries it" || row.verdict === "every strain carries it") said.push(verdictWords(row.verdict) + " (the parents' own samples say they differ)");
   return said.join(". ");
 }
+// Page 0.48 (Rob Williams, 1 January 2027): "I added a note, but do not know how to explicitly save or revise. Add my initials and date as primitive metadata ...
+// Is this a local save or a global save?" A note is kept in this browser, on this computer, as it is typed: a local save. Each note now carries who wrote it and
+// when, shown beside it and written after it in an export ("... RWW (01Jan2027)"), as Rob wrote by hand. A note typed before this version is a bare text.
+function dayStamp() { const today = new Date(); return String(today.getDate()).padStart(2, "0") + today.toLocaleString("en-US", { month: "short" }) + today.getFullYear(); }   // today by this computer's clock: 01Jan2027
+function noteOf(key) { const held = notes[key]; return !held ? null : typeof held === "string" ? { t: held, by: "", on: "" } : held; }
+function noteStamp(note) { return note && note.on ? (note.by ? note.by + " " : "") + "(" + note.on + ")" : ""; }
+function noteText(key) { const note = noteOf(key); return note ? note.t + (noteStamp(note) ? " " + noteStamp(note) : "") : ""; }
+function myInitials(ask) {                                                                         // asked once, at the first note; changed in Selection tools
+  let mine = kept("initials");
+  if (!mine && ask && !kept("initialsAsked")) {
+    mine = (window.prompt("Your initials, to mark your notes with (for example RWW). Notes are kept in this browser on this computer only; they leave it in an export.", "") || "").trim().slice(0, 8);
+    keep("initialsAsked", true); if (mine) { keep("initials", mine); if ($("initials")) $("initials").value = mine; }
+  }
+  return mine || "";
+}
+function placeId(row) { return view.chromosome + ":" + row.position + " " + row.ref + ">" + otherAlleles(row); }   // a variant named by its place and alleles
 function noteKey(row) { return row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
 function strainsText(row) { const at = patternAt(row.position); return at < 0 ? "" : divisionWords(patternGroups[at], false); }
 function cell(row, id) {                                                                           // the text of a cell: what is sorted, exported and, mostly, shown
   if (id === "chr") return view.chromosome;
   if (id === "mb") return (row.position / 1e6).toFixed(6);
   if (id === "position") return row.position;
-  if (id === "vid") return row.large ? row.id : view.chromosome + ":" + row.position + " " + row.ref + ">" + otherAlleles(row);
+  if (id === "vid") return row.large ? row.id : row.rs || placeId(row);                           // page 0.48: the rs ID where the database has one (Rob: "I have lost track of the rs type SNP ids"), else the place and alleles
   if (id === "type") return (row.priorLarge || row.depthRun) ? row.kind + " " + sizeText(row.length) : row.large ? row.kind + (row.end > row.position ? " " + sizeText(row.end - row.position) : "") : row.kind;
   if (id === "ref") return row.ref;
   if (id === "gene") return row.gene;
@@ -996,7 +1014,7 @@ function cell(row, id) {                                                        
   if (id === "reads") return row.large ? "" : row.reads.join("; ");
   if (id === "quality") return row.quality === null || row.quality === undefined ? "" : row.quality;
   if (id === "flags") return flags(row);
-  if (id === "notes") return notes[noteKey(row)] || "";
+  if (id === "notes") return noteText(noteKey(row));
   if (id === "evidence") return row.basis;
   if (id === "tid") return row.tid || "";
   if (id === "index") return row.large ? "" : row.id;
@@ -1165,8 +1183,10 @@ function drawTableNow() {
         if (column.id === "type") return '<td class="type">' + escapeHtml(text) + "</td>";
         if (column.id === "impact") return '<td class="impact ' + escapeHtml(row.impact) + part + '">' + escapeHtml(text) + "</td>";
         if (column.id === "function") return '<td class="' + part.trim() + '">' + escapeHtml(text) + "</td>";
-        if (column.id === "notes") return '<td class="note" contenteditable="true" data-key="' + escapeHtml(noteKey(row)) + '">' + escapeHtml(text) + "</td>";
-        if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '">' + escapeHtml(text) + "</td>";
+        if (column.id === "notes") { const key = noteKey(row), note = noteOf(key);
+          return '<td class="note" data-key="' + escapeHtml(key) + '" title="Click to write or change a note. It is saved as you type, in this browser on this computer only, with your initials and the date.">' +
+            '<span class="noteText" contenteditable="true">' + escapeHtml(note ? note.t : "") + '</span><span class="noteBy">' + escapeHtml(noteStamp(note)) + "</span></td>"; }
+        if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '" title="' + escapeHtml(row.large ? text : (row.rs ? row.rs + ": " : "No rs ID in the database: ") + placeId(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "transcript") return text ? '<td class="' + part.trim() + '"><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
         if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
         if (column.id === "position" || column.id === "index") return '<td class="num">' + (text === "" ? "" : number(text)) + "</td>";
@@ -1760,7 +1780,7 @@ function bindGn() {                                                             
     const button = event.target.closest("button[data-add]"); if (!button || !now) return;
     const peak = now.peaks[Number(button.dataset.add)], name = $("gnFound").querySelector('input[data-peak="' + button.dataset.add + '"]').value.trim();
     button.disabled = true;
-    let answer; try { answer = await (await fetch("/api/add_locus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: now.record, name: name, chromosome: peak.chromosome, start: peak.start, end: peak.end, peak: peak.peak }) })).json(); }
+    let answer; try { answer = await (await fetch("/api/add_locus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ record: now.record, name: name, chromosome: peak.chromosome, start: peak.start, end: peak.end, peak: peak.peak, by: kept("initials") || "" }) })).json(); }
     catch (error) { answer = { error: "The program did not answer." }; }
     if (answer.error) { $("gnSays").textContent = answer.error; button.disabled = false; return; }
     keep("goTo", answer.added); location.reload();                                                // the page loads again with the new locus in view
@@ -1877,7 +1897,7 @@ function exportPicked() {
   const columns = visibleColumns(), clean = text => String(text === null || text === undefined ? "" : text).replace(/[\t\n\r]+/g, " ");
   const lines = [columns.map(column => clean(column.founder !== undefined ? meta.haplotypes[column.founder].parent : column.label.replace("|", " "))).join("\t")];
   mine.forEach(row => { lines.push(columns.map(column => clean(forSheet(cell(row, column.id)))).join("\t")); });
-  const name = fileStem() + "_picked_" + new Date().toISOString().slice(0, 10) + ".txt"; save(lines, name, "text/plain");
+  const name = fileStem() + "_picked_" + dayStamp() + ".txt"; save(lines, name, "text/plain");
   tell("Saved " + number(mine.length) + (mine.length === 1 ? " picked row" : " picked rows") + " to <b>" + escapeHtml(name) + "</b>, in your browser's downloads folder.", true);
 }
 
@@ -2079,12 +2099,17 @@ async function start() {
     descending = sortBy === id ? !descending : false; sortBy = id; limit = PAGE; openAtPeak = true; drawTable(); tableUnderTools();
   });
   $("body").addEventListener("input", event => {                                                   // a note is saved as it is typed
-    if (!event.target.classList || !event.target.classList.contains("note")) return;
-    const text = event.target.textContent.trim(), key = event.target.dataset.key;
-    if (text) notes[key] = text; else delete notes[key];
+    const box = event.target.closest ? event.target.closest(".noteText") : null; if (!box) return;
+    const holder = box.parentNode, key = holder.dataset.key, text = box.textContent.trim();
+    if (text) notes[key] = { t: text, by: myInitials(false), on: dayStamp() }; else delete notes[key];
     keep("notes", notes);
+    holder.querySelector(".noteBy").textContent = text ? noteStamp(notes[key]) + " saved" : "";   // said at once, so that it is seen that nothing more is needed
   });
-  $("body").addEventListener("keydown", event => { if (event.key === "Enter" && event.target.classList.contains("note")) { event.preventDefault(); event.target.blur(); } });
+  $("body").addEventListener("keydown", event => { if (event.key === "Enter" && event.target.classList.contains("noteText")) { event.preventDefault(); event.target.blur(); } });
+  $("body").addEventListener("focusin", event => { if (event.target.classList && event.target.classList.contains("noteText")) myInitials(true); });   // the first note asks for initials, once
+  $("body").addEventListener("click", event => { const holder = event.target.classList && event.target.classList.contains("note") ? event.target : null; if (holder) holder.querySelector(".noteText").focus(); });
+  $("initials").value = kept("initials") || "";
+  $("initials").addEventListener("input", () => { keep("initials", $("initials").value.trim().slice(0, 8)); keep("initialsAsked", true); });
 
   // the top line's links, and the panel they open
   $("sourceLine").addEventListener("click", event => {

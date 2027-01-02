@@ -85,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.47, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.48, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -701,8 +701,9 @@ def region(query, every=False):
     answer["large_prior_columns"] = LARGE_PRIOR_COLUMNS
     confirms = LARGE_PRIOR_COLUMNS.index("verdict")
     answer["priors_in_stretch"] = {"confirmed": by_basis.get(BASIS_CONFIRMED, 0), "only": by_basis.get(BASIS_PRIOR, 0), "large": len(answer["large_priors"]), "large_confirmed": sum(1 for row in answer["large_priors"] if row[confirms] == DEPTH_CONFIRMS)}
-    answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", VARIANT_COLUMNS), where, most), (chromosome, start, end))]
-    answer["variant_columns"], answer["narrowed"] = VARIANT_COLUMNS, narrowed
+    variant_columns = VARIANT_COLUMNS + [name for name in ("rsid",) if name in {row[1] for row in db.execute("PRAGMA table_info(variant)")}]   # page 0.48: the rs ID, where this family's database has the column
+    answer["variants"] = [list(row) for row in db.execute("SELECT %s FROM variant WHERE %s ORDER BY position LIMIT %d" % (asked("variant", variant_columns), where, most), (chromosome, start, end))]
+    answer["variant_columns"], answer["narrowed"] = variant_columns, narrowed
     db.close()
     return answer
 
@@ -963,6 +964,7 @@ def addImported(payload):
     trait = GN_KEPT.get(str(payload.get("record", "")))
     if not trait: return {"error": "Read the record again first (Read and map), then add the locus."}
     name = tidy(payload.get("name", ""))[:120]
+    by = re.sub(r"[^A-Za-z0-9 .-]", "", str(payload.get("by", "")))[:12].strip()          # page 0.48: the initials kept by the page, so that an added locus says who added it and when
     if not name: return {"error": "Give the locus a name."}
     if not os.path.exists(LOCI_FILE): return {"error": "This set has no loci.tsv to add a line to."}
     db = connect()
@@ -980,7 +982,7 @@ def addImported(payload):
     except ValueError as problem: return {"error": str(problem)}
     header = next((cellsOf(line) for line in loci_lines if not isNote(line)), None)
     if not header or "name" not in [cell.lower() for cell in header]: return {"error": "The first row of loci.tsv does not name its columns, so the program cannot tell where to write."}
-    row = {"name": name, "chromosome": chromosome, "start": str(start), "end": str(end), "peak": str(peak), "what": tidy(trait["what"]), "source": trait["source"], "group": IMPORT_GROUP, "trait": trait["name"]}
+    row = {"name": name, "chromosome": chromosome, "start": str(start), "end": str(end), "peak": str(peak), "what": tidy(trait["what"]), "source": trait["source"] + "; added %s" % datetime.datetime.now().strftime("%d%b%Y") + (" by %s" % by if by else ""), "group": IMPORT_GROUP, "trait": trait["name"]}
     with_trait = withTrait(trait_lines, trait)
     try:
         history = os.path.join(SET_FOLDER, "history"); os.makedirs(history, exist_ok=True)
