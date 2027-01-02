@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.10, 2 January 2027 (0.10: a gene's own expression by haplotype, from a family's `cis_eqtl.tsv`; what the program writes and whom it answers, after an independent review; 0.9: every gene of a locus listed with its names, genes named for the trait marked, a family's cautions, the LOD carried across stretches with no marker, rs IDs, notes with initials and date; 0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.11, 2 January 2027 (0.11: stretches of which one haplotype carries more copies, from read depth, page 0.58; 0.10: a gene's own expression by haplotype, from a family's `cis_eqtl.tsv`; what the program writes and whom it answers, after an independent review; 0.9: every gene of a locus listed with its names, genes named for the trait marked, a family's cautions, the LOD carried across stretches with no marker, rs IDs, notes with initials and date; 0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -62,6 +62,7 @@ The program asks every database for the same neutral names. A database built wit
 | `structural_variant` | large variants called in the family | Optional |
 | `large_prior` | large variants of close relatives of a founder | Optional |
 | `depth_deletion`, `depth_deletion_strain` | stretches that one haplotype lacks, from read depth | Optional |
+| `depth_gain`, `depth_gain_strain` | stretches of which one haplotype carries more copies, from read depth (0.11) | Optional |
 | `hotspot` | places where meiotic breaks are made: `chromosome`, `start_bp`, `end_bp`, `strength`, `stronger_than` (the share of hotspots that are weaker) | Optional |
 | `source`, `column_dictionary`, `build_info` | where everything comes from, what every column means, when it was built | Yes |
 
@@ -150,6 +151,17 @@ A family may supply, both optional:
 - **`"expression_link"` in `family.json`**: the address of a record's public page, with `{record}` and `{dataset}`. A score in the table is then a link to its record.
 
 The table *Genes in this locus* then has a column *Own expression by haplotype*, and its heading counts the genes with a difference and those where the second founder's haplotype is higher. `/api/region` sends the rows of the stretch as `gene_cis`, `/api/status` counts the family's rows as `cis_genes`, and the locus packet (1.2) carries `gene_cis`. A family without the file has no such column. The BXD family's first file covers 17 genes of one stretch, each tested one record at a time; a table for the whole genome is work to come.
+
+## Stretches with more copies on one haplotype (0.11, page 0.58)
+
+Read depth sorted by haplotype shows two things: a stretch that the strains with one haplotype lack (`depth_deletion`, since the rat family's database 0.4), and a stretch of which they carry more copies. The second was added when a well-known duplication of one founder, which no call set of the family held as a row, turned out to be plain in the depth of every strain that carries that founder's haplotype, with one strain as an exception.
+
+- **`depth_gain`**: the columns of `depth_deletion`, with `gained_in` and `gained_bins` in place of `lost_in` and `lost_bins`. `depth_2` and `depth_1` are the mean depth of the strains with each haplotype as a share of their usual depth (2.7 means 2.7 times). **`depth_gain_strain`**: `temporary_id`, `strain`, `haplotype`, `depth`.
+- The page lists such a stretch as a large variant of type DUP, says in Flags how many times the usual depth each group has, and draws a dark outline on the row of every strain whose own depth is 1.6 times its usual depth or more. A strain that carries the haplotype without the extra reads has no outline, so it stands out.
+- **`"depth_bin"` in `family.json`**: the size in bp of the bins in which depth was counted (the rat family's step used 2,000, which is the default; the BXD family's used 1,000). The page's sentences about depth name it.
+- **`"depth_check"` in `family.json`**, optional: `{"source": "..."}`, words for a second source that the family set its depth stretches against. Where the columns `long_read_share` and `long_read_id` of a depth table are filled, the page says for a stretch on the second founder's haplotype whether that source holds it too. (The two column names come from the rat family, whose second source is long reads.)
+- `/api/region` sends `depth_gains`, `gain_columns` and `gain_strains`; `/api/status` counts them under `census.gains`; the locus packet (1.3) carries them as `stretches_with_more_copies_on_one_haplotype`.
+- Limits, as for the stretches that a haplotype lacks: depth is read only at sites where some strain has a variant, so the tables list sure cases and are not a census.
 
 ## What the program writes, and whom it answers (0.10)
 
