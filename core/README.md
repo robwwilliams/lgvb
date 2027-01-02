@@ -8,7 +8,8 @@ The mouse BXD family is the worked example.
 
 ## What is new
 
-- **How far from the peak?** The column *Drop in LOD* tells you, at every row of the table, how far the trait's LOD lies below the peak, and what that is worth: a drop of 0.3 leaves 50% of the peak's likelihood, 0.5 leaves 32%, and 1.0 leaves 10%. Rows within 0.5 of the peak are in bold.
+- **The browser's Back works inside the page.** Each locus, gene or stretch you open is a step, and so is each switch between the short list and every variant. Back returns to the step before, at the row where you left it, and Forward goes on again. The bar over the table also has a button, *Back to the short list*.
+- **How far from the peak?** The column *Drop in LOD* tells you, at every row of the table, how far the trait's LOD lies below the peak, and what that is worth: a drop of 0.3 leaves 50% of the peak's likelihood, 0.5 leaves 32%, and 1.0 leaves 10%. Rows within 0.5 of the peak are in bold. Rest the pointer on a cell and it names the strains on which the drop rests: a drop that is the word of one or two strains should not count against a strong candidate.
 - **Every variant of a long locus.** A stretch over 3 Mb opens with the variants rated high, moderate or low, so that it opens fast. Choose *Every variant* under **Variants listed** and the page now fetches them all, whatever the length. *List them*, on the row of a gene, does the same and takes you to that gene's variants.
 - **Open fonts, chosen for legibility.** The text is set in Atkinson Hyperlegible Next, and the numbers, IDs, alleles and gene symbols in Maple Mono, where *Il1rl1* cannot be misread. Both fonts are open and enclosed.
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".

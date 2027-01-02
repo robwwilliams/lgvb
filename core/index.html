@@ -344,7 +344,7 @@
   </div>
   </div>
   <div id="toolsShade"></div>
-  <div id="toolsBar" hidden><button id="toolsToggle" class="quiet" aria-expanded="false" title="Open the selection tools here: Locus, Search, Megabases, Type, Impact, Function and the buttons. Click again, or press Escape, to close them"><svg class="tri" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z"/></svg>Selection tools</button><span id="toolsSummary"></span><span id="toolsCount"></span></div>
+  <div id="toolsBar" hidden><button id="toolsToggle" class="quiet" aria-expanded="false" title="Open the selection tools here: Locus, Search, Megabases, Type, Impact, Function and the buttons. Click again, or press Escape, to close them"><svg class="tri" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z"/></svg>Selection tools</button><span id="toolsSummary"></span><button id="shortList" class="quiet" hidden title="Goes back to the variants rated high, moderate or low and the large ones, with a row for every gene, at the gene you came from. The browser's Back does the same">Back to the short list</button><span id="toolsCount"></span></div>
 
   <div id="upper">
   <div id="message" hidden></div>
@@ -710,25 +710,42 @@ function lodScale() {                                                           
   const s = shown(), trait = shownTrait(), groups = s ? shownGroups() : null; if (!s || !s.patterns || !s.patterns.length || !trait || !groups) return null;
   if (dropKept && dropKept.s === s && dropKept.trait === trait && dropKept.groups === groups) return dropKept;
   const scores = s.patterns.map((pattern, at) => lodAt(trait, groups[at])), lods = scores.map(score => score ? score.lod : null), top = Math.max.apply(null, [0].concat(lods.filter(lod => lod !== null)));
-  dropKept = top > 0 ? { s: s, trait: trait, groups: groups, lods: lods, top: top, perfect: scores.some(score => score && score.perfect), between: {} } : null;
+  // the plateau: the patterns within 0.05 of the highest LOD that count the most strains. A pattern at which some strains have no call can have the highest LOD by a hair
+  // and is no place to compare a strain's haplotype with (the copper locus of Chr 4: one marker at which the four strains that cross over next to it are called H).
+  const near = lods.map((lod, at) => lod !== null && lod >= top - 0.05 ? at : -1).filter(at => at >= 0), most = Math.max.apply(null, [0].concat(near.map(at => scores[at].n)));
+  dropKept = top > 0 ? { s: s, trait: trait, groups: groups, lods: lods, top: top, plateau: near.filter(at => scores[at].n === most), perfect: scores.some(score => score && score.perfect), between: {}, behind: {} } : null;
   return dropKept;
 }
 function lodDrop(row) {                                                                            // how far the LOD at a row lies below the highest: { drop, lod, top, perfect }, or null
   const scale = lodScale(); if (!scale) return null;
-  const from = row.position, to = row.geneOnly || row.large ? Math.max(row.end || from, from) : from; let best = null, within = false;   // a gene or a large variant: the highest LOD along its length
-  const take = lod => { if (lod !== null && lod !== undefined && (best === null || lod > best)) best = lod; };
-  scale.s.patterns.forEach((pattern, at) => { if (pattern[2] <= to && pattern[3] >= from) { take(scale.lods[at]); if (pattern[2] <= from && pattern[3] >= to) within = true; } });
+  const from = row.position, to = row.geneOnly || row.large ? Math.max(row.end || from, from) : from; let best = null, bestPlace = null, within = false;   // a gene or a large variant: the highest LOD along its length
+  const take = (lod, place) => { if (lod !== null && lod !== undefined && (best === null || lod > best)) { best = lod; bestPlace = place; } };
+  scale.s.patterns.forEach((pattern, at) => { if (pattern[2] <= to && pattern[3] >= from) { take(scale.lods[at], pattern[1]); if (pattern[2] <= from && pattern[3] >= to) within = true; } });
   if (!within) [from, to].forEach(place => {                                                       // between two patterns: by the strains whose haplotype is known at the place itself
-    if (!(place in scale.between)) { const score = lodAt(scale.trait, groupsAt(place)); scale.between[place] = score ? score.lod : null; } take(scale.between[place]); });
-  return best === null ? null : { lod: best, top: scale.top, drop: Math.max(0, scale.top - best), perfect: scale.perfect };
+    if (!(place in scale.between)) { const score = lodAt(scale.trait, groupsAt(place)); scale.between[place] = score ? score.lod : null; } take(scale.between[place], place); });
+  return best === null ? null : { lod: best, top: scale.top, drop: Math.max(0, scale.top - best), perfect: scale.perfect, place: bestPlace };
+}
+function strainsBehind(found) {                                                                    // LGVB v0.67: the strains with a value that carry another haplotype at the row than at the peak: the step down is their word
+  // Rob Williams, 2 January 2027, of a drop of 1.6 that BXD90 alone made: "Ah, a drop due to data from one strain. Risky to take the drop too seriously then if there were strong candidates in the drop."
+  const scale = lodScale(); if (!scale || !scale.plateau.length || found.place === null || found.place === undefined) return { place: null, strains: [] };
+  if (!(found.place in scale.behind)) {
+    const nearest = scale.plateau.map(at => scale.s.patterns[at][1]).sort((one, two) => Math.abs(one - found.place) - Math.abs(two - found.place))[0];   // the place on the plateau that is nearest to the row
+    const there = lettersAt(nearest), here = lettersAt(found.place);
+    scale.behind[found.place] = { place: nearest, strains: meta.strains.map(strain => strain[0]).filter(name => scale.trait.values[name] !== undefined && (there[name] || "") !== (here[name] || ""))
+      .map(name => name + " (" + valueText(scale.trait.values[name]) + ", " + (there[name] || "no call") + " there and " + (here[name] || "no call") + " here)") };
+  }
+  return scale.behind[found.place];
 }
 function dropShare(drop) { const share = 100 * Math.pow(10, -drop); return share >= 99.5 ? "100%" : share >= 1 ? Math.round(share) + "%" : "<1%"; }   // 0.3: 50%; 0.5: 32%; 1.0: 10%; 2.0: 1%
 function dropTitle(found, row) {
   const along = row.geneOnly || row.large ? " (the highest along its length)" : "";
   if (found.perfect) return found.drop < 0.05 ? "The trait fits the haplotypes perfectly here" + along + ": each haplotype has one value only, so there is no LOD to give."
                                               : "At the peak the trait fits the haplotypes perfectly. Here" + along + " at least one strain does not fit, which counts heavily against this place.";
-  return "LOD " + found.lod.toFixed(1) + " here" + along + ", against " + found.top.toFixed(1) + " at the highest point of the stretch drawn: a drop of " + found.drop.toFixed(1) + ". The likelihood here is " + dropShare(found.drop) +
-    " of that at the peak. Rule of thumb (Rob Williams): down by 0.2 to 0.5, do not discount a gene at all; from a drop of 1.0, begin to discount. Each step down rests on the few strains that switch haplotype there.";
+  const basis = found.drop >= 0.05 ? strainsBehind(found) : { place: null, strains: [] }, behind = basis.strains;
+  return "LOD " + found.lod.toFixed(1) + " here" + along + ", against " + found.top.toFixed(1) + " at the highest point of the stretch drawn: a drop of " + found.drop.toFixed(1) + ". The likelihood here is " + dropShare(found.drop) + " of that at the peak." +
+    (behind.length ? " THE DROP RESTS ON " + (behind.length === 1 ? "ONE STRAIN" : behind.length + " STRAINS") + " with a value whose haplotype here differs from that at the nearest place with the peak's LOD (" + placeText(view.chromosome, basis.place, 3) + "): " + behind.slice(0, 8).join("; ") + (behind.length > 8 ? "; and " + (behind.length - 8) + " more" : "") + "." +
+                       (behind.length <= 2 ? " A drop that rests on one or two strains should not count against a strong candidate." : "") : "") +
+    " Rule of thumb (Rob Williams): down by 0.2 to 0.5, do not discount a gene at all; from a drop of 1.0, begin to discount.";
 }
 function dropCell(row) {                                                                           // the cell of Drop in LOD: the drop, and the share of the peak's likelihood; bold to a drop of 0.5, and black throughout
   const found = lodDrop(row); if (!found) return "<td></td>";
@@ -1423,6 +1440,7 @@ function drawToolsSummary() {                                                   
   $("toolsSummary").innerHTML = "<b>" + headWords() + "</b>" + (drawn ? '<span class="drawn">' + escapeHtml("  \u00b7  " + drawn) + "</span>" : "") + (parts.length ? '<span class="set">' + escapeHtml("  \u00b7  " + parts.join("  \u00b7  ")) + "</span>" : "");
   $("toolsSummary").title = [$("toolsSummary").querySelector("b").textContent].concat(drawn ? [drawn] : [], parts).join("\n");
   $("toolsCount").textContent = $("countShort").textContent;
+  $("shortList").hidden = !(longStretch() && !view.narrowed && $("region").value === "peak");       // LGVB v0.67: shown while every variant of a long stretch is listed
 }
 function tableUnderTools() {                                                                       // after a filter or the sorting changes far down the table: its first rows come up under the tools
   const edge = toolsHeight(), top = $("variants").getBoundingClientRect().top;
@@ -1525,7 +1543,8 @@ function drawTableNow() {
     (matched.length > limit || firstShown ? " (rows " + number(firstShown + 1) + " to " + number(Math.min(matched.length, firstShown + limit)) + " shown)" : "") + (parts.length ? ": " + parts.join(", ") : "") + "." +
     (unsure ? " " + number(unsure) + " uncertain, in gray." : "") +
     (view.narrowed ? " The stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so of the " + inStretch + " only those that " + RATES + ' high, moderate or low are here. <button class="quiet" id="everyButton" title="The same as choosing Every variant under Variants listed, at the top of the page">List every variant</button>'
-                   : f.region === "exons" ? " Of " + inStretch + ", those that " + RATES + " high, moderate or low; <i>Variants listed</i> set to Every variant lists all." : " Of " + inStretch + ".") +
+                   : f.region === "exons" ? " Of " + inStretch + ", those that " + RATES + ' high, moderate or low. <button class="quiet" id="everyButton" title="The same as choosing Every variant under Variants listed, at the top of the page">List every variant</button>'
+                   : " Of " + inStretch + "." + (longStretch() ? ' <button class="quiet" id="shortButton" title="Goes back to the variants rated high, moderate or low and the large ones, with a row for every gene. The browser\'s Back does the same">Back to the short list</button>' : "")) +
     priorsInStretch(f) + depthInStretch() +
     (view.variants.length >= meta.limits.most_rows ? " The list stops at " + number(meta.limits.most_rows) + " rows." : "");
   $("countShort").textContent = number(once.length) + (once.length === 1 ? " variant listed" : " variants listed");
@@ -1773,7 +1792,8 @@ function flashRow(row) {                                                        
 function evenBoxes() {                                                                             // what the page fills in is rounded outward to 1,000 bp (3 decimals), so nothing at the edges drops out
   const both = samePlaces(Math.floor(view.from / 1000) / 1000, Math.ceil(view.to / 1000) / 1000, 3); $("from").value = both[0]; $("to").value = both[1];
 }
-async function load(chromosome, fromBp, toBp, around, every) {                                            // asks the program for a stretch and draws it; false if it could not. around: a wider stretch for the tracks alone (a locus's shoulders)
+async function load(chromosome, fromBp, toBp, around, every) {
+  const leftAt = window.scrollY;                                                                   // LGVB v0.67: where the reader was, for the browser's Back                                            // asks the program for a stretch and draws it; false if it could not. around: a wider stretch for the tracks alone (a locus's shoulders)
   const mine = ++requests; $("countShort").textContent = "Loading\u2026";
   let reply, wide = null;
   try {
@@ -1789,6 +1809,7 @@ async function load(chromosome, fromBp, toBp, around, every) {                  
   drawWords(); drawAlsoHere(); if ($("browse").open) drawBrowse();
   drawTable();
   if (!shownGene) say("");
+  recordStep(leftAt);
   return true;
 }
 async function listEveryVariant(geneFrom, geneTo) {                                                // LGVB v0.64: every variant of the stretch in view, however long; geneFrom, geneTo: a gene whose rows to go to
@@ -1796,16 +1817,63 @@ async function listEveryVariant(geneFrom, geneTo) {                             
   // setting? How do I see ALL variants. I thought I was seeing all variants." A stretch over 3 Mb comes with the rated variants only, so that it opens fast, and the choice Every
   // variant could do no more than tell the reader to zoom in. Now the choice fetches them, and so does the button List them on a gene's row.
   if (!view) return;
-  $("region").value = "peak";
+  $("region").value = "peak"; cameFrom = geneTo ? geneFrom : null;
   if (view.narrowed) {
     const stretch = view, shoulders = surround ? { from: surround.from, to: surround.to } : null;
     tell("Fetching every variant of this stretch\u2026", true);
     if (!await load(stretch.chromosome, stretch.from, stretch.to, shoulders, true)) { $("region").value = "exons"; return; }
     tell("");
-  } else { limit = PAGE; openAtPeak = true; drawTable(); }
+  } else { const leftAt = window.scrollY; limit = PAGE; openAtPeak = true; drawTable(); recordStep(leftAt); }
   const first = geneTo ? matched.filter(row => !row.geneOnly && !row.large && row.position >= geneFrom && row.position <= geneTo)[0] : null;
   if (first) flashRow(first);
   else { tableUnderTools(); if (geneTo) tell("The other selection tools still leave out the variants of this gene. Press <b>Reset</b> to see them.", true); }
+  noteScroll();
+}
+// ---- The browser's Back and Forward ------------------------------------------------------------------------------------------------------------
+// LGVB v0.67. Rob Williams, 2 January 2027: "if I click on 'List them' I lose the LGVB. The return does not get me back to local-host. Is there a way to make this smooth
+// for all users?" The page kept no history of its own, so the browser's Back left the page. Now every stretch that is loaded, and every switch between the short list and
+// every variant, is a step in the browser's history: Back returns to the step before, at the place on the page where the reader left it, and Forward goes on again.
+// A step holds what is needed to open it again: the locus of the set or the gene, the stretch, which variants are listed, and how far down the page the reader was.
+let stepping = false, firstStep = true, stepCount = 0, cameFrom = null;   // stepping: a step is being opened again, which adds no step; cameFrom: the start of the gene whose button List them was pressed
+function longStretch() { return !!view && !!meta && view.to - view.from > meta.limits.every_variant_up_to; }
+function stepNow() {
+  return { lgvb: ++stepCount, locus: locus && !locus.region ? locus.name : null, gene: shownGene ? { symbol: shownGene.symbol, start: shownGene.start, end: shownGene.end, chromosome: shownGene.chromosome } : null,
+           chromosome: view.chromosome, from: view.from, to: view.to, every: !view.narrowed && $("region").value === "peak", region: $("region").value, y: window.scrollY };
+}
+function recordStep(leftAt) {                                                                      // the page has moved on: the step that was left keeps where the reader was, and what is shown now becomes a new step
+  if (stepping || !view || !window.history || !history.pushState) return;
+  try {
+    if (firstStep || !(history.state && history.state.lgvb)) { history.replaceState(stepNow(), ""); firstStep = false; }
+    else { history.replaceState(Object.assign({}, history.state, { y: leftAt === undefined ? window.scrollY : leftAt }), ""); history.pushState(stepNow(), ""); }
+  } catch (ignored) { }                                                                            // a browser that refuses (a page opened as a file) goes on without steps
+}
+function noteScroll() {                                                                            // the page has been moved to a row: the step shown remembers it
+  try { if (!stepping && history.state && history.state.lgvb) history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), ""); } catch (ignored) { }
+}
+async function openStep(step) {                                                                    // Back or Forward: opens a step again
+  if (!step || !step.lgvb || !meta || !view) return;
+  stepping = true;
+  try {
+    const entry = step.locus ? locusEntry(step.locus) : null, here = locus && !locus.region ? locus.name : null;
+    let changed = false;
+    if (!(view.chromosome === step.chromosome && view.from === step.from && view.to === step.to && here === step.locus)) {
+      changed = true;
+      if (entry) { await openLocus(entry); if (view.from !== step.from || view.to !== step.to) { $("region").value = step.region; await load(step.chromosome, step.from, step.to); } }   // a part of a locus: the peak and 0.25 Mb, or a window moved by hand
+      else if (step.gene) { await openGene(step.gene); if (view.from !== step.from || view.to !== step.to) await load(step.chromosome, step.from, step.to); }
+      else await openRegion(step.chromosome, step.from, step.to);
+    }
+    if (step.every && view.narrowed) { await listEveryVariant(); changed = true; }
+    else if ($("region").value !== step.region) { $("region").value = step.region; limit = PAGE; openAtPeak = true; drawTable(); changed = true; }
+    if (changed) { await new Promise(done => setTimeout(done, 0)); window.scrollTo(0, step.y || 0); }
+  } finally { stepping = false; }
+}
+function shortList() {                                                                             // from every variant of a long stretch back to the short list, at the gene that the reader came from
+  if (!view) return;
+  const leftAt = window.scrollY;
+  $("region").value = "exons"; limit = PAGE; openAtPeak = true; drawTable();
+  const row = cameFrom ? matched.filter(each => each.geneOnly && each.position === cameFrom)[0] : null;
+  if (row) flashRow(row); else tableUnderTools();
+  recordStep(leftAt); noteScroll();
 }
 function setWindow(fromBp, toBp) {                                                                 // another stretch of the chromosome in view, with what is in view kept in mind
   if (!view) return;
@@ -2334,7 +2402,7 @@ async function start() {
   // the filters draw the table again; the table then comes up under the tools
   ["region", "type", "impact", "function", "part", "pattern", "evidence", "unsure", "noted", "onlyPicked"].forEach(id => { $(id).addEventListener("input", () => {
     if (id === "region" && $("region").value === "peak" && view && view.narrowed) { listEveryVariant(); return; }   // LGVB v0.64: the choice fetches every variant (it used to say: zoom in)
-    limit = PAGE; openAtPeak = true; drawTable(); tableUnderTools(); }); });
+    const leftAt = window.scrollY; limit = PAGE; openAtPeak = true; drawTable(); tableUnderTools(); if (id === "region") { recordStep(leftAt); noteScroll(); } }); });   // LGVB v0.67: a switch between the short list and every variant is a step for the browser's Back
   $("locus").addEventListener("change", () => { const entry = locusEntry($("locus").value); if (entry) openLocus(entry); });
   document.addEventListener("toggle", event => { if (event.target.id === "factsHere") keep("factsOpen", event.target.open); }, true);
   const toLocus = event => {                                                                      // a locus's name, wherever it is a link, opens the locus; so does a gene's
@@ -2493,7 +2561,9 @@ async function start() {
     tell("Column <b>" + escapeHtml(columnName(column)) + "</b> shown again.", true);
   });
   $("body").addEventListener("click", event => { const button = event.target.closest("[data-every-from]"); if (button) listEveryVariant(+button.dataset.everyFrom, +button.dataset.everyTo); });   // LGVB v0.64: List them, on a gene's row
-  $("count").addEventListener("click", event => { if (event.target.id === "everyButton") listEveryVariant(); });                                                                                  // and List every variant, in the sentence over the table
+  $("count").addEventListener("click", event => { if (event.target.id === "everyButton") listEveryVariant(); if (event.target.id === "shortButton") shortList(); });
+  $("shortList").addEventListener("click", shortList);
+  window.addEventListener("popstate", event => { openStep(event.state); });                       // LGVB v0.67: the browser's Back and Forward                                                                                  // and List every variant, in the sentence over the table
   $("body").addEventListener("click", event => {                                                   // a click opens a long cell, or closes it; not while text is being selected
     const long = event.target.closest("td.long"); if (long && !String(window.getSelection())) long.classList.toggle("open");
   });
