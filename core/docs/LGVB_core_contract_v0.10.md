@@ -1,6 +1,6 @@
 # What a family must supply to run on the common LGVB core
 
-Version 0.9, 1 January 2027 (0.9: every gene of a locus listed with its names, genes named for the trait marked, a family's cautions, the LOD carried across stretches with no marker, rs IDs, notes with initials and date; 0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
+Version 0.10, 2 January 2027 (0.10: a gene's own expression by haplotype, from a family's `cis_eqtl.tsv`; what the program writes and whom it answers, after an independent review; 0.9: every gene of a locus listed with its names, genes named for the trait marked, a family's cautions, the LOD carried across stretches with no marker, rs IDs, notes with initials and date; 0.8: a trait read from GeneNetwork and added to a set; the two ends of a gene; how trait values are written). By Claude (Fable 5.2) for Rob Williams. Version 0.1 said what was wanted; 0.2 said what is true of the code, what is not yet, and what comes next; 0.3 adds the optional database of traits at places (page 0.18); 0.4 adds the optional table of break hotspots and the row of crossovers (page 0.21); 0.5 (page 0.34): the base version is the folder `core` of the repository `lgvb`, a family is started by naming its folder, rows for the founders and an F1 may stand in `traits.tsv`, and a family gives its founders short names for the heads of their columns. For Rob to overrule.
 
 Rob Williams, 1 January 2027: "let make sure that in so far as possible our mouse and rat versions of the interface and the code are isomorphic. We want to make it easy on future you to swap in any of 1000 species their mulitple genomes and loci."
 
@@ -137,6 +137,28 @@ A family may supply three things for this, all optional:
 The program counts the sure differences inside each gene from the column `tier` of the table `variant`, and sends the rs ID of a variant where the table has a column `rsid`.
 
 Where no marker lies between two patterns, the rows LOD and Patterns are joined (the LOD in its one gray, the patterns by a thin line): a strain whose haplotype is the same on both sides keeps it across, so the LOD is carried across, as in interval mapping. The words under the pointer name the strains that switch haplotype inside such a stretch and say whether any of them has a value for the trait.
+
+## A gene's own expression by haplotype (0.10, page 0.57)
+
+Rob Williams, 2 January 2027: "We do need to list all protein coding genes in our table is some way and perhaps we can give them peak cis-eQTL scores in any BXD tissue. It really does not matter of the cis effect is an artifact of hybridization due to a SNP or indel or the real deal. If, in addition, the cis additive effect has a D high allele we can assume it is likely to be real." And: "This, by the way, is how I found both the Comt and the Gabra2 effects".
+
+A gene whose own expression differs between the two haplotypes at the gene has a variant nearby that acts on it or on its measurement, whether or not the list of sequence differences holds that variant. So the column is a way to find variants the sequence calls miss: large ones, copy number, repeats. Where the founders hardly differ in sequence, it can be the only sign.
+
+A family may supply, both optional:
+
+- **`cis_eqtl.tsv`** in the family's folder, one gene a row, with a first row that names the columns: `symbol`; `score`, the strongest difference among the expression records tested, as the minus log10 of its P in one test at the gene (2 or more counts as a difference); `difference`, second founder minus first, in the record's units; `higher`, the letter of the haplotype that is higher, where the score is 2 or more; `strains`; `tissue`; `dataset` and `record`, which name the record; `score_allowing_for_groups`, the same test allowing for the family's `strain_groups`; `records` and `records_with_cis_peak`, how many records the gene has and how many have a stored peak at the gene. A gene may be listed with an empty `score`: no record could be tested. Lines that begin with `#` are notes.
+- **`"expression_link"` in `family.json`**: the address of a record's public page, with `{record}` and `{dataset}`. A score in the table is then a link to its record.
+
+The table *Genes in this locus* then has a column *Own expression by haplotype*, and its heading counts the genes with a difference and those where the second founder's haplotype is higher. `/api/region` sends the rows of the stretch as `gene_cis`, `/api/status` counts the family's rows as `cis_genes`, and the locus packet (1.2) carries `gene_cis`. A family without the file has no such column. The BXD family's first file covers 17 genes of one stretch, each tested one record at a time; a table for the whole genome is work to come.
+
+## What the program writes, and whom it answers (0.10)
+
+An independent review of the program (2 January 2027) led to these rules, which a family's files must fit:
+
+- **A family's folder is trusted as the program is.** `family.json` may hold HTML in its `*_html` fields, and its `sets` and `database_folders` may point anywhere on the computer. So take a family folder only from someone you would take a program from. An address in `trait_link`, `gene_link` or `expression_link` must begin with `https://` or `http://`, and a color must be written as `#` and 3 to 8 hexadecimal digits; anything else is dropped.
+- **The tables of a set are text with a line feed or a carriage return at the end of each line.** No other character ends a line. A locus's name may not begin with `#` or a quotation mark, and `loci.tsv` needs a column `trait` before the page can add a locus to it.
+- **Writing happens one request at a time.** The page names the set it shows when it adds a locus; if another tab has changed the set, the addition is refused. If the second table cannot be written, the first is put back as it was.
+- **Only the program's own page may ask.** A request for `/api/...` that a browser marks as coming from another site is refused, as is a request from another site for a set's file, unless a person followed a link to it. The page may not be shown inside another site's page.
 
 ## The locus packet: what the browser hands to a tool that dissects a locus (0.6, page 0.38)
 
