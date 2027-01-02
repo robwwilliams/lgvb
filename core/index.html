@@ -1432,7 +1432,7 @@ function drawTracks() {
     crossed.forEach(place => { const from = x(Math.max(place.from, s.from)), to = x(Math.min(place.to, s.to)), n = place.strains.length, tall = Math.min(12, 5 + 2 * (n - 1)), middle = (from + to) / 2;
       const inside = spots.filter(spot => spot[1] >= place.from && spot[0] <= place.to).length, exact = place.to - place.from <= 5000, inSpot = inside > 0, names = place.strains.slice(0, 8).join(", ") + (n > 8 ? " and " + (n - 8) + " more" : "");
       parts.push("<g><title>Crossover in " + n + (n === 1 ? " strain" : " strains") + " (" + escapeHtml(names) + "), between " + number(place.from) + " and " + number(place.to) + " (" + sizeText(Math.max(1, place.to - place.from)) + ")" +
-        (spots.length ? (!inside ? ". No break hotspot is known there" : exact ? ". It lies in a break hotspot" : ". " + inside + (inside === 1 ? " break hotspot lies" : " break hotspots lie") + " in this stretch") : "") + "." + crossoverAndTrait(place.strains, trait) + "</title>" + hitArea(Math.min(from, middle - 0.8), Math.max(to, middle + 0.8), y, 14) +
+        (spots.length ? (!inside ? ". No break hotspot is known there" : exact ? ". It lies in a break hotspot" : ". " + inside + (inside === 1 ? " break hotspot lies" : " break hotspots lie") + " in this stretch") : "") + "." + escapeHtml(crossoverAndTrait(place.strains, trait)) + "</title>" + hitArea(Math.min(from, middle - 0.8), Math.max(to, middle + 0.8), y, 14) +
         (to - from > 3 ? '<rect x="' + from.toFixed(1) + '" y="' + (y + 9) + '" width="' + (to - from).toFixed(1) + '" height="3" fill="#c3c9d0"/>' : "") +
         '<rect x="' + (middle - 0.8).toFixed(1) + '" y="' + (y + 12 - tall) + '" width="1.6" height="' + tall + '" fill="' + (spots.length && !inSpot ? "#8b95a1" : "#1c1c1c") + '"' + (exact ? "" : ' opacity="0.6"') + "/></g>\n"); });
     parts.push('<text x="4" y="' + (y + 11) + '">Crossovers</text>'); y += 16;
@@ -2081,7 +2081,8 @@ async function start() {
   const home = meta.repository;                                                                    // page 0.25 (Rob Williams, 1 January 2027): the repository's address after the version, with a word in parentheses if it is not open to all
   if (home && /^https:\/\//.test(home.url || "")) $("titleRepository").innerHTML = '<a target="_blank" rel="noopener" title="The repository on GitHub with this page, its program and the steps that built the data" href="' + escapeHtml(home.url) + '">' +
     escapeHtml(home.url.replace(/^https:\/\//, "")) + "</a>" + (home.note ? " (" + escapeHtml(home.note) + ")" : "");
-  applyKeptColumns(kept("columns.v1")); if (!kept("idsShown")) { COLUMNS.filter(column => column.id === "vid")[0].on = true; keep("idsShown", true); }   // page 0.51 (Rob: "I still do not see my rs IDs"): the column Variant ID, which holds the rs IDs, is shown once for everyone, whatever columns the browser kept; it can be hidden again notes = kept("notes") || {}; picked = kept("picked") || {};
+  applyKeptColumns(kept("columns.v1")); if (!kept("idsShown")) { COLUMNS.filter(column => column.id === "vid")[0].on = true; keep("idsShown", true); }   // page 0.51 (Rob: "I still do not see my rs IDs"): the column Variant ID, which holds the rs IDs, is shown once for everyone, whatever columns the browser kept; it can be hidden again
+  notes = kept("notes") || {}; picked = kept("picked") || {};                                      // page 0.56: these two statements sat behind the comment above from page 0.51 to 0.55, so stored notes and picked rows were not loaded (found by an independent review, 2 January 2027)
   pasted = kept("pasted"); if (!pasted || !pasted.values) pasted = null;
   showShoulders = kept("shoulders") !== false; $("shoulders").checked = showShoulders;
   orderOwn = kept("order") || "name"; if (orderOwn.indexOf("trait:") === 0) orderOwn = "trait";   // page 0.5 kept the name of one trait; now it is the trait of whichever locus is in view
@@ -2301,7 +2302,8 @@ async function start() {
   $("answer").addEventListener("click", event => { if (event.target.closest("button.close")) { $("answer").hidden = true; $("answer").classList.remove("wide"); } });
 
   const wanted = kept("goTo"); if (wanted) keep("goTo", null);                                     // page 0.43: a locus just added from the box Add loci comes up first
-  if (meta.loci.length) await openLocus((wanted && locusEntry(wanted)) || locusEntry((meta.qtl_set_facts || {}).open_first) || meta.loci[0]);   // page 0.51: a set may name the locus to open first, in a note "# Open first:" at the top of its loci.tsv else await openRegion("1", 1000000, 2000000);
+  if (meta.loci.length) await openLocus((wanted && locusEntry(wanted)) || locusEntry((meta.qtl_set_facts || {}).open_first) || meta.loci[0]);   // page 0.51: a set may name the locus to open first, in a note "# Open first:" at the top of its loci.tsv
+  else await openRegion("1", 1000000, 2000000);                                                    // page 0.56: back in front of the comment (a set with no loci opened a dead page from 0.51 to 0.55)
   const problems = [];
   if (meta.loci_problems && meta.loci_problems.length) problems.push("In " + escapeHtml(meta.loci_file) + ": " + meta.loci_problems.map(escapeHtml).join("; ") + ".");
   if (meta.traits_problems && meta.traits_problems.length) problems.push("In " + escapeHtml(meta.traits_file) + ": " + meta.traits_problems.map(escapeHtml).join("; ") + ".");
