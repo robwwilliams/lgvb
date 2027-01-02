@@ -128,6 +128,7 @@
     "mt_calls_note": "",
     "foot_html": "B is the haplotype of C57BL/6J and D that of DBA/2J, the two founders of the BXD family; H marks a stretch where a strain is still heterozygous. The reference genome, GRCm38 (mm10), is C57BL/6J itself, so every difference listed is DBA/2J's. The haplotypes of 196 strains are shown; BXD155 and BXD194 are left out until their genotypes are restored (the genotype file holds another strain's column for each). ",
     "own_id_title": "A GeneNetwork ID (gn and seven digits), given by the makers of this database to a variant that has no rs ID. One series for every kind of variant",
+    "cpg_title": "A CpG of the mammalian methylation array, measured in liver of 41 BXD strains, the parents and the F1 (Mozhui and colleagues 2022, eLife 11:e75244).",
     "gene_link_title": "{symbol} at NCBI Gene (mouse): summary, map, orthologs, and links on to MGI, Ensembl and PubMed",
     "depth_example_html": "",
     "large_source": "",

@@ -14,6 +14,7 @@ The mouse BXD family is the worked example.
 - **A gene's own expression by haplotype.** The table *Genes in this locus* can show, for each gene, how much its own expression differs between the two haplotypes, and which haplotype is higher. A strong difference where no variant is listed tells you to look for one that the database does not have yet. The BXD example has these scores for 17 genes of Chr 4 so far.
 - **Stretches that one haplotype lacks, or carries in extra copies.** We read them from the depth of the strains' own sequence. Each is a row of the variant table (DEL or DUP), and each strain's row shows a gap or a dark block there. A strain that does not follow its haplotype stands out at once. Every gene inside such a stretch has a row of its own, with a link to the gene at NCBI and to its expression records at GeneNetwork.
 - **An ID for every variant.** A variant with no rs ID gets an ID of our own: gn and seven digits, such as gn1051216 for the duplication that holds *Alad*. The column Variant ID shows the rs ID or this one, and the search box finds either.
+- **CpG sites.** A row shows the CpGs whose methylation was measured in the family, and marks those that a variant changes. The BXD example has the 27,965 CpGs measured in liver by Mozhui and colleagues ([eLife 2022](https://doi.org/10.7554/eLife.75244)).
 - **Other traits that map nearby.** Open a locus, and the page lists published traits that map close to the same place.
 - **Hotspots and crossovers.** Two rows show where recombination breaks are made, and where the strains of the family actually cross over.
 - **Genes colored by how much they differ.** A darker bar means more sequence differences between the founders inside that gene.
@@ -51,6 +52,7 @@ A family is a folder with three things:
 - **`family.json`**: the family's name, genome, founders, haplotype letters and colors, a few examples, and the sentences that belong to that family alone.
 - **`loci.tsv` and `traits.tsv`**: your loci, and the traits that map to them. The program writes `QC_report.txt` from these.
 - **`cis_eqtl.tsv`** (optional): one row a gene, with how much its own expression differs between the haplotypes.
+- **`cpg_sites.tsv`** (optional): one row a CpG site whose methylation was measured.
 - **A SQLite database** with the tables the program reads: `chromosome`, `gene`, `strain`, `haplotype_segment`, `pattern`, `pattern_call`, `variant`, `variant_count`, `source`, `column_dictionary` and `build_info`. The two founders' alleles go in columns `allele_1` and `allele_2`, in the order of the founders in `family.json`.
 
 Some tables are optional, and the page simply leaves out what a family does not have: `structural_variant`, `large_prior`, `depth_deletion`, `depth_gain` and `hotspot`. A second, optional database holds the LOD of every trait at every pattern, and feeds the list of traits that map nearby.

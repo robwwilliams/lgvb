@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.60, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.61, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -327,6 +327,31 @@ def cisEffects():
                 for field in ("score", "difference", "strains", "score_allowing_for_groups", "records", "records_with_cis_peak"): kept[field] = plainNumber(kept[field])
                 CIS_EFFECTS[row["symbol"]] = kept
     return CIS_EFFECTS
+
+
+CPG_SITES = {}                                                                          # chromosome -> the family's CpG sites there, in order
+CPG_FIELDS = ("id", "position", "strand", "gene", "where", "mean_methylation", "with_age", "with_lifespan", "with_diet", "with_weight", "variant_at_site", "variant_sure", "variants_under_probe")
+
+
+def cpgSites():
+    """The CpG sites whose methylation was measured in the family, by chromosome: the family's cpg_sites.tsv, where it has one (LGVB v0.61).
+    Rob Williams, 2 January 2027: "Would it make sense to add mouse CpG sites to our LGVB. I think Beni would greatly appreciate this addition."
+    The page draws them as a row; a site that a variant changes is whole on one haplotype only, so its methylation must differ between them."""
+    path = os.path.join(FAMILY_FOLDER, "cpg_sites.tsv")
+    if not CPG_SITES and os.path.exists(path):
+        header, found = None, {}
+        with open(path, encoding="utf-8-sig", errors="replace") as lines:
+            for line in lines:
+                if isNote(line): continue
+                cells = [cell.strip() for cell in line.rstrip("\r\n").split("\t")]
+                if header is None: header = [cell.lower() for cell in cells]; continue
+                row = dict(zip(header, cells))
+                try: position = int(row.get("position", ""))
+                except ValueError: continue
+                if not row.get("id") or not row.get("chromosome"): continue
+                found.setdefault(chromosomeName(row["chromosome"]), []).append([row["id"], position] + [row.get(field, "") for field in CPG_FIELDS[2:]])
+        for chromosome, rows in found.items(): CPG_SITES[chromosome] = sorted(rows, key=lambda row: row[1])
+    return CPG_SITES
 
 
 def strainKey(name):
@@ -666,18 +691,19 @@ def traitsHere(query):
             if row[0] not in best or row[2] > best[row[0]][2]: best[row[0]] = row
     ranked = sorted(best.values(), key=lambda row: -row[2])
     answer["count"] = len(ranked)
+    kind_of_record = "class" if "class" in {row[1] for row in db.execute("PRAGMA table_info(trait)")} else "''"   # LGVB v0.61: the table's own word for a record that is a cofactor and not a measured trait
     about = {}
     for at in range(0, len(ranked), 900):
         part = [row[0] for row in ranked[at:at + 900]]
-        for row in db.execute("SELECT trait, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from_bp, best_to_bp, guide_lod_05 FROM trait WHERE trait IN (%s)" % ",".join("?" * len(part)), part): about[row[0]] = row
+        for row in db.execute("SELECT trait, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from_bp, best_to_bp, guide_lod_05, %s FROM trait WHERE trait IN (%s)" % (kind_of_record, ",".join("?" * len(part))), part): about[row[0]] = row
     for trait, pattern, lod, used, n_1, n_2, mean_1, mean_2 in ranked:
-        _t, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from, best_to, guide = about[trait]
+        _t, record, description, study, pubmed_id, first_author, year, sound, scale, strains, best_lod, best_chromosome, best_from, best_to, guide, record_class = about[trait]
         top_here = best_chromosome == chromosome and best_to >= start - qc.NEAR and best_from <= end + qc.NEAR and lod >= best_lod - qc.ELSEWHERE     # by the check's own rule for "the trait's highest LOD is here"
         answer["top_here"] += int(top_here)
         if len(answer["traits"]) < HERE_MOST:
             answer["traits"].append({"trait": trait, "record": record, "description": description, "study": study, "pubmed_id": pubmed_id, "first_author": first_author, "year": year, "sound": sound, "scale": scale, "strains": strains,
                                      "lod": lod, "from_bp": patterns[pattern][0], "to_bp": patterns[pattern][1], "strains_1": n_1, "strains_2": n_2, "mean_1": mean_1, "mean_2": mean_2,
-                                     "best_lod": best_lod, "best_chromosome": best_chromosome, "best_from_bp": best_from, "best_to_bp": best_to, "top_here": top_here, "guide": guide})
+                                     "best_lod": best_lod, "best_chromosome": best_chromosome, "best_from_bp": best_from, "best_to_bp": best_to, "top_here": top_here, "guide": guide, "class": record_class or ""})
     return answer
 
 
@@ -700,6 +726,7 @@ def status():
         info = dict(connectTraits().execute("SELECT key, value FROM build_info"))
         answer["traits_at_places"] = {"database": os.path.basename(TRAITS_PATH), "records": int(info.get("records", 0)), "built": info.get("built", ""), "floor": HERE_FLOOR}
     answer["page_version"] = PAGE_VERSION
+    answer["cpg_sites"] = sum(len(rows) for rows in cpgSites().values())                # LGVB v0.61: how many CpG sites the family lists (cpg_sites.tsv)
     answer["cis_genes"] = len(cisEffects())                                            # page 0.57: how many genes of the family have a peak cis score (cis_eqtl.tsv)
     answer["can_import"] = canImport()                                                 # page 0.43: whether the box Add loci can read a record from GeneNetwork, and whether the set's tables can be written
     answer["set_writable"] = os.path.exists(LOCI_FILE) and os.access(LOCI_FILE, os.W_OK) and os.access(SET_FOLDER, os.W_OK)
@@ -790,6 +817,7 @@ def region(query, every=False):
     answer["genes"] = [list(row) for row in db.execute("SELECT symbol, start, end, strand, coding FROM gene WHERE chromosome = ? AND end >= ? AND start <= ? ORDER BY start", (chromosome, start, end))]
     known = geneNames()                                                                # page 0.50: the full name and other names of each gene of the stretch, where the family has gene_names.tsv
     answer["gene_names"] = {gene[0]: known[gene[0]] for gene in answer["genes"] if gene[0] in known}
+    answer["cpg_sites"], answer["cpg_columns"] = [row for row in cpgSites().get(chromosome, []) if start <= row[1] <= end], list(CPG_FIELDS)   # LGVB v0.61: the CpG sites of the stretch
     tested = cisEffects()                                                               # page 0.57: the peak cis score of each gene of the stretch, where the family has cis_eqtl.tsv
     answer["gene_cis"] = {gene[0]: tested[gene[0]] for gene in answer["genes"] if gene[0] in tested}
     if has(db, "hotspot"):                                                             # page 0.21, optional table: the places where meiotic breaks are made (start, end, strength, share of hotspots that are weaker)
@@ -838,7 +866,7 @@ def region(query, every=False):
     return answer
 
 
-PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.4"
+PACKET_FORMAT, PACKET_VERSION = "LGVB locus packet", "1.5"
 PACKET_MARGIN, PACKET_MOST_MARGIN, PACKET_MOST_ROWS = 500_000, 5_000_000, 400_000           # the margin on each side of the locus, the most that may be asked for, and the most variants
 
 
@@ -900,6 +928,7 @@ def locusPacket(query):
         "stretches_lacked_by_one_haplotype": {"columns": stretch["depth_columns"], "rows": stretch["depth_deletions"], "strains": stretch["depth_strains"]} if stretch["depth_deletions"] else None,
         "stretches_with_more_copies_on_one_haplotype": {"columns": stretch["gain_columns"], "rows": stretch["depth_gains"], "strains": stretch["gain_strains"]} if stretch.get("depth_gains") else None,   # packet 1.3
         "hotspots": {"columns": ["start_bp", "end_bp", "strength", "stronger_than"], "rows": stretch["hotspots"]} if stretch.get("hotspots") else None,
+        "cpg_sites": {"columns": stretch["cpg_columns"], "rows": stretch["cpg_sites"]} if stretch.get("cpg_sites") else None,   # packet 1.5
         "other_traits_at_the_stretch": traitsHere({"chr": [chromosome], "from": [str(start)], "to": [str(end)], "floor": ["2"]}) if TRAITS_PATH else None,
         "not_in_this_packet": ["the expression of each gene: tissue, age, cell type, and local effects on expression (cis-eQTL)", "regulatory DNA: open chromatin, enhancer marks, contact domains",
                                "what the same place does in people: GWAS, eQTL, Mendelian disorders at the orthologs", "engineered alleles and the literature on each gene",

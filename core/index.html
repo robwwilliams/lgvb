@@ -870,7 +870,7 @@ async function drawTraitsHere() {                                               
     (answer.count > answer.traits.length ? " The " + answer.traits.length + " highest are listed." : "") + " Source: " + escapeHtml(answer.database) + ", built " + escapeHtml(answer.built) + ".</div>" +
     "<table><tr><th>Record</th><th>Trait</th><th>Study</th><th>Strains</th><th>LOD here</th><th>Higher with</th><th>Its highest LOD</th><th></th></tr>" + answer.traits.map(row => {
       const high = row.mean_1 > row.mean_2 ? 0 : 1, means = [short(row.mean_1), short(row.mean_2)];
-      return "<tr><td class=\"n\">" + link(row) + '</td><td class="what">' + escapeHtml(row.description || "") + (row.sound ? "" : ' <span class="weak">(rests on one or two strains)</span>') + (row.scale && row.scale !== "none" ? ' <span class="weak">[scored as ' + escapeHtml(row.scale) + "]</span>" : "") +
+      return "<tr><td class=\"n\">" + link(row) + '</td><td class="what">' + escapeHtml(row.description || "") + (/cofactor|metadata/i.test(row.class || "") ? ' <span class="weak">(a cofactor or a note on the strains, not a measured trait)</span>' : "") + (row.sound ? "" : ' <span class="weak">(rests on one or two strains)</span>') + (row.scale && row.scale !== "none" ? ' <span class="weak">[scored as ' + escapeHtml(row.scale) + "]</span>" : "") +
         '</td><td class="n">' + study(row) + '</td><td class="n" title="' + row.strains_1 + " with " + LETTER[0] + ", " + row.strains_2 + " with " + LETTER[1] + '">' + (row.strains_1 + row.strains_2) + '</td><td class="n" title="The guide for this many strains: ' + row.guide + '">' +
         (row.lod >= 99.9 ? '<b title="A perfect fit: each haplotype has one value only, so the LOD has no upper limit.">perfect</b>' : row.lod >= row.guide ? "<b>" + row.lod.toFixed(1) + "</b>" : row.lod.toFixed(1)) + '</td><td class="n"><i>' + LETTER[high] + '</i> <span class="weak">(' + means[high] + " against " + means[1 - high] + ")</span></td><td class=\"n\">" +
         (row.top_here ? "here" : '<span class="weak">' + row.best_lod.toFixed(1) + " on " + chromosomeLabel(row.best_chromosome) + " at " + (row.best_from_bp / 1e6).toFixed(2) + " Mb</span>") + '</td><td><button class="quiet" data-trait="' + escapeHtml(row.trait) + '" title="Order the strains by this record: its values at the right, its LOD over the rows, and its check">Order strains by it</button></td></tr>';
@@ -970,7 +970,9 @@ function linked(text) {                                                         
 // ---- What a row says ----------------------------------------------------------------------------------------------------------------------
 function buildRows() {                                                                             // the program's arrays, as one list of rows along the chromosome
   const c = {}; view.variant_columns.forEach((name, at) => { c[name] = at; });
-  const small = view.variants.map(v => ({ large: false, id: v[c.id], position: v[c.position], end: v[c.position] + Math.max(1, String(v[c.ref]).length) - 1, ref: v[c.ref], alleles: [v[c.allele_1], v[c.allele_2]],
+  const cpgAt = {}, sc = {}; (view.cpg_columns || []).forEach((name, at) => { sc[name] = at; });   // LGVB v0.61: the two bases of each CpG site of the stretch, to say of a variant that it changes one
+  (view.cpg_sites || []).forEach(site => { cpgAt[site[sc.position]] = site[sc.id]; cpgAt[site[sc.position] + 1] = site[sc.id]; });
+  const small = view.variants.map(v => ({ large: false, cpg: cpgAt[v[c.position]] || "", id: v[c.id], position: v[c.position], end: v[c.position] + Math.max(1, String(v[c.ref]).length) - 1, ref: v[c.ref], alleles: [v[c.allele_1], v[c.allele_2]],
     kind: v[c.kind], tier: v[c.tier], differs: v[c.differs_from_reference] || "", effect: v[c.effect] || "", impact: v[c.impact] || "MODIFIER", gene: v[c.gene] || "", between: v[c.between_genes] || "",
     protein: v[c.protein_change] || "", coding: v[c.coding_change] || "", reads: [v[c.depth_1] || "", v[c.depth_2] || ""], quality: v[c.quality], transcript: v[c.transcript] || "",
     tid: v[c.temporary_id] || "", rs: v[c.rsid] || "", own: v[c.own_id] || "", prior: v[c.prior_2] || "", verdict: v[c.family_verdict] || "", basis: v[c.basis] || BASIS[0], rests: restsOf(v[c.basis]) }));   // page 0.9: what the row rests on; rests is "" for the parents' calls, "confirmed" or "only" for a prior
@@ -1024,6 +1026,16 @@ function buildRows() {                                                          
     });
   });
   rows = small.concat(byGene).sort((one, two) => one.position - two.position || (one.large ? 1 : 0) - (two.large ? 1 : 0) || (one.geneAt || 0) - (two.geneAt || 0));
+}
+function cpgWords(site, cc) {                                                                      // the hover of a CpG site: its name and place, what the family's study found for it, and whether a variant changes it
+  const age = site[cc.with_age], life = site[cc.with_lifespan], diet = site[cc.with_diet], weight = site[cc.with_weight], under = +site[cc.variants_under_probe] || 0, said = [];
+  if (age) said.push(age === "gain" ? "gains methylation with age" : "loses methylation with age");
+  if (life) said.push((life === "pos" ? "is more" : "is less") + " methylated in strains that live longer");
+  if (weight) said.push((weight === "pos" ? "is more" : "is less") + " methylated in heavier animals");
+  if (diet) said.push("differs by diet");
+  return site[cc.id] + ", at " + number(site[cc.position]) + (site[cc.gene] ? " (" + site[cc.gene] + (site[cc.where] ? ": " + site[cc.where] : "") + ")" : "") + ". Mean methylation " + site[cc.mean_methylation] + "." + (said.length ? " It " + said.join("; ") + "." : "") +
+    (site[cc.variant_at_site] ? " A variant changes this CpG itself (" + site[cc.variant_at_site] + (site[cc.variant_sure] === "yes" ? "" : "; the call is not sure") + "): the site is whole only where the reference allele is, so its methylation must differ between the haplotypes."
+      : under ? " " + under + (under === 1 ? " variant lies" : " variants lie") + " under the probe, which can change what the probe reads." : "") + (T("cpg_title") ? " " + T("cpg_title") : "");
 }
 function oncePerVariant(list) {                                                                    // a list of rows with each large variant once, however many genes (and so rows) it has
   const seen = {};
@@ -1225,7 +1237,7 @@ function cell(row, id) {                                                        
   if (id === "detail") return row.large ? number(row.position) + (row.end > row.position ? " to " + number(row.end) : "") : [row.coding, row.protein].filter(Boolean).join(" ");
   if (id === "reads") return row.large ? "" : row.reads.join("; ");
   if (id === "quality") return row.quality === null || row.quality === undefined ? "" : row.quality;
-  if (id === "flags") return flags(row) + genesInsideWords(row);
+  if (id === "flags") return flags(row) + genesInsideWords(row) + (row.cpg ? " This variant changes the CpG site " + row.cpg + ", whose methylation was measured: the site is whole only where the reference allele is." : "");
   if (id === "notes") return noteText(noteKey(row));
   if (id === "evidence") return row.basis;
   if (id === "tid") return row.large ? view.chromosome + ":" + row.position + (row.end > row.position ? "-" + row.end : "") + " " + row.kind : placeId(row);   // LGVB v0.60: the column Temporary ID is now Place ID, a variant named by its place and change, for every row
@@ -1511,6 +1523,15 @@ function drawTracks() {
       parts.push("<g>" + hitArea(from, from + wide, y, 14) + '<rect x="' + from.toFixed(1) + '" y="' + (y + 14 - tall).toFixed(1) + '" width="' + wide.toFixed(1) + '" height="' + tall.toFixed(1) + '" fill="#5b6168"/><title>Break hotspot, ' + number(spot[0]) + " to " + number(spot[1]) +
         ". Strength " + spot[2].toFixed(1) + ": stronger than " + Math.round(100 * spot[3]) + "% of the hotspots. " + escapeHtml(T("hotspots_title")) + "</title></g>"); });
     parts.push('<text x="4" y="' + (y + 11) + '">Hotspots</text>'); y += 18;
+  }
+  // LGVB v0.61: the CpG sites whose methylation was measured in the family, where it lists them (cpg_sites.tsv). Rob Williams, 2 January 2027:
+  // "Would it make sense to add mouse CpG sites to our LGVB. I think Beni would greatly appreciate this addition." A site that a variant changes is taller and black.
+  const sites = s.cpg_sites || [];
+  if (sites.length) {
+    const cc = {}; (s.cpg_columns || []).forEach((name, at) => { cc[name] = at; });
+    sites.forEach(site => { const at = x(site[cc.position]), changed = !!site[cc.variant_at_site];
+      parts.push("<g>" + hitArea(at - 1.5, at + 1.5, y, 14) + '<rect x="' + (at - 0.7).toFixed(1) + '" y="' + (y + (changed ? 1 : 5)) + '" width="1.4" height="' + (changed ? 13 : 9) + '" fill="' + (changed ? "#1c1c1c" : "#7a8794") + '"/><title>' + escapeHtml(cpgWords(site, cc)) + "</title></g>"); });
+    parts.push('<text x="4" y="' + (y + 11) + '">CpG sites</text>'); y += 18;
   }
   const crossings = {};
   if (!oneHaplotype(view.chromosome)) s.segments.forEach(segment => {                                // a crossover lies between the end of one segment of a strain and the start of its next
@@ -1887,6 +1908,7 @@ function drawLegend() {
     '<span>Genes, by differences between the founders per kb: ' + ["none", "under " + GENE_STEPS[0], GENE_STEPS[0] + " to " + GENE_STEPS[1], GENE_STEPS[1] + " to " + GENE_STEPS[2], GENE_STEPS[2] + " or more"].map((words, at) =>
       '<span class="key" style="background:' + GENE_SHADES[at] + ';outline:0.5px solid #8b95a1"></span>' + words).join(" &nbsp;") + "; a thin bar is a gene with no coding sequence; 5\u2032 marks the end of a gene where transcription starts, and the arrowhead its 3\u2032 end</span>" +
     (meta.has_hotspots ? '<span>Hotspots: a bar where meiotic breaks are made, taller for a stronger hotspot</span>' : "") +
+    (meta.cpg_sites ? '<span>CpG sites: a tick where methylation was measured (' + number(meta.cpg_sites) + ' in the genome); taller and black where a variant changes the CpG itself</span>' : "") +
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +
     "Rows in gray have an uncertain call, and Flags says why. Green rows are large variants.</span>" +
