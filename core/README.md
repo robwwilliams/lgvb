@@ -8,7 +8,7 @@ The mouse BXD family is the worked example.
 
 ## What is new
 
-- **How far from the peak?** The column *Drop in LOD* tells you, at every row of the table, how far the trait's LOD lies below the peak, and what that is worth: a drop of 0.3 leaves 50% of the peak's likelihood, 0.5 leaves 32%, and 1.0 leaves 10%. Rows within 0.5 are in bold; rows beyond 1.0 fade.
+- **How far from the peak?** The column *Drop in LOD* tells you, at every row of the table, how far the trait's LOD lies below the peak, and what that is worth: a drop of 0.3 leaves 50% of the peak's likelihood, 0.5 leaves 32%, and 1.0 leaves 10%. Rows within 0.5 of the peak are in bold.
 - **Every variant of a long locus.** A stretch over 3 Mb opens with the variants rated high, moderate or low, so that it opens fast. Choose *Every variant* under **Variants listed** and the page now fetches them all, whatever the length. *List them*, on the row of a gene, does the same and takes you to that gene's variants.
 - **Open fonts, chosen for legibility.** The text is set in Atkinson Hyperlegible Next, and the numbers, IDs, alleles and gene symbols in Maple Mono, where *Il1rl1* cannot be misread. Both fonts are open and enclosed.
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".

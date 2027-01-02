@@ -167,7 +167,7 @@
   td.strand { text-align: center; }
   td.tid { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 12px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #6b6f76; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }   /* LGVB v0.64 (Rob): "The Place ID column is using up way too much horizontal space": one long indel made the whole column as wide as its alleles */
   #count button, #body button.listThem { font-size: 12px; line-height: 1.3; padding: 0 7px; margin-left: 4px; }   /* LGVB v0.64: List every variant; List them */
-  td.drop { white-space: nowrap; } td.drop .share { color: #6b6f76; } td.drop.near { font-weight: 700; } td.drop.off, td.drop.off .share { color: #8a8f96; } td.drop.far, td.drop.far .share { color: #b3b8be; }   /* LGVB v0.65: bold to a drop of 0.5, plain to 1.0, paler beyond */
+  td.drop { white-space: nowrap; } td.drop.near { font-weight: 700; }   /* LGVB v0.66. Rob Williams, 2 January 2027, of the numbers that faded beyond a drop of 1.0: "I do not think we should change the font color from black to gray". Every number is black; bold to a drop of 0.5. Gray on this page means an uncertain call and nothing else */
   td.vid { font-size: 12px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; } td.vid.pav { color: #6b6f76; }   /* page 0.48 (Rob): "Variant ID column is too wide to be used. Hover after a more reasonable width might work better." */
   th.pick, td.pick { position: sticky; left: 0; z-index: 2; text-align: right; padding: 3px 4px 3px 2px; white-space: nowrap; user-select: none; -webkit-user-select: none; cursor: pointer; color: #8a8f98; font-size: 11px; font-variant-numeric: tabular-nums; }
   td.pick { background: #fff; border-right: 1px solid #e6e8eb; } th.pick { z-index: 4; cursor: default; } td.pick input, th.pick input { margin: 0 0 0 3px; vertical-align: middle; pointer-events: none; }
@@ -730,9 +730,9 @@ function dropTitle(found, row) {
   return "LOD " + found.lod.toFixed(1) + " here" + along + ", against " + found.top.toFixed(1) + " at the highest point of the stretch drawn: a drop of " + found.drop.toFixed(1) + ". The likelihood here is " + dropShare(found.drop) +
     " of that at the peak. Rule of thumb (Rob Williams): down by 0.2 to 0.5, do not discount a gene at all; from a drop of 1.0, begin to discount. Each step down rests on the few strains that switch haplotype there.";
 }
-function dropCell(row) {                                                                           // the cell of Drop in LOD: the drop, and the share of the peak's likelihood; bold near the peak, paler with distance
+function dropCell(row) {                                                                           // the cell of Drop in LOD: the drop, and the share of the peak's likelihood; bold to a drop of 0.5, and black throughout
   const found = lodDrop(row); if (!found) return "<td></td>";
-  const share = dropShare(found.drop), grade = found.drop <= 0.5 ? " near" : found.drop < 1 ? "" : found.drop < 1.5 ? " off" : " far";
+  const share = dropShare(found.drop), grade = found.drop <= 0.5 ? " near" : "";
   return '<td class="num drop' + grade + '" title="' + escapeHtml(dropTitle(found, row)) + '">' + (found.drop > 3 ? "&gt;3" : found.drop.toFixed(1)) + ' <span class="share">' + "&nbsp;".repeat(Math.max(0, 4 - share.length)) + escapeHtml(share) + "</span></td>";
 }
 function lodText(score) { return score.perfect ? "a perfect fit (no LOD)" : "LOD " + score.lod.toFixed(1); }   // a perfect fit: each haplotype has one value only, as for a Mendelian trait; the LOD of regression then has no upper limit, so none is given
