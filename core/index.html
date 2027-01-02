@@ -82,6 +82,8 @@
   #addClose { float: right; margin: 0 0 6px 14px; }
   #gnWay { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #d8dee6; } #gnFound { margin-top: 6px; } #gnFound .look { color: #c2410c; font-weight: 700; } #gnFound .sound { color: #166534; font-weight: 700; }
   #gnFound ul { margin: 2px 0 4px 20px; } #gnFound table { margin: 6px 0; } #gnFound input.gnName { width: 250px; }
+  #tracks rect.undefined { fill: #eef0f3; } #tracks text.undefinedWord { fill: #8a8f98; font-size: 9.5px; pointer-events: none; }
+  #plotTip { position: fixed; z-index: 60; max-width: 440px; background: #fff; border: 1px solid #b9c0c9; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px; line-height: 1.5; pointer-events: none; }
   #tracks text.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; }
   #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
   #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
@@ -350,6 +352,7 @@
   </div>
 
   <div id="laneTip" hidden></div>
+  <div id="plotTip" hidden></div>
   <div id="geneNote" hidden></div>
   <h2 class="section">Variants</h2>
   <div id="count"></div>
@@ -1338,6 +1341,17 @@ function drawTracks() {
     s.patterns.forEach((pattern, at) => { if (!scores[at]) return; const from = x(pattern[2]), to = Math.max(x(pattern[3]), from + 1), tall = scores[at].perfect ? LOD_ROW : Math.max(0.5, Math.min(scores[at].lod / top, 0.8 + 0.2 * !anyPerfect) * LOD_ROW);
       parts.push('<rect x="' + from + '" y="' + (y + LOD_ROW - tall) + '" width="' + (to - from) + '" height="' + tall + '" fill="' + (scores[at].perfect ? "#2f3b4a" : "#6b7785") + '"><title>' + escapeHtml(trait.name + " at pattern " + pattern[0] + " (" + spanText(view.chromosome, pattern[2], pattern[3], 3) + "): " + lodWords(scores[at]) +
         ". Simple regression of the strain means, no correction for kinship.") + "</title></rect>"); });
+    // Page 0.49 (Rob Williams, 1 January 2027, of a white stretch in this row): "What am I looking at from 62.1 to 62.7 where the locus peaks and the LOD track is lost?"
+    // Between two patterns the database has no sure difference between the founders that follows the strains, so no haplotype can be read and no LOD computed.
+    // Such a stretch is now drawn pale and says so: it is not a LOD of zero.
+    for (let at = 0; at + 1 < s.patterns.length; at++) {
+      const from = x(s.patterns[at][3]) + 1, to = x(s.patterns[at + 1][2]) - 1; if (to - from < 6) continue;
+      const sides = [scores[at], scores[at + 1]].map(score => !score ? "none" : score.perfect ? "a perfect fit" : score.lod.toFixed(1));
+      parts.push('<rect class="undefined" x="' + from.toFixed(1) + '" y="' + y + '" width="' + (to - from).toFixed(1) + '" height="' + LOD_ROW + '"><title>' + escapeHtml("Not defined, " + spanText(view.chromosome, s.patterns[at][3], s.patterns[at + 1][2], 3) +
+        " (" + sizeText(s.patterns[at + 1][2] - s.patterns[at][3]) + "). The database has no sure difference between the founders here that follows the strains, so a strain's haplotype cannot be read and no LOD is computed. " +
+        "This is not a LOD of zero. Often the founders share one haplotype by descent in such a stretch. LOD on the proximal side: " + sides[0] + "; on the distal side: " + sides[1] + ".") + "</title></rect>" +
+        (to - from >= 64 ? '<text class="undefinedWord" x="' + ((from + to) / 2).toFixed(1) + '" y="' + (y + LOD_ROW / 2 + 3) + '" text-anchor="middle">not defined</text>' : ""));
+    }
     parts.push('<line x1="' + LEFT + '" y1="' + (y + LOD_ROW) + '" x2="' + right + '" y2="' + (y + LOD_ROW) + '" stroke="#9aa3ad" stroke-width="0.5"/><line x1="' + LEFT + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#d5d9de" stroke-width="0.5" stroke-dasharray="2 3"/>' +
       '<text x="4" y="' + (y + 9) + '">LOD</text><text x="' + (LEFT - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="#8a8f98">' + (anyPerfect ? "perfect" : top) + '</text><text x="' + (LEFT - 4) + '" y="' + (y + LOD_ROW + 1) + '" text-anchor="end" fill="#8a8f98">0</text>');
     y += LOD_ROW + 2;
@@ -1966,6 +1980,22 @@ async function start() {
     tip.style.top = (event.clientY + 20 + tip.offsetHeight > window.innerHeight ? event.clientY - tip.offsetHeight - 12 : event.clientY + 20) + "px";
   });
   $("browseBody").addEventListener("mouseleave", () => { $("laneTip").hidden = true; });
+  // Page 0.49 (Rob Williams, 1 January 2027): "Hover is lost apparently when clicking around in the haplotype and LOD tracks. No, maybe I am just not patient enough."
+  // The words were the browser's own tooltips, which wait about a second and stay away after a click until the pointer has moved and rested again. The plot now shows
+  // them itself, at once, in a box beside the pointer: the words of the part under the pointer are taken from its title the first time the pointer meets it.
+  const tipHolder = node => { for (let at = node; at && at.id !== "tracks" && at.nodeType === 1; at = at.parentNode) {
+      if (at.dataset && at.dataset.tip) return at;
+      const title = Array.prototype.filter.call(at.children, child => child.tagName && child.tagName.toLowerCase() === "title")[0];
+      if (title) { at.dataset.tip = title.textContent; title.remove(); return at; } }
+    return null; };
+  $("tracks").addEventListener("mousemove", event => { const tip = $("plotTip"), holder = event.buttons ? null : tipHolder(event.target);   // no box while a stretch is being dragged
+    if (!holder) { tip.hidden = true; return; }
+    if (tip.textContent !== holder.dataset.tip) tip.textContent = holder.dataset.tip;
+    tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(event.clientX + 14, window.innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = (event.clientY + 20 + tip.offsetHeight > window.innerHeight ? event.clientY - tip.offsetHeight - 12 : event.clientY + 20) + "px"; });
+  $("tracks").addEventListener("mouseleave", () => { $("plotTip").hidden = true; });
+  $("tracks").addEventListener("mousedown", () => { $("plotTip").hidden = true; });
   $("browse").addEventListener("toggle", () => { if ($("browse").open) drawBrowse(); });
 
   // the search box: Enter, the change of the box and the Go button can all report one act; it is acted on once
