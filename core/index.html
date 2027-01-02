@@ -24,7 +24,18 @@
   /* ---- The style of the mouse page (UM-HET3 & BXD Variant Browser 23.69), rule for rule, so that the two pages look alike ---- */
   :root { --ink: #1c1c1c; --soft: #5b6168; --line: #d5d9de; --panel: #f4f5f7; --accent: #2f5f8a; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.45 Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+  /* LGVB v0.64. Rob Williams, 2 January 2027: "Legibility should rule (and open fonts)" and "let's make the whole page use open fonts". The text is set in Atkinson
+     Hyperlegible Next (Braille Institute; SIL Open Font License), drawn so that I, l and 1, and O and 0, cannot be mistaken for each other. Numbers, IDs, alleles and gene
+     symbols are set in Maple Mono (see below). Every file, with its license, lies in the folder fonts beside the page: nothing is fetched from outside. The four files of
+     the text font are the whole font, from its own repository (github.com/googlefonts/atkinson-hyperlegible-next, folder fonts/webfonts), each checked against the checksum
+     that the repository lists for it. "LGVB Signs" is Maple Mono again, for the arrows, triangles and other signs only, so that these too come from an open font. */
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/AtkinsonHyperlegibleNext-Italic.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-style: italic; font-display: swap; src: url("fonts/AtkinsonHyperlegibleNext-BoldItalic.woff2") format("woff2"); }
+  @font-face { font-family: "LGVB Signs"; font-display: swap; src: url("fonts/MapleMono-Regular.woff2") format("woff2"); unicode-range: U+2190-21FF, U+2300-23FF, U+25A0-25FF, U+2600-27BF; }
+  body { margin: 0; font: 14px/1.45 "Atkinson Hyperlegible Next", "LGVB Signs", Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+  button, input, select, textarea { font-family: inherit; }                /* the controls too: a browser gives them its own font unless told */
   :root { --view: 100vw; }
   body { width: max-content; min-width: 100%; --gutter: max(16px, calc((var(--view) - 1500px) / 2 + 16px)); --block: min(1468px, calc(var(--view) - 32px)); }
   main { padding: 0 16px 0 var(--gutter); }
@@ -58,9 +69,9 @@
   #variants th { top: var(--tools, 0px); }
   html { scroll-padding-top: calc(var(--tools, 0px) + 44px); }
   a.expr { color: #6b6f76; font-size: 11.5px; margin-left: 6px; text-decoration: none; border-bottom: 1px dotted #9aa3ad; } a.expr:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
-  a.gene { color: inherit; text-decoration: none; border-bottom: 1px dotted #9aa3ad; } a.gene:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
+  a.gene { color: inherit; text-decoration: none; border-bottom: 1px dotted #9aa3ad; font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 0.93em; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }   /* LGVB v0.64: a gene symbol is set in the font of the IDs, where Il1rl1 cannot be misread */ a.gene:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
   tr.peak td { border-top: 2px solid #a51c1c; }                /* the first variant at or after the peak of the locus: a red line, as the red mark of the peak in the plot, and a small label on it (page 0.31) */
-  tr.peak td.pick::before { content: "peak of the locus"; position: absolute; left: 2px; top: -9px; font: 700 10px/14px Arial, Helvetica, sans-serif; color: #fff; background: #a51c1c; padding: 0 6px; border-radius: 3px; white-space: nowrap; z-index: 3; pointer-events: none; }
+  tr.peak td.pick::before { content: "peak of the locus"; position: absolute; left: 2px; top: -9px; font: 700 10px/14px "Atkinson Hyperlegible Next", "LGVB Signs", Arial, Helvetica, sans-serif; color: #fff; background: #a51c1c; padding: 0 6px; border-radius: 3px; white-space: nowrap; z-index: 3; pointer-events: none; }
   /* Page 0.31 (Rob Williams, 1 January 2027): "light gray for intergenic, light something for introns, and light something else for exons (including UTRs)".
      Only the cells Gene, Transcript, Impact and Function carry the tint, so that it does not fight the colors of the bases or the gray of an uncertain row. Blue against amber can be told apart with any color vision. */
   td.part-between { background: #f1f2f4; } td.part-intron { background: #e4eefa; } td.part-exon { background: #fdeec2; }
@@ -97,7 +108,7 @@
   #body td.num, #body td.vid, #body td.allele, #body td.chr { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 12px; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
   #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
   #setTools { margin: 2px 12px 10px; font-size: 13px; line-height: 1.6; } #setTools .setTool { display: inline; font-weight: 700; font-size: 13px; margin-left: 14px; } #setTools select { display: inline; width: auto; font-size: 13px; padding: 2px 4px; }
-  #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px ui-monospace, Menlo, monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
+  #setTools button { margin-left: 12px; padding: 3px 10px; font-size: 13px; } #addBox { margin-top: 8px; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; } #addBox textarea { width: 100%; font: 12px "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; margin: 6px 0 4px; } #addBox input { width: 260px; }
   /* Page 0.53 (Rob Williams, 1 January 2027): "Since this is so important (like a second header) make it a larger font and use bold for all text:
      Locus from [the set's name] · 24 loci in set · 01Jan2027". The line over the Locus menu says which set of loci is in view, and the set's name opens its table. */
   .controls > div:first-child > label { font-size: 17px; font-weight: 700; white-space: normal; margin-bottom: 5px; }
@@ -107,6 +118,7 @@
   @media (min-width: 520px) { .controls > div:first-child, .controls > div.searchCell { grid-column: span 2; } }
   @media (min-width: 900px) { .controls > div:first-child { grid-column: span 3; } }                /* page 0.53: room for the line about the set, in its larger type */       /* the Locus menu takes two columns: room for the set's name, and for the long names of loci */
   select, input[type=text], input[type=number] { width: 100%; padding: 5px 6px; font: inherit; border: 1px solid #b9bfc6; border-radius: 4px; background: #fff; }
+  select { font-size: 13px; }                                               /* LGVB v0.64: the text font is a little wider than Arial was, and a menu shows its choice whole */
   .pair { display: flex; gap: 6px; align-items: center; } .pair input { min-width: 0; }
   button { font: inherit; padding: 5px 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; cursor: pointer; }
   button.quiet { background: #fff; color: var(--accent); }
@@ -153,6 +165,8 @@
   td.cn { min-width: 220px; max-width: 380px; white-space: normal; font-size: 12px; background: #f6f1ff; }
   td.cn b { color: #5b3a8c; } td.cn .by { color: #6b6f76; }
   td.strand { text-align: center; }
+  td.tid { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 12px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #6b6f76; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }   /* LGVB v0.64 (Rob): "The Place ID column is using up way too much horizontal space": one long indel made the whole column as wide as its alleles */
+  #count button, #body button.listThem { font-size: 12px; line-height: 1.3; padding: 0 7px; margin-left: 4px; }   /* LGVB v0.64: List every variant; List them */
   td.vid { font-size: 12px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; } td.vid.pav { color: #6b6f76; }   /* page 0.48 (Rob): "Variant ID column is too wide to be used. Hover after a more reasonable width might work better." */
   th.pick, td.pick { position: sticky; left: 0; z-index: 2; text-align: right; padding: 3px 4px 3px 2px; white-space: nowrap; user-select: none; -webkit-user-select: none; cursor: pointer; color: #8a8f98; font-size: 11px; font-variant-numeric: tabular-nums; }
   td.pick { background: #fff; border-right: 1px solid #e6e8eb; } th.pick { z-index: 4; cursor: default; } td.pick input, th.pick input { margin: 0 0 0 3px; vertical-align: middle; pointer-events: none; }
@@ -168,7 +182,7 @@
   .figs { display: block; margin-top: 6px; } .figs a { display: inline-block; margin: 0 8px 4px 0; text-align: center; font-size: 11px; color: #6b6f76; text-decoration: none; }
   .figs img { display: block; height: 120px; border: 1px solid var(--line); } .figs a:hover img { border-color: var(--accent); }
   .facts { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; }
-  .traitPlot { display: block; width: 100%; max-width: 1100px; height: auto; margin: 8px 0 2px; } .traitPlot text { font: 11px Arial, Helvetica, sans-serif; fill: #333; } .traitPlot .head { font-weight: 700; } .traitPlot .soft { fill: #6b6f76; }   /* page 0.36: the trait's values in the Locus summary */ .facts .by, #allFacts .by { color: #6b6f76; font-weight: normal; }
+  .traitPlot { display: block; width: 100%; max-width: 1100px; height: auto; margin: 8px 0 2px; } .traitPlot text { font: 11px "Atkinson Hyperlegible Next", "LGVB Signs", Arial, Helvetica, sans-serif; fill: #333; } .traitPlot .head { font-weight: 700; } .traitPlot .soft { fill: #6b6f76; }   /* page 0.36: the trait's values in the Locus summary */ .facts .by, #allFacts .by { color: #6b6f76; font-weight: normal; }
   #allFacts { margin: 6px 0 2px; font-size: 13px; } #allFacts summary { cursor: pointer; color: var(--accent); }
   #allFacts .scroll { overflow-x: auto; max-height: 60vh; overflow-y: auto; margin-top: 6px; } #allFacts table { border-collapse: collapse; }
   #allFacts th, #allFacts td { border-bottom: 1px solid var(--line); padding: 3px 8px; text-align: left; white-space: nowrap; vertical-align: top; } #allFacts th { background: #33638f; color: #fff; cursor: default; position: sticky; top: 0; }
@@ -234,13 +248,14 @@
   .aging { font-size: 9.5px; font-weight: bold; padding: 0 4px; border-radius: 7px; margin-left: 4px; font-style: normal; cursor: pointer; vertical-align: 1px; }
   #answer ul.agingList { margin: 4px 0 0; padding-left: 18px; } #answer ul.agingList li { margin: 2px 0; }
   .aging.strong { background: #2e7d32; color: #fff; } .aging.weak { background: #dcedc8; color: #33691e; }
-  #bandRowLabel { position: absolute; z-index: 14; pointer-events: none; font: bold 10px Arial; color: #a51c1c; background: #fff; text-align: right; white-space: nowrap; overflow: hidden; }
+  #bandRowLabel { position: absolute; z-index: 14; pointer-events: none; font: bold 10px "Atkinson Hyperlegible Next", "LGVB Signs", Arial, Helvetica, sans-serif; color: #a51c1c; background: #fff; text-align: right; white-space: nowrap; overflow: hidden; }
   td.note:focus { outline: 2px solid var(--accent); background: #fff; }
   .more { margin: 10px 0 24px; } footer { color: var(--soft); font-size: 12px; margin-top: 18px; margin-bottom: 30px; }
   a { color: var(--accent); }
   /* ---- Rules added for this page (the mouse page has none of them) ---- */
   #tracks { width: 100%; display: block; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: crosshair; user-select: none; -webkit-user-select: none; }
-  #tracks text { font: 10px Arial, Helvetica, sans-serif; fill: var(--ink); }
+  #tracks text { font: 10px "Atkinson Hyperlegible Next", "LGVB Signs", Arial, Helvetica, sans-serif; fill: var(--ink); }
+  #tracks text.symbol { font-family: "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }   /* a gene's symbol beside its bar */
   .live b { font-weight: 700; } .live .hint { color: var(--soft); font-weight: 400; }   /* a line rewritten as the cursor moves: its head in bold, its standing hint in gray; the script flashes it warm when it changes */
   #tracks .gene, #tracks .pattern { cursor: pointer; }
   #detailHead select { font-size: 12px; padding: 1px 4px; max-width: 230px; } #detailHead label { color: var(--soft); } #detailHead .gap { margin-left: 10px; }
@@ -251,7 +266,7 @@
   #traitsHere td { padding: 2px 10px 2px 0; vertical-align: top; border-top: 1px solid var(--line); white-space: normal; } #traitsHere td.n { white-space: nowrap; } #traitsHere .weak { color: var(--soft); }
   #traitsHere button { font-size: 11px; padding: 0 6px; white-space: nowrap; } #traitsHere select { width: auto; display: inline; padding: 0 4px; font-size: 12px; }
   #qcLine ul { margin: 2px 0 2px 18px; padding: 0; } #qcLine summary { cursor: pointer; color: var(--soft); } #qcLine details { margin-top: 2px; } #pasteBox { font-size: 12px; margin: 0 0 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fafbfc; max-width: 560px; }
-  #pasteBox textarea { width: 100%; box-sizing: border-box; font: 12px Menlo, Consolas, monospace; } #pasteBox input { font-size: 12px; width: 200px; } #pasteBox .row { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #pasteBox textarea { width: 100%; box-sizing: border-box; font: 12px "Maple Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; } #pasteBox input { font-size: 12px; width: 200px; } #pasteBox .row { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   td.allele.prior { background: #fff; color: #3d4a57; font-style: italic; outline: 1px dashed #9aa3ad; outline-offset: -3px; }   /* page 0.9: a prior, not a call of the parent */
   .key.prior { background: #fff; border: 1px dashed #9aa3ad; } td.evidence { white-space: nowrap; } td.evidence.confirmed { color: #1d6b43; } td.evidence.only { color: #8a8f98; }
   /* Page 0.47 (Rob Williams, 1 January 2027): "Please make these two columns of equal width (preferably the more narrow B6 width). Don't let the buttons above the
@@ -299,8 +314,8 @@
       <div class="searchCell"><label for="gene"><span id="geneLabel">Search: gene or locus</span>, <span class="together">&plusmn; <select id="flank" style="width:auto;display:inline;padding:0 2px;font-size:12px"><option value="0">0</option><option value="0.01">0.01</option><option value="0.1" selected>0.1</option><option value="0.5">0.5</option><option value="1">1</option></select> Mb</span></label><div class="pair"><input type="text" id="gene" class="joined" list="genes" placeholder="gene, locus, place or ID" autocomplete="off"><datalist id="genes"></datalist><button id="go" class="joined" title="Search for what is typed in this box">Go</button></div></div>
       <div><label id="mbLabel">Megabases (Mb), from and to</label><div class="pair"><input type="number" id="from" step="0.1"><input type="number" id="to" class="joined" step="0.1"><button id="showWindow" class="joined" title="Show this stretch of the chromosome, in megabases (or press Enter in either box)">Go</button></div></div>
       <div><label for="region" id="regionLabel">Variants listed</label><select id="region">
-        <option value="exons" id="ratedOption">Rated high, moderate or low, and large variants</option><option value="peak">Every variant</option></select></div>
-      <div><label for="type">Type</label><select id="type"><option value="">All: SNPs, indels and large variants</option><option value="SNP">SNPs</option><option value="indel">Indels</option><option value="several bases">Several bases changed</option><option value="gene">Genes with no variant listed</option><option value="large">Large variants, all</option><option value="DEL">Large: deletions</option><option value="INS">Large: insertions (priors)</option><option value="DUP">Large: duplications</option><option value="INV">Large: inversions</option><option value="TRA">Large: joints to another chromosome</option></select></div>
+        <option value="exons" id="ratedOption">High to low impact, and large</option><option value="peak">Every variant</option></select></div>
+      <div><label for="type">Type</label><select id="type"><option value="">Any kind</option><option value="SNP">SNPs</option><option value="indel">Indels</option><option value="several bases">Several bases changed</option><option value="gene">Genes with no variant listed</option><option value="large">Large variants, all</option><option value="DEL">Large: deletions</option><option value="INS">Large: insertions (priors)</option><option value="DUP">Large: duplications</option><option value="INV">Large: inversions</option><option value="TRA">Large: joints to another chromosome</option></select></div>
       <div><label for="impact" id="impactLabel">Impact</label><select id="impact"><option value="">Any</option><option value="HIGH">High</option><option value="MODERATE">Moderate</option><option value="LOW">Low</option><option value="MODIFIER">Modifier (all the rest)</option></select></div>
       <div><label for="function">Function</label><select id="function"><option value="">Any</option></select></div>
       <div><label for="part" title="The part of a gene that a variant lies in. The cells Gene, Impact and Function of each row are tinted by it: amber in an exon, blue in an intron, gray between genes.">Part of gene</label><select id="part"><option value="">Any</option><option value="exon">Exon, UTR or splice site</option><option value="intron">Intron</option><option value="between">Between genes</option></select></div>
@@ -407,11 +422,11 @@ function setFamily() {
   document.title = "LGVB: Locus & Genome Variant Browser, " + meta.title; $("scope").textContent = ": " + meta.title;
   $("gene").title = "Type a gene symbol (" + X.gene + "), a locus (" + X.locus + "), or a place (" + X.place + ", or " + X.place_one + "), then press Enter or click Go";
   $("mbLabel").title = "Megabases (Mb): millions of DNA bases, on " + meta.species + " genome assembly " + meta.assembly_long + ". Type the two ends of a stretch, as Mb (" + X.mb + ") or bases (" + X.bp + "); the page rounds what it fills in to 1,000 bases, and keeps what you type.";
-  $("regionLabel").title = "A stretch of " + meta.limits.every_variant_up_to / 1e6 + " Mb or less comes with every known difference between the founders. A longer one comes with those that " + RATES + " high, moderate or low" + (meta.census.large || meta.census.depth ? ", and the large variants." : ".");
+  $("regionLabel").title = "A stretch of " + meta.limits.every_variant_up_to / 1e6 + " Mb or less comes with every known difference between the founders. A longer one comes with those that " + RATES + " high, moderate or low" + (meta.census.large || meta.census.depth ? ", and the large variants." : ".") + " Choose Every variant to list them all, whatever the length.";
   const anyLarge = !!(meta.census.large || meta.census.depth || (meta.census.priors && meta.census.priors.large));   // a family with no large variants yet is not offered them in any menu
-  $("ratedOption").textContent = "Rated high, moderate or low" + (E.rated_by || "") + (anyLarge ? ", and large variants" : "");
+  $("ratedOption").textContent = "High to low impact" + (anyLarge ? ", and large" : "");   // LGVB v0.64: short enough to be read whole in the menu; the label's hover says it in full
   [...$("type").options].forEach(option => { if (!anyLarge && /^Large/.test(option.textContent)) option.remove(); else if (/\(priors\)/.test(option.textContent) && !P) option.textContent = option.textContent.replace(/ \(priors\)/, ""); });
-  if (!anyLarge) { $("type").options[0].textContent = "All: SNPs and indels"; [...$("unsure").options].forEach(option => { if (option.value === "all") option.remove(); else if (option.value === "small") option.textContent = "show, in gray"; }); }
+  if (!anyLarge) { $("type").options[0].textContent = "Any kind"; [...$("unsure").options].forEach(option => { if (option.value === "all") option.remove(); else if (option.value === "small") option.textContent = "show, in gray"; }); }
   $("impactLabel").title = E.impact_title || ""; $("patternLabel").title = R.title || ""; $("unsureLabel").title = TIER.unsure_title || "";
   $("differs2").textContent = FOUNDER[1] + " alone"; $("differs1").textContent = FOUNDER[0] + " alone";
   $("evidenceBox").hidden = !P; $("evidenceLabel").title = P ? P.evidence_title || "" : "";
@@ -1035,8 +1050,9 @@ function buildRows() {                                                          
   // LGVB v0.62. Rob Williams, 2 January 2027: "I still do not see an listing for the protein-coding genes in this interval. I want Byron to SEE all genes in the interval."
   // So every gene with coding sequence in the stretch has a row in the table. A gene in which no variant is listed gets a row of its own at its start, with no alleles;
   // Function says whether differences lie inside it that are not listed. The counts over the table count variants and such genes apart.
-  const withRow = {}; small.forEach(row => { if (row.gene) withRow[row.gene] = true; }); byGene.forEach(row => { String(row.gene || "").split(", ").forEach(name => { if (name) withRow[name.replace(/ and \d+ more$/, "")] = true; }); });
-  const geneRows = (view.genes || []).filter(gene => gene[4] && gene[2] >= view.from && gene[1] <= view.to && !withRow[gene[0]] && !modelHidden(gene[0])).map(gene => ({
+  // LGVB v0.64: a row is made for every such gene, and drawTableNow shows it when no variant of the gene is listed under the choices made. Before, the rows were made once, from
+  // what the program had sent: a stretch that held every variant lost the rows of 28 genes as soon as Variants listed went back to the rated ones.
+  const geneRows = (view.genes || []).filter(gene => gene[4] && gene[2] >= view.from && gene[1] <= view.to && !modelHidden(gene[0])).map(gene => ({
     geneOnly: true, large: false, id: "", position: gene[1], end: gene[2], strand: gene[3], inside: gene.length > 5 ? gene[5] : null, ref: "", alleles: ["", ""], kind: "gene", tier: 1, differs: "", effect: "", impact: "", gene: gene[0], between: "",
     protein: "", coding: "", reads: ["", ""], quality: null, transcript: "", tid: "", rs: "", own: "", cpg: "", prior: "", verdict: "", basis: "", rests: "" }));
   rows = small.concat(byGene, geneRows).sort((one, two) => one.position - two.position || (one.geneOnly ? 0 : 1) - (two.geneOnly ? 0 : 1) || (one.large ? 1 : 0) - (two.large ? 1 : 0) || (one.geneAt || 0) - (two.geneAt || 0));
@@ -1059,8 +1075,8 @@ function geneOnlyFlags(row) {                                                   
   const cis = (view.gene_cis || {})[row.gene], holds = cis && cis.score !== null && cis.score !== "" && cis.score >= 2;
   return "A gene of this stretch in which no variant is listed. Every gene with coding sequence has a row, so that none is overlooked" +
     (row.inside ? ". " + number(row.inside) + (row.inside === 1 ? " SNP or indel at which the founders differ lies" : " SNPs or indels at which the founders differ lie") + " between the start and the end of this gene, introns counted. " + (row.inside === 1 ? "It is" : "They are") +
-                  " not in the table because " + (view.narrowed ? "a stretch over " + meta.limits.every_variant_up_to / 1e6 + " Mb lists only variants rated high, moderate or low, and " + (row.inside === 1 ? "this one is" : "these are") + " rated lower (in an intron or an untranslated end, as a rule). Search for the gene, or zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less, to list " + (row.inside === 1 ? "it" : "them")
-                                                 : "the selection tools leave " + (row.inside === 1 ? "it" : "them") + " out")
+                  " not in the table because " + (view.narrowed ? "a stretch over " + meta.limits.every_variant_up_to / 1e6 + " Mb lists only variants rated high, moderate or low, and " + (row.inside === 1 ? "this one is" : "these are") + " rated lower (in an intron or an untranslated end, as a rule). Press List them on this row, or choose Every variant under Variants listed, to see " + (row.inside === 1 ? "it" : "them")
+                                                 : "the selection tools leave " + (row.inside === 1 ? "it" : "them") + " out. Press List them on this row to see " + (row.inside === 1 ? "it" : "them"))
                : row.inside === 0 ? ". No SNP or indel at which the founders differ is known between its start and its end" : "") +
     ". A gene with no listed variant is not excluded as a candidate." + (holds ? " Its own expression differs between the haplotypes (score " + cis.score + (cis.higher ? ", " + cis.higher + " higher" : "") + "), which points to a variant that is not in the list." : "");
 }
@@ -1399,7 +1415,9 @@ function clipped(html, title, kind) { return '<td class="long' + (kind ? " " + k
 function drawTableNow() {
   if (!view) return;
   const f = filters(), columns = visibleColumns(), byBase = paint === "base";
-  matched = rows.filter(row => passes(row, f));
+  const listedIn = {}, asVariants = f.type === "gene" ? Object.assign({}, f, { type: "" }) : f;        // LGVB v0.64: the genes that have a listed row of their own; "Genes with no variant listed" still asks which genes those are
+  rows.forEach(row => { if (!row.geneOnly && row.gene && passes(row, asVariants)) String(row.gene).split(", ").forEach(name => { listedIn[name.replace(/ and \d+ more$/, "")] = true; }); });
+  matched = rows.filter(row => row.geneOnly ? !listedIn[row.gene] && passes(row, f) : passes(row, f));
   const by = COLUMNS.filter(column => column.id === sortBy)[0], along = (sortBy === "mb" || sortBy === "position") && !descending;
   if (!along) {                                                                                    // each row's sorting value is worked out once
     const keyed = matched.map(row => [cell(row, sortBy), row]);
@@ -1437,10 +1455,13 @@ function drawTableNow() {
         if (column.id === "evidence") return '<td class="evidence' + (row.rests ? " " + row.rests : "") + '" title="' + escapeHtml(evidenceTitle(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "type") return '<td class="type">' + escapeHtml(text) + "</td>";
         if (column.id === "impact") return '<td class="impact ' + escapeHtml(row.impact) + part + '">' + escapeHtml(text) + "</td>";
+        if (column.id === "function" && row.geneOnly && row.inside) return '<td class="' + part.trim() + '">' + escapeHtml(text) + ' <button class="quiet listThem" data-every-from="' + row.position + '" data-every-to="' + row.end +
+          '" title="Lists every variant of the stretch shown and goes to the first one in this gene. The same as choosing Every variant under Variants listed, at the top of the page">List them</button></td>';   // LGVB v0.64
         if (column.id === "function") return '<td class="' + part.trim() + '">' + escapeHtml(text) + "</td>";
         if (column.id === "notes") { const key = noteKey(row), note = noteOf(key);
           return '<td class="note" data-key="' + escapeHtml(key) + '" title="Click to write or change a note. It is saved as you type, in this browser on this computer only, with your initials and the date.">' +
             '<span class="noteText" contenteditable="true">' + escapeHtml(note ? note.t : "") + '</span><span class="noteBy">' + escapeHtml(noteStamp(note)) + "</span></td>"; }
+        if (column.id === "tid") return '<td class="tid" title="' + escapeHtml(text ? text + ": the key of this row in the database (chromosome:base, then reference>other allele, or the kind of a large variant)" : "") + '">' + escapeHtml(text) + "</td>";   // LGVB v0.64: no wider than the column Variant ID; the whole text on hover
         if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '" title="' + escapeHtml(vidTitle(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "transcript") return text ? '<td class="' + part.trim() + '"><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
         if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + (row.geneOf ? expressionSearchLink(text) : "") + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
@@ -1463,7 +1484,7 @@ function drawTableNow() {
     (genesAlone ? ", and " + number(genesAlone) + (genesAlone === 1 ? " gene" : " genes") + " in which no variant is listed, each on a row of its own" : "") +
     (matched.length > limit || firstShown ? " (rows " + number(firstShown + 1) + " to " + number(Math.min(matched.length, firstShown + limit)) + " shown)" : "") + (parts.length ? ": " + parts.join(", ") : "") + "." +
     (unsure ? " " + number(unsure) + " uncertain, in gray." : "") +
-    (view.narrowed ? " The stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so of the " + inStretch + " only those that " + RATES + " high, moderate or low are here. Zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less for all."
+    (view.narrowed ? " The stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so of the " + inStretch + " only those that " + RATES + ' high, moderate or low are here. <button class="quiet" id="everyButton" title="The same as choosing Every variant under Variants listed, at the top of the page">List every variant</button>'
                    : f.region === "exons" ? " Of " + inStretch + ", those that " + RATES + " high, moderate or low; <i>Variants listed</i> set to Every variant lists all." : " Of " + inStretch + ".") +
     priorsInStretch(f) + depthInStretch() +
     (view.variants.length >= meta.limits.most_rows ? " The list stops at " + number(meta.limits.most_rows) + " rows." : "");
@@ -1529,7 +1550,7 @@ function drawTracks() {
     // peak is the 5' or 3' end of Erbb4." Where a gene's name is drawn, 5′ is written at the end where transcription starts and an arrowhead closes the 3′ end;
     // a long bar also carries small arrows along it, so that a gene whose ends are out of view still shows its direction.
     const minus = gene[3] === "-", ends = label && (minus || gene[3] === "+"), padLeft = ends ? (minus ? 6 : 12) : 0, padRight = ends ? (minus ? 12 : 6) : 0;
-    const need = to + padRight + (label ? gene[0].length * 5.6 + 8 : 3);
+    const need = to + padRight + (label ? gene[0].length * 6.05 + 8 : 3);                           // LGVB v0.64: the symbol is in the 10 px monospace font
     let lane = lanes.findIndex(end => end < from - padLeft); if (lane < 0) { lane = lanes.length; lanes.push(0); } if (lane > 5) return;
     lanes[lane] = need;
     const top = y + lane * 12, sought = shownGene && gene[0].toLowerCase() === shownGene.key;
@@ -1545,7 +1566,7 @@ function drawTracks() {
       }
     }
     parts.push('<g class="gene" data-gene="' + escapeHtml(gene[0]) + '" data-start="' + gene[1] + '" data-end="' + gene[2] + '"><rect x="' + from + '" y="' + (top + (gene[4] ? 0 : 1.5)) + '" width="' + (to - from) + '" height="' + (gene[4] ? 6 : 3) + '" fill="' + shade + '" stroke="' + (sought ? "#111" : "#8b95a1") + '" stroke-width="' + (sought ? 1.2 : 0.4) + '"><title>' + escapeHtml(gene[0]) + " (" + gene[3] + " strand" + (minus || gene[3] === "+" ? ": transcribed " + (minus ? "from right to left, 5\u2032 end at " + number(gene[2]) : "from left to right, 5\u2032 end at " + number(gene[1])) : "") + "), " +
-      number(gene[1]) + " to " + number(gene[2]) + (counted ? ". " + number(gene[5]) + (gene[5] === 1 ? " difference" : " differences") + " between the founders inside it (" + (perKb >= 10 ? perKb.toFixed(0) : perKb.toFixed(1)) + " per kb)" : "") + (gene[4] ? "" : ". No coding sequence") + ". Click to list only its rows.</title></rect>" + polarity + (label ? '<text x="' + (to + 3 + padRight) + '" y="' + (top + 6.5) + '" ' + (sought ? ' style="font-weight:700"' : "") + ">" + escapeHtml(gene[0]) + "</text>" : "") + "</g>");
+      number(gene[1]) + " to " + number(gene[2]) + (counted ? ". " + number(gene[5]) + (gene[5] === 1 ? " difference" : " differences") + " between the founders inside it (" + (perKb >= 10 ? perKb.toFixed(0) : perKb.toFixed(1)) + " per kb)" : "") + (gene[4] ? "" : ". No coding sequence") + ". Click to list only its rows.</title></rect>" + polarity + (label ? '<text x="' + (to + 3 + padRight) + '" y="' + (top + 6.5) + '" class="symbol" ' + (sought ? ' style="font-weight:700"' : "") + ">" + escapeHtml(gene[0]) + "</text>" : "") + "</g>");
   });
   parts.push('<text x="4" y="' + (y + 7) + '">Genes</text>'); y += Math.max(1, Math.min(lanes.length, 6)) * 12 + 6;
   // page 0.21: the break hotspots, where the family's database has them; and the family's own crossovers in the stretch, from the strains' segments
@@ -1711,11 +1732,11 @@ function flashRow(row) {                                                        
 function evenBoxes() {                                                                             // what the page fills in is rounded outward to 1,000 bp (3 decimals), so nothing at the edges drops out
   const both = samePlaces(Math.floor(view.from / 1000) / 1000, Math.ceil(view.to / 1000) / 1000, 3); $("from").value = both[0]; $("to").value = both[1];
 }
-async function load(chromosome, fromBp, toBp, around) {                                            // asks the program for a stretch and draws it; false if it could not. around: a wider stretch for the tracks alone (a locus's shoulders)
+async function load(chromosome, fromBp, toBp, around, every) {                                            // asks the program for a stretch and draws it; false if it could not. around: a wider stretch for the tracks alone (a locus's shoulders)
   const mine = ++requests; $("countShort").textContent = "Loading\u2026";
   let reply, wide = null;
   try {
-    const asked = [ask("/api/region?chr=" + encodeURIComponent(chromosome) + "&from=" + Math.round(fromBp) + "&to=" + Math.round(toBp))];
+    const asked = [ask("/api/region?chr=" + encodeURIComponent(chromosome) + "&from=" + Math.round(fromBp) + "&to=" + Math.round(toBp) + (every ? "&all=1" : ""))];   // LGVB v0.64: every: every variant, however long the stretch
     if (around) asked.push(ask("/api/region?chr=" + encodeURIComponent(chromosome) + "&from=" + Math.round(around.from) + "&to=" + Math.round(around.to) + "&variants=0"));
     const replies = await Promise.all(asked); reply = replies[0]; wide = replies[1] && !replies[1].error ? replies[1] : null;
   }
@@ -1728,6 +1749,22 @@ async function load(chromosome, fromBp, toBp, around) {                         
   drawTable();
   if (!shownGene) say("");
   return true;
+}
+async function listEveryVariant(geneFrom, geneTo) {                                                // LGVB v0.64: every variant of the stretch in view, however long; geneFrom, geneTo: a gene whose rows to go to
+  // Rob Williams, 2 January 2027, of a gene's row that read "39 variants in the gene, none listed here": "Why do we not list the variants in this gene? Is it the Selection tool
+  // setting? How do I see ALL variants. I thought I was seeing all variants." A stretch over 3 Mb comes with the rated variants only, so that it opens fast, and the choice Every
+  // variant could do no more than tell the reader to zoom in. Now the choice fetches them, and so does the button List them on a gene's row.
+  if (!view) return;
+  $("region").value = "peak";
+  if (view.narrowed) {
+    const stretch = view, shoulders = surround ? { from: surround.from, to: surround.to } : null;
+    tell("Fetching every variant of this stretch\u2026", true);
+    if (!await load(stretch.chromosome, stretch.from, stretch.to, shoulders, true)) { $("region").value = "exons"; return; }
+    tell("");
+  } else { limit = PAGE; openAtPeak = true; drawTable(); }
+  const first = geneTo ? matched.filter(row => !row.geneOnly && !row.large && row.position >= geneFrom && row.position <= geneTo)[0] : null;
+  if (first) flashRow(first);
+  else { tableUnderTools(); if (geneTo) tell("The other selection tools still leave out the variants of this gene. Press <b>Reset</b> to see them.", true); }
 }
 function setWindow(fromBp, toBp) {                                                                 // another stretch of the chromosome in view, with what is in view kept in mind
   if (!view) return;
@@ -2240,7 +2277,11 @@ async function start() {
   const home = meta.repository;                                                                    // page 0.25 (Rob Williams, 1 January 2027): the repository's address after the version, with a word in parentheses if it is not open to all
   if (home && /^https:\/\//.test(home.url || "")) $("titleRepository").innerHTML = '<a target="_blank" rel="noopener" title="The repository on GitHub with this page, its program and the steps that built the data" href="' + escapeHtml(home.url) + '">' +
     escapeHtml(home.url.replace(/^https:\/\//, "")) + "</a>" + (home.note ? " (" + escapeHtml(home.note) + ")" : "");
-  applyKeptColumns(kept("columns.v1")); if (!kept("idsShown")) { COLUMNS.filter(column => column.id === "vid")[0].on = true; keep("idsShown", true); }   // page 0.51 (Rob: "I still do not see my rs IDs"): the column Variant ID, which holds the rs IDs, is shown once for everyone, whatever columns the browser kept; it can be hidden again
+  // LGVB v0.64 (Rob Williams, 2 January 2027: "The Place ID column is using up way too much horizontal space. At a minimum it should be off by default. I am not really sure
+  // what it adds."): the column was off for a new reader only, and a browser that had kept it from the days of "Temporary ID" went on showing it. It is now hidden once for
+  // everyone, whatever the browser kept; Choose and order columns brings it back. It holds the database's own key of a row (chromosome:base reference>other): of use to
+  // someone who looks a row up in the SQLite file, and to nobody else, since Chr, Mb, Reference and the allele cells say the same.
+  applyKeptColumns(kept("columns.v1")); if (!kept("placeIdOff")) { COLUMNS.filter(column => column.id === "tid")[0].on = false; keep("placeIdOff", true); keepColumns(); } if (!kept("idsShown")) { COLUMNS.filter(column => column.id === "vid")[0].on = true; keep("idsShown", true); }   // page 0.51 (Rob: "I still do not see my rs IDs"): the column Variant ID, which holds the rs IDs, is shown once for everyone, whatever columns the browser kept; it can be hidden again
   notes = kept("notes") || {}; picked = kept("picked") || {};                                      // page 0.56: these two statements sat behind the comment above from page 0.51 to 0.55, so stored notes and picked rows were not loaded (found by an independent review, 2 January 2027)
   pasted = kept("pasted"); if (!pasted || !pasted.values) pasted = null;
   showShoulders = kept("shoulders") !== false; $("shoulders").checked = showShoulders;
@@ -2251,7 +2292,7 @@ async function start() {
 
   // the filters draw the table again; the table then comes up under the tools
   ["region", "type", "impact", "function", "part", "pattern", "evidence", "unsure", "noted", "onlyPicked"].forEach(id => { $(id).addEventListener("input", () => {
-    if (id === "region" && $("region").value === "peak" && view && view.narrowed) tell("This stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so it came with only the variants that " + RATES + " high, moderate or low. Zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less for every variant.", true);
+    if (id === "region" && $("region").value === "peak" && view && view.narrowed) { listEveryVariant(); return; }   // LGVB v0.64: the choice fetches every variant (it used to say: zoom in)
     limit = PAGE; openAtPeak = true; drawTable(); tableUnderTools(); }); });
   $("locus").addEventListener("change", () => { const entry = locusEntry($("locus").value); if (entry) openLocus(entry); });
   document.addEventListener("toggle", event => { if (event.target.id === "factsHere") keep("factsOpen", event.target.open); }, true);
@@ -2410,6 +2451,8 @@ async function start() {
     const column = COLUMNS[+back.dataset.unhide]; column.on = true; keepColumns(); drawColumnList(); drawTable();
     tell("Column <b>" + escapeHtml(columnName(column)) + "</b> shown again.", true);
   });
+  $("body").addEventListener("click", event => { const button = event.target.closest("[data-every-from]"); if (button) listEveryVariant(+button.dataset.everyFrom, +button.dataset.everyTo); });   // LGVB v0.64: List them, on a gene's row
+  $("count").addEventListener("click", event => { if (event.target.id === "everyButton") listEveryVariant(); });                                                                                  // and List every variant, in the sentence over the table
   $("body").addEventListener("click", event => {                                                   // a click opens a long cell, or closes it; not while text is being selected
     const long = event.target.closest("td.long"); if (long && !String(window.getSelection())) long.classList.toggle("open");
   });

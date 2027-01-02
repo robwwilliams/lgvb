@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.63, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.64, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -849,7 +849,9 @@ def region(query, every=False):
         answer.update({"structural_variants": [], "variants": [], "variant_columns": VARIANT_COLUMNS, "narrowed": False, "variants_in_stretch": 0, "without_variants": True, "large_priors": [], "large_prior_columns": LARGE_PRIOR_COLUMNS})
         db.close()
         return answer
-    narrowed = end - start > EVERY_VARIANT_UP_TO and not every                         # a locus packet takes every variant, whatever the length
+    # LGVB v0.64 (Rob Williams, 2 January 2027: "How do I see ALL variants. I thought I was seeing all variants."): a long stretch still comes with the rated variants
+    # first, so that it opens fast, but the page can now ask for every variant of it with all=1 (the reader chose Every variant); the list stops at MOST_ROWS
+    narrowed = end - start > EVERY_VARIANT_UP_TO and not every and query.get("all", ["0"])[0] != "1"                         # a locus packet takes every variant, whatever the length
     where = "chromosome = ? AND position BETWEEN ? AND ?" + (" AND impact IN ('HIGH', 'MODERATE', 'LOW')" if narrowed else "")
     most = PACKET_MOST_ROWS if every else MOST_ROWS
     by_basis = dict(db.execute("SELECT basis, COUNT(*) FROM variant WHERE chromosome = ? AND position BETWEEN ? AND ? GROUP BY basis", (chromosome, start, end)))

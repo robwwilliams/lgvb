@@ -8,6 +8,8 @@ The mouse BXD family is the worked example.
 
 ## What is new
 
+- **Every variant of a long locus.** A stretch over 3 Mb opens with the variants rated high, moderate or low, so that it opens fast. Choose *Every variant* under **Variants listed** and the page now fetches them all, whatever the length. *List them*, on the row of a gene, does the same and takes you to that gene's variants.
+- **Open fonts, chosen for legibility.** The text is set in Atkinson Hyperlegible Next, and the numbers, IDs, alleles and gene symbols in Maple Mono, where *Il1rl1* cannot be misread. Both fonts are open and enclosed.
 - **A check of every trait.** Whenever you order the strains by a trait, the page tests that trait for you: too few strains, outliers, the choice of scale, genome-wide thresholds by permutation, and what happens when each strain is removed in turn. You get warnings, or "no warnings".
 - **Export a locus for dissection.** One button saves everything the page holds about a locus as one file: the trait and its check, the scan, the crossovers, the genes and every variant, with a margin on each side. It is made for a tool that goes on from the locus to the gene. `docs/LGVB_core_contract` lists what is inside.
 - **Every gene of a locus.** Each gene with coding sequence has a row in the table of variants, whether or not a variant is listed in it, so no gene is overlooked. The bar *Genes in this locus* lists each gene with its names, whether or not the founders differ inside it, and marks the genes whose names hold a word of the trait. `make_gene_names.py` makes the table of names for a family from NCBI Gene.
@@ -26,7 +28,7 @@ The mouse BXD family is the worked example.
 | `index.html` | The page |
 | `serve.py` | The program that reads a family's database and answers the page. Python 3.7 or later, with nothing to install |
 | `qc.py` | The check of a trait |
-| `fonts/` | Maple Mono, the font of the numbers, IDs and alleles (open license, enclosed). The page needs nothing from the internet |
+| `fonts/` | The page's two fonts, each with its open license: Atkinson Hyperlegible Next for the text, and Maple Mono for the numbers, IDs, alleles and gene symbols. The page needs nothing from the internet |
 | `families/bxd/` | The example family: the mouse BXD family on GRCm38 |
 | `docs/` | `How_to_Add_Your_Own_Loci`: adding loci and traits, and what the check asks of them. `LGVB_core_contract`: what a family must supply |
 
