@@ -139,6 +139,7 @@
   .bA { background: #ee8866; } .bC { background: #77aadd; } .bG { background: #bbcc33; } .bT { background: #ffaabb; }
   .unsure { background: #fff; color: #8a8f98; font-style: italic; font-weight: normal; }
   tr.dim td:not(.allele) { color: #8a8f98; }
+  tr.generow td { background: #fbfaf5; } tr.generow td.type { color: #6b6f76; } td.allele.none { background: #fbfaf5; }   /* a gene in which no variant is listed: a quiet row, no alleles */
   td.note { min-width: 110px; max-width: 320px; white-space: normal; cursor: text; }
   .noteText { display: inline-block; min-width: 64px; outline: none; } .noteText:empty::before { content: "add a note"; color: #b9bfc6; } .noteText:focus { outline: 2px solid var(--accent); background: #fff; }
   .noteBy { color: #8a8f98; font-size: 11px; margin-left: 6px; white-space: nowrap; }
@@ -294,7 +295,7 @@
       <div><label id="mbLabel">Megabases (Mb), from and to</label><div class="pair"><input type="number" id="from" step="0.1"><input type="number" id="to" class="joined" step="0.1"><button id="showWindow" class="joined" title="Show this stretch of the chromosome, in megabases (or press Enter in either box)">Go</button></div></div>
       <div><label for="region" id="regionLabel">Variants listed</label><select id="region">
         <option value="exons" id="ratedOption">Rated high, moderate or low, and large variants</option><option value="peak">Every variant</option></select></div>
-      <div><label for="type">Type</label><select id="type"><option value="">All: SNPs, indels and large variants</option><option value="SNP">SNPs</option><option value="indel">Indels</option><option value="several bases">Several bases changed</option><option value="large">Large variants, all</option><option value="DEL">Large: deletions</option><option value="INS">Large: insertions (priors)</option><option value="DUP">Large: duplications</option><option value="INV">Large: inversions</option><option value="TRA">Large: joints to another chromosome</option></select></div>
+      <div><label for="type">Type</label><select id="type"><option value="">All: SNPs, indels and large variants</option><option value="SNP">SNPs</option><option value="indel">Indels</option><option value="several bases">Several bases changed</option><option value="gene">Genes with no variant listed</option><option value="large">Large variants, all</option><option value="DEL">Large: deletions</option><option value="INS">Large: insertions (priors)</option><option value="DUP">Large: duplications</option><option value="INV">Large: inversions</option><option value="TRA">Large: joints to another chromosome</option></select></div>
       <div><label for="impact" id="impactLabel">Impact</label><select id="impact"><option value="">Any</option><option value="HIGH">High</option><option value="MODERATE">Moderate</option><option value="LOW">Low</option><option value="MODIFIER">Modifier (all the rest)</option></select></div>
       <div><label for="function">Function</label><select id="function"><option value="">Any</option></select></div>
       <div><label for="part" title="The part of a gene that a variant lies in. The cells Gene, Impact and Function of each row are tinted by it: amber in an exon, blue in an intron, gray between genes.">Part of gene</label><select id="part"><option value="">Any</option><option value="exon">Exon, UTR or splice site</option><option value="intron">Intron</option><option value="between">Between genes</option></select></div>
@@ -311,6 +312,7 @@
       <label id="unsureLabel">Uncertain calls <select id="unsure"><option value="small">show small variants, in gray</option><option value="all">show all, with large variants that follow no haplotype</option><option value="none">hide all</option></select></label>
       <label><input type="checkbox" id="noted"> Only rows with my notes</label>
       <label id="modelsLabel" hidden title="Gene models are predicted genes with no name of their own, such as Gm12909. They are left out of the picture and of the list of genes unless this box is ticked."><input type="checkbox" id="models"> Show gene models</label>
+      <label title="Every gene with coding sequence in the stretch has a row in the table. A gene in which no variant is listed gets a row of its own, so that no gene is overlooked. Untick this box to list variants only."><input type="checkbox" id="geneRows" checked> A row for every gene</label>
       <label title="Written beside each note you type, with the date. Kept in this browser on this computer, as your notes are.">My initials <input id="initials" maxlength="8" size="5" style="width:70px;display:inline-block"></label>
       <button id="export" class="quiet" title="Save the rows listed as a CSV file. If rows are picked, only the picked rows are saved.">Export to CSV</button>   <!-- page 0.37 (Rob Williams, 1 January 2027): before the box Only picked rows, which "modifies the Export function like a suffix" -->
       <label title="Rows picked in the left-most column: click a box, or drag down the boxes to pick a run of rows; hold Command (Ctrl on Windows) to add to the rows already picked; Shift-click picks every row up to the last one clicked"><input type="checkbox" id="onlyPicked"> Only picked rows</label>
@@ -1025,7 +1027,14 @@ function buildRows() {                                                          
         geneShare: whole ? "whole gene inside" : Math.min(99, Math.max(1, Math.round(100 * covered / (gene[2] - gene[1] + 1)))) + "% of the gene inside" }));
     });
   });
-  rows = small.concat(byGene).sort((one, two) => one.position - two.position || (one.large ? 1 : 0) - (two.large ? 1 : 0) || (one.geneAt || 0) - (two.geneAt || 0));
+  // LGVB v0.62. Rob Williams, 2 January 2027: "I still do not see an listing for the protein-coding genes in this interval. I want Byron to SEE all genes in the interval."
+  // So every gene with coding sequence in the stretch has a row in the table. A gene in which no variant is listed gets a row of its own at its start, with no alleles;
+  // Function says whether differences lie inside it that are not listed. The counts over the table count variants and such genes apart.
+  const withRow = {}; small.forEach(row => { if (row.gene) withRow[row.gene] = true; }); byGene.forEach(row => { String(row.gene || "").split(", ").forEach(name => { if (name) withRow[name.replace(/ and \d+ more$/, "")] = true; }); });
+  const geneRows = (view.genes || []).filter(gene => gene[4] && gene[2] >= view.from && gene[1] <= view.to && !withRow[gene[0]] && !modelHidden(gene[0])).map(gene => ({
+    geneOnly: true, large: false, id: "", position: gene[1], end: gene[2], strand: gene[3], inside: gene.length > 5 ? gene[5] : null, ref: "", alleles: ["", ""], kind: "gene", tier: 1, differs: "", effect: "", impact: "", gene: gene[0], between: "",
+    protein: "", coding: "", reads: ["", ""], quality: null, transcript: "", tid: "", rs: "", own: "", cpg: "", prior: "", verdict: "", basis: "", rests: "" }));
+  rows = small.concat(byGene, geneRows).sort((one, two) => one.position - two.position || (one.geneOnly ? 0 : 1) - (two.geneOnly ? 0 : 1) || (one.large ? 1 : 0) - (two.large ? 1 : 0) || (one.geneAt || 0) - (two.geneAt || 0));
 }
 function cpgWords(site, cc) {                                                                      // the hover of a CpG site: its name and place, what the family's study found for it, and whether a variant changes it
   const age = site[cc.with_age], life = site[cc.with_lifespan], diet = site[cc.with_diet], weight = site[cc.with_weight], under = +site[cc.variants_under_probe] || 0, said = [];
@@ -1036,6 +1045,16 @@ function cpgWords(site, cc) {                                                   
   return site[cc.id] + ", at " + number(site[cc.position]) + (site[cc.gene] ? " (" + site[cc.gene] + (site[cc.where] ? ": " + site[cc.where] : "") + ")" : "") + ". Mean methylation " + site[cc.mean_methylation] + "." + (said.length ? " It " + said.join("; ") + "." : "") +
     (site[cc.variant_at_site] ? " A variant changes this CpG itself (" + site[cc.variant_at_site] + (site[cc.variant_sure] === "yes" ? "" : "; the call is not sure") + "): the site is whole only where the reference allele is, so its methylation must differ between the haplotypes."
       : under ? " " + under + (under === 1 ? " variant lies" : " variants lie") + " under the probe, which can change what the probe reads." : "") + (T("cpg_title") ? " " + T("cpg_title") : "");
+}
+function geneOnlyWords(row) {                                                                      // Function, for a gene in which no variant is listed
+  return row.inside === null || row.inside === undefined ? "no variant listed" : row.inside === 0 ? "no known difference inside" : number(row.inside) + (row.inside === 1 ? " difference inside, not listed" : " differences inside, none listed");
+}
+function geneOnlyFlags(row) {                                                                      // Flags, for such a gene: why it has a row, what lies inside it, and what its own expression says
+  const cis = (view.gene_cis || {})[row.gene], holds = cis && cis.score !== null && cis.score !== "" && cis.score >= 2;
+  return "A gene of this stretch in which no variant is listed. Every gene with coding sequence has a row, so that none is overlooked" +
+    (row.inside ? ". " + number(row.inside) + (row.inside === 1 ? " difference between the founders lies" : " differences between the founders lie") + " inside it, none of them rated high, moderate or low" + (view.narrowed ? ": zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less to list them" : "")
+               : row.inside === 0 ? ". No known difference between the founders lies inside it" : "") +
+    ". A gene with no listed variant is not excluded as a candidate." + (holds ? " Its own expression differs between the haplotypes (score " + cis.score + (cis.higher ? ", " + cis.higher + " higher" : "") + "), which points to a variant that is not in the list." : "");
 }
 function oncePerVariant(list) {                                                                    // a list of rows with each large variant once, however many genes (and so rows) it has
   const seen = {};
@@ -1213,7 +1232,7 @@ function vidTitle(row) {                                                        
   return row.rs ? row.rs + ": " + place : row.own ? row.own + ". " + ours + ". Place: " + place : "No ID in the database: " + place;
 }
 function placeId(row) { return view.chromosome + ":" + row.position + " " + row.ref + ">" + otherAlleles(row); }   // a variant named by its place and alleles
-function noteKey(row) { return row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position + (row.geneAt ? ":" + row.gene : "") : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
+function noteKey(row) { return row.geneOnly ? "gene:" + view.chromosome + ":" + row.gene : row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position + (row.geneAt ? ":" + row.gene : "") : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
 function strainsText(row) {                                                                        // v0.59: between two patterns the cell was empty (the Alad duplication's row). A stretch between two markers is not unknown:
   const at = patternAt(row.position); if (at >= 0) return divisionWords(patternGroups[at], false);    // each strain's own stretch of one haplotype says what it carries there. Only a strain that changes haplotype right there is left open.
   const groups = groupsAt(row.position), open = groups["not defined"]; if (open) { groups["at a crossover"] = open; delete groups["not defined"]; }
@@ -1223,30 +1242,32 @@ function cell(row, id) {                                                        
   if (id === "chr") return view.chromosome;
   if (id === "mb") return (row.position / 1e6).toFixed(6);
   if (id === "position") return row.position;
-  if (id === "vid") return row.large ? row.own || row.id : row.rs || row.own || placeId(row);       // LGVB v0.60: where there is no rs ID, the database's own ID (Rob Williams, 2 January 2027: "Feel totally free to make up IDs ... Just keep track of what is us working at the coal face and what is dirt common ids"); else the place and alleles                           // page 0.48: the rs ID where the database has one (Rob: "I have lost track of the rs type SNP ids"), else the place and alleles
+  if (id === "vid") return row.geneOnly ? "" : row.large ? row.own || row.id : row.rs || row.own || placeId(row);       // LGVB v0.60: where there is no rs ID, the database's own ID (Rob Williams, 2 January 2027: "Feel totally free to make up IDs ... Just keep track of what is us working at the coal face and what is dirt common ids"); else the place and alleles                           // page 0.48: the rs ID where the database has one (Rob: "I have lost track of the rs type SNP ids"), else the place and alleles
   if (id === "type") return (row.priorLarge || row.depthRun) ? row.kind + " " + sizeText(row.length) : row.large ? row.kind + (row.end > row.position ? " " + sizeText(row.end - row.position) : "") : row.kind;
   if (id === "ref") return row.ref;
   if (id === "gene") return row.gene;
   if (id === "transcript") return row.transcript;
   if (id === "impact") return row.large ? "" : row.impact.toLowerCase();
-  if (id === "function") return row.geneShare || effectWords(row.effect);
-  if (id === "founder1") return alleleText(row, 0);
-  if (id === "founder2") return alleleText(row, 1);
+  if (id === "function") return row.geneOnly ? geneOnlyWords(row) : row.geneShare || effectWords(row.effect);
+  if (id === "founder1") return row.geneOnly ? "" : alleleText(row, 0);
+  if (id === "founder2") return row.geneOnly ? "" : alleleText(row, 1);
   if (id === "pattern") return differsWords(row);
   if (id === "strains") return strainsText(row);
-  if (id === "detail") return row.large ? number(row.position) + (row.end > row.position ? " to " + number(row.end) : "") : [row.coding, row.protein].filter(Boolean).join(" ");
-  if (id === "reads") return row.large ? "" : row.reads.join("; ");
+  if (id === "detail") return row.geneOnly ? number(row.position) + " to " + number(row.end) + (row.strand === "+" || row.strand === "-" ? ", " + row.strand + " strand" : "") : row.large ? number(row.position) + (row.end > row.position ? " to " + number(row.end) : "") : [row.coding, row.protein].filter(Boolean).join(" ");
+  if (id === "reads") return row.large || row.geneOnly ? "" : row.reads.join("; ");
   if (id === "quality") return row.quality === null || row.quality === undefined ? "" : row.quality;
-  if (id === "flags") return flags(row) + genesInsideWords(row) + (row.cpg ? " This variant changes the CpG site " + row.cpg + ", whose methylation was measured: the site is whole only where the reference allele is." : "");
+  if (id === "flags") return row.geneOnly ? geneOnlyFlags(row) : flags(row) + genesInsideWords(row) + (row.cpg ? " This variant changes the CpG site " + row.cpg + ", whose methylation was measured: the site is whole only where the reference allele is." : "");
   if (id === "notes") return noteText(noteKey(row));
   if (id === "evidence") return row.basis;
-  if (id === "tid") return row.large ? view.chromosome + ":" + row.position + (row.end > row.position ? "-" + row.end : "") + " " + row.kind : placeId(row);   // LGVB v0.60: the column Temporary ID is now Place ID, a variant named by its place and change, for every row
+  if (id === "tid") return row.geneOnly ? view.chromosome + ":" + row.position + "-" + row.end + " gene" : row.large ? view.chromosome + ":" + row.position + (row.end > row.position ? "-" + row.end : "") + " " + row.kind : placeId(row);   // LGVB v0.60: the column Temporary ID is now Place ID, a variant named by its place and change, for every row
   if (id === "index") return row.large ? "" : row.id;
   return "";
 }
 function alleleCells(row, columns, byBase) {                                                       // the two founders' cells: colored by base, or by whether the allele is the reference's
   return columns.map(column => {
-    const which = column.founder, text = alleleText(row, which);
+    const which = column.founder;
+    if (row.geneOnly) return '<td class="allele none" title="No variant is listed in this gene"></td>';
+    const text = alleleText(row, which);
     if (row.rests) return '<td class="allele prior" title="' + escapeHtml(priorCellTitle(row, which)) + '">' + escapeHtml(text) + "</td>";   // a prior is drawn apart from a call: dashed, in italics, without a color
     if (row.depthRun) return '<td class="allele ' + (row.alleles[which] ? "other" : "same") + '" title="' + escapeHtml(SHORT[which] + "'s own two samples have " + share(row.parentDepth[which]) + " of their usual read depth across this stretch") + '">' + escapeHtml(text) + "</td>";
     if (row.large) return '<td class="allele ' + (row.alleles[which] ? "other" : "same") + '" title="' + (row.alleles[which] ? "The sequenced " + SHORT[which] + " carries this large variant" : "The sequenced " + SHORT[which] + " does not carry it") + '">' + escapeHtml(text) + "</td>";
@@ -1267,6 +1288,7 @@ function filters() {
            noted: $("noted").checked, onlyPicked: $("onlyPicked").checked, gene: onlyGene && shownGene ? shownGene.key : "" };
 }
 function passes(row, f) {
+  if (row.geneOnly) return $("geneRows").checked && (!f.type || f.type === "gene") && !f.impact && !f.fn && !f.part && !f.pattern && (!f.gene || row.gene.toLowerCase() === f.gene) && (!f.noted || !!notes[noteKey(row)]) && (!f.onlyPicked || !!picked[noteKey(row)]);   // a gene with no listed variant: shown unless a filter asks for a kind of variant
   if (row.rests === "only" && f.evidence !== "all") return false;                                   // a prior that the family does not confirm is listed only when asked for
   if (row.large) { if (!row.priorLarge && !confident(row) && f.unsure !== "all") return false; }
   else {
@@ -1397,12 +1419,13 @@ function drawTableNow() {
     }).join("") + "</tr>";
   $("body").innerHTML = shown.map((row, offset) => {
     const index = firstShown + offset, painted = alleleCells(row, founderColumns, byBase); let next = 0;
-    const rowClass = (confident(row) ? "" : "dim") + (row.large ? " sv" : "") + (picked[noteKey(row)] ? " picked" : "") + (index === peakAt ? " peak" : ""), part = partOf(row) ? " part-" + partOf(row) : "";
+    const rowClass = (confident(row) ? "" : "dim") + (row.large ? " sv" : "") + (row.geneOnly ? " generow" : "") + (picked[noteKey(row)] ? " picked" : "") + (index === peakAt ? " peak" : ""), part = partOf(row) ? " part-" + partOf(row) : "";
     return '<tr data-i="' + index + '"' + (index === peakAt ? ' title="The peak of the locus, at ' + locus.peak.toFixed(3) + ' Mb, lies at this row: it is the first variant listed at or after it"' : "") + (rowClass.trim() ? ' class="' + rowClass.trim() + '"' : "") +
       '><td class="pick">' + (index + 1) + '<input type="checkbox" tabindex="-1"' + (picked[noteKey(row)] ? " checked" : "") + "></td>" + columns.map(column => {
         if (column.founder !== undefined) return painted[next++];
         const text = cell(row, column.id);
         if (column.id === "detail" || column.id === "flags") return text ? clipped(escapeHtml(text), text, column.id === "flags" ? "flag" : "") : "<td></td>";
+        if (row.geneOnly && (column.id === "evidence" || column.id === "vid")) return "<td></td>";
         if (column.id === "evidence") return '<td class="evidence' + (row.rests ? " " + row.rests : "") + '" title="' + escapeHtml(evidenceTitle(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "type") return '<td class="type">' + escapeHtml(text) + "</td>";
         if (column.id === "impact") return '<td class="impact ' + escapeHtml(row.impact) + part + '">' + escapeHtml(text) + "</td>";
@@ -1422,13 +1445,14 @@ function drawTableNow() {
   $("earlierNote").textContent = (openedAtPeak && firstShown ? "This long list opens " + LEAD + " rows before the peak of the locus (the row with a black line over it). " : "") +
     (firstShown ? number(firstShown) + " rows lie before the first one shown. " : "") + (matched.length > STEP ? "The arrows at the left of the table's blue header jump up or down by " + STEP + " rows." : "");
   showPickCount();
-  const tally = {}, once = oncePerVariant(matched); let large = 0, unsure = 0;                     // v0.59: a large variant with a row for each of its genes is one variant
+  const tally = {}, once = oncePerVariant(matched).filter(row => !row.geneOnly), genesAlone = matched.filter(row => row.geneOnly).length; let large = 0, unsure = 0;                     // v0.59: a large variant with a row for each of its genes is one variant
   once.forEach(row => { if (row.large) large++; else if (row.differs) tally[row.differs] = (tally[row.differs] || 0) + 1; if (!confident(row)) unsure++; });
   const parts = ["2", "1", "both"].filter(name => tally[name]).map(name => number(tally[name]) + " where " + (name === "both" ? "both founders differ" : SHORT[name - 1] + " alone differs") + " from the reference");
   const inStretch = number(view.variants_in_stretch) + " known differences between the founders in the stretch";
   $("noRows").innerHTML = genesWithoutRowsHtml(matched, f);
   $("count").innerHTML = "<b>" + number(once.length) + (once.length === 1 ? " variant" : " variants") + "</b>" + (large ? ", " + number(large) + " of them large" : "") + (once.some(row => row.rests) ? ", " + number(once.filter(row => row.rests).length) + " resting on a prior" : "") +
-    (matched.length > once.length ? " (" + number(matched.length) + " rows: a large deletion or duplication has one row for each gene inside)" : "") +
+    (matched.length - genesAlone > once.length ? " (in " + number(matched.length - genesAlone) + " rows: a large deletion or duplication has one row for each gene inside)" : "") +
+    (genesAlone ? ", and " + number(genesAlone) + (genesAlone === 1 ? " gene" : " genes") + " in which no variant is listed, each on a row of its own" : "") +
     (matched.length > limit || firstShown ? " (rows " + number(firstShown + 1) + " to " + number(Math.min(matched.length, firstShown + limit)) + " shown)" : "") + (parts.length ? ": " + parts.join(", ") : "") + "." +
     (unsure ? " " + number(unsure) + " uncertain, in gray." : "") +
     (view.narrowed ? " The stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so of the " + inStretch + " only those that " + RATES + " high, moderate or low are here. Zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less for all."
@@ -1558,7 +1582,7 @@ function drawTracks() {
   plot = { listedTop: -1, listedBottom: -1 };
   if (matched.length && matched.length <= MOST_TICKS) {
     const paths = { HIGH: "", MODERATE: "", rest: "" };
-    matched.forEach(row => { if (row.large) return; const at = x(row.position).toFixed(1); paths[row.impact === "HIGH" ? "HIGH" : row.impact === "MODERATE" ? "MODERATE" : "rest"] += "M" + at + " " + y + "v7"; });
+    matched.forEach(row => { if (row.large || row.geneOnly) return; const at = x(row.position).toFixed(1); paths[row.impact === "HIGH" ? "HIGH" : row.impact === "MODERATE" ? "MODERATE" : "rest"] += "M" + at + " " + y + "v7"; });
     parts.push('<rect class="listed" x="' + LEFT + '" y="' + y + '" width="' + (right - LEFT) + '" height="7" fill="#fff" opacity="0"><title>A tick for each variant listed in the table. Click near one to go to its row.</title></rect>' +
       '<path d="' + paths.rest + '" stroke="#9aa3ad" stroke-width="0.7" pointer-events="none"/><path d="' + paths.MODERATE + '" stroke="#24476b" stroke-width="1" pointer-events="none"/><path d="' + paths.HIGH + '" stroke="#c0392b" stroke-width="1.4" pointer-events="none"/>' +
       oncePerVariant(matched).filter(row => row.large).map(row => { const from = x(row.position), to = Math.max(x(row.end), from + 1.5);      // page 0.9: the large variants listed, as green bars under the ticks; a prior that is not confirmed is paler
@@ -1809,7 +1833,7 @@ function suggest() {                                                            
 }
 function describeGene() {                                                                          // the line above the table about the gene searched for or clicked, kept in step with the table
   if (!shownGene) { say(""); return; }
-  const inGene = rows.filter(row => row.gene.toLowerCase() === shownGene.key).length, listed = matched.filter(row => row.gene.toLowerCase() === shownGene.key).length;
+  const inGene = rows.filter(row => !row.geneOnly && row.gene.toLowerCase() === shownGene.key).length, listed = matched.filter(row => !row.geneOnly && row.gene.toLowerCase() === shownGene.key).length;
   say("" + geneLink(shownGene.symbol) + ": " + number(listed) + " of the rows listed are assigned to the gene" + (inGene !== listed ? " (" + number(inGene) + " before the choices above)" : "") + (onlyGene ? ". " : "; the others lie beside it. ") +
       '<button class="quiet" id="onlyGeneButton">' + (onlyGene ? "Show the rows beside the gene again" : "List only the gene's rows") + "</button>");
 }
@@ -1911,7 +1935,7 @@ function drawLegend() {
     (meta.cpg_sites ? '<span>CpG sites: a tick where methylation was measured (' + number(meta.cpg_sites) + ' in the genome); taller and black where a variant changes the CpG itself</span>' : "") +
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +
-    "Rows in gray have an uncertain call, and Flags says why. Green rows are large variants.</span>" +
+    "Rows in gray have an uncertain call, and Flags says why. Green rows are large variants. A row of type gene, with no alleles, is a gene in which no variant is listed.</span>" +
     '<span><span class="key part-exon"></span>in an exon, a UTR or a splice site</span><span><span class="key part-intron"></span>in an intron</span><span><span class="key part-between"></span>between genes (the tint of the cells Gene, Impact and Function)</span>' +
     (P ? '<span><span class="key prior"></span>a prior: what ' + escapeHtml(P.relation) + " carry (in the " + escapeHtml(SHORT[1]) + " column) and the reference " + escapeHtml(R.called) + " (in the " + escapeHtml(SHORT[0]) + " column), not a call of the parent. Evidence says what each row rests on.</span>" : "") +
     (meta.census.depth ? '<span><span class="key" style="background:linear-gradient(#fff 40%, ' + meta.haplotypes[1].color + ' 40%, ' + meta.haplotypes[1].color + ' 60%, #fff 60%)"></span>a gap in a strain\'s row: the strain has almost no reads there (read depth), so it lacks the stretch</span>' : "");
@@ -2399,6 +2423,7 @@ async function start() {
   $("body").addEventListener("focusin", event => { if (event.target.classList && event.target.classList.contains("noteText")) myInitials(true); });   // the first note asks for initials, once
   $("body").addEventListener("click", event => { const holder = event.target.classList && event.target.classList.contains("note") ? event.target : null; if (holder) holder.querySelector(".noteText").focus(); });
   $("modelsLabel").hidden = !meta.gene_models; $("models").checked = !!kept("models");
+  $("geneRows").checked = kept("geneRows") !== false; $("geneRows").addEventListener("change", () => { keep("geneRows", $("geneRows").checked); drawTable(); });   // LGVB v0.62: a row for every gene, unless the reader unticks it
   $("models").addEventListener("change", () => { keep("models", $("models").checked); if (view) buildRows(); drawTracks(); drawWords(); drawTable(); });
   $("initials").value = kept("initials") || "";
   $("initials").addEventListener("input", () => { keep("initials", $("initials").value.trim().slice(0, 8)); keep("initialsAsked", true); });
