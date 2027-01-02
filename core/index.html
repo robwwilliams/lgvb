@@ -57,6 +57,7 @@
   #upper { margin-top: 12px; }
   #variants th { top: var(--tools, 0px); }
   html { scroll-padding-top: calc(var(--tools, 0px) + 44px); }
+  a.expr { color: #6b6f76; font-size: 11.5px; margin-left: 6px; text-decoration: none; border-bottom: 1px dotted #9aa3ad; } a.expr:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
   a.gene { color: inherit; text-decoration: none; border-bottom: 1px dotted #9aa3ad; } a.gene:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
   tr.peak td { border-top: 2px solid #a51c1c; }                /* the first variant at or after the peak of the locus: a red line, as the red mark of the peak in the plot, and a small label on it (page 0.31) */
   tr.peak td.pick::before { content: "peak of the locus"; position: absolute; left: 2px; top: -9px; font: 700 10px/14px Arial, Helvetica, sans-serif; color: #fff; background: #a51c1c; padding: 0 6px; border-radius: 3px; white-space: nowrap; z-index: 3; pointer-events: none; }
@@ -1008,7 +1009,31 @@ function buildRows() {                                                          
       lostBins: s[g.gained_bins], bins: s[g.bins], parents: s[g.parents], against: s[g.strains_against] || "", longRead: s[g.long_read_share], longReadId: s[g.long_read_id] || "", prior: "", follows: s[g.gained_in],
       carrying: "", shares: [0, 0, 0, 0], samples: "", joint: "", differs: "", effect: "", impact: "", gene: s[g.gene] || "", between: s[g.between_genes] || "", protein: "", coding: "", reads: ["", ""], quality: null, transcript: "" });
   });
-  rows = small.concat(large).sort((one, two) => one.position - two.position || (one.large ? 1 : 0) - (two.large ? 1 : 0));
+  // LGVB v0.59. Rob Williams, 2 January 2027, of the Alad duplication, which had one row that named four genes: "It might be better to list every gene model on its own
+  // line through the duplication so that users can click individualy on the involved gene and be sent to either NCBI or GN for further information." So a large deletion or
+  // duplication has one row for each gene it overlaps, in order along the chromosome; Function says how much of the gene lies inside. The counts over the table count the
+  // variant once (oncePerVariant). A search for one of the genes now finds the variant, which it did not while the four names shared a cell.
+  const byGene = [];
+  large.forEach(row => {
+    const inside = (row.kind === "DEL" || row.kind === "DUP") && row.end > row.position ? (view.genes || []).filter(gene => gene[2] >= row.position && gene[1] <= row.end && !modelHidden(gene[0])).sort((one, two) => one[1] - two[1]) : [];
+    if (!inside.length) { byGene.push(row); return; }                                              // between genes, or only gene models that are not shown: the one row, as before
+    inside.forEach((gene, at) => {
+      const whole = gene[1] >= row.position && gene[2] <= row.end, covered = Math.min(gene[2], row.end) - Math.max(gene[1], row.position) + 1;
+      byGene.push(Object.assign({}, row, { gene: gene[0], between: "", geneAt: at, geneOf: inside.length, allGenes: inside.map(each => each[0]).join(", "),
+        geneShare: whole ? "whole gene inside" : Math.min(99, Math.max(1, Math.round(100 * covered / (gene[2] - gene[1] + 1)))) + "% of the gene inside" }));
+    });
+  });
+  rows = small.concat(byGene).sort((one, two) => one.position - two.position || (one.large ? 1 : 0) - (two.large ? 1 : 0) || (one.geneAt || 0) - (two.geneAt || 0));
+}
+function oncePerVariant(list) {                                                                    // a list of rows with each large variant once, however many genes (and so rows) it has
+  const seen = {};
+  return list.filter(row => { if (!row.geneOf) return true; const key = row.id + ":" + row.position; if (seen[key]) return false; seen[key] = true; return true; });
+}
+function genesInsideWords(row) { return row.geneOf > 1 ? " This stretch holds " + row.geneOf + " genes, each on a row of its own: " + row.allGenes + "." : ""; }
+function expressionSearchLink(symbol) {                                                            // after a gene inside a large deletion or duplication: a small link to the gene's expression records for the family (expression_search_link in family.json)
+  if (!meta.expression_search_link) return "";
+  return ' <a class="expr" target="_blank" rel="noopener" title="' + escapeHtml("The expression records of " + symbol + " in this family" + (T("trait_source") ? ", at " + T("trait_source") : "") + ". A gene inside a deletion or duplication often shows it in its own expression.") +
+    '" href="' + escapeHtml(meta.expression_search_link.replace("{symbol}", encodeURIComponent(symbol))) + '">' + escapeHtml(meta.expression_search_label || "expression") + "</a>";
 }
 function groupPatterns() { patternGroups = groupsOf(view); surroundGroups = surround ? groupsOf(surround) : []; }
 function groupsOf(stretch) {                                                                       // how the strains divide in each pattern of a stretch: by the haplotype each carries at the pattern's marker
@@ -1171,8 +1196,12 @@ function myInitials(ask) {                                                      
   return mine || "";
 }
 function placeId(row) { return view.chromosome + ":" + row.position + " " + row.ref + ">" + otherAlleles(row); }   // a variant named by its place and alleles
-function noteKey(row) { return row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
-function strainsText(row) { const at = patternAt(row.position); return at < 0 ? "" : divisionWords(patternGroups[at], false); }
+function noteKey(row) { return row.large ? "sv:" + row.id + ":" + view.chromosome + ":" + row.position + (row.geneAt ? ":" + row.gene : "") : view.chromosome + ":" + row.position + ":" + row.ref + ">" + (row.rests ? row.prior + " (prior)" : row.alleles.join("/")); }
+function strainsText(row) {                                                                        // v0.59: between two patterns the cell was empty (the Alad duplication's row). A stretch between two markers is not unknown:
+  const at = patternAt(row.position); if (at >= 0) return divisionWords(patternGroups[at], false);    // each strain's own stretch of one haplotype says what it carries there. Only a strain that changes haplotype right there is left open.
+  const groups = groupsAt(row.position), open = groups["not defined"]; if (open) { groups["at a crossover"] = open; delete groups["not defined"]; }
+  return divisionWords(groups, false);
+}
 function cell(row, id) {                                                                           // the text of a cell: what is sorted, exported and, mostly, shown
   if (id === "chr") return view.chromosome;
   if (id === "mb") return (row.position / 1e6).toFixed(6);
@@ -1183,7 +1212,7 @@ function cell(row, id) {                                                        
   if (id === "gene") return row.gene;
   if (id === "transcript") return row.transcript;
   if (id === "impact") return row.large ? "" : row.impact.toLowerCase();
-  if (id === "function") return effectWords(row.effect);
+  if (id === "function") return row.geneShare || effectWords(row.effect);
   if (id === "founder1") return alleleText(row, 0);
   if (id === "founder2") return alleleText(row, 1);
   if (id === "pattern") return differsWords(row);
@@ -1191,7 +1220,7 @@ function cell(row, id) {                                                        
   if (id === "detail") return row.large ? number(row.position) + (row.end > row.position ? " to " + number(row.end) : "") : [row.coding, row.protein].filter(Boolean).join(" ");
   if (id === "reads") return row.large ? "" : row.reads.join("; ");
   if (id === "quality") return row.quality === null || row.quality === undefined ? "" : row.quality;
-  if (id === "flags") return flags(row);
+  if (id === "flags") return flags(row) + genesInsideWords(row);
   if (id === "notes") return noteText(noteKey(row));
   if (id === "evidence") return row.basis;
   if (id === "tid") return row.tid || "";
@@ -1366,7 +1395,7 @@ function drawTableNow() {
             '<span class="noteText" contenteditable="true">' + escapeHtml(note ? note.t : "") + '</span><span class="noteBy">' + escapeHtml(noteStamp(note)) + "</span></td>"; }
         if (column.id === "vid") return '<td class="vid' + (row.large ? " pav" : "") + '" title="' + escapeHtml(row.large ? text : (row.rs ? row.rs + ": " : "No rs ID in the database: ") + placeId(row)) + '">' + escapeHtml(text) + "</td>";
         if (column.id === "transcript") return text ? '<td class="' + part.trim() + '"><a target="_blank" rel="noopener" title="This transcript at NCBI (RefSeq)" href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(text) + '">' + escapeHtml(text) + "</a></td>" : "<td></td>";
-        if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
+        if (column.id === "gene") return text ? '<td class="' + ((shownGene && text.toLowerCase() === shownGene.key ? "target" : "") + part).trim() + '">' + geneLinks(text) + (row.geneOf ? expressionSearchLink(text) : "") + "</td>" : '<td class="between' + part + '" title="Between these two genes">' + escapeHtml(row.between) + "</td>";
         if (column.id === "position" || column.id === "index") return '<td class="num">' + (text === "" ? "" : number(text)) + "</td>";
         if (column.id === "ref") return '<td class="allele same" title="' + escapeHtml(text) + '">' + escapeHtml(text) + "</td>";
         return "<td" + (column.number ? ' class="num"' : column.id === "chr" ? ' class="chr"' : "") + ">" + escapeHtml(text) + "</td>";
@@ -1376,19 +1405,20 @@ function drawTableNow() {
   $("earlierNote").textContent = (openedAtPeak && firstShown ? "This long list opens " + LEAD + " rows before the peak of the locus (the row with a black line over it). " : "") +
     (firstShown ? number(firstShown) + " rows lie before the first one shown. " : "") + (matched.length > STEP ? "The arrows at the left of the table's blue header jump up or down by " + STEP + " rows." : "");
   showPickCount();
-  const tally = {}; let large = 0, unsure = 0;
-  matched.forEach(row => { if (row.large) large++; else if (row.differs) tally[row.differs] = (tally[row.differs] || 0) + 1; if (!confident(row)) unsure++; });
+  const tally = {}, once = oncePerVariant(matched); let large = 0, unsure = 0;                     // v0.59: a large variant with a row for each of its genes is one variant
+  once.forEach(row => { if (row.large) large++; else if (row.differs) tally[row.differs] = (tally[row.differs] || 0) + 1; if (!confident(row)) unsure++; });
   const parts = ["2", "1", "both"].filter(name => tally[name]).map(name => number(tally[name]) + " where " + (name === "both" ? "both founders differ" : SHORT[name - 1] + " alone differs") + " from the reference");
   const inStretch = number(view.variants_in_stretch) + " known differences between the founders in the stretch";
   $("noRows").innerHTML = genesWithoutRowsHtml(matched, f);
-  $("count").innerHTML = "<b>" + number(matched.length) + (matched.length === 1 ? " variant" : " variants") + "</b>" + (large ? ", " + number(large) + " of them large" : "") + (matched.some(row => row.rests) ? ", " + number(matched.filter(row => row.rests).length) + " resting on a prior" : "") +
+  $("count").innerHTML = "<b>" + number(once.length) + (once.length === 1 ? " variant" : " variants") + "</b>" + (large ? ", " + number(large) + " of them large" : "") + (once.some(row => row.rests) ? ", " + number(once.filter(row => row.rests).length) + " resting on a prior" : "") +
+    (matched.length > once.length ? " (" + number(matched.length) + " rows: a large deletion or duplication has one row for each gene inside)" : "") +
     (matched.length > limit || firstShown ? " (rows " + number(firstShown + 1) + " to " + number(Math.min(matched.length, firstShown + limit)) + " shown)" : "") + (parts.length ? ": " + parts.join(", ") : "") + "." +
     (unsure ? " " + number(unsure) + " uncertain, in gray." : "") +
     (view.narrowed ? " The stretch is over " + meta.limits.every_variant_up_to / 1e6 + " Mb, so of the " + inStretch + " only those that " + RATES + " high, moderate or low are here. Zoom in to " + meta.limits.every_variant_up_to / 1e6 + " Mb or less for all."
                    : f.region === "exons" ? " Of " + inStretch + ", those that " + RATES + " high, moderate or low; <i>Variants listed</i> set to Every variant lists all." : " Of " + inStretch + ".") +
     priorsInStretch(f) + depthInStretch() +
     (view.variants.length >= meta.limits.most_rows ? " The list stops at " + number(meta.limits.most_rows) + " rows." : "");
-  $("countShort").textContent = number(matched.length) + (matched.length === 1 ? " variant listed" : " variants listed");
+  $("countShort").textContent = number(once.length) + (once.length === 1 ? " variant listed" : " variants listed");
   drawToolsSummary();
   drawTracks();
   if (shownGene) describeGene();
@@ -1492,7 +1522,7 @@ function drawTracks() {
     parts.push('<text x="4" y="' + (y + 11) + '">Crossovers</text>'); y += 16;
   }
   // the large variants whose carriers follow one founder's haplotype among the strains
-  const followed = rows.filter(row => row.large && (row.follows === LETTER[1] || row.follows === LETTER[0]));
+  const followed = oncePerVariant(rows).filter(row => row.large && (row.follows === LETTER[1] || row.follows === LETTER[0]));
   if (followed.length) {
     followed.forEach(row => { const from = x(row.position), to = Math.max(x(row.end), from + 2);
       parts.push('<rect x="' + from + '" y="' + y + '" width="' + (to - from) + '" height="6" fill="' + colorOf[row.follows] + '" stroke="#5b6168" stroke-width="0.5"><title>' + escapeHtml(row.kind + " " + row.id + ", " + number(row.position) + " to " + number(row.end) + ". " + flags(row)) + "</title></rect>"); });
@@ -1505,7 +1535,7 @@ function drawTracks() {
     matched.forEach(row => { if (row.large) return; const at = x(row.position).toFixed(1); paths[row.impact === "HIGH" ? "HIGH" : row.impact === "MODERATE" ? "MODERATE" : "rest"] += "M" + at + " " + y + "v7"; });
     parts.push('<rect class="listed" x="' + LEFT + '" y="' + y + '" width="' + (right - LEFT) + '" height="7" fill="#fff" opacity="0"><title>A tick for each variant listed in the table. Click near one to go to its row.</title></rect>' +
       '<path d="' + paths.rest + '" stroke="#9aa3ad" stroke-width="0.7" pointer-events="none"/><path d="' + paths.MODERATE + '" stroke="#24476b" stroke-width="1" pointer-events="none"/><path d="' + paths.HIGH + '" stroke="#c0392b" stroke-width="1.4" pointer-events="none"/>' +
-      matched.filter(row => row.large).map(row => { const from = x(row.position), to = Math.max(x(row.end), from + 1.5);      // page 0.9: the large variants listed, as green bars under the ticks; a prior that is not confirmed is paler
+      oncePerVariant(matched).filter(row => row.large).map(row => { const from = x(row.position), to = Math.max(x(row.end), from + 1.5);      // page 0.9: the large variants listed, as green bars under the ticks; a prior that is not confirmed is paler
         return '<rect x="' + from.toFixed(1) + '" y="' + (y + 8) + '" width="' + (to - from).toFixed(1) + '" height="2.5" fill="' + (row.priorLarge && !confident(row) ? "#a9d3bb" : "#2f8f55") + '"><title>' +
           escapeHtml(cell(row, "type") + " at " + placeText(view.chromosome, row.position, 3) + ": " + row.basis + ". " + flags(row)) + "</title></rect>"; }).join(""));
     plot.listedTop = y; plot.listedBottom = y + 7;
@@ -1862,7 +1892,7 @@ function drawFoot() {
     "Index is the row's number in table variant of the database (" + number(meta.counts.variant) + " rows" + (P ? ": the known differences, then the priors that are not among them" : "") + "). Temporary ID is a made-up name for a variant, until it has a public one. Notes and picked rows are kept in this browser only; notes go into the CSV. " +
     "The loci of the menu are read from the file loci.tsv beside the page's program, and anyone may add to it: its first lines say how. " + escapeHtml(meta.source.status || "") + credits() +
     sources.map(item => "<li><b>In the database's own words, " + escapeHtml(item) + ":</b> " + escapeHtml(meta.source[item]) + "</li>").join("") + "</ul>" +
-    "<p>Built by Claude (Fable 5.2) for Rob Williams. Page " + escapeHtml(meta.page_version) + "; database " + escapeHtml(meta.database) + ". Please treat the data as claims to check before publication: the Read me gives the limits and queries you can run yourself.</p>";
+    "<p>Built by Claude (Fable 5.2) for Rob Williams. LGVB v" + escapeHtml(meta.page_version) + "; database " + escapeHtml(meta.database) + ". Please treat the data as claims to check before publication: the Read me gives the limits and queries you can run yourself.</p>";
 }
 function peakByGene(peakBp) {                                                                     // page 0.42: where the peak lies with respect to the nearest gene with coding sequence: inside it, or beyond its 5′ or its 3′ end
   const genes = ((view && view.genes) || []).filter(gene => gene[4] && (gene[3] === "+" || gene[3] === "-") && !modelHidden(gene[0])); if (!genes.length) return "";
@@ -2334,7 +2364,7 @@ async function start() {
   $("body").addEventListener("focusin", event => { if (event.target.classList && event.target.classList.contains("noteText")) myInitials(true); });   // the first note asks for initials, once
   $("body").addEventListener("click", event => { const holder = event.target.classList && event.target.classList.contains("note") ? event.target : null; if (holder) holder.querySelector(".noteText").focus(); });
   $("modelsLabel").hidden = !meta.gene_models; $("models").checked = !!kept("models");
-  $("models").addEventListener("change", () => { keep("models", $("models").checked); drawTracks(); drawWords(); drawTable(); });
+  $("models").addEventListener("change", () => { keep("models", $("models").checked); if (view) buildRows(); drawTracks(); drawWords(); drawTable(); });
   $("initials").value = kept("initials") || "";
   $("initials").addEventListener("input", () => { keep("initials", $("initials").value.trim().slice(0, 8)); keep("initialsAsked", true); });
 

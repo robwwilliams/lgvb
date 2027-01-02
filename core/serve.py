@@ -86,7 +86,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.58, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.59, 2 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -94,7 +94,7 @@ FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 def readFamily():
     """The family's settings, read afresh, so that a word changed in family.json shows when the page is reloaded."""
     with open(FAMILY_FILE, encoding="utf-8") as handle: settings = json.load(handle)
-    for key in ("trait_link", "gene_link", "expression_link"):                          # an address that the page makes into a link must be a web address (code review, 2 January 2027)
+    for key in ("trait_link", "gene_link", "expression_link", "expression_search_link"):                          # an address that the page makes into a link must be a web address (code review, 2 January 2027)
         if key in settings and not str(settings[key]).lower().startswith(("https://", "http://")): settings[key] = ""
     for entry in list(settings.get("founders", [])) + list(settings.get("other_haplotypes", [])):   # and a color must be a color
         if isinstance(entry, dict) and "color" in entry and not re.match(r"#[0-9A-Fa-f]{3,8}\Z", str(entry["color"])): entry["color"] = "#999999"

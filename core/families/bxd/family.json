@@ -113,6 +113,9 @@
   "_cautions": "Stretches of the genome for which the page shows a warning at every locus and every view that overlaps them (page 0.50).",
   "expression_link": "https://genenetwork.org/show_trait?trait_id={record}&dataset={dataset}",
   "_expression_link": "The address of an expression record's public page, with {record} and {dataset}. The scores of cis_eqtl.tsv link to it.",
+  "expression_search_link": "https://genenetwork.org/gsearch?type=gene&terms=species%3Amouse+AND+group%3ABXD+AND+{symbol}",
+  "expression_search_label": "GN",
+  "_expression_search_link": "The address that lists a gene's expression records for this family, with {symbol}. The page puts a small link with this label after each gene inside a large deletion or duplication (LGVB v0.59).",
   "depth_bin": 1000,
   "_depth_bin": "The size in bp of the bins in which read depth was counted for the tables depth_deletion and depth_gain. The page's words for a stretch seen in read depth name it.",
   "depth_check": {
