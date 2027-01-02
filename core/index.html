@@ -82,10 +82,11 @@
   #addClose { float: right; margin: 0 0 6px 14px; }
   #gnWay { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #d8dee6; } #gnFound { margin-top: 6px; } #gnFound .look { color: #c2410c; font-weight: 700; } #gnFound .sound { color: #166534; font-weight: 700; }
   #gnFound ul { margin: 2px 0 4px 20px; } #gnFound table { margin: 6px 0; } #gnFound input.gnName { width: 250px; }
+  #cautionLine .sound { color: #166534; } #cautionLine .look { color: #c2410c; } #cautionLine .caution + .caution { margin-top: 4px; }
   #cautionLine { margin: 6px 0 8px; padding: 7px 10px; background: #fff4e5; border: 1px solid #f0c987; border-radius: 4px; font-size: 13px; line-height: 1.5; }
   #geneList b.hit { color: #a14a00; } #geneList tr.hit td { background: #fff8e1; } #geneList table.codingOnly tr.nocoding { display: none; } #geneList td { white-space: normal; vertical-align: top; } #geneList td:first-child { white-space: nowrap; }
   #noRows { margin: 2px 0 6px; font-size: 13px; }
-  #tracks polygon.carried { fill: #8e98a4; } #tracks rect.carriedPattern { fill: #b3bac3; } #tracks rect.hit { fill: transparent; }
+  #tracks polygon.carried { fill: #6b7785; }       /* page 0.55 (Rob Williams, 1 January 2027): "A LOD estimate does NOT have shades of gray at the same value." The same gray as the LOD at a pattern. */ #tracks rect.carriedPattern { fill: #b3bac3; } #tracks rect.hit { fill: transparent; }
   #plotTip { position: fixed; z-index: 60; max-width: 440px; background: #fff; border: 1px solid #b9c0c9; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px; line-height: 1.5; pointer-events: none; }
   #tracks text.num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 10px; }
   #tracks text.end5 { font-size: 8.5px; fill: #5b6670; } #tracks path.end3 { fill: #3d4a57; }
@@ -762,12 +763,23 @@ function genesWithoutRowsHtml(matched, f) {                                     
   return "<b>" + none.length + (none.length === 1 ? " gene" : " genes") + " with coding sequence in this stretch " + (none.length === 1 ? "has" : "have") + " no row in the table below</b>, as it is filtered now: " +
     none.slice(0, 40).map(geneLink).join(", ") + (none.length > 40 ? " and " + (none.length - 40) + " more" : "") + ". A gene with no row is not excluded as a candidate: open <i>Genes in this " + (ofLocus ? "locus" : "stretch") + "</i>, above.";
 }
+let groupsTest = null;                                                                             // the last answer of the check to "does the locus hold inside the groups of the strains?", with the locus it is for
+function showGroupsTest() {                                                                        // a caution that names this test says how the test came out for the trait in view (page 0.54)
+  // Rob Williams, 1 January 2027: "In this case we have run the test and we should say: Test run and no issues for this trait."
+  const mine = groupsTest && locus && groupsTest.locus === locus.name ? groupsTest.test : null;
+  Array.prototype.forEach.call($("cautionLine").querySelectorAll('.caution[data-test="strain_groups"]'), box => { const result = box.querySelector(".cautionResult"), text = box.querySelector(".cautionText");
+    if (!mine) { result.innerHTML = ""; return; }
+    const numbers = " LOD " + mine.lod.toFixed(1) + " allowing for the " + escapeHtml(mine.called) + " of each strain, " + mine.lod_without.toFixed(1) + " without" + (mine.same_direction ? "; the difference has the same direction in every group." : "; the direction of the difference is not the same in every group.");
+    if (mine.passes) { if (box.dataset.short) text.textContent = box.dataset.short; result.innerHTML = '<b class="sound">Test run and no issues for this trait.</b>' + numbers; }
+    else result.innerHTML = '<b class="look">Test run: the locus does not hold inside the groups.</b>' + numbers; });
+}
 function drawGenesAndCautions(fromBp, toBp, ofLocus) {                                             // under the locus line: the family's cautions for this place, and the bar of genes
   $("geneList").innerHTML = geneListHtml(fromBp, toBp, ofLocus);
   // Rob Williams, 1 January 2027, of the stretch of Chr 4 where the epochs of the BXD family differ: "Do we need to add a warning in this region for all loci in the BXDs? Might be wise."
   const here = (meta.cautions || []).filter(caution => String(caution.chromosome) === String(view.chromosome) && caution.end >= fromBp && caution.start <= toBp);
   $("cautionLine").hidden = !here.length;
-  $("cautionLine").innerHTML = here.map(caution => "<b>Caution for this stretch.</b> " + escapeHtml(caution.text)).join("<br>");
+  $("cautionLine").innerHTML = here.map(caution => '<div class="caution"' + (caution.test ? ' data-test="' + escapeHtml(caution.test) + '" data-short="' + escapeHtml(caution.short || "") + '"' : "") + '><b>Caution for this stretch.</b> <span class="cautionText">' + escapeHtml(caution.text) + '</span> <span class="cautionResult"></span></div>').join("");
+  showGroupsTest();
 }
 function hitArea(x1, x2, top, tall, exact) {                                                       // what the pointer can hit for a thin mark: the whole height of its row, and at least 7 px of width
   // Rob Williams, 1 January 2027: "hovers over very thin targets are tough. In this case the y axis is irrelevant I think." The box is not seen; it carries the mark's words.
@@ -778,9 +790,10 @@ function crossoverAndTrait(strains, trait) {                                    
   // Rob Williams, 1 January 2027, of a crossover in one strain where the LOD did not change: "This hover makes no sense to me wrt any change in the LOD score."
   // The row Crossovers shows every strain of the family; the LOD uses only the strains with a value. The words now say which kind a crossover is.
   if (!trait) return "";
-  const have = strains.filter(name => trait.values[name] !== undefined && trait.values[name] !== null).length;
-  return " " + (have ? have + " of " + strains.length + (strains.length === 1 ? " strain has" : " strains " + (have === 1 ? "has" : "have")) + " a value for " + trait.name + ", so the LOD can change here."
-                     : (strains.length === 1 ? "This strain has" : "These strains have") + " no value for " + trait.name + ", so this crossover does not change the LOD.");
+  // Page 0.55. Rob, of the words "This strain has no value": "Not sure what this refers to. I do not get it." They now say that the strain was not measured for the trait.
+  const have = strains.filter(name => trait.values[name] !== undefined && trait.values[name] !== null).length, one = strains.length === 1;
+  return " " + (have ? (one ? strains[0] + " was measured for " : have + " of these " + strains.length + " strains " + (have === 1 ? "was" : "were") + " measured for ") + trait.name + ", so the LOD of this trait can change here."
+                     : (one ? strains[0] + " was not measured for " : "None of these strains was measured for ") + trait.name + ", so " + (one ? "its crossover" : "their crossovers") + " cannot change the LOD of this trait.");
 }
 function addListHtml(entry) {                                                                     // the bar under the locus line: the strains with a crossover inside the locus, those without a value first
   // Rob Williams, 1 January 2027: "What is interesting and helpful for the user would be for us to list out those strains that WOULD BE MOST INFORMATIVE
@@ -863,6 +876,7 @@ async function drawQc() {                                                       
   if (turn !== qcTurn) return;
   if (answer.none) { line.hidden = true; return; }
   if (answer.error) { line.innerHTML = '<span class="look">Check not made:</span> ' + escapeHtml(answer.error); return; }
+  groupsTest = answer.groups_test && locus ? { locus: locus.name, test: answer.groups_test } : null; showGroupsTest();
   const flags = answer.flags || [], sentences = answer.sentences || [], how = answer.test === "cis" ? "tested as a gene at its own position" : "tested as a genome scan";
   // Page 0.51. Rob Williams, 1 January 2027: "Don't interrupt your tidy set of blue open-close sections ... a negative text like this 'Check of this trait: no
   // warnings' can go unsaid. We really only need to flag the scary things", and: "Do not add No warnings warnings. Makes no sense." So the check is one bar among
@@ -1767,7 +1781,6 @@ function drawLegend() {
     (meta.chromosomes.some(row => /^Mt/.test(row[3] || "")) ? '<span><span class="key" style="background:' + meta.haplotypes[1].color + ';opacity:.45"></span>paler: on Mt, a letter by the direction of the cross, for a strain without calls</span>' : "") + '<span>&#9660; marker of a pattern; <span style="color:#a51c1c">&#9660;</span> peak of the locus; <span style="color:#a51c1c">|</span> edges of the locus; beyond them its environs are drawn</span>' +
     '<span>Genes, by differences between the founders per kb: ' + ["none", "under " + GENE_STEPS[0], GENE_STEPS[0] + " to " + GENE_STEPS[1], GENE_STEPS[1] + " to " + GENE_STEPS[2], GENE_STEPS[2] + " or more"].map((words, at) =>
       '<span class="key" style="background:' + GENE_SHADES[at] + ';outline:0.5px solid #8b95a1"></span>' + words).join(" &nbsp;") + "; a thin bar is a gene with no coding sequence; 5\u2032 marks the end of a gene where transcription starts, and the arrowhead its 3\u2032 end</span>" +
-    '<span><span class="key" style="background:#8e98a4"></span>paler in the rows LOD and Patterns: no marker lies there, and the LOD is carried across from the two sides</span>' +
     (meta.has_hotspots ? '<span>Hotspots: a bar where meiotic breaks are made, taller for a stronger hotspot</span>' : "") +
     '<span>Crossovers: a tick where a strain changes haplotype, taller if several strains share it; a gray bar under it shows how exactly the place is known' + (meta.has_hotspots ? "; a gray tick is outside every known hotspot" : "") + "</span>" +
     '<span>Table cells: colored by base, or <span class="key same"></span>same as the reference &nbsp;<span class="key other"></span>other allele &nbsp;<span class="key third"></span>a second other allele. Indels: ref, or the bases gained (+) or lost (\u2212). ' +

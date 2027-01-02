@@ -294,7 +294,34 @@ def perfectFit(result, patterns, scan, at, score, thresholds, test, letters, val
     return result
 
 
-def check(patterns, trait, at, test="genome", letters=("B", "H")):
+def withinGroups(names, values, first, second, groups):
+    """The haplotype's effect after allowing for the groups of the family's strains (for the BXD family, the epochs). Model:
+    value = mean of the strain's group + effect of the haplotype + error, with the strain as the unit. Both the values and the
+    haplotypes are taken as differences from the mean of their group, and the LOD is that of what is left. A group with one
+    strain is left out, since it has no spread. Returns None with fewer than two groups."""
+    side = {name: 0.0 for name in first}; side.update({name: 1.0 for name in second})
+    by = {}
+    for name, value in zip(names, values):
+        if name in side and groups.get(name) is not None: by.setdefault(groups[name], []).append((value, side[name]))
+    kept = {group: members for group, members in by.items() if len(members) >= 2}
+    n = sum(len(members) for members in kept.values())
+    if len(kept) < 2 or n < 2 * MIN_GROUP + 1: return None
+    sums = lambda pairs, mean_y, mean_x: (sum((y - mean_y) ** 2 for y, _x in pairs), sum((x - mean_x) ** 2 for _y, x in pairs), sum((y - mean_y) * (x - mean_x) for y, x in pairs))
+    everyone = [pair for members in kept.values() for pair in members]
+    whole = sums(everyone, sum(y for y, _x in everyone) / n, sum(x for _y, x in everyone) / n)
+    inside, parts = [0.0, 0.0, 0.0], []
+    for group, members in kept.items():
+        part = sums(members, sum(y for y, _x in members) / len(members), sum(x for _y, x in members) / len(members))
+        inside = [total + piece for total, piece in zip(inside, part)]
+        low, high = [y for y, x in members if x == 0.0], [y for y, x in members if x == 1.0]
+        parts.append({"name": group, "n_first": len(low), "n_second": len(high), "difference": sum(high) / len(high) - sum(low) / len(low) if low and high else None})
+    if whole[0] <= 0 or whole[1] <= 0 or inside[0] <= 0 or inside[1] <= 0: return None
+    lod = lambda triple: -n / 2 * math.log10(1 - min(triple[2] ** 2 / (triple[0] * triple[1]), 1 - 1e-12))
+    signs = {difference > 0 for difference in (part["difference"] for part in parts) if difference}
+    return {"n": n, "r2": min(inside[2] ** 2 / (inside[0] * inside[1]), 1 - 1e-12), "lod": lod(inside), "lod_without": lod(whole), "groups": parts, "same_direction": len(signs) <= 1}
+
+
+def check(patterns, trait, at, test="genome", letters=("B", "H"), groups=None):
     """The whole check of one trait at one pattern. patterns: every pattern of the genome, each {"pattern", "chromosome", "first_bp",
     "last_bp", "first": [strains with the first founder's haplotype], "second": [...]}. at: the index of the locus's pattern, or None
     for the trait's own best pattern. test: "cis" for a gene's own expression at the gene, else "genome". Returns numbers, sentences and flags."""
@@ -324,6 +351,19 @@ def check(patterns, trait, at, test="genome", letters=("B", "H")):
     result["thresholds"] = thresholds
     limit = None if test == "cis" or not thresholds else thresholds["p05"]             # the LOD the locus must reach in a scan of the genome
     passes = lambda other: minusLogP(other["r2"], other["n"]) >= CIS_LOGP if test == "cis" else (limit is None or other["lod"] >= limit)
+
+    # 0. the groups of the strains, where the family names them (page 0.54). Rob Williams, 1 January 2027, of a stretch where the epochs of the BXD family
+    # differ, and of a trait for which the test had been run by hand: "we have run the test and we should say: Test run and no issues for this trait."
+    # So the test is run for every locus: does the haplotype's effect hold inside the groups? groups: (what the groups are called, {strain: its group}).
+    if groups and groups[1]:
+        inside = withinGroups(names, values, here["first"], here["second"], groups[1])
+        if inside:
+            holds = passes(inside)
+            result["groups_test"] = dict(inside, called=groups[0], passes=holds)
+            say("Inside the groups of the family (%s): allowing for the group of each strain, the LOD is %.1f (%.1f without), from %d strains in %d groups. %s" % (groups[0], inside["lod"], inside["lod_without"], inside["n"], len(inside["groups"]),
+                "The difference between the haplotypes has the same direction in every group." if inside["same_direction"] else "The difference between the haplotypes does not have the same direction in every group."))
+            if passes(score) and not holds:
+                flag("Allowing for the %s of each strain, the LOD falls from %.1f to %.1f and the locus does not pass its test. The locus may be an effect of %s and not of the haplotype." % (groups[0], inside["lod_without"], inside["lod"], groups[0]))
 
     # 1. strains
     if len(names) < FEW_STRAINS: flag("Only %d strains have a value. With so few strains, only a large effect can be detected, and the size of the effect at the highest peak is overestimated." % len(names))

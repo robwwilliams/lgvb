@@ -90,6 +90,8 @@
     "census_html": "<b>A sure call for DBA/2J:</b> C57BL/6J is the reference strain, so a difference rests on DBA/2J's call. The first tier has one allele for DBA/2J and no mark of doubt in the founder variant database (version 5.20), where the calls of the Mouse Genomes Project's DBA/2J were settled by the sequenced BXD strains and by the reads of the 2008 DBA/2J mouse. The second tier lists two alleles or a call in doubt, and is shown in gray: <b>Uncertain calls</b>, above the table, shows or hides it.",
     "foot": "A small variant of the first tier has a sure call for DBA/2J; one of the second tier has two alleles or a call in doubt, and is shown in gray. "
   },
+  "strain_groups": {"name": "epoch", "by_number": [{"name": "BXD1 to BXD42", "from": 1, "to": 42}, {"name": "BXD43 to BXD102", "from": 43, "to": 102}, {"name": "BXD103 and later", "from": 103, "to": 100000}]},
+  "_strain_groups": "Groups of the family's strains by the number in a strain's name (here the epochs). The check of a trait tests whether a locus holds inside the groups, and a caution with test strain_groups shows the result (page 0.54).",
   "gene_models": "^Gm[0-9]+$",
   "_gene_models": "Which gene symbols are gene models (a regular expression): the page leaves them out of the picture and the list of genes unless the box Show gene models is ticked.",
   "cautions": [
@@ -97,6 +99,8 @@
       "chromosome": "4",
       "start": 50000000,
       "end": 100000000,
+      "test": "strain_groups",
+      "short": "On Chr 4 from about 50 to 100 Mb the epochs of the BXD family differ, so a trait that differs between epochs maps here.",
       "text": "On Chr 4 from about 50 to 100 Mb the epochs of the BXD family differ: most strains from BXD43 to BXD102 carry the D haplotype here, and most of the earlier and later strains carry B. A trait that differs between epochs for any reason, such as the decade or the laboratory of the measurements, will map to this stretch. Before you rely on a locus here, test whether it holds inside the epochs: among BXD1 to BXD42, among BXD43 to BXD102, and among the later strains."
     }
   ],

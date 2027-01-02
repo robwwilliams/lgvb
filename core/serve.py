@@ -85,7 +85,7 @@ if sys.version_info < (3, 7): sys.exit("This program needs Python 3.7 or newer. 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                                                                 # qc.py lies beside this file
 import qc
-PAGE_VERSION = "0.53, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
+PAGE_VERSION = "0.55, 1 January 2027"                                                    # of the page and this program: the core, whatever the family
 FAMILY_FOLDER = os.path.abspath(os.environ.get("LGVB_FAMILY") or HERE)                   # the family's folder: family.json, loci.tsv, traits.tsv; by default this program's own folder
 FAMILY_FILE = os.path.join(FAMILY_FOLDER, "family.json")
 
@@ -446,6 +446,24 @@ def qcPatterns(db):
     return QC_PATTERNS
 
 
+STRAIN_GROUPS = []                                                                       # what the groups are called, and each strain's group: worked out once
+
+
+def strainGroups(db):
+    """The groups of the family's strains, for the check (family.json, strain_groups): for the BXD family the epochs, by the number in a
+    strain's name. Returns (what the groups are called, {strain: group}), or None for a family that names no groups."""
+    setting = FAMILY.get("strain_groups")
+    if not setting: return None
+    if not STRAIN_GROUPS:
+        mapping = {}
+        for (name,) in db.execute("SELECT name FROM strain WHERE kind <> 'parent'"):
+            digits = re.search(r"(\d+)", name)
+            for group in setting.get("by_number", []) if digits else []:
+                if group["from"] <= int(digits.group(1)) <= group["to"]: mapping[name] = group["name"]; break
+        STRAIN_GROUPS.extend([setting.get("name") or "group", mapping])
+    return tuple(STRAIN_GROUPS)
+
+
 def qcAt(patterns, chromosome, bp):
     """The index of the pattern that holds a place, or of the nearest one on the chromosome; None if the chromosome has none."""
     best, apart = None, None
@@ -462,7 +480,7 @@ def qcCheck(db, trait, chromosome, bp, test):
     if at is None: return {"error": "There is no pattern on chromosome %s to test at." % chromosome}
     key = (trait["name"], tuple(sorted(trait["values"].items())), tuple(sorted((trait.get("se") or {}).items())), trait.get("units", ""), at, test)
     if key not in QC_KEPT:
-        QC_KEPT[key] = qc.check(patterns, trait, at, test, (FIRST, SECOND))
+        QC_KEPT[key] = qc.check(patterns, trait, at, test, (FIRST, SECOND), strainGroups(db))
         QC_KEPT[key]["cannot_see"] = qc.CANNOT_SEE
     return QC_KEPT[key]
 
